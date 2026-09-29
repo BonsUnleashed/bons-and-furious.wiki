@@ -42,7 +42,7 @@ Bons and Furious 1.0.19 targets vanilla Minecraft 1.20.1 plus the **34 optional 
 | Under the Moon (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
 | Valkyrien Skies (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
 
-The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/dialectikproductions/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its patch is a coremod on one of Better Combat's Mixin classes and needs no load ordering, and the guard still skips it on any other build.
+The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its patch is a coremod on one of Better Combat's Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 
 ## Other versions of a target
 

@@ -12,7 +12,7 @@
 
 ## Installing
 
-1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/dialectikproductions/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
+1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/BonsUnleashed/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
 2. Put it in `mods/` on the client and on the server.
 3. Start the game once. The mod writes `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) from its bundled defaults (every switch `true`) and logs how many controls are enabled.
 4. Optionally edit that file (see below) and restart.
@@ -30,7 +30,7 @@ Bons and Furious absorbed two former companion mods. **Remove their JARs**; the 
 
 ## The configuration file
 
-`config/bons_and_furious.properties` is a plain Java properties file. Each key is preceded by a comment block that names the target mod and version, the side, the release it first shipped in, what it changes and what was measured. The shipped default is reproduced in the repository as [`resources/bons_and_furious.default.properties`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/bons_and_furious.default.properties).
+`config/bons_and_furious.properties` is a plain Java properties file. Each key is preceded by a comment block that names the target mod and version, the side, the release it first shipped in, what it changes and what was measured. The shipped default is reproduced in the repository as [`resources/bons_and_furious.default.properties`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/bons_and_furious.default.properties).
 
 ```properties
 # ----------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ Bons and Furious absorbed two former companion mods. **Remove their JARs**; the 
 architectury_event_dispatch=true
 ```
 
-Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java)):
+Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java)):
 
 - **`true` (default) applies the patch; `false` leaves that target's code exactly as shipped.** Values are case-insensitive; anything else logs a warning and counts as `true`.
 - **Changes need a restart.** Every patch is applied while its target class is being loaded, so a running game cannot pick up an edit.

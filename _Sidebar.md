@@ -27,8 +27,8 @@
 
 **Links**
 
-- [Source](https://github.com/dialectikproductions/bons-and-furious)
-- [Releases](https://github.com/dialectikproductions/bons-and-furious/releases)
-- [Issues](https://github.com/dialectikproductions/bons-and-furious/issues)
+- [Source](https://github.com/BonsUnleashed/bons-and-furious)
+- [Releases](https://github.com/BonsUnleashed/bons-and-furious/releases)
+- [Issues](https://github.com/BonsUnleashed/bons-and-furious/issues)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious)
 - [Modrinth](https://modrinth.com/mod/bons-and-furious)

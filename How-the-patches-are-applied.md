@@ -4,7 +4,7 @@ Bons and Furious never ships modified copies of other mods. It changes target cl
 
 ## 1. Forge coremod scripts (93 scripts, 73 controls)
 
-Most controls are JavaScript coremod scripts under [`resources/coremods/`](https://github.com/dialectikproductions/bons-and-furious/tree/main/resources/coremods), registered in `META-INF/coremods.json`; their file names start with `bons_and_furious-` or `furiousN-` (1.0.15 and earlier: `bons_pure_optimizations-` and `pureN-`). Forge's CoreModEngine runs each script's transformer on the ASM `ClassNode` of its target class.
+Most controls are JavaScript coremod scripts under [`resources/coremods/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/resources/coremods), registered in `META-INF/coremods.json`; their file names start with `bons_and_furious-` or `furiousN-` (1.0.15 and earlier: `bons_pure_optimizations-` and `pureN-`). Forge's CoreModEngine runs each script's transformer on the ASM `ClassNode` of its target class.
 
 Every script starts with three declarations that the guard and the log lines use:
 
@@ -38,7 +38,7 @@ For a handful of targets whose licenses do not permit redistributing rewritten m
 
 ### How the switch reaches a script
 
-[`PureMixinPlugin`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/config/PureMixinPlugin.java) is a Mixin config plugin, which Forge initialises before the game's main class is loaded and therefore before any coremod transforms a mod class. Its `onLoad` calls [`PureConfig.load()`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java), which reads the file and publishes the result as JVM system properties:
+[`PureMixinPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureMixinPlugin.java) is a Mixin config plugin, which Forge initialises before the game's main class is loaded and therefore before any coremod transforms a mod class. Its `onLoad` calls [`PureConfig.load()`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java), which reads the file and publishes the result as JVM system properties:
 
 | Property | Meaning |
 |---|---|
@@ -64,7 +64,7 @@ In 1.0.15 and earlier the three renamed configs are `bons_pure_optimizations.mix
 
 ## 3. Built-in data-pack function fixes (2 controls)
 
-Two controls replace `.mcfunction` files of data-pack style mods (Scorched, Sakes Structures) with cheaper equivalents. They are handled by [`FunctionFixPacks`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) on Forge's `AddPackFindersEvent` for server data:
+Two controls replace `.mcfunction` files of data-pack style mods (Scorched, Sakes Structures) with cheaper equivalents. They are handled by [`FunctionFixPacks`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) on Forge's `AddPackFindersEvent` for server data:
 
 - `bons_and_furious_packs/index.json` lists each fix with its key, target mod id and the **SHA-256 of every original function it replaces**.
 - A fix is registered only when **all four** hold: its switch is on, the target mod is installed, every original function is byte-identical to the version the fix was written for, and the pack can be read. Otherwise nothing is registered and the log gets one `WARN` (`… skipped for <mod> because the installed <path> does not match the supported version`). An updated Scorched or Sakes therefore keeps its own functions.

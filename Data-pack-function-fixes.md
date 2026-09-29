@@ -1,6 +1,6 @@
 # Data pack function fixes
 
-Two controls that replace `.mcfunction` files of data-pack style mods with cheaper equivalents. They are not coremods: they are **built-in data packs** registered by [`FunctionFixPacks`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) only when the switch is on, the target is installed and every replaced function is **byte-identical (SHA-256) to the version the fix was written for**. An updated Scorched or Sakes Structures keeps its own functions, with one `WARN` line. See [[How the patches are applied]] for the mechanism. Both matter on whichever side hosts the world.
+Two controls that replace `.mcfunction` files of data-pack style mods with cheaper equivalents. They are not coremods: they are **built-in data packs** registered by [`FunctionFixPacks`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) only when the switch is on, the target is installed and every replaced function is **byte-identical (SHA-256) to the version the fix was written for**. An updated Scorched or Sakes Structures keeps its own functions, with one `WARN` line. See [[How the patches are applied]] for the mechanism. Both matter on whichever side hosts the world.
 
 | Key | Target | Since | Functions | Result |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ These fixes stack with [`vanilla_data_merge_unchanged`](Minecraft-itself#vanilla
 
 ### scorched_sandcrab_burrow_gate
 
-**Kind:** deliberate behaviour change (a distance gate) · **Applied from:** the installed Scorched JAR's own functions, repaired in memory by [`InstalledFunctionPack`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/fixes/InstalledFunctionPack.java); the fixed text is not shipped, in keeping with Scorched's custom license
+**Kind:** deliberate behaviour change (a distance gate) · **Applied from:** the installed Scorched JAR's own functions, repaired in memory by [`InstalledFunctionPack`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/fixes/InstalledFunctionPack.java); the fixed text is not shipped, in keeping with Scorched's custom license
 
 **What upstream did.** Scorched's sandcrab colonies bury crabs as postgen markers that become mobs when a player comes within 128 blocks. Its `scorched:tick` function ran `mob/sandcrab/burrow_stay` for **every loaded buried crab, every tick**, and that function merged `Invulnerable:1b` into the crab with a full-entity NBT serialise-merge-compare each time. In the normal-play profile that motivated this, data-pack functions were about 31 % of the server thread with roughly 290 buried crabs loaded; the crabs' whole cost was the script (about 7 ms per tick), because far crabs were loaded but not entity-ticking.
 

@@ -69,7 +69,7 @@ There is no message for a target mod that is **absent**: its classes are never l
 
 ## Reporting an issue
 
-Open an issue at [github.com/dialectikproductions/bons-and-furious/issues](https://github.com/dialectikproductions/bons-and-furious/issues) with:
+Open an issue at [github.com/BonsUnleashed/bons-and-furious/issues](https://github.com/BonsUnleashed/bons-and-furious/issues) with:
 
 1. Minecraft and Forge versions, and whether it is the client or a dedicated server.
 2. The Bons and Furious version and the versions of the target mods involved.

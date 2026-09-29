@@ -19,7 +19,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_entity_vertex_reuse
 
-**Since:** 1.0.4 · **Script:** [`furious4-ModelToEntityVertexSerializer.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious4-ModelToEntityVertexSerializer.js)
+**Since:** 1.0.4 · **Script:** [`furious4-ModelToEntityVertexSerializer.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ModelToEntityVertexSerializer.js)
 **Patched:** `net.irisshaders.iris.compat.sodium.impl.vertex_format.ModelToEntityVertexSerializer.serialize`
 
 **What upstream did.** When Embeddium's model vertices are converted to Oculus' entity vertex format, the serializer re-read the UVs, the shader ids and the runtime stride **for every vertex of a quad**, and copied each vertex through a generic `memCopy`.
@@ -34,7 +34,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_program_traversal
 
-**Since:** 1.0.4 · **Scripts:** [`furious4-ProgramUniforms.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious4-ProgramUniforms.js), [`furious4-ProgramSamplers.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious4-ProgramSamplers.js)
+**Since:** 1.0.4 · **Scripts:** [`furious4-ProgramUniforms.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ProgramUniforms.js), [`furious4-ProgramSamplers.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ProgramSamplers.js)
 **Patched:** `net.irisshaders.iris.gl.program.ProgramUniforms.updateStage` / `removeListeners` and `ProgramSamplers.update` / `removeListeners`
 
 **What upstream did.** On every shader program change, the uniform and sampler updates iterated Guava `ImmutableList`s through temporary iterators.
@@ -49,7 +49,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_shadow_edge_vectors
 
-**Since:** 1.0.6 · **Script:** [`furious6-AdvancedShadowCullingFrustum.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious6-AdvancedShadowCullingFrustum.js)
+**Since:** 1.0.6 · **Script:** [`furious6-AdvancedShadowCullingFrustum.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious6-AdvancedShadowCullingFrustum.js)
 **Patched:** `net.irisshaders.iris.shadows.frustum.advanced.AdvancedShadowCullingFrustum.addEdgePlane`
 
 **What upstream did.** Building the advanced shadow frustum allocated two `Vector3f` cross products per edge plane.
@@ -64,7 +64,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_empty_sampler_fast_return
 
-**Since:** 1.0.8 · **Script:** [`furious8-samplers.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-samplers.js)
+**Since:** 1.0.8 · **Script:** [`furious8-samplers.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-samplers.js)
 **Patched:** `net.irisshaders.iris.gl.IrisRenderSystem.initRenderer`, `bindSamplerToUnit`, `unbindAllSamplers`
 
 **What upstream did.** `unbindAllSamplers` scanned every texture unit's cached sampler even when the cache was already empty, which is the common case between passes.
@@ -79,7 +79,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_primitive_uniform_locations
 
-**Since:** 1.0.12 · **Script:** [`furious10-uniforms.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-uniforms.js)
+**Since:** 1.0.12 · **Script:** [`furious10-uniforms.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-uniforms.js)
 **Patched:** `net.irisshaders.iris.uniforms.custom.CustomUniforms.push`
 
 **What upstream did.** Custom-uniform upload invoked `Object2IntMap.forEach(BiConsumer)`. With the fastutil 8.5.9 that Minecraft bundles, that adapts each primitive location through an `Integer` box and a callback adapter for every uniform, every push.
@@ -94,7 +94,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_empty_transparency_graphs
 
-**Since:** 1.0.12 · **Script:** [`furious10-graphs.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js)
+**Since:** 1.0.12 · **Script:** [`furious10-graphs.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js)
 **Patched:** `net.irisshaders.batchedentityrendering.impl.ordering.GraphTranslucencyRenderOrderManager.getRenderOrder`
 
 **What upstream did.** The batched-entity-rendering order manager keeps one dependency graph per transparency category (six) and topologically sorts each one to decide draw order. It processed all six even when a graph had no vertices, allocating the feedback sets, sort lists and result appends for nothing.
@@ -107,7 +107,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_primitive_buffer_affinities
 
-**Since:** 1.0.14 · **Script:** [`furious14-affinities.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-affinities.js)
+**Since:** 1.0.14 · **Script:** [`furious14-affinities.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-affinities.js)
 **Patched:** `net.irisshaders.batchedentityrendering.impl.FullyBufferedMultiBufferSource` (the `affinities` map and its `getBuffer` path)
 
 **What upstream did.** Oculus assigns render types to 32 existing segmented builders through an access-ordered `LinkedHashMap<RenderType, Integer>`. The map is cleared after preparation and repopulated every frame, allocating linked entries and boxed integers again; full-map eviction also called `remove` after an iterator had already removed the entry.
@@ -120,7 +120,7 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_reuse_empty_graphs
 
-**Since:** 1.0.14 · **Script:** a coordinated extension inside [`furious10-graphs.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js) (the file checks this switch separately from `oculus_empty_transparency_graphs`; all four on/off combinations were tested)
+**Since:** 1.0.14 · **Script:** a coordinated extension inside [`furious10-graphs.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js) (the file checks this switch separately from `oculus_empty_transparency_graphs`; all four on/off combinations were tested)
 **Patched:** `GraphTranslucencyRenderOrderManager.reset`
 
 **What upstream did.** `reset()` discarded all six category graphs and constructed six replacements every time, even when none contained a vertex, and cloned `TransparencyType.values()` on each reset.

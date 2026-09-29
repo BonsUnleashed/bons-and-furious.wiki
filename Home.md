@@ -6,12 +6,12 @@ This wiki describes **every one of the 78 controls plus the separate Trackwork m
 
 | | |
 |---|---|
-| Current release | **1.0.19** (2026-09-29) — [GitHub release](https://github.com/dialectikproductions/bons-and-furious/releases/tag/v1.0.19) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). New since 1.0.15: two vanilla world-generation controls, a Spawn generation fix for Distant Horizons, a Better Combat lookup, and the `bons_and_furious` technical names; see [[Version history]] and the upgrade note on [[Installation and configuration]]. |
+| Current release | **1.0.19** (2026-09-29) — [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.19) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). New since 1.0.15: two vanilla world-generation controls, a Spawn generation fix for Distant Horizons, a Better Combat lookup, and the `bons_and_furious` technical names; see [[Version history]] and the upgrade note on [[Installation and configuration]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.16). No mandatory mod dependencies. |
 | Contents | 78 switchable controls (67 optimizations, 11 fixes), 93 Forge coremod scripts, 4 switchable mixins, 2 built-in data-pack function fixes, 1 runtime resource repair |
 | Targets | Vanilla Minecraft plus 34 optional mods; see [[Compatibility and target versions]] |
-| License | GPL-3.0-only, upstream notices retained; source at [github.com/dialectikproductions/bons-and-furious](https://github.com/dialectikproductions/bons-and-furious) |
-| Issues | [github.com/dialectikproductions/bons-and-furious/issues](https://github.com/dialectikproductions/bons-and-furious/issues) |
+| License | GPL-3.0-only, upstream notices retained; source at [github.com/BonsUnleashed/bons-and-furious](https://github.com/BonsUnleashed/bons-and-furious) |
+| Issues | [github.com/BonsUnleashed/bons-and-furious/issues](https://github.com/BonsUnleashed/bons-and-furious/issues) |
 
 ## Start here
 

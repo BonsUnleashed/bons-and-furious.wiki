@@ -16,7 +16,7 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_upload_classification
 
-**Since:** 1.0.12 · **Script:** [`furious10-classification.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-classification.js)
+**Since:** 1.0.12 · **Script:** [`furious10-classification.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-classification.js)
 **Patched:** `me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegionManager.uploadMeshes`
 
 **What upstream did.** For each region upload, Embeddium created one stream-filtered list of the outputs that need a full upload, performed those uploads, then created a second stream-filtered list of index-only resort uploads. Two stream pipelines per region, every frame that has finished chunk builds.
@@ -31,7 +31,7 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_lazy_completed_jobs
 
-**Since:** 1.0.12 · **Script:** [`furious10-collector.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-collector.js)
+**Since:** 1.0.12 · **Script:** [`furious10-collector.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-collector.js)
 **Patched:** `me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager` (a new private lazy collector used by `uploadChunks`)
 
 **What upstream did.** `collectChunkBuildResults` allocated an `ArrayList` *before* polling its concurrent queue, and `uploadChunks` returned immediately when that list came back empty. On every frame with no completed chunk build, that is an allocation for nothing.
@@ -46,7 +46,7 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_pending_upload_sum
 
-**Since:** 1.0.12 · **Script:** [`furious10-arena.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-arena.js)
+**Since:** 1.0.12 · **Script:** [`furious10-arena.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-arena.js)
 **Patched:** `me.jellysquid.mods.sodium.client.gl.arena.GlBufferArena.upload`
 
 **What upstream did.** When the first upload attempt does not fit and the arena must grow, Embeddium built a second stream to sum the byte lengths of the remaining uploads.
@@ -59,7 +59,7 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_direct_upload_preparation
 
-**Since:** 1.0.14 · **Scripts:** [`furious14-arena.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-arena.js) plus a coordinated extension of [`furious10-classification.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-classification.js); each switch is checked separately and all on/off combinations were tested
+**Since:** 1.0.14 · **Scripts:** [`furious14-arena.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-arena.js) plus a coordinated extension of [`furious10-classification.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-classification.js); each switch is checked separately and all on/off combinations were tested
 **Patched:** the private mesh and resort upload routes of `RenderRegionManager`, feeding `GlBufferArena.upload`
 
 **What upstream did.** To hand vertex and index uploads to the arena, Embeddium built stream pipelines over its own local `ArrayList`s (map, filter out null index buffers, collect) into a `LinkedList` inside the arena. There are three such owned routes: vertex uploads, mesh index uploads and resort index uploads.
@@ -74,7 +74,7 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### immediatelyfast_offset_layer_prefixes
 
-**Since:** 1.0.14 · **Script:** [`furious14-substrings.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-substrings.js)
+**Since:** 1.0.14 · **Script:** [`furious14-substrings.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-substrings.js)
 **Patched:** `net.raphimc.immediatelyfast.feature.core.BatchableBufferSource.getLayerOrder`
 
 **What upstream did.** When sorting horse and villager render layers, ImmediatelyFast stripped the common texture-path prefix with `substring`, then performed further prefix checks on the new string, allocating twice per comparison.
