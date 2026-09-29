@@ -1,0 +1,104 @@
+# GeckoLib, Architectury and Curios
+
+Six controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
+
+| Key | Target | Side | Since | Result |
+|---|---|---|---|---|
+| [`architectury_event_dispatch`](#architectury_event_dispatch) | Architectury `EventFactory.invokeMethod` | BOTH | 1.0.2 | **19× faster** dispatch |
+| [`geckolib_primitive_easing`](#geckolib_primitive_easing) | GeckoLib `EasingType` | BOTH | 1.0.6 | −49.6 % mixed easing |
+| [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib `AnimationController.getAnimationPointAtTick` | BOTH | 1.0.8 | 120 → 88 B per call |
+| [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib `RawAnimation.hashCode`, `Keyframe.hashCode` | BOTH | 1.0.8 | 80 → 0 B keyframe hash |
+| [`curios_slot_map_lookup`](#curios_slot_map_lookup) | Curios `CuriosEntityManager.getEntitySlots` | BOTH | 1.0.6 | 12.76 → 10.16 ns |
+| [`curios_lazy_modifier_map`](#curios_lazy_modifier_map) | Curios `CurioInventoryWrapper.clearCachedSlotModifiers` | BOTH | 1.0.8 | 392 → 0 B when idle |
+
+Structure Gel API is also a shared library, but its one entry is a generation fix and lives on [[Structures and world generation]].
+
+---
+
+### architectury_event_dispatch
+
+**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-EventFactory.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-EventFactory.js)
+**Patched:** `dev.architectury.event.EventFactory.invokeMethod`
+
+**What upstream did.** Architectury dispatches every listener call through `MethodHandles.lookup().unreflect(method).bindTo(listener).invokeWithArguments(args)` — re-resolving a `MethodHandle` for **every listener on every event**, with no cache. In the reference pack the server tick alone fires this about 73,000 times per second (34 dimensions × 54 `LevelTick` subscribers × 2 phases × 20 tps), and Spark attributed 4.9–10.5 % of server-thread time to this dispatch.
+
+**What the patch does.** Calls `method.invoke(listener, args)` directly. `Method.invoke`'s cached accessor makes the call fast on Java 17/21 without any handle cache of its own. `InvocationTargetException` is unwrapped so the listener's own exception is rethrown unchanged.
+
+**What stays the same.** Listener order, arguments and exception behaviour are identical.
+
+**Measured.** **649 → 34 ns per invocation (19×)** in a 2,000,000-call JDK 17 harness. After installation, the client render-thread share of Architectury dispatch measured 0.39 %.
+
+---
+
+### geckolib_primitive_easing
+
+**Since:** 1.0.6 · **Script:** [`pure6-EasingType.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-EasingType.js) · **Helper:** [`agentcraft.pure.AcGeckoPrimitive`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcGeckoPrimitive.java) (an empty marker interface)
+**Patched:** `software.bernie.geckolib.core.animation.EasingType` (`apply`, the composition factories and GeckoLib's 29 own easing lambdas)
+
+**What upstream did.** Easing functions are composed and evaluated through boxed `Double` dispatch (`Double2DoubleFunction` used as a generic function) at eight call sites, so every keyframe evaluation of a non-linear easing boxes and unboxes several times.
+
+**What the patch does.** Marks GeckoLib's own 29 lambda factories with the marker interface and calls the primitive `get(double)` for those. Custom easing functions supplied by other mods are not marked and keep the boxed dispatch.
+
+**What stays the same.** Null and map-absence behaviour, dynamic arguments, endpoint casts and every easing formula. 8,000,000 float-component comparisons were equal with JOML FMA both off and on.
+
+**Measured.** Mixed easing types **67.35 → 33.92 ns (−49.6 %)** and 135.76 → 58.67 B per evaluation; simple linear easing approximately neutral.
+
+---
+
+### geckolib_keyframe_locals
+
+**Since:** 1.0.8 · **Script:** [`pure8-keyframe.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-keyframe.js)
+**Patched:** `software.bernie.geckolib.core.animation.AnimationController.getAnimationPointAtTick`
+
+**What upstream did.** Called a private helper that created a `KeyframeLocation` object only to unpack it immediately.
+
+**What the patch does.** Performs the same search at the call site and keeps the frame and time in locals.
+
+**What stays the same.** Iterator traversal, sum order, the strict boundary, the last-frame fallback, the evaluation order of dynamic expressions and the resulting `AnimationPoint`. 169,933 comparisons with the installed method were equal (frame identity, output values, signed zero, canonical NaN) plus native boundary, NaN and infinity cases.
+
+**Measured.** 29.54 → 25.90 ns and **120 → 88 B per call**.
+
+---
+
+### geckolib_animation_hashes
+
+**Since:** 1.0.8 · **Scripts:** [`pure8-rawhash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-rawhash.js), [`pure8-framehash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-framehash.js)
+**Patched:** `software.bernie.geckolib.core.animation.RawAnimation.hashCode` and `software.bernie.geckolib.core.keyframe.Keyframe.hashCode`
+
+**What upstream did.** `RawAnimation.hashCode` used `Objects.hash(list)`, which allocates a one-element varargs array; `Keyframe.hashCode` built a five-element array and boxed its `double` length.
+
+**What the patch does.** Computes the identical 31-based hash directly with `Objects.hashCode` and `Double.hashCode`.
+
+**What stays the same.** Hash values, collisions and hash-based equality; fields are captured before user-defined hash callbacks run, in the original order. 233,363 comparisons were equal (random and exceptional lengths, null fields, live list mutations, callback counts).
+
+**Measured.** Keyframe hash **18.97 → 10.47 ns and 80 → 0 B**; RawAnimation hash warm 18.44 → 19.16 ns with 64 → 64 B (the warm JIT already removes its array), interpreted 80 → 56 B and Keyframe 96 → 32 B.
+
+---
+
+### curios_slot_map_lookup
+
+**Since:** 1.0.6 · **Script:** [`pure6-CuriosEntityManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-CuriosEntityManager.js)
+**Patched:** `top.theillusivec4.curios.common.data.CuriosEntityManager.getEntitySlots`
+
+**What upstream did.** Probed the immutable entity-slot map twice (`containsKey`, then `get`).
+
+**What the patch does.** A single `get` for `ImmutableMap` instances, returning the same map or the same empty map; any other map implementation keeps the original two-probe path.
+
+**What stays the same.** Exact returned map identity, missing and null keys, API routes, reload and synchronisation.
+
+**Measured.** Successful lookup with 96 entries: 12.76 → 10.16 ns on the client; the server case was neutral because the JIT already removed the second probe; zero allocation both ways.
+
+---
+
+### curios_lazy_modifier_map
+
+**Since:** 1.0.8 · **Script:** [`pure8-curios.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-curios.js)
+**Patched:** `top.theillusivec4.curios.common.capability.CurioInventoryCapability$CurioInventoryWrapper.clearCachedSlotModifiers`
+
+**What upstream did.** Constructed a Guava `HashMultimap` with its bookkeeping and view wrappers even when no slot attribute would be added, on every call.
+
+**What the patch does.** Collects slot modifiers lazily in the same underlying Guava-created `HashMap`/`HashSet`s (expected sizes 12/2) and skips the final traversal when nothing was accumulated.
+
+**What stays the same.** Every inventory traversal, attribute event, removal callback and ordering; nothing is cached across calls. 280,852 additional comparisons against Guava covered collisions, duplicates, nulls and iteration order.
+
+**Measured.** No cached modifiers **64.88 → 20.52 ns and 392 → 0 B**; cached modifiers with empty items 219.05 → 178.37 ns and 392 → 0 B; actual slot-modifier removal 7,820.68 → 7,288.03 ns and 24,904 → 24,040 B.

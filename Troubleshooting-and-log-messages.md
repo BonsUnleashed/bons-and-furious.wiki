@@ -1,0 +1,74 @@
+# Troubleshooting and log messages
+
+Every line the mod writes starts with `Bons Pure Optimizations` (the logger name predates the display-name change and is kept because tooling parses it). Search `latest.log` for that prefix to see exactly what happened at start-up.
+
+## Log messages and what they mean
+
+### Configuration
+
+| Level | Message | Meaning |
+|---|---|---|
+| INFO | `wrote the default configuration to <path>` | First start: the file was created from the bundled defaults, everything enabled. |
+| INFO | `added missing switches to <path>` | After an update, new keys were appended with their defaults and comment blocks. |
+| INFO | `Bons Pure Optimizations <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 74 for 1.0.15. |
+| WARN | `'<key>' has invalid value '<v>'; using true` | The value was not `true`/`false`; the patch stays enabled. |
+| WARN | `unknown key '<key>' in <path> is ignored` | A key this build does not know (typo, or from another version). Harmless. |
+| INFO | `<key> disabled by JVM flag -Dbons_pure.disabled.<key>=true` | The command line overrode a `true` in the file. |
+| ERROR | `could not read its configuration; every optimization stays enabled` | The file could not be read or written; fail-open. The stack trace says why (permissions, a locked file, …). |
+
+### Coremod scripts (one line per target class)
+
+| Level | Message | Meaning |
+|---|---|---|
+| DEBUG | `<key> applied to <class>` | The patch is in. Not shown at the default log level. |
+| INFO | `<key> is disabled by config; <class> is left unchanged` | You switched it off. |
+| WARN | `<key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged` | The target is at another build, or another mod's coremod changed the method first. The control is inactive; nothing else is affected. See [[Compatibility and target versions]]. |
+| WARN | `configuration was not loaded before <script> transformed <class>; applying the optimization by default` | Loading-order surprise: the class was transformed before the config plugin ran. The patch is applied (fail-open). Please report this with your mod list; it should not happen on Forge 47. |
+
+### Mixins
+
+| Level | Message | Meaning |
+|---|---|---|
+| INFO | `<key> is disabled by config; <mixin> is not applied to <class>` | One of the four switchable Mixins was turned off. |
+
+### Data-pack function fixes
+
+| Level | Message | Meaning |
+|---|---|---|
+| INFO | `<key> applied to <mod> (N original functions verified)` | The built-in pack is registered; all replaced functions matched their SHA-256. |
+| INFO | `<key> is disabled by config; <mod> functions are left unchanged` | Switched off. |
+| WARN | `<key> skipped for <mod> because the installed <path> does not match the supported version; its functions are left unchanged` | Scorched / Sakes Structures changed that function; the mod keeps its own. |
+| WARN | `<key> skipped because its built-in pack could not be read` / `… could not be registered (…)` | The pack resource could not be opened (a corrupted download, usually). |
+| WARN | `function fix index could not be read (…); no function fixes applied` | `bons_pure_packs/index.json` unreadable; both function fixes are inactive. |
+
+There is no message for a target mod that is **absent**: its classes are never loaded, so the scripts never run.
+
+## Common situations
+
+**A target mod was updated and something no longer feels optimized.** Look for `skipped for` lines naming that mod's classes. That control is inactive until a build of Bons and Furious supports the new version; everything else keeps working. Please open an issue with the mod's new version so the fingerprint can be re-qualified.
+
+**Stutter or odd frame timing on the client.** Set `frame_pacing=false` first (or launch with `-Dbons.pure.framePacing=false`); it is the one control that changes frame delivery. If that does not change anything, turn the `oculus_*` and `embeddium_*` groups off next.
+
+**Sandcrabs, birds or Tendrils behave differently than in a pack without this mod.** Those are the documented deliberate changes: `scorched_sandcrab_burrow_gate` (192-block gate), `fowlplay_air_targets_loaded_only` (loaded chunks only) and `occult_bed_scan_guard` (no chunk loading, draw before read). Each can be switched off individually.
+
+**Ships behave differently than in stock Valkyrien Skies.** Four `valkyrien_*` entries are fixes and change outcomes on purpose: terrain snapshot order, zero-vector back-off, weather occlusion and sculk vibrations. See [[Valkyrien Skies]] for what each changes; the eleven others are exact.
+
+**A crash report mentions `bons_pure_optimizations`, `bons.pure.*`, `agentcraft.*` or `AcVs*` classes.** Please report it (see below). To keep playing meanwhile, disable the control whose class appears: the class names on the control pages map directly to keys, and any key can be disabled from the launcher's JVM arguments without editing files: `-Dbons_pure.disabled.<key>=true`.
+
+**How to bisect.** Disable half of the keys (by area: all `oculus_*`, all `valkyrien_*`, …), restart, check; repeat. Every key is independent except the pairs documented on their pages (`valkyrien_entity_ship_collision` uses the cached path only when `valkyrien_chunk_set_version` is on; the two Scuba Gear scripts share one key; `oculus_reuse_empty_graphs` and `embeddium_direct_upload_preparation` extend earlier scripts but are switched separately).
+
+**Forge refuses to boot mentioning coremods or `ASMAPI.castNumber`.** You are on a Forge build older than 47.3.22. Update Forge within 47.x.
+
+**"Duplicate mod" or the same classes patched twice.** Remove the retired *Bons Valkyrien Fixes* / *Bons to Be Afloat* and *Bons Worldgen Compatibility* JARs; their work is included in this mod.
+
+## Reporting an issue
+
+Open an issue at [github.com/dialectikproductions/bons-and-furious/issues](https://github.com/dialectikproductions/bons-and-furious/issues) with:
+
+1. Minecraft and Forge versions, and whether it is the client or a dedicated server.
+2. The Bons and Furious version and the versions of the target mods involved.
+3. `logs/latest.log` (at least every line containing `Bons Pure Optimizations`, in particular the summary line and any `skipped for` lines) and the crash report if there is one.
+4. Your `config/bons_pure_optimizations.properties` if you changed anything.
+5. What you expected, what happened, and how to reproduce it. If you already bisected it to one key, say which.
+
+Performance reports are most useful with a Spark profile link and a note of which keys were enabled.

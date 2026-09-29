@@ -1,0 +1,98 @@
+# Embeddium and ImmediatelyFast
+
+Five client-side controls inside two optimization mods: four for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping) and one for **ImmediatelyFast 1.5.5** (layer ordering). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
+
+| Key | Patched | Since | Result |
+|---|---|---|---|
+| [`embeddium_upload_classification`](#embeddium_upload_classification) | `RenderRegionManager.uploadMeshes` | 1.0.12 | −59.2 % with 8 outputs |
+| [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | `RenderSectionManager.uploadChunks` collector | 1.0.12 | 32 → 0 B per idle frame |
+| [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | `GlBufferArena.upload` | 1.0.12 | −58.3 % on the growth path |
+| [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | `RenderRegionManager` private upload routes → `GlBufferArena` | 1.0.14 | −55.5 % preparing an empty index upload |
+| [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | `BatchableBufferSource.getLayerOrder` | 1.0.14 | −46.4 % horse, −30.0 % villager |
+
+All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 methods; other builds are skipped with one `WARN`. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the native transformed class was audited.
+
+---
+
+### embeddium_upload_classification
+
+**Since:** 1.0.12 · **Script:** [`pure10-classification.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-classification.js)
+**Patched:** `me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegionManager.uploadMeshes`
+
+**What upstream did.** For each region upload, Embeddium created one stream-filtered list of the outputs that need a full upload, performed those uploads, then created a second stream-filtered list of index-only resort uploads. Two stream pipelines per region, every frame that has finished chunk builds.
+
+**What the patch does.** Collects each list directly with ordered loops. The two passes are deliberately kept **on opposite sides of the full-upload call**, because an output's classification flag is mutable and may change during the first pass; turning this into a single early partition would be wrong. The result lists keep the unmodifiable contract of `Stream.toList()`. The fast path is limited to ordinary `ChunkBuildOutput` instances; custom subclasses fall back to the original pipeline.
+
+**What stays the same.** Region iteration, the private upload calls, the read-only list contract, element identity and order, and classification changes between the phases. Native tests covered full, index-only and mixed uploads, buffer growth, failure paths, custom outputs, and the EBE and Oculus integrations.
+
+**Measured.** classification-0 87.04 → 6.99 ns (−92.0 %, 448 → 0 B); classification-8 **151.23 → 61.63 ns (−59.2 %, 504 → 160 B)**; classification-64 744.53 → 456.16 ns (−38.7 %, 1,032 → 768 B). These isolate the list processing, not GPU upload time.
+
+---
+
+### embeddium_lazy_completed_jobs
+
+**Since:** 1.0.12 · **Script:** [`pure10-collector.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-collector.js)
+**Patched:** `me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager` (a new private lazy collector used by `uploadChunks`)
+
+**What upstream did.** `collectChunkBuildResults` allocated an `ArrayList` *before* polling its concurrent queue, and `uploadChunks` returned immediately when that list came back empty. On every frame with no completed chunk build, that is an allocation for nothing.
+
+**What the patch does.** Adds a separate private lazy helper for `uploadChunks` only: it polls once first, uses an internal empty sentinel on a miss, and allocates the list only on the first result. The research had missed that `destroy` also calls the original collector; that method and the original collector/shutdown contract are left intact, and no public collection-returning API changes.
+
+**What stays the same.** Exactly the same poll sequence, unwrap and exception order, upload processing and deletion. No separate queue-size or peek check, no new wait and no batch-size cap.
+
+**Measured.** collector-idle 11.69 → 8.39 ns (−28.2 %, **32 → 0 B**). This is primarily an idle-allocation cleanup (12 ms inclusive in the reference profile).
+
+---
+
+### embeddium_pending_upload_sum
+
+**Since:** 1.0.12 · **Script:** [`pure10-arena.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-arena.js)
+**Patched:** `me.jellysquid.mods.sodium.client.gl.arena.GlBufferArena.upload`
+
+**What upstream did.** When the first upload attempt does not fit and the arena must grow, Embeddium built a second stream to sum the byte lengths of the remaining uploads.
+
+**What the patch does.** Replaces only that sum with an ordered local `long` accumulator. The original `LinkedList`, the upload attempts, staging flushes, capacity policy, retry and final exception are untouched; signed `long` overflow, the division by stride and the final `int` cast are preserved.
+
+**Measured.** arena-size-sum 187.37 → 78.06 ns (−58.3 %, 280 → 0 B). This runs only on the capacity-growth path, so the expected benefit in play is small.
+
+---
+
+### embeddium_direct_upload_preparation
+
+**Since:** 1.0.14 · **Scripts:** [`pure14-arena.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-arena.js) plus a coordinated extension of [`pure10-classification.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-classification.js); each switch is checked separately and all on/off combinations were tested
+**Patched:** the private mesh and resort upload routes of `RenderRegionManager`, feeding `GlBufferArena.upload`
+
+**What upstream did.** To hand vertex and index uploads to the arena, Embeddium built stream pipelines over its own local `ArrayList`s (map, filter out null index buffers, collect) into a `LinkedList` inside the arena. There are three such owned routes: vertex uploads, mesh index uploads and resort index uploads.
+
+**What the patch does.** Adds an internal list-based route that constructs the **same ordered `LinkedList`** directly. The existing public stream entry point stays for other callers.
+
+**What stays the same.** When the arena buffer is captured, the separation between the vertex and index phases, omission of null indices, incremental removal of successful uploads, retry order, resize and staging-buffer flushes, and the bytes that reach the GPU (verified by readback after growth). This is separate from `embeddium_upload_classification` and `embeddium_pending_upload_sum`, which remain unchanged in behaviour.
+
+**Measured.** Empty filtered index-upload preparation through the real arena/staging path **168.47 → 74.94 ns (−55.5 %, 400 → 88 B)**; non-empty GPU upload and resize behaviour were checked separately for correctness.
+
+---
+
+### immediatelyfast_offset_layer_prefixes
+
+**Since:** 1.0.14 · **Script:** [`pure14-substrings.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-substrings.js)
+**Patched:** `net.raphimc.immediatelyfast.feature.core.BatchableBufferSource.getLayerOrder`
+
+**What upstream did.** When sorting horse and villager render layers, ImmediatelyFast stripped the common texture-path prefix with `substring`, then performed further prefix checks on the new string, allocating twice per comparison.
+
+**What the patch does.** Replaces the suffix-string constructions with `String.startsWith(suffix, offset)` against the original path.
+
+**What stays the same.** Every ordering branch, every special layer priority and the comparator behaviour. Tests included exact prefixes, truncated paths, matching and non-matching suffixes and Unicode paths.
+
+**Measured.** Horse layer ordering **28.85 → 15.46 ns (−46.4 %, 64 → 0 B)**; villager layer ordering 39.82 → 27.88 ns (−30.0 %, 64 → 0 B). Sorting cost outside these branches is unaffected.
+
+---
+
+## Candidates that were measured and withheld
+
+For completeness, three Embeddium/ImmediatelyFast ideas were fully implemented, passed their correctness tests, and were **not shipped** because native timing regressed or did not improve:
+
+- *Embeddium scalar section bounds* (`ClonedChunkSection.copyBlockEntities`, 1.0.12 batch): HotSpot already removed the temporary `BoundingBox`; the final run was +23.2 % slower with equal allocation.
+- *Embeddium sparse draw commands* (`DefaultChunkRenderer.addDrawCommands`, 1.0.14 batch): identical command bytes and faster sparse sections, but dense batches regressed about 4.6 % (ZGC) and 13.6 % (repeat).
+- *ImmediatelyFast fallback-buffer lookup* (`BatchableBufferSource.getOrCreateBufferBuilder`, 1.0.14 batch): 7.8 % slower on the native hot path; a variant was 31.6 % slower and allocated 32 B. HotSpot had already eliminated the original iterator.
+
+Their scripts and switches are absent from every release; the original methods stay active.

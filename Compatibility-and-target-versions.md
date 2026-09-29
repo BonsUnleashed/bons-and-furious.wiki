@@ -1,0 +1,85 @@
+# Compatibility and target versions
+
+Bons and Furious 1.0.15 targets vanilla Minecraft 1.20.1 plus the **33 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+
+## Target table
+
+| Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
+|---|---|---|---:|---|
+| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 3 | — |
+| Ad Astra (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
+| Alex's Caves (`alexscaves`) | 2.0.2 | BOTH | 3 | LGPL |
+| AmbientSounds (`ambientsounds`) | 6.3.8 | CLIENT | 2 | LGPL-3.0-only |
+| Architectury API (`architectury`) | 9.2.14 | BOTH | 1 | LGPL-3.0 |
+| Ars Nouveau (`ars_nouveau`) | 4.12.7 | BOTH | 2 | GPL |
+| Living Engineering (`biomancy_engineering`) | 3.0.1 | BOTH | 3 | private Bons pack addon |
+| Butterflies (`butterflies`) | 7.10.9 | BOTH | 1 | All Rights Reserved |
+| Cryptic Foes (`crypticfoes`) | 1.0.4 | BOTH | 1 | All Rights Reserved |
+| Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 2 | LGPL-3.0-or-later |
+| Distant Horizons (`distanthorizons`) | 3.2.0-b | BOTH | 2 | LGPL |
+| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 4 | LGPL-3.0-only |
+| Fowl Play (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
+| GeckoLib (`geckolib`) | 4.8.4 | BOTH | 3 | MIT |
+| Goblins Tyranny (`goblins_tyranny`) | 1.2.3-forge-1.20.1 | BOTH | 2 | All Rights Reserved |
+| Hostile Villages (`hostilevillages`) | 1.20.1-5.7 | BOTH | 1 | All rights reserved |
+| Ice and Fire (`iceandfire`) | 2.1.13-1.20.1-beta-5 | BOTH | 3 | LGPL |
+| ImmediatelyFast (`immediatelyfast`) | 1.5.5 (Forge, `+1.20.4` build) | CLIENT | 1 | LGPL-3.0-or-later |
+| Nether Depths Upgrade (`netherdepthsupgrade`) | 3.1.5-1.20 | BOTH | 1 | MIT |
+| Occult (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
+| Oculus (`oculus`) | 1.8.0 | CLIENT | 8 | LGPL-3.0-only |
+| Presence Footsteps (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
+| Ryoamic Lights (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 1 | MIT |
+| Sake's Structures (`sakes_structures`) | 0.2.1-forge-1.20.1 | BOTH | 1 | MIT |
+| Scorched (`mr_scorched`) | 1.1.3e | BOTH | 1 | custom terms |
+| Scuba Gear (`scuba_gear`) | 1.20.1-1.0.6 | BOTH | 1 | Modding Legacy Lesser Terms |
+| Spawn (`spawn`) | 4.0.7-1.20.1 | BOTH | 1 | All Rights Reserved |
+| Structure Gel API (`structure_gel`) | 1.20.1-2.16.2 | BOTH | 1 | GPL-3.0 |
+| Structurify (`structurify`) | 2.0.34+mc1.20.1 | BOTH | 1 | CC BY-NC-ND 4.0 |
+| Timeless and Classics Zero (`tacz`) | 1.20.1-1.1.5 | BOTH | 2 | GPL-3.0 / CC BY-NC-ND 4.0 |
+| Terramity (`terramity`) | 0.9.8-forge-1.20.1 | BOTH | 1 | All Rights Reserved |
+| Trackwork (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
+| Under the Moon (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
+| Valkyrien Skies (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
+
+The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/dialectikproductions/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched class is the stock one.
+
+## Other versions of a target
+
+The guard compares **bytecode**, not version strings. In practice:
+
+- A newer build of a target whose patched methods are unchanged still receives the patch.
+- A build whose patched methods differ is skipped, with `WARN … skipped for <class> because the installed class does not match the supported version`. The rest of that mod, and every other control, are unaffected.
+- For the two data-pack function fixes the comparison is a SHA-256 of the original function files; a changed Scorched or Sakes Structures keeps its own functions.
+- For the Trackwork repair the comparison is a SHA-256 of each model file; a changed model is served unmodified.
+
+Nothing in the mod can *break* a newer target: the worst case is a skipped optimization. If you update a target and see the skip line, that control is simply inactive until a Bons build supports the new version.
+
+## Loader and game versions
+
+| | Supported |
+|---|---|
+| Minecraft | 1.20.1 only |
+| Forge | 47.3.22 and newer within 47.x; tested 47.4.16 |
+| NeoForge, Fabric, Quilt | not supported |
+| Other Minecraft versions | not supported (the mod's `mods.toml` refuses to load) |
+
+## Living alongside other performance and compatibility mods
+
+The reference pack that every measurement comes from runs Embeddium, ImmediatelyFast, ModernFix, FerriteCore, Radium, C2ME, Distant Horizons, Oculus, Entity Texture Features, Embedded Block Entities, Better Combat and Vivecraft. Specific interactions that were checked:
+
+- **ModernFix**: its density-function wrapper cache is left intact by `terrain_density_memo`, which memoises at a different layer.
+- **Entity Texture Features**: injects into Oculus' `getBuffer`; `oculus_primitive_buffer_affinities` preserves those hooks, and the production method with them passes separate output tests.
+- **Embedded Block Entities, Oculus, Valkyrien Skies** all modify Embeddium's `RenderSectionManager`; the four `embeddium_*` scripts preserve those call sites, and the native transformed class was audited.
+- **C2ME**: two generation-context fixes exist specifically because C2ME's `CheckedThreadLocalRandom` exposes mods that read the live world's random from a worker thread.
+- **Distant Horizons**: six generation-context fixes exist because content mods reach into the live world from DH's generation regions; DH itself is patched only in two exact rendering/config methods.
+- **Radium**: its hash palettes were included in the Valkyrien terrain-conversion oracles.
+- **Better Combat, Vivecraft**: their equipment hooks are in the Hell Strider fixture; custom player subclasses keep the original double read.
+
+This is a description of the tested pack, not a universal zero-overlap guarantee. If another mod's coremod transforms one of the same methods first, the fingerprint no longer matches and the Bons control skips itself.
+
+## Mods that must *not* be installed together with this one
+
+- **Bons Valkyrien Fixes / Bons to Be Afloat** (any version): folded in at 1.0.15.
+- **Bons Worldgen Compatibility 1.0.0**: folded in at 1.0.11.
+
+Both would patch the same classes twice.

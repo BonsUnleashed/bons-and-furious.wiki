@@ -1,0 +1,70 @@
+# Measurements and caveats
+
+Every number on this wiki was produced for a specific control, on a specific historical build, in a specific fixture. This page explains what kinds of numbers there are, how they were produced, and the limits of what they show.
+
+## The short version
+
+- **Each figure measures its named workload only**: one method, one phase, one reproduction. "−59.2 %" for Embeddium upload classification is the cost of *that classification step*, not of chunk uploads and not of a frame.
+- **Figures are not additive** and do **not** establish a combined FPS or TPS gain. A change that is −90 % on a path costing 0.1 % of a frame saves 0.09 % of the frame.
+- **The matched whole-modpack with/without comparison is still pending.** No aggregate performance claim is made anywhere on this wiki or on the project pages.
+- Several controls are kept although their *timing* was neutral or even slightly worse in a warmed JIT, because they are exact and remove allocation; their pages say so explicitly.
+
+## The kinds of measurement
+
+| Kind | How it was produced | Examples |
+|---|---|---|
+| **Method benchmark** | The original and the patched method run in the **same Forge JVM** (the installed, Forge-transformed target beside a cloned original with its access flags preserved), ten alternating rounds per side, with `nanoTime` wall time, thread-CPU time and the executing thread's allocation counter. Server fixtures run in a disposable dedicated server with the full 470-mod pack; client fixtures run at the title screen with the pack's resource packs and controlled native objects, with real OpenGL state checked separately. | GeckoLib easing 67.35 → 33.92 ns; Oculus graph reset 166.37 → 16.38 ns |
+| **Phase measurement** | The whole phase timed in a real client session over many samples, reported as median / p95 / p99. | AmbientSounds terrain analysis p95 5.4517 → 0.6496 ms; frame-interval difference p95 7.63 → 1.25 ms |
+| **Profile share** | The fraction of sampled server-thread or render-thread time attributed to a frame in Spark or Java Flight Recorder, before and after. | Architectury dispatch 4.9–10.5 % → 0.39 %; VS weather 4.25 % → 0 % |
+| **Reproduction** | A deterministic replay of a freeze or crash with and without the fix; the result is ticks completed per second and whether it completes at all. | Scuba Gear + Distant Horizons 6.057 → 20 TPS; the 172-chunk C2ME replay completing in 73 s |
+| **World A/B** | A throwaway full-pack server world run twice with the same JAR, once with the switches on and once off. | Fowl Play target search 3,394 → 18.8 µs; Scorched tick 8,941 → 739 µs |
+
+Fixture settings (for the client benchmarks: the pack's JDK 21, ZGC, an 18 GiB heap, a 512 MiB code cache and six exposed processors; for the Valkyrien fixtures: Java 21, G1, four visible processors) are **fixture settings, not recommendations** for your own launcher.
+
+## Noise and how it was handled
+
+The reference machine was shared with other work during most measurements. Sequential runs on it swung by up to ±25 % (Valkyrien sweep 7) or 2× (sweep 6) between launches for unchanged code. Three things make the reported ratios trustworthy anyway:
+
+1. **Same-JVM A/B** arms time the new code and the original algorithm in the same process and compare their ratio across builds.
+2. **ABBA / alternating rounds** cancel drift within a launch.
+3. **Side-by-side servers** (base and candidate running at the same time, sweep 7) make host load hit both equally.
+
+Where only a single unpaired run exists, the page says so (for example the client standing-probe figure on the Valkyrien page). Where a warmed JIT already eliminated the allocation the patch removes, the page says the saving is interpreter-only or cold-path (Distant Horizons cloud scalars, Oculus shadow edge vectors, Ryoamic Lights entity loop, GeckoLib `RawAnimation.hashCode`).
+
+## Equivalence is checked before speed
+
+Speed was never the first gate. For every control the build tooling and fixtures established, in this order:
+
+1. **Bytecode replay in Forge's own CoreModEngine sandbox**: enabled equals the intended class; disabled equals the untouched class; a never-loaded config still applies (fail-open); a target with a changed opcode or operand in any guarded method comes back untouched without an exception.
+2. **Output oracles**: the original and patched code run on the same inputs (often millions: 8,000,000 GeckoLib float comparisons, 75.4 million Butterflies checks, 1.93 million Valkyrien oracle checks per run, 2,496,115 terrain assertions) and must agree bit-for-bit, including signed zero and NaN where relevant.
+3. **Native class dumps**: a dump agent captures every transformed class in a full-pack launch and compares it with the expected class, ignoring only Mixin's per-launch artifacts (handler session tags, merged-lambda prefixes, `@MixinMerged` session ids, generic-signature interface order).
+4. **Behaviour checks in real fixtures**: for example 1,010,364 client checks and 3,845 server checks for the 1.0.14 batch, 27,398 dedicated-server assertions for the TaCZ scope, 5 Trackwork models baking with the expected quad counts after a resource reload.
+
+Candidates that passed all of that but regressed in native timing were **withheld**; see the list at the end of [[Embeddium and ImmediatelyFast]] and the Valkyrien sweep-4 note on [[Valkyrien Skies]].
+
+## What the published 1.0.15 JAR itself passed
+
+The exact published artifact (SHA-256 `1e8046b5…`) passed:
+
+- the 470-mod full-server regression with the Valkyrien sweep-5, 6 and 7 suites (556.6 s, zero guard skips, no transient fields leaked into saved ship data);
+- the focused client initial-load and resource-reload check for the five Trackwork models (43 s, exit 0, no world created);
+- 18 adapter guard/equivalence checks for the runtime-read adapters introduced by the public packaging;
+- an independent source build whose 47 compiled classes match the staged classes semantically;
+- digest checks: the GitHub release asset and the file downloaded back from CurseForge both match the qualified JAR.
+
+These are correctness and regression checks. They are separate from, and do not re-establish, the historical timings quoted on the control pages.
+
+## Profiles referenced on this wiki
+
+| Reference | What it is |
+|---|---|
+| Spark `tcY7ssqYNr` (2026-09-09) | server freeze: 93.9 % of 411.6 s in blocking chunk requests (Ice and Fire / Structure Gel lake guards) |
+| Spark `k1GLRdISRT` (2026-09-10) | server; VS `postTick` bookkeeping ≈ 3 % of busy time |
+| Spark `Xb4orMDfgI` (2026-09-13) | client; VS per-frame entity pass 0.32 % of the render thread |
+| September 18 client/server profiles | the accepted normal-play reference for the 1.0.12 and 1.0.14 batches |
+| Spark `1ERXo2mTeF` (2026-09-27) | one player on fresh terrain: Occult bed scan parked in chunk generation 152 s of 12.8 min; Fowl Play 8.7 % of the server thread; data-pack functions ≈ 31 % |
+| Full-pack JFR, six ships (2026-09-27) | VS share of the server thread 22.8 % → 18.3 % after sweep 6 |
+
+## Reproducing the build
+
+The public repository contains the complete source, the editable coremod scripts and `build.py`, which reproduces the JAR from your own Forge 1.20.1 SRG development classpath and the dependency builds listed in `upstream-credits.json`. The measurement harnesses, disposable fixture worlds and profiles were part of the author's private workspace and are not in the repository; the figures are quoted from the dated reports produced there.

@@ -1,0 +1,210 @@
+# Mobs, animation and AI
+
+Thirteen controls in creature and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
+
+| Key | Target | Side | Since | Result |
+|---|---|---|---|---|
+| [`fowlplay_flock_vectors`](#fowlplay_flock_vectors) | Fowl Play 1.1.2 flocking headings | BOTH | 1.0.1 | 94–99 % less allocation per heading |
+| [`fowlplay_air_targets_loaded_only`](#fowlplay_air_targets_loaded_only) | Fowl Play 1.1.2 `TargetingUtil` | BOTH | 1.0.13 | **3,394 → 18.8 µs** per target search |
+| [`butterflies_landing_rule_lookup`](#butterflies_landing_rule_lookup) | Butterflies 7.10.9 `LandingRules` | BOTH | 1.0.13 | 61–69 → 41.5 ns per check |
+| [`terramity_animation_entity_guard`](#terramity_animation_entity_guard) | Terramity 0.9.8 animation dispatch | BOTH | 1.0.12 | skips 45 type checks |
+| [`goblins_animation_entity_guard`](#goblins_animation_entity_guard) | Goblins Tyranny 1.2.3 animation dispatch | BOTH | 1.0.14 | −64.1 % unrelated tick |
+| [`moon_animation_entity_guard`](#moon_animation_entity_guard) | Under the Moon animation dispatch | BOTH | 1.0.14 | −89.2 % unrelated tick |
+| [`goblins_cached_disguise_tag`](#goblins_cached_disguise_tag) | Goblins Tyranny 1.2.3 `IsDisguisedProcedure` | BOTH | 1.0.14 | −93.5 %, 176 → 0 B |
+| [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 `MagnetUtil.tickMagnetism` | BOTH | 1.0.2 | one POI query instead of two |
+| [`alexscaves_equipment_enumeration`](#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 `MagnetUtil.isDynamicallyMagnetic` | BOTH | 1.0.8 | 64 → 0 B per call |
+| [`occult_bed_scan_guard`](#occult_bed_scan_guard) | Occult Alpha 5 `TendrilsBedProcedure` | BOTH | 1.0.2, 1.0.10 | 3,071 → ~3 block reads per player tick |
+| [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 `ModelHowler` | BOTH | 1.0.2 | bone lookups cached per model |
+| [`spawn_sealife_tick`](#spawn_sealife_tick) | Spawn 4.0.7 `SeaLifeDecoBlockEntity.tick` | BOTH | 1.0.3 | 89.8 → 66.2 ns sea bunny |
+| [`netherdepths_reuse_enchantment_decode`](#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5 Hell Strider | BOTH | 1.0.14 | −50.0 % when enchanted |
+
+Alex's Caves' third control, the Teletor generation fix, is on [[Structures and world generation]].
+
+---
+
+### fowlplay_flock_vectors
+
+**Since:** 1.0.1 · **Scripts:** [`bons_pure_optimizations-GuidedFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-GuidedFlocking.js), [`bons_pure_optimizations-LeaderlessFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-LeaderlessFlocking.js)
+**Patched:** `aqario.fowlplay.common.entity.ai.brain.behaviour.GuidedFlocking.getHeading` and `LeaderlessFlocking.getHeading`
+
+**What upstream did.** Both flocking behaviours accumulated a bird's heading through chains of temporary `Vec3` objects, several per neighbour, every AI tick.
+
+**What the patch does.** Accumulates the same arithmetic in primitive doubles, preserving the negate-then-add order, the float reciprocals, the square-root comparison, the getter calls and the six random draws.
+
+**What stays the same.** AI scheduling, flock caps, spawn settings and every returned heading: all 14,000 headings, 42,000 raw double components and 14,000 subsequent RNG states matched the original bytecode.
+
+**Measured.** **680–6,680 → 40 B per heading** for 7, 24 and 64 neighbours (94–99 % less allocation).
+
+---
+
+### fowlplay_air_targets_loaded_only
+
+**Since:** 1.0.13 · **Kind:** deliberate behaviour change · **Script:** [`pure13-fowlplay.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure13-fowlplay.js)
+**Patched:** `aqario.fowlplay.common.util.TargetingUtil` (the flight-target search `tryFindAir`)
+
+**What upstream did.** A flying bird picking a random flight target read the target column (height map plus three block checks) **with chunk loading**. A target outside the loaded area therefore stalled the server thread until that chunk had been generated. In the normal-play spark that motivated this, birds were 8.7 % of the server thread and 4.6 % of it was waiting on chunk generation.
+
+**What the patch does.** A target whose chunk is not already loaded is treated as unusable, so the bird simply retries later. Only the flight-target search changed; the water, ground, perch and non-air searches share the pattern but were not measured as a problem and are unchanged. The patch inserts instructions rather than rewriting the method, so Fowl Play's lambdas are untouched.
+
+**Deliberate difference.** Birds no longer choose flight targets in unloaded chunks. In practice they stay within the loaded area around players, which is where they could be seen anyway.
+
+**Measured (full-pack world A/B).** **3,394 → 18.8 µs per target search**; 400 searches loaded **29 → 0** chunks.
+
+---
+
+### butterflies_landing_rule_lookup
+
+**Since:** 1.0.13 · **Script:** [`pure13-butterflies.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure13-butterflies.js)
+**Patched:** `com.bokmcdok.butterflies.butterfly_data.LandingRules` (`isValidLandingBlock`)
+
+**What upstream did.** For every block a resting butterfly considered, the landing check walked two `HashSet`s (allowed block tags, then explicit blocks) with iterators.
+
+**What the patch does.** A set lookup for the explicit blocks plus a cached array of the tags, in the same tag-before-block order with the same early returns. Tag membership is still checked against the current block state, so tag reloads remain effective.
+
+**What stays the same.** Same answers: `Block` has identity equality, the constructor never adds null, and the check is an OR of side-effect-free tests. **0 mismatches in 75.4 million checks** (68 species × every block state). Search radius, cadence, candidate positions and landing decisions are unchanged.
+
+**Measured.** 61–69 → **41.5 ns** per check.
+
+---
+
+### terramity_animation_entity_guard
+
+**Since:** 1.0.12 · **Script:** [`pure10-terramity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-terramity.js)
+**Patched:** `net.mcreator.terramity.init.EntityAnimationFactory.onEntityTick`
+
+**What upstream did.** Terramity's generated animation dispatcher tests **45 entity-type branches** on every non-null living-tick event, for every living entity in the world, even though a class-header audit shows all 45 target classes directly implement GeckoLib's `GeoEntity`. An entity that is not a `GeoEntity` cannot match any branch.
+
+**What the patch does.** For the ordinary Forge `LivingTickEvent`, returns after the original null checks when the entity is not a `GeoEntity`. The complete original body runs for every `GeoEntity` and for custom event subclasses whose entity getter could behave differently.
+
+**What stays the same.** All animation reads, writes, resets and tick timing on eligible entities; no animation-result cache and no reduced frequency. Terramity's license does not permit redistributing its method bodies, so this script ships only the inserted instructions and reads the unchanged body from the installed class behind an exact fingerprint.
+
+**Measured.** terramity-unrelated 57.34 → 55.10 ns (−3.9 %); the saving per unrelated entity is small here because Terramity's chain is cheap per branch, but it runs for every living entity every tick.
+
+---
+
+### goblins_animation_entity_guard
+
+**Since:** 1.0.14 · **Script:** [`pure14-goblin_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-goblin_animation.js)
+**Patched:** `goblinstyranny.init.EntityAnimationFactory.onEntityTick`
+
+The same narrowly qualified non-`GeoEntity` fast return as Terramity's, applied to Goblins Tyranny's dispatcher (28 type branches; all 28 target classes verified to implement `GeoEntity`). Same preservation rules; same restricted-license packaging.
+
+**Measured.** Unrelated entity tick **102.27 → 36.68 ns (−64.1 %)**, 0 B both.
+
+---
+
+### moon_animation_entity_guard
+
+**Since:** 1.0.14 · **Script:** [`pure14-moon_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-moon_animation.js)
+**Patched:** `net.mcreator.underthemoon.init.EntityAnimationFactory.onEntityTick` (Under the Moon, tested with the 1.0.5 build)
+
+The same fast return for Under the Moon's dispatcher (22 type branches, all verified `GeoEntity`; 50 classes audited across the two mods).
+
+**Measured.** Unrelated entity tick **338.74 → 36.67 ns (−89.2 %)**, 0 B both.
+
+---
+
+### goblins_cached_disguise_tag
+
+**Since:** 1.0.14 · **Script:** [`pure14-disguise.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-disguise.js)
+**Patched:** `goblinstyranny.procedures.IsDisguisedProcedure.execute(Event, Entity)`
+
+**What upstream did.** On every non-null living-entity tick the procedure constructed `ResourceLocation("goblins_tyranny:goblins")` and called `TagKey.create`, which builds a candidate `TagKey` and probes the interner, to test a constant tag.
+
+**What the patch does.** Creates the `TagKey` once (deferred to the first eligible execution) and keeps the `EntityType.is(tag)` call on every execution. It does **not** cache whether an entity belongs to the tag, so data-pack tag reloads remain effective. Null guard and disguise/target logic keep their order.
+
+**Measured.** Disguise tag lookup **125.63 → 8.13 ns (−93.5 %), 176 → 0 B**.
+
+---
+
+### alexscaves_magnet_query
+
+**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-MagnetUtil.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-MagnetUtil.js)
+**Patched:** `com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism`
+
+**What upstream did.** Ran **two** nearby-magnet point-of-interest queries per eligible entity per tick, one for attracting and one for repelling magnets.
+
+**What the patch does.** Runs a single traversal and partitions the results in their original order before the unchanged force callbacks and the rest of the tick.
+
+**What stays the same.** Force accumulation order, radius, per-tick response, motion, attachment and world-wide magnet operation; no persistent cache and no biome restriction. 1,772 assertions equal, including 250 raw-bit force/velocity comparisons with the original method.
+
+**Measured.** The magnetism hotspot was about 3.8 % of sampled server-thread busy time in the profile that motivated this; that is a baseline cost, not a measured saving, because the assertion harness measured equivalence rather than time.
+
+---
+
+### alexscaves_equipment_enumeration
+
+**Since:** 1.0.8 · **Script:** [`pure8-magnet.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-magnet.js)
+**Patched:** `MagnetUtil.isDynamicallyMagnetic`
+
+**What upstream did.** Called `EquipmentSlot.values()` for every full equipment scan; that enum method returns a **cloned array** each time.
+
+**What the patch does.** Keeps one private copy and iterates it in the same order.
+
+**What stays the same.** The Magnetizing-effect check, the feet-only branch, every equipment and tag callback and the early-return order; equipment changes and tag reloads take effect immediately.
+
+**Measured.** **64 → 0 B per call** in both cases. Wall time: miss 31.60 → 35.31 ns (regressed in the final sample after improving in three earlier runs), last hit 32.92 → 31.12 ns. The consistent result is the removed array, not a time saving; it is kept because it is exact.
+
+---
+
+### occult_bed_scan_guard
+
+**Since:** 1.0.2, server path revised in 1.0.10 · **Kind:** deliberate behaviour change · **Script:** [`bons_pure_optimizations-TendrilsBedProcedure.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-TendrilsBedProcedure.js)
+**Patched:** `occult.procedures.TendrilsBedProcedure.execute` (Occult 1.0.0 Alpha 5)
+
+**What upstream did.** On **every player tick, on the client as well as the server**, the procedure scanned the 3,071 positions of a 19×19×19 sphere around the player and read each block through `LevelAccessor.getBlockState`. On the server that read loads, and if necessary generates, any chunk that is not ready, so a player standing next to unfinished terrain parked the server thread until the chunk had been generated. A normal-play spark caught the server path parked in chunk generation for **152 s of a 12.8-minute profile** (100 % of one minute, 92 % of the next).
+
+**What the patch does.**
+- Since 1.0.2: returns before the scan unless the level is a `ServerLevel` (the client scan was pure waste), and references vanilla's `minecraft:beds` tag directly instead of allocating a tag identifier per position.
+- Since 1.0.10: takes the procedure's independent `Math.random() < 0.001` draw **before** reading anything, and reads the block through `ServerChunkCache.getChunkNow`, skipping a position whose chunk is not already loaded instead of loading or generating it.
+
+**What stays the same.** A position still spawns Tendrils when it holds a bed, its block light is 6 or less and its 1-in-1,000 draw succeeds, with the same spawn reason, position and zero motion, so the chance per dark bed block per tick is unchanged; tag membership still follows reloads.
+
+**Deliberate differences (1.0.10).** `Math.random()` is drawn for every position of the sphere (about 3,071 draws per player tick instead of one per dark bed block; `Math.random` is the JVM-wide generator, not a world or entity random, so nothing else's sequence changes), and a position in a chunk that is not loaded is skipped for that tick instead of forcing the chunk to load.
+
+**Measured.** 1.0.2: removes all 3,071 block reads per client invocation; across 96 server scenarios the original and patched code produced identical ordered queries, spawns, RNG draws and motion (579 assertions). 1.0.10: server block reads fall from **3,071 to about 3 per player tick**, and no chunk is ever loaded by the scan.
+
+---
+
+### crypticfoes_howler_bone_cache
+
+**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-ModelHowler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ModelHowler.js)
+**Patched:** `com.min01.crypticfoes.entity.model.ModelHowler` (descendant lookup override)
+
+**What upstream did.** Resolved animation bones by walking the model's part tree by name for every animated part on every frame.
+
+**What the patch does.** Overrides the descendant lookup with a per-model cache of successful and missing lookups (capped at 256 names) that delegates to the original method on first use; newly baked models start empty.
+
+**What stays the same.** Root behaviour and first-match ordering where bone names repeat; geometry, animation definitions, rendering and `setupAnim` bodies are byte-identical. Identical poses across all 12 animations, 10 timestamps and 3 weights (10,136 assertions).
+
+**Measured.** No timing benchmark was run; this entry is justified by the removed per-frame tree walks and verified by pose equality only.
+
+---
+
+### spawn_sealife_tick
+
+**Since:** 1.0.3 · **Script:** [`pure3-SeaLifeDecoBlockEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-SeaLifeDecoBlockEntity.js)
+**Patched:** `com.ninni.spawn.server.block.entity.SeaLifeDecoBlockEntity.tick` (Spawn 4.0.7-1.20.1)
+
+**What upstream did.** Spawn's sea-star, sea-urchin and sea-bunny decoration block entities created a **new `java.util.Random` seeded from the block position on every tick** just to draw one interval, and routed movement through boxed helper calls.
+
+**What the patch does.** Computes the same first-draw arithmetic of `java.util.Random` (including its rejection sampling) directly for the three known classes and passes the two movement floats primitively. Unknown subclasses keep the original fresh `Random` and virtual call.
+
+**What stays the same.** Public movement and target-vector behaviour, world RNG calls, tick cadence and interpolation; 1,000,032 seeded interval comparisons and 192,000 paired tick steps identical by raw bits.
+
+**Measured.** Sea star tick 38.0 → 33.6 ns, sea urchin 42.1 → 40.6 ns, sea bunny **89.8 → 66.2 ns** and 80.1 → 24.1 B per tick.
+
+---
+
+### netherdepths_reuse_enchantment_decode
+
+**Since:** 1.0.14 · **Script:** [`pure14-strider.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-strider.js)
+**Patched:** `com.scouter.netherdepthsupgrade.events.ForgeEvents.lavaMovementSpeed` (Nether Depths Upgrade 3.1.5-1.20)
+
+**What upstream did.** The lava-movement callback decoded the feet item's enchantment map to test for Hell Strider and, when present, fetched the same equipped stack and **decoded the map again** to read the level.
+
+**What the patch does.** Reuses the first method-local decoded map for the level lookup for ordinary player classes. Custom player subclasses keep the second equipment read and decode; the native fixture includes Better Combat and Vivecraft equipment hooks, and a stateful subclass that changes boots between the reads still performs both reads and uses the second result.
+
+**What stays the same.** Both tick phases, the present/absent distinction including a stored level of zero, exact motion arithmetic, fluid reads, coordinate casts and movement setters; no enchantment data persists between callbacks.
+
+**Measured.** Hell Strider present **1,116.26 → 557.63 ns (−50.0 %), 1,144 → 632 B**; the no-enchantment case keeps its 216 B and showed no regression in the longer run.
