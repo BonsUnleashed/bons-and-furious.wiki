@@ -1,6 +1,6 @@
 # Living Engineering
 
-Three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`), a Bons addon from the same author's pack (the "one Bons addon" among the 33 targets). The patches only apply when that mod is installed. Living Engineering in turn declares a mandatory dependency on Bons and Furious (`bons_pure_optimizations [1.0.1,1.1.0)`) because it links against the always-on `RecipeManagerAccess` invoker shipped here; that ceiling is why this mod's version stays below 1.1.0 (see [[Version history]]).
+Three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`), a Bons addon from the same author's pack (the "one Bons addon" among the 33 targets). The patches only apply when that mod is installed. Living Engineering in turn declares a mandatory dependency on Bons and Furious (`bons_and_furious [1.0.1,1.1.0)`; its builds for 1.0.15 and earlier name the former mod id `bons_pure_optimizations`) because it links against the always-on `RecipeManagerAccess` invoker shipped here; that ceiling is why this mod's version stays below 1.1.0 (see [[Version history]]).
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`),
 
 ### engineering_industry_recipe_index
 
-**Scripts:** [`pure3-IndustryEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-IndustryEntity.js), [`pure3-IndustryScreen.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-IndustryScreen.js), [`pure3-BiologyProcess.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-BiologyProcess.js) · **Helpers:** [`agentcraft.pure.more.IndustryLists`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/more/IndustryLists.java), [`agentcraft.pure.mixin.RecipeManagerAccess`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/mixin/RecipeManagerAccess.java)
+**Scripts:** [`furious3-IndustryEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-IndustryEntity.js), [`furious3-IndustryScreen.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-IndustryScreen.js), [`furious3-BiologyProcess.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-BiologyProcess.js) · **Helpers:** [`agentcraft.pure.more.IndustryLists`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/more/IndustryLists.java), [`agentcraft.pure.mixin.RecipeManagerAccess`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/mixin/RecipeManagerAccess.java)
 
 **What upstream did.** Vats, sequencers, cryobanks, culture machines and their screen collected **every recipe in the recipe manager**, filtered by kind and sorted, on each update.
 
@@ -26,7 +26,7 @@ Three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`),
 
 ### engineering_culture_controls
 
-**Script:** [`pure3-CultureEnvironment.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-CultureEnvironment.js)
+**Script:** [`furious3-CultureEnvironment.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-CultureEnvironment.js)
 
 **What upstream did.** `CultureEnvironment.advance` rebuilt the fixed heater/aerator/buffer control tables and an internal profile object on every state advance.
 
@@ -40,7 +40,7 @@ Three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`),
 
 ### engineering_vat_growth_reuse
 
-**Scripts:** [`pure3-GrowthProgram.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-GrowthProgram.js), [`pure3-VatRenderer.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-VatRenderer.js)
+**Scripts:** [`furious3-GrowthProgram.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-GrowthProgram.js), [`furious3-VatRenderer.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-VatRenderer.js)
 
 **What upstream did.** `GrowthProgram.stage` rebuilt its fixed growth-threshold arrays for every internal call, and `VatRenderer` recomputed the specimen bounding-box centre several times per render.
 

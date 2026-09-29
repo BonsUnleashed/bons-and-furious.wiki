@@ -1,6 +1,6 @@
 # All controls
 
-Every key in `config/bons_pure_optimizations.properties` for 1.0.15, alphabetically, with a link to its detailed section. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.19, alphabetically, with a link to its detailed section. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry.
 
 | Key | Target (tested version) | Side | Since | Kind | Details |
 |---|---|---|---|---|---|
@@ -13,6 +13,7 @@ Every key in `config/bons_pure_optimizations.properties` for 1.0.15, alphabetica
 | `architectury_event_dispatch` | Architectury API 9.2.14 | BOTH | 1.0.2 | opt | [GeckoLib, Architectury and Curios](GeckoLib-Architectury-and-Curios#architectury_event_dispatch) |
 | `ars_direct_perk_snapshots` | Ars Nouveau 4.12.7 | BOTH | 1.0.12 | opt | [Magic, guns and space](Magic-guns-and-space#ars_direct_perk_snapshots) |
 | `ars_primitive_mana_discounts` | Ars Nouveau 4.12.7 | BOTH | 1.0.12 | opt | [Magic, guns and space](Magic-guns-and-space#ars_primitive_mana_discounts) |
+| `bettercombat_offhand_lookup` | Better Combat 1.8.6+1.20.1-forge | BOTH | 1.0.19 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#bettercombat_offhand_lookup) |
 | `butterflies_landing_rule_lookup` | Butterflies 7.10.9 | BOTH | 1.0.13 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#butterflies_landing_rule_lookup) |
 | `crypticfoes_howler_bone_cache` | Cryptic Foes 1.0.4 | BOTH | 1.0.2 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#crypticfoes_howler_bone_cache) |
 | `curios_lazy_modifier_map` | Curios API 5.14.1+1.20.1 | BOTH | 1.0.8 | opt | [GeckoLib, Architectury and Curios](GeckoLib-Architectury-and-Curios#curios_lazy_modifier_map) |
@@ -56,11 +57,14 @@ Every key in `config/bons_pure_optimizations.properties` for 1.0.15, alphabetica
 | `scorched_sandcrab_burrow_gate` | Scorched 1.1.3e | BOTH | 1.0.13 | change (function pack) | [Data pack function fixes](Data-pack-function-fixes#scorched_sandcrab_burrow_gate) |
 | `scuba_gear_generation_context` | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix | [Structures and world generation](Structures-and-world-generation#scuba_gear_generation_context) |
 | `spawn_sealife_tick` | Spawn 4.0.7-1.20.1 | BOTH | 1.0.3 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#spawn_sealife_tick) |
+| `spawn_zombified_flower_floor` | Spawn 4.0.7-1.20.1 | BOTH | 1.0.19 | fix | [Structures and world generation](Structures-and-world-generation#spawn_zombified_flower_floor) |
 | `structure_gel_lake_guard_region` | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix | [Structures and world generation](Structures-and-world-generation#structure_gel_lake_guard_region) |
 | `structurify_height_cache` | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.2 | opt | [Structures and world generation](Structures-and-world-generation#structurify_height_cache) |
 | `tacz_sync_collections` | TaCZ 1.1.5 | BOTH | 1.0.1 | opt | [Magic, guns and space](Magic-guns-and-space#tacz_sync_collections) |
 | `tacz_sync_scope` | TaCZ 1.1.5 | BOTH | 1.0.0 | opt | [Magic, guns and space](Magic-guns-and-space#tacz_sync_scope) |
 | `terrain_density_memo` | Minecraft 1.20.1 world generation | BOTH | 1.0.2 | opt | [Minecraft itself](Minecraft-itself#terrain_density_memo) |
+| `terrain_final_density_reuse` | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt | [Minecraft itself](Minecraft-itself#terrain_final_density_reuse) |
+| `terrain_surface_estimate_share` | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt | [Minecraft itself](Minecraft-itself#terrain_surface_estimate_share) |
 | `terramity_animation_entity_guard` | Terramity 0.9.8 | BOTH | 1.0.12 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#terramity_animation_entity_guard) |
 | `valkyrien_backoff_nan` | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix | [Valkyrien Skies](Valkyrien-Skies#valkyrien_backoff_nan) |
 | `valkyrien_chunk_bookkeeping` | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt | [Valkyrien Skies](Valkyrien-Skies#valkyrien_chunk_bookkeeping) |
@@ -81,4 +85,4 @@ Every key in `config/bons_pure_optimizations.properties` for 1.0.15, alphabetica
 
 **Without a switch:** the [[Trackwork model repair]] (Trackwork 1.2.3, client resources), and two shared API classes other Bons mods link against, `agentcraft.pure.mixin.RecipeManagerAccess` and `agentcraft.pure.EncodedBurst`, which add no behaviour of their own (see [[How the patches are applied]]).
 
-Totals: 74 keys — 64 optimizations (4 of them marked *change*) and 10 fixes; 19 are client-only and the other 55 run on both sides.
+Totals: 78 keys — 67 optimizations (4 of them marked *change*) and 11 fixes; 19 are client-only and the other 59 run on both sides. 1.0.15 had 74 keys; 1.0.16 added `terrain_final_density_reuse`, 1.0.18 added `terrain_surface_estimate_share`, and 1.0.19 added `spawn_zombified_flower_floor` and `bettercombat_offhand_lookup`.

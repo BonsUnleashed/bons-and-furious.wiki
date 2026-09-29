@@ -20,7 +20,7 @@ Fifteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizat
 | [`valkyrien_chunk_bookkeeping`](#valkyrien_chunk_bookkeeping) | `MixinServerLevel` | optimization | 5 |
 | [`valkyrien_sculk_vibrations`](#valkyrien_sculk_vibrations) | `MixinVibrationSystemTicker` + vanilla `VibrationSystem$Ticker` | **fix** | 1 |
 
-All scripts are `resources/coremods/pure15-valkyrien-*.js`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
+All scripts are `resources/coremods/furious15-valkyrien-*.js`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
 
 ## How this work was done, and what the numbers mean
 
@@ -47,7 +47,7 @@ After sweep 7, VS measured about **1 % of the server thread in real play** on th
 
 ### valkyrien_collision_axes
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-Dk.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-Dk.js) · **Helpers:** `AcVsAxes`, `AcVsSweep2`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-Dk.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-Dk.js) · **Helpers:** `AcVsAxes`, `AcVsSweep2`
 **Patched:** the two movement/step entry points of VS core's entity–ship collision solver (obfuscated class `Dk`).
 
 **What upstream did.** Two things, found in sweeps 2 and 3:
@@ -77,7 +77,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_terrain_snapshot_order
 
-**Kind:** **fix** · **Script:** [`pure15-valkyrien-FN.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-FN.js) · **Helper:** `AcVsTerrainUpdates`
+**Kind:** **fix** · **Script:** [`furious15-valkyrien-FN.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-FN.js) · **Helper:** `AcVsTerrainUpdates`
 **Patched:** the constructor and the terrain-update handler of VS core's physics pipeline class `FN`.
 
 **What was wrong.** A *sparse* terrain update describes only changed blocks. VS could use one to initialise a ground collision section **before** the full terrain snapshot for that section had arrived. The missing section then started from air, so existing ground was absent from physics even though Minecraft still had it, and the partial section also defeated VS's own protection that freezes ships near missing terrain. In the controlled reproduction the unpatched ship falls through an intact floor at Y=65 to the flat-world ground at Y=−60.
@@ -92,7 +92,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_ship_lookups
 
-**Kind:** optimization (plus one output-parameter contract fix) · **Script:** [`pure15-valkyrien-VSGameUtilsKt.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-VSGameUtilsKt.js) · **Helpers:** `AcVsHotPaths`, `AcVsSweep5`, `AcVsSweep6`, `AcVsSweep7`
+**Kind:** optimization (plus one output-parameter contract fix) · **Script:** [`furious15-valkyrien-VSGameUtilsKt.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-VSGameUtilsKt.js) · **Helpers:** `AcVsHotPaths`, `AcVsSweep5`, `AcVsSweep6`, `AcVsSweep7`
 **Patched:** eight methods of `org.valkyrienskies.mod.common.VSGameUtilsKt`: `toWorldCoordinates(Level, DDD, Vector3d)`, `getShipManagingPosImpl`, `getShipObjectManagingPosImpl`, `isChunkInShipyard`, both `getShipsIntersecting` overloads, `transformToNearbyShipsAndWorld`, `toDenseVoxelUpdate`.
 
 **What changed, by method.**
@@ -114,7 +114,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_entity_handlers
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-VSEntityManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-VSEntityManager.js) · **Patched:** `VSEntityManager.getDefaultHandler(Entity)`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-VSEntityManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-VSEntityManager.js) · **Patched:** `VSEntityManager.getDefaultHandler(Entity)`
 
 **What upstream did.** Looked the per-entity-type handler up through a Guava cache with a five-minute access expiry. Every read allocated an access-queue node and a loader lambda, and periodically took a lock, to re-derive a value that depends only on the entity's type and class.
 
@@ -126,7 +126,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_backoff_nan
 
-**Kind:** **fix** · **Script:** [`pure15-valkyrien-EntityDragger.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-EntityDragger.js) · **Patched:** `EntityDragger.backOff(Vec3, Ship, Player, Level)`
+**Kind:** **fix** · **Script:** [`furious15-valkyrien-EntityDragger.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-EntityDragger.js) · **Patched:** `EntityDragger.backOff(Vec3, Ship, Player, Level)`
 
 **What was wrong.** When the computed back-off movement at a ship edge was exactly zero, `backOff` normalised the zero vector and produced `(NaN, NaN, NaN)` motion.
 
@@ -136,7 +136,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_entity_ship_collision
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-EntityShipCollisionUtils.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-EntityShipCollisionUtils.js) · **Helpers:** `AcVsHotPaths`, `AcVsSweep2`, `AcVsSweep6`, `AcVsSweep7`, `bons.pure.valkyrien.ChunkSetGate`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-EntityShipCollisionUtils.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-EntityShipCollisionUtils.js) · **Helpers:** `AcVsHotPaths`, `AcVsSweep2`, `AcVsSweep6`, `AcVsSweep7`, `bons.pure.valkyrien.ChunkSetGate`
 **Patched:** `isCollidingWithUnloadedShips`, `adjustEntityMovementForShipCollisions`, `getShipPolygonsCollidingWithEntity` — the three checks VS runs on **every entity move** while any ship exists.
 
 **What changed, by sweep.**
@@ -156,7 +156,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_chunk_set_version
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-ShipActiveChunksSet.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-ShipActiveChunksSet.js) · **Patched:** `ShipActiveChunksSet.add(int,int)` and `remove(int,int)`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-ShipActiveChunksSet.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-ShipActiveChunksSet.js) · **Patched:** `ShipActiveChunksSet.add(int,int)` and `remove(int,int)`
 
 **What the patch does.** Adds a `transient` modification counter to a ship's active-chunk set, bumped by its only two mutators. A scan of all 975 JARs in both reference instances shows the underlying set is only ever created fresh and never shared, so every change moves the counter. Because VS's Jackson mappers auto-detect every non-transient field, the counter is `transient`; the fixtures check all five mappers and scan the saved world (ship data holds `chunkClaimSet` and no new field). On its own this changes nothing observable; it exists so [`valkyrien_entity_ship_collision`](#valkyrien_entity_ship_collision) can reuse ship bounds. Switching it off makes the collision check fall back to its previous exact path.
 
@@ -164,7 +164,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_render_interpolation
 
-**Kind:** optimization · **Side:** CLIENT · **Script:** [`pure15-valkyrien-MixinGameRenderer.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-MixinGameRenderer.js) · **Patched:** VS's `MixinGameRenderer.preRender`
+**Kind:** optimization · **Side:** CLIENT · **Script:** [`furious15-valkyrien-MixinGameRenderer.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-MixinGameRenderer.js) · **Patched:** VS's `MixinGameRenderer.preRender`
 
 **What upstream did.** Before every frame VS walks every entity to interpolate ship-mounted positions. For each one it went through the Guava handler cache (see `valkyrien_entity_handlers`) and its `isDraggable` check; in the client profiles this chain was 0.18–0.37 % of the render thread, 89 % of it the cache lookup.
 
@@ -176,7 +176,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_entity_base_tick
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-MixinEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-MixinEntity.js) · **Patched:** VS's `MixinEntity.onBaseTick` and `afterCheckInside`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-MixinEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-MixinEntity.js) · **Patched:** VS's `MixinEntity.onBaseTick` and `afterCheckInside`
 
 **What upstream did.** Every entity performed sealed-area (air-pocket) work on every base tick even with connectivity disabled, and the inside-block hook built temporary data even when there was nothing to check.
 
@@ -188,7 +188,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_standing_probe
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-entity_collision_MixinEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-entity_collision_MixinEntity.js) · **Patched:** `getPosStandingOnFromShips(Vector3dc)` (behind `getOnPos` and block-below probes)
+**Kind:** optimization · **Script:** [`furious15-valkyrien-entity_collision_MixinEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-entity_collision_MixinEntity.js) · **Patched:** `getPosStandingOnFromShips(Vector3dc)` (behind `getOnPos` and block-below probes)
 
 **What the patch does.** Returns `null` before allocating when no ship is near the probe point; VS's loop over an empty result returned `null` anyway. Verified against a transcription of the original.
 
@@ -198,7 +198,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_entity_unloads
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-MixinPersistentEntitySectionManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-MixinPersistentEntitySectionManager.js) · **Patched:** VS's `replaceProcessUnloads`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-MixinPersistentEntitySectionManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-MixinPersistentEntitySectionManager.js) · **Patched:** VS's `replaceProcessUnloads`
 
 **What the patch does.** VS replaces vanilla's entity-section unload processing to keep shipyard entities alive. The replacement now does its shipyard work only when it can matter (empty work is skipped), retaining the cancellation semantics of the replaced method. Native Mixin application, server start-up, ticks and shutdown were exercised.
 
@@ -206,7 +206,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_weather_occlusion
 
-**Kind:** **fix** · **Script:** [`pure15-valkyrien-world_weather_MixinServerLevel.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-world_weather_MixinServerLevel.js) · **Patched:** the `occlude` and `useBiomeAtWorldPos` wrap-operations of VS's world_weather `MixinServerLevel`
+**Kind:** **fix** · **Script:** [`furious15-valkyrien-world_weather_MixinServerLevel.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-world_weather_MixinServerLevel.js) · **Patched:** the `occlude` and `useBiomeAtWorldPos` wrap-operations of VS's world_weather `MixinServerLevel`
 
 **What was wrong.** For every ship chunk, one tick in sixteen, VS checks whether the ship's surface is under world terrain. When it is (true for every empty column of a ship chunk), VS returns a "below the world" marker, then **pushes that marker through the ship's shipyard-to-world transform**. The result is a point about 28 million blocks away whose chunk is never loaded, so Minecraft sampled the full climate noise there for a biome nobody uses: about 100 µs per sample on the full pack, 4.25 % of the server thread in the six-ship JFR profile — VS's single largest cost.
 
@@ -218,7 +218,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_spawn_distance
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-MixinChunkMap.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-MixinChunkMap.js) · **Patched:** the `onHasPlayersNearby` and `onEuclideanDistanceSquared` wrappers of VS's `MixinChunkMap`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-MixinChunkMap.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-MixinChunkMap.js) · **Patched:** the `onHasPlayersNearby` and `onEuclideanDistanceSquared` wrappers of VS's `MixinChunkMap`
 
 **What the patch does.** For mob-spawn distance checks on chunks no ship manages, passes the chunk itself instead of converting its middle block to world space and back (without a ship that round trip is the identity). Ship chunks keep the original path, and the next wrapper in the Mixin chain is still called.
 
@@ -228,7 +228,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_chunk_bookkeeping
 
-**Kind:** optimization · **Script:** [`pure15-valkyrien-MixinServerLevel.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-MixinServerLevel.js) · **Helper:** `AcVsKnownChunks` · **Patched:** the constructor and `postTick` of VS's server `MixinServerLevel`
+**Kind:** optimization · **Script:** [`furious15-valkyrien-MixinServerLevel.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-MixinServerLevel.js) · **Helper:** `AcVsKnownChunks` · **Patched:** the constructor and `postTick` of VS's server `MixinServerLevel`
 
 **What upstream did.** Every tick, per dimension, VS's end-of-tick handler walked **every loaded chunk holder** (including border chunks VS never loads) and looked each one up in a `HashMap<ChunkPos>` to find chunks newly available to the physics world. In both reference server profiles this was about 3 % of the server thread's busy time, 61 % of it `HashMap.containsKey` on `ChunkPos`.
 
@@ -242,7 +242,7 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 ### valkyrien_sculk_vibrations
 
-**Kind:** **fix** · **Scripts:** [`pure15-valkyrien-retired.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-retired.js) (target: VS's `MixinVibrationSystemTicker`) and [`pure15-valkyrien-sculk.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure15-valkyrien-sculk.js) (target: vanilla `VibrationSystem$Ticker`); one shared switch
+**Kind:** **fix** · **Scripts:** [`furious15-valkyrien-retired.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-retired.js) (target: VS's `MixinVibrationSystemTicker`) and [`furious15-valkyrien-sculk.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious15-valkyrien-sculk.js) (target: vanilla `VibrationSystem$Ticker`); one shared switch
 
 **What was wrong.** VS ships a Mixin into Minecraft's `VibrationSystem$Ticker` *interface* so that sculk sensors receive world-space coordinates for vibrations that originate on ships. Forge 1.20.1's Mixin 0.8.5 rejects it with `InvalidInterfaceMixinException`, so the three intended transformations (`destWorldPos`, `destSourcePos`, `destReloadSourcePos`) never applied.
 

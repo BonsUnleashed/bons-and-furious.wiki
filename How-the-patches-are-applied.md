@@ -2,15 +2,15 @@
 
 Bons and Furious never ships modified copies of other mods. It changes target classes **while Forge loads them**, through four mechanisms, and every one of them is designed to fail safe: if a target is missing, at another version, or already changed by something else, the patch is skipped and the class is left exactly as it was.
 
-## 1. Forge coremod scripts (82 scripts, 69 controls)
+## 1. Forge coremod scripts (93 scripts, 73 controls)
 
-Most controls are JavaScript coremod scripts under [`resources/coremods/`](https://github.com/dialectikproductions/bons-and-furious/tree/main/resources/coremods), registered in `META-INF/coremods.json`. Forge's CoreModEngine runs each script's transformer on the ASM `ClassNode` of its target class.
+Most controls are JavaScript coremod scripts under [`resources/coremods/`](https://github.com/dialectikproductions/bons-and-furious/tree/main/resources/coremods), registered in `META-INF/coremods.json`; their file names start with `bons_and_furious-` or `furiousN-` (1.0.15 and earlier: `bons_pure_optimizations-` and `pureN-`). Forge's CoreModEngine runs each script's transformer on the ASM `ClassNode` of its target class.
 
 Every script starts with three declarations that the guard and the log lines use:
 
 ```javascript
 var BONS_KEY = "architectury_event_dispatch";                 // the config switch
-var BONS_SCRIPT = "bons_pure_optimizations-EventFactory.js";  // this file
+var BONS_SCRIPT = "bons_and_furious-EventFactory.js";         // this file
 var BONS_TARGET = "dev.architectury.event.EventFactory";      // the class it transforms
 ```
 
@@ -18,13 +18,13 @@ var BONS_TARGET = "dev.architectury.event.EventFactory";      // the class it tr
 
 Since 1.0.9 every script's transformer is wrapped by the same guard (in the repository it is the prelude of each script; the original lives in the build tooling as `guard.js`). It works like this:
 
-1. **Disabled?** If the configuration was loaded and `bons_pure.disabled.<key>` is `true`, log `INFO … is disabled by config; <class> is left unchanged` and return the class untouched. If the configuration was somehow *not* loaded before the transform ran, log a `WARN` and apply the patch anyway (fail-open, so a loading-order surprise cannot silently disable everything).
+1. **Disabled?** If the configuration was loaded and `bons_and_furious.disabled.<key>` is `true`, log `INFO … is disabled by config; <class> is left unchanged` and return the class untouched. If the configuration was somehow *not* loaded before the transform ran, log a `WARN` and apply the patch anyway (fail-open, so a loading-order surprise cannot silently disable everything).
 2. **Snapshot.** Copy the class's method list, field list, interface list, access flags, superclass, generic signature and class-file version.
 3. **Transform.** Run the script body. The body must return the same `ClassNode`; after it runs, the guard checks that no method or field is now declared twice (which is how an "add a method" patch would misfire on a newer class that already has it).
-4. **Any failure → restore.** If the body throws, if an anchor is not found, if a fingerprint does not match, or if the member check fails, the guard puts every snapshot back and logs one line:
+4. **Any failure → restore.** If the body throws, if an anchor is not found, if a fingerprint does not match, or if the member check fails, the guard puts every snapshot back and logs one line (prefixed `Bons Pure Optimizations:` in 1.0.15 and earlier):
 
    ```text
-   WARN Bons Pure Optimizations: <key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged
+   WARN Bons and Furious: <key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged
    ```
 
    Before 1.0.9 the scripts threw inside Forge's transformer, which logs an error and could leave a half-patched class. Now the outcome is always all-or-nothing.
@@ -32,9 +32,9 @@ Since 1.0.9 every script's transformer is wrapped by the same guard (in the repo
 
 ### Fingerprints
 
-Scripts built from 1.0.12 onward (the `pure10-*`, `pure13-*`, `pure14-*` and `pure15-*` files) additionally verify an **opcode-and-operand fingerprint of every method they replace or extend** before touching anything (`bonsVerify(...)` lines at the top of the transformer). A target compiled from different source, even at the same version number, fails the fingerprint and is skipped. The earlier scripts rely on their instruction anchors plus the guard; a mismatch there also ends in the skip path, because an anchor that is not found throws.
+Scripts built from 1.0.12 onward (the `furious10-*`, `furious13-*`, `furious14-*`, `furious15-*`, `furious16-*`, `furious18-*` and `furious19-*` files) additionally verify an **opcode-and-operand fingerprint of every method they replace or extend** before touching anything (`bonsVerify(...)` lines at the top of the transformer). The nine vanilla terrain scripts of 1.0.16 and 1.0.18 replace whole methods of `NoiseChunk` and `DensityFunctions` classes and are the strictest: a single differing opcode or operand in the target method, for example from another mod's coremod that ran first, makes them skip. A target compiled from different source, even at the same version number, fails the fingerprint and is skipped. The earlier scripts rely on their instruction anchors plus the guard; a mismatch there also ends in the skip path, because an anchor that is not found throws.
 
-For a handful of targets whose licenses do not permit redistributing rewritten method bodies (Terramity, Goblins Tyranny, Under the Moon and others; see `NOTICE.md`), the scripts carry **only the added instructions** and read the unchanged instruction bodies from the installed class at runtime, again behind exact fingerprints. That is why those scripts are short.
+For a handful of targets whose licenses do not permit redistributing rewritten method bodies (Terramity, Goblins Tyranny, Under the Moon, Spawn, Better Combat and others; see `NOTICE.md`), the scripts carry **only the added instructions** and read the unchanged instruction bodies from the installed class at runtime, again behind exact fingerprints. That is why those scripts are short.
 
 ### How the switch reaches a script
 
@@ -42,10 +42,10 @@ For a handful of targets whose licenses do not permit redistributing rewritten m
 
 | Property | Meaning |
 |---|---|
-| `bons_pure.config.loaded=true` | the file was processed |
-| `bons_pure.disabled.<key>=true` / `false` | the resolved state of each switch |
+| `bons_and_furious.config.loaded=true` | the file was processed |
+| `bons_and_furious.disabled.<key>=true` / `false` | the resolved state of each switch |
 
-The scripts read these with `ASMAPI.getSystemPropertyFlag`. A property set on the command line (`-Dbons_pure.disabled.<key>=true`) is honoured even if the file says `true`.
+The scripts read these with `ASMAPI.getSystemPropertyFlag`. A property set on the command line (`-Dbons_and_furious.disabled.<key>=true`) is honoured even if the file says `true`. In 1.0.15 and earlier both properties start with `bons_pure.` instead; newer builds still accept `-Dbons_pure.disabled.<key>=true` on the command line.
 
 ## 2. Mixins (4 switchable, 1 always on)
 
@@ -53,10 +53,12 @@ Three controls are Mixins rather than scripts because they target vanilla classe
 
 | Mixin config | Mixin | Switch |
 |---|---|---|
-| `bons_pure_optimizations.mixins.json` | `agentcraft.pure.mixin.DataCommandsMixin` | `vanilla_data_merge_unchanged` |
+| `bons_and_furious.mixins.json` | `agentcraft.pure.mixin.DataCommandsMixin` | `vanilla_data_merge_unchanged` |
 | `terrain_efficiency.mixins.json` | `agentcraft.terrain.mixin.NoiseChunkMixin`, `HolderHolderMixin` | `terrain_density_memo` |
-| `bons_pure_pacing.mixins.json` | `bons.pure.pacing.mixin.MinecraftPacingMixin` | `frame_pacing` |
-| `bons_pure_valkyrien.mixins.json` | `…bons_valkyrien_fixes.mixin.TrackworkResources` | none (see [[Trackwork model repair]]) |
+| `bons_and_furious_pacing.mixins.json` | `bons.pure.pacing.mixin.MinecraftPacingMixin` | `frame_pacing` |
+| `bons_and_furious_valkyrien.mixins.json` | `…bons_valkyrien_fixes.mixin.TrackworkResources` | none (see [[Trackwork model repair]]) |
+
+In 1.0.15 and earlier the three renamed configs are `bons_pure_optimizations.mixins.json`, `bons_pure_pacing.mixins.json` and `bons_pure_valkyrien.mixins.json`; `terrain_efficiency.mixins.json` and the Mixin class names are unchanged.
 
 `PureMixinPlugin.shouldApplyMixin` consults the switch and logs `INFO … is disabled by config; <mixin> is not applied to <class>` when it is off. One accessor, `agentcraft.pure.mixin.RecipeManagerAccess`, always applies: it is a shared invoker that *Living Engineering* links against, and a missing invoker implementation would crash that mod with an `AbstractMethodError`. It adds no behaviour of its own. The same is true of the helper class `agentcraft.pure.EncodedBurst`, which *Kismet Gigabyte* calls; it has no switch because the optimized code lives in the Kismet JAR.
 
@@ -64,7 +66,7 @@ Three controls are Mixins rather than scripts because they target vanilla classe
 
 Two controls replace `.mcfunction` files of data-pack style mods (Scorched, Sakes Structures) with cheaper equivalents. They are handled by [`FunctionFixPacks`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) on Forge's `AddPackFindersEvent` for server data:
 
-- `bons_pure_packs/index.json` lists each fix with its key, target mod id and the **SHA-256 of every original function it replaces**.
+- `bons_and_furious_packs/index.json` lists each fix with its key, target mod id and the **SHA-256 of every original function it replaces**.
 - A fix is registered only when **all four** hold: its switch is on, the target mod is installed, every original function is byte-identical to the version the fix was written for, and the pack can be read. Otherwise nothing is registered and the log gets one `WARN` (`… skipped for <mod> because the installed <path> does not match the supported version`). An updated Scorched or Sakes therefore keeps its own functions.
 - Registered packs are **required** (always enabled, cannot be turned off with `/datapack`) and sit at the **top** of the stack, so they override the mod's own functions but a world data pack of yours placed above them would still win.
 - For Scorched the fixed functions are not shipped as text: the two original functions are read from the installed Scorched JAR and repaired **in memory** (`InstalledFunctionPack`), which respects Scorched's custom license. The Sakes fix ships as a small bundled pack.

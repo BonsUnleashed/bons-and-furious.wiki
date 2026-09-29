@@ -14,7 +14,7 @@ All three are **CLIENT** only.
 
 ### ambientsounds_biome_match_cache
 
-**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-BiomeEnvironment_BiomeArea.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-BiomeEnvironment_BiomeArea.js) · **Helper:** [`AcBiomeMatchCache`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/consolidated/bons_pure_optimizations/team/creative/ambientsounds/condition/AcBiomeMatchCache.java)
+**Since:** 1.0.2 · **Script:** [`bons_and_furious-BiomeEnvironment_BiomeArea.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-BiomeEnvironment_BiomeArea.js) · **Helper:** [`AcBiomeMatchCache`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/consolidated/bons_pure_optimizations/team/creative/ambientsounds/condition/AcBiomeMatchCache.java)
 **Patched:** `team.creative.ambientsounds.environment.BiomeEnvironment$BiomeArea.checkBiome`
 
 **What upstream did.** On each environment scan AmbientSounds re-ran **every biome regex condition** of every loaded sound rule against the biome identifier string of every sampled position. In matched native windows the original executed 1,179,601 regex matches for 2,106,100 lookups.
@@ -31,7 +31,7 @@ All three are **CLIENT** only.
 
 ### ambientsounds_terrain_scan_bound
 
-**Since:** 1.0.7 · **Script:** [`pure7-AmbientHeight.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure7-AmbientHeight.js) · **Helper:** [`agentcraft.pure.AcAmbientHeight`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcAmbientHeight.java)
+**Since:** 1.0.7 · **Script:** [`furious7-AmbientHeight.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious7-AmbientHeight.js) · **Helper:** [`agentcraft.pure.AcAmbientHeight`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcAmbientHeight.java)
 **Patched:** `team.creative.ambientsounds.environment.TerrainEnvironment.getHeightBlock`
 
 **What upstream did.** AmbientSounds' terrain analysis scans **121 columns from the build ceiling downward** to the first solid, leaves or water block, on a recurring cadence. In a world with a 320-block ceiling most of that walk is empty air above the terrain.
@@ -42,13 +42,13 @@ All three are **CLIENT** only.
 
 **Measured.** Terrain analysis median **3.2833 → 0.2772 ms** and p95 **5.4517 → 0.6496 ms (−88.1 %)** over 40 analyses per condition; warmed per-column benchmark 26.46 → 2.51 µs. Whole-frame p99 did **not** improve in that run (15.89 → 16.14 ms), so this reduces the scan's cost without a proven smoothness gain.
 
-**Switching it off.** Also honours the legacy `-Dbons.pure.ambientHeight=false`.
+**Switching it off.** Also honours the legacy `-Dbons_and_furious.ambientHeight=false` (1.0.15 and earlier: `-Dbons.pure.ambientHeight=false`, which newer builds still accept).
 
 ---
 
 ### presencefootsteps_duplicate_tracking
 
-**Since:** 1.0.6 · **Script:** [`pure6-SoundEngine.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-SoundEngine.js) · **Helper:** [`agentcraft.pure.AcFootstepSet`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcFootstepSet.java)
+**Since:** 1.0.6 · **Script:** [`furious6-SoundEngine.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious6-SoundEngine.js) · **Helper:** [`agentcraft.pure.AcFootstepSet`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcFootstepSet.java)
 **Patched:** `eu.ha3.presencefootsteps.sound.SoundEngine.getTargets`
 
 **What upstream did.** When more entities are in range than the footstep cap, the capped selection tracked duplicates with boxed `Objects.hash(...)` varargs arrays and `HashMap` nodes for every entity considered.

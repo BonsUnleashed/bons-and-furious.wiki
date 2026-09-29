@@ -1,6 +1,6 @@
 # Trackwork model repair
 
-A compatibility repair for **Trackwork 1.20.1-1.2.3** that has **no switch** and is separate from the 74 controls. It is client-side only (it touches client resources) and does nothing unless Trackwork is installed.
+A compatibility repair for **Trackwork 1.20.1-1.2.3** that has **no switch** and is separate from the 78 controls. It is client-side only (it touches client resources) and does nothing unless Trackwork is installed.
 
 ## What was wrong
 

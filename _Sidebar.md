@@ -1,4 +1,4 @@
-**Bons and Furious 1.0.15**
+**Bons and Furious 1.0.19**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -11,8 +11,8 @@
 
 **Controls by area**
 
-- [[Minecraft itself]] (3)
-- [[Structures and world generation]] (7)
+- [[Minecraft itself]] (5)
+- [[Structures and world generation]] (8)
 - [[Valkyrien Skies]] (15)
 - [[Trackwork model repair]]
 - [[Oculus]] (8)
@@ -20,7 +20,7 @@
 - [[Distant Horizons and Ryoamic Lights]] (3)
 - [[GeckoLib Architectury and Curios]] (6)
 - [[AmbientSounds and Presence Footsteps]] (3)
-- [[Mobs animation and AI]] (13)
+- [[Mobs animation and AI]] (14)
 - [[Magic guns and space]] (6)
 - [[Living Engineering]] (3)
 - [[Data pack function fixes]] (2)

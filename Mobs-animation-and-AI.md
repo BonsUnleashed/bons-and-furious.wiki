@@ -1,6 +1,6 @@
 # Mobs, animation and AI
 
-Thirteen controls in creature and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
+Fourteen controls in creature, combat and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
 
 | Key | Target | Side | Since | Result |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Thirteen controls in creature and animation mods. Three of them (`fowlplay_air_t
 | [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 `ModelHowler` | BOTH | 1.0.2 | bone lookups cached per model |
 | [`spawn_sealife_tick`](#spawn_sealife_tick) | Spawn 4.0.7 `SeaLifeDecoBlockEntity.tick` | BOTH | 1.0.3 | 89.8 → 66.2 ns sea bunny |
 | [`netherdepths_reuse_enchantment_decode`](#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5 Hell Strider | BOTH | 1.0.14 | −50.0 % when enchanted |
+| [`bettercombat_offhand_lookup`](#bettercombat_offhand_lookup) | Better Combat 1.8.6 `PlayerEntityMixin` | BOTH | 1.0.19 | ~61 → ~6 ns per non-offhand equipment read |
 
 Alex's Caves' third control, the Teletor generation fix, is on [[Structures and world generation]].
 
@@ -24,7 +25,7 @@ Alex's Caves' third control, the Teletor generation fix, is on [[Structures and 
 
 ### fowlplay_flock_vectors
 
-**Since:** 1.0.1 · **Scripts:** [`bons_pure_optimizations-GuidedFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-GuidedFlocking.js), [`bons_pure_optimizations-LeaderlessFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-LeaderlessFlocking.js)
+**Since:** 1.0.1 · **Scripts:** [`bons_and_furious-GuidedFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-GuidedFlocking.js), [`bons_and_furious-LeaderlessFlocking.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-LeaderlessFlocking.js)
 **Patched:** `aqario.fowlplay.common.entity.ai.brain.behaviour.GuidedFlocking.getHeading` and `LeaderlessFlocking.getHeading`
 
 **What upstream did.** Both flocking behaviours accumulated a bird's heading through chains of temporary `Vec3` objects, several per neighbour, every AI tick.
@@ -39,7 +40,7 @@ Alex's Caves' third control, the Teletor generation fix, is on [[Structures and 
 
 ### fowlplay_air_targets_loaded_only
 
-**Since:** 1.0.13 · **Kind:** deliberate behaviour change · **Script:** [`pure13-fowlplay.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure13-fowlplay.js)
+**Since:** 1.0.13 · **Kind:** deliberate behaviour change · **Script:** [`furious13-fowlplay.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious13-fowlplay.js)
 **Patched:** `aqario.fowlplay.common.util.TargetingUtil` (the flight-target search `tryFindAir`)
 
 **What upstream did.** A flying bird picking a random flight target read the target column (height map plus three block checks) **with chunk loading**. A target outside the loaded area therefore stalled the server thread until that chunk had been generated. In the normal-play spark that motivated this, birds were 8.7 % of the server thread and 4.6 % of it was waiting on chunk generation.
@@ -54,7 +55,7 @@ Alex's Caves' third control, the Teletor generation fix, is on [[Structures and 
 
 ### butterflies_landing_rule_lookup
 
-**Since:** 1.0.13 · **Script:** [`pure13-butterflies.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure13-butterflies.js)
+**Since:** 1.0.13 · **Script:** [`furious13-butterflies.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious13-butterflies.js)
 **Patched:** `com.bokmcdok.butterflies.butterfly_data.LandingRules` (`isValidLandingBlock`)
 
 **What upstream did.** For every block a resting butterfly considered, the landing check walked two `HashSet`s (allowed block tags, then explicit blocks) with iterators.
@@ -69,7 +70,7 @@ Alex's Caves' third control, the Teletor generation fix, is on [[Structures and 
 
 ### terramity_animation_entity_guard
 
-**Since:** 1.0.12 · **Script:** [`pure10-terramity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure10-terramity.js)
+**Since:** 1.0.12 · **Script:** [`furious10-terramity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious10-terramity.js)
 **Patched:** `net.mcreator.terramity.init.EntityAnimationFactory.onEntityTick`
 
 **What upstream did.** Terramity's generated animation dispatcher tests **45 entity-type branches** on every non-null living-tick event, for every living entity in the world, even though a class-header audit shows all 45 target classes directly implement GeckoLib's `GeoEntity`. An entity that is not a `GeoEntity` cannot match any branch.
@@ -84,7 +85,7 @@ Alex's Caves' third control, the Teletor generation fix, is on [[Structures and 
 
 ### goblins_animation_entity_guard
 
-**Since:** 1.0.14 · **Script:** [`pure14-goblin_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-goblin_animation.js)
+**Since:** 1.0.14 · **Script:** [`furious14-goblin_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-goblin_animation.js)
 **Patched:** `goblinstyranny.init.EntityAnimationFactory.onEntityTick`
 
 The same narrowly qualified non-`GeoEntity` fast return as Terramity's, applied to Goblins Tyranny's dispatcher (28 type branches; all 28 target classes verified to implement `GeoEntity`). Same preservation rules; same restricted-license packaging.
@@ -95,7 +96,7 @@ The same narrowly qualified non-`GeoEntity` fast return as Terramity's, applied 
 
 ### moon_animation_entity_guard
 
-**Since:** 1.0.14 · **Script:** [`pure14-moon_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-moon_animation.js)
+**Since:** 1.0.14 · **Script:** [`furious14-moon_animation.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-moon_animation.js)
 **Patched:** `net.mcreator.underthemoon.init.EntityAnimationFactory.onEntityTick` (Under the Moon, tested with the 1.0.5 build)
 
 The same fast return for Under the Moon's dispatcher (22 type branches, all verified `GeoEntity`; 50 classes audited across the two mods).
@@ -106,7 +107,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### goblins_cached_disguise_tag
 
-**Since:** 1.0.14 · **Script:** [`pure14-disguise.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-disguise.js)
+**Since:** 1.0.14 · **Script:** [`furious14-disguise.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-disguise.js)
 **Patched:** `goblinstyranny.procedures.IsDisguisedProcedure.execute(Event, Entity)`
 
 **What upstream did.** On every non-null living-entity tick the procedure constructed `ResourceLocation("goblins_tyranny:goblins")` and called `TagKey.create`, which builds a candidate `TagKey` and probes the interner, to test a constant tag.
@@ -119,7 +120,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### alexscaves_magnet_query
 
-**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-MagnetUtil.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-MagnetUtil.js)
+**Since:** 1.0.2 · **Script:** [`bons_and_furious-MagnetUtil.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-MagnetUtil.js)
 **Patched:** `com.github.alexmodguy.alexscaves.server.entity.util.MagnetUtil.tickMagnetism`
 
 **What upstream did.** Ran **two** nearby-magnet point-of-interest queries per eligible entity per tick, one for attracting and one for repelling magnets.
@@ -134,7 +135,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### alexscaves_equipment_enumeration
 
-**Since:** 1.0.8 · **Script:** [`pure8-magnet.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-magnet.js)
+**Since:** 1.0.8 · **Script:** [`furious8-magnet.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-magnet.js)
 **Patched:** `MagnetUtil.isDynamicallyMagnetic`
 
 **What upstream did.** Called `EquipmentSlot.values()` for every full equipment scan; that enum method returns a **cloned array** each time.
@@ -149,7 +150,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### occult_bed_scan_guard
 
-**Since:** 1.0.2, server path revised in 1.0.10 · **Kind:** deliberate behaviour change · **Script:** [`bons_pure_optimizations-TendrilsBedProcedure.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-TendrilsBedProcedure.js)
+**Since:** 1.0.2, server path revised in 1.0.10 · **Kind:** deliberate behaviour change · **Script:** [`bons_and_furious-TendrilsBedProcedure.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-TendrilsBedProcedure.js)
 **Patched:** `occult.procedures.TendrilsBedProcedure.execute` (Occult 1.0.0 Alpha 5)
 
 **What upstream did.** On **every player tick, on the client as well as the server**, the procedure scanned the 3,071 positions of a 19×19×19 sphere around the player and read each block through `LevelAccessor.getBlockState`. On the server that read loads, and if necessary generates, any chunk that is not ready, so a player standing next to unfinished terrain parked the server thread until the chunk had been generated. A normal-play spark caught the server path parked in chunk generation for **152 s of a 12.8-minute profile** (100 % of one minute, 92 % of the next).
@@ -168,7 +169,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### crypticfoes_howler_bone_cache
 
-**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-ModelHowler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ModelHowler.js)
+**Since:** 1.0.2 · **Script:** [`bons_and_furious-ModelHowler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ModelHowler.js)
 **Patched:** `com.min01.crypticfoes.entity.model.ModelHowler` (descendant lookup override)
 
 **What upstream did.** Resolved animation bones by walking the model's part tree by name for every animated part on every frame.
@@ -183,7 +184,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### spawn_sealife_tick
 
-**Since:** 1.0.3 · **Script:** [`pure3-SeaLifeDecoBlockEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-SeaLifeDecoBlockEntity.js)
+**Since:** 1.0.3 · **Script:** [`furious3-SeaLifeDecoBlockEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-SeaLifeDecoBlockEntity.js)
 **Patched:** `com.ninni.spawn.server.block.entity.SeaLifeDecoBlockEntity.tick` (Spawn 4.0.7-1.20.1)
 
 **What upstream did.** Spawn's sea-star, sea-urchin and sea-bunny decoration block entities created a **new `java.util.Random` seeded from the block position on every tick** just to draw one interval, and routed movement through boxed helper calls.
@@ -198,7 +199,7 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 ### netherdepths_reuse_enchantment_decode
 
-**Since:** 1.0.14 · **Script:** [`pure14-strider.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure14-strider.js)
+**Since:** 1.0.14 · **Script:** [`furious14-strider.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious14-strider.js)
 **Patched:** `com.scouter.netherdepthsupgrade.events.ForgeEvents.lavaMovementSpeed` (Nether Depths Upgrade 3.1.5-1.20)
 
 **What upstream did.** The lava-movement callback decoded the feet item's enchantment map to test for Hell Strider and, when present, fetched the same equipped stack and **decoded the map again** to read the level.
@@ -208,3 +209,18 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 **What stays the same.** Both tick phases, the present/absent distinction including a stored level of zero, exact motion arithmetic, fluid reads, coordinate casts and movement setters; no enchantment data persists between callbacks.
 
 **Measured.** Hell Strider present **1,116.26 → 557.63 ns (−50.0 %), 1,144 → 632 B**; the no-enchantment case keeps its 216 B and showed no regression in the longer run.
+
+---
+
+### bettercombat_offhand_lookup
+
+**Since:** 1.0.19 · **Script:** [`furious19-bettercombat-PlayerEntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious19-bettercombat-PlayerEntityMixin.js) (exact fingerprint)
+**Patched:** `net.bettercombat.mixin.PlayerEntityMixin`, Better Combat's HEAD hook on `Player.getItemBySlot` (Better Combat 1.8.6+1.20.1-forge)
+
+**What upstream did.** Better Combat hides the offhand item while a two-handed weapon is held. Its hook runs on *every* `Player.getItemBySlot` call, for every slot, and looks up the weapon attributes of both hands first (registry key, map lookup and, for items with NBT, a JSON parse); only then does it check whether the slot is the offhand, the only slot it ever changes.
+
+**What the patch does.** The hook returns at once for every slot other than the offhand. The offhand path is untouched.
+
+**What stays the same.** Every equipment read. In the fixture a player holding a two-handed weapon with a shield in the offhand, and one holding a one-handed weapon, read every slot the same with the switch on and off: the shield still hidden behind the two-handed weapon, still visible behind the one-handed one.
+
+**Measured.** Native full-pack server fixture, 2026-09-28: a non-offhand `getItemBySlot` call took about **6 ns with the switch on and about 61 ns off** (10 million calls each). In the 1.0.19 requalification run (2026-09-29) the non-offhand read took 5.1 ns and the untouched offhand path 47.6 ns. Equipment reads happen on every render and tick path that inspects a player's gear, so this is a small constant saving many times per tick, not a frame-time figure.

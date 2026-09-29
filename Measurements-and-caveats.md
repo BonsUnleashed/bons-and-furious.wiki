@@ -17,7 +17,8 @@ Every number on this wiki was produced for a specific control, on a specific his
 | **Phase measurement** | The whole phase timed in a real client session over many samples, reported as median / p95 / p99. | AmbientSounds terrain analysis p95 5.4517 → 0.6496 ms; frame-interval difference p95 7.63 → 1.25 ms |
 | **Profile share** | The fraction of sampled server-thread or render-thread time attributed to a frame in Spark or Java Flight Recorder, before and after. | Architectury dispatch 4.9–10.5 % → 0.39 %; VS weather 4.25 % → 0 % |
 | **Reproduction** | A deterministic replay of a freeze or crash with and without the fix; the result is ticks completed per second and whether it completes at all. | Scuba Gear + Distant Horizons 6.057 → 20 TPS; the 172-chunk C2ME replay completing in 73 s |
-| **World A/B** | A throwaway full-pack server world run twice with the same JAR, once with the switches on and once off. | Fowl Play target search 3,394 → 18.8 µs; Scorched tick 8,941 → 739 µs |
+| **World A/B** | A throwaway full-pack server world run twice with the same JAR, once with the switches on and once off. | Fowl Play target search 3,394 → 18.8 µs; Scorched tick 8,941 → 739 µs; the 144-chunk generation run of 1.0.18, mean 162 → 75 s |
+| **Terrain oracle** | Inside the fixture server, every node or column the patched code reuses or shares is recomputed with vanilla code in the same `NoiseChunk` (or by a differently placed one) and must be the identical object or value; complete noise volumes, base columns and all six heightmaps are compared with the switch on and off. | 1.0.16: 28,285 assertions, Overworld 4,656 reusable nodes always identical; 1.0.18: 1,404 assertions per run, 22 noise dimensions |
 
 Fixture settings (for the client benchmarks: the pack's JDK 21, ZGC, an 18 GiB heap, a 512 MiB code cache and six exposed processors; for the Valkyrien fixtures: Java 21, G1, four visible processors) are **fixture settings, not recommendations** for your own launcher.
 
@@ -53,6 +54,19 @@ The exact published artifact (SHA-256 `1e8046b5…`) passed:
 - digest checks: the GitHub release asset and the file downloaded back from CurseForge both match the qualified JAR.
 
 These are correctness and regression checks. They are separate from, and do not re-establish, the historical timings quoted on the control pages.
+
+## What the published 1.0.19 JAR itself passed
+
+The exact 1.0.19 artifact (SHA-256 `32b1e645…`, the build of the public source tree, mod id `bons_and_furious`) passed, on 2026-09-29:
+
+- a 471-mod dedicated-server run of the reference pack with a fresh world: the 1.0.15 config file was carried over ("0 of 78 switched off; the old file is kept as `.migrated`"), the start-up summary read "78 of 78 optimizations enabled", no guard skipped, the terrain probe's 1,404 assertions held across 22 noise dimensions (sharing active in 3), 144 chunks were generated with 494,589 of 511,748 surface estimates served from the shared table (96.6 %; three fixture servers shared the machine, so the 92 s wall time of that run is not a measurement), and the terrain helper classes as loaded by the JVM were byte-equal to the JAR's entries;
+- a second full-pack server run with the fixture of the two 1.0.19 controls: 2,168 assertions, the six seeded zombified-flower placements produced the same 18 flower blocks (same block-state hash) as the private build, the empty-column placement returned, and a non-offhand `Player.getItemBySlot` call took 7.0 ns against 65.3 ns on the untouched offhand path;
+- the 470-mod Valkyrien Skies sweep-5, 6 and 7 regression (542 s, exit 0) with the ship save-data scan (no sweep-7 cache field leaked into `vs_ship_data.dat`, `chunkClaimSet` present);
+- the client initial-load and reload check for the five Trackwork models (45 s, exit 0, identical quad counts before and after the reload);
+- the technical-name audit of the JAR (file name, mod id, bundled defaults, every guard reading `bons_and_furious.*`, mixin configs, coremod paths, no leftover former spelling);
+- an entry-by-entry comparison with the privately qualified build: 184 of 195 entries byte-identical, the other 11 classes (the config loader and the ten terrain helper classes, recompiled from the published source) semantically equal. The two 1.0.19 scripts are shipped as sparse adapters (Spawn and Better Combat are All Rights Reserved): each carries only the added instructions, reads the unchanged instruction bodies from the installed class behind exact fingerprints of every method, and was proven in Forge's own sandbox to produce the same class as the private build (enabled), to leave the class untouched when disabled or when the target differs, and to apply when the configuration was never loaded.
+
+As for 1.0.15, these are correctness and regression checks, separate from the historical timings quoted on the control pages.
 
 ## Profiles referenced on this wiki
 

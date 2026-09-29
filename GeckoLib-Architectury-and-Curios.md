@@ -17,7 +17,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### architectury_event_dispatch
 
-**Since:** 1.0.2 · **Script:** [`bons_pure_optimizations-EventFactory.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-EventFactory.js)
+**Since:** 1.0.2 · **Script:** [`bons_and_furious-EventFactory.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-EventFactory.js)
 **Patched:** `dev.architectury.event.EventFactory.invokeMethod`
 
 **What upstream did.** Architectury dispatches every listener call through `MethodHandles.lookup().unreflect(method).bindTo(listener).invokeWithArguments(args)` — re-resolving a `MethodHandle` for **every listener on every event**, with no cache. In the reference pack the server tick alone fires this about 73,000 times per second (34 dimensions × 54 `LevelTick` subscribers × 2 phases × 20 tps), and Spark attributed 4.9–10.5 % of server-thread time to this dispatch.
@@ -32,7 +32,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_primitive_easing
 
-**Since:** 1.0.6 · **Script:** [`pure6-EasingType.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-EasingType.js) · **Helper:** [`agentcraft.pure.AcGeckoPrimitive`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcGeckoPrimitive.java) (an empty marker interface)
+**Since:** 1.0.6 · **Script:** [`furious6-EasingType.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious6-EasingType.js) · **Helper:** [`agentcraft.pure.AcGeckoPrimitive`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/pure/AcGeckoPrimitive.java) (an empty marker interface)
 **Patched:** `software.bernie.geckolib.core.animation.EasingType` (`apply`, the composition factories and GeckoLib's 29 own easing lambdas)
 
 **What upstream did.** Easing functions are composed and evaluated through boxed `Double` dispatch (`Double2DoubleFunction` used as a generic function) at eight call sites, so every keyframe evaluation of a non-linear easing boxes and unboxes several times.
@@ -47,7 +47,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_keyframe_locals
 
-**Since:** 1.0.8 · **Script:** [`pure8-keyframe.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-keyframe.js)
+**Since:** 1.0.8 · **Script:** [`furious8-keyframe.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-keyframe.js)
 **Patched:** `software.bernie.geckolib.core.animation.AnimationController.getAnimationPointAtTick`
 
 **What upstream did.** Called a private helper that created a `KeyframeLocation` object only to unpack it immediately.
@@ -62,7 +62,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_animation_hashes
 
-**Since:** 1.0.8 · **Scripts:** [`pure8-rawhash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-rawhash.js), [`pure8-framehash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-framehash.js)
+**Since:** 1.0.8 · **Scripts:** [`furious8-rawhash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-rawhash.js), [`furious8-framehash.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-framehash.js)
 **Patched:** `software.bernie.geckolib.core.animation.RawAnimation.hashCode` and `software.bernie.geckolib.core.keyframe.Keyframe.hashCode`
 
 **What upstream did.** `RawAnimation.hashCode` used `Objects.hash(list)`, which allocates a one-element varargs array; `Keyframe.hashCode` built a five-element array and boxed its `double` length.
@@ -77,7 +77,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### curios_slot_map_lookup
 
-**Since:** 1.0.6 · **Script:** [`pure6-CuriosEntityManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-CuriosEntityManager.js)
+**Since:** 1.0.6 · **Script:** [`furious6-CuriosEntityManager.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious6-CuriosEntityManager.js)
 **Patched:** `top.theillusivec4.curios.common.data.CuriosEntityManager.getEntitySlots`
 
 **What upstream did.** Probed the immutable entity-slot map twice (`containsKey`, then `get`).
@@ -92,7 +92,7 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### curios_lazy_modifier_map
 
-**Since:** 1.0.8 · **Script:** [`pure8-curios.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure8-curios.js)
+**Since:** 1.0.8 · **Script:** [`furious8-curios.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious8-curios.js)
 **Patched:** `top.theillusivec4.curios.common.capability.CurioInventoryCapability$CurioInventoryWrapper.clearCachedSlotModifiers`
 
 **What upstream did.** Constructed a Guava `HashMultimap` with its bookkeeping and view wrappers even when no slot attribute would be added, on every call.

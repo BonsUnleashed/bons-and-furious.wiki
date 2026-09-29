@@ -12,9 +12,9 @@
 
 ## Installing
 
-1. Download `bons_pure_optimizations-1.0.15.jar` from the [GitHub release](https://github.com/dialectikproductions/bons-and-furious/releases/tag/v1.0.15), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.15 JAR is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
+1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/dialectikproductions/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
 2. Put it in `mods/` on the client and on the server.
-3. Start the game once. The mod writes `config/bons_pure_optimizations.properties` from its bundled defaults (every switch `true`) and logs how many controls are enabled.
+3. Start the game once. The mod writes `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) from its bundled defaults (every switch `true`) and logs how many controls are enabled.
 4. Optionally edit that file (see below) and restart.
 
 ### Upgrading from earlier Bons mods
@@ -26,11 +26,11 @@ Bons and Furious absorbed two former companion mods. **Remove their JARs**; the 
 | **Bons Worldgen Compatibility 1.0.0** | 1.0.11 | The six generation-context fixes on [[Structures and world generation]]. |
 | **Bons Valkyrien Fixes 1.3.0** (displayed as *Bons to Be Afloat*) | 1.0.15 | All 15 `valkyrien_*` controls on [[Valkyrien Skies]] and the [[Trackwork model repair]]. |
 
-The mod id (`bons_pure_optimizations`), the config file name, the JVM property names and the `Bons Pure Optimizations:` log prefix are unchanged from the earlier *Bons Pure Optimizations* name, because other Bons mods and tooling parse them.
+**Technical names changed in 1.0.16.** Up to 1.0.15 the mod id (`bons_pure_optimizations`), the JAR and config file names, the JVM property names and the `Bons Pure Optimizations` log prefix kept the mod's former name; from 1.0.16 on they use `bons_and_furious` / `Bons and Furious` (full list on [[Version history]]). Updating keeps your switches: the first start of 1.0.16 or newer writes `config/bons_and_furious.properties` from its defaults with every switch your old `config/bons_pure_optimizations.properties` set to `false` still `false`, and keeps the old file as `bons_pure_optimizations.properties.migrated`. The old JVM flag spellings are still accepted. Because the file name changed, the new JAR does not replace the old one: **remove `bons_pure_optimizations-<version>.jar` from `mods/` on the client and the server.** With both JARs present Forge refuses to start, because the two mod ids would load the same packages twice. A mod that declares a dependency on this one must name `bons_and_furious` from 1.0.16 on.
 
 ## The configuration file
 
-`config/bons_pure_optimizations.properties` is a plain Java properties file. Each key is preceded by a comment block that names the target mod and version, the side, the release it first shipped in, what it changes and what was measured. The shipped default is reproduced in the repository as [`resources/bons_pure_optimizations.default.properties`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/bons_pure_optimizations.default.properties).
+`config/bons_and_furious.properties` is a plain Java properties file. Each key is preceded by a comment block that names the target mod and version, the side, the release it first shipped in, what it changes and what was measured. The shipped default is reproduced in the repository as [`resources/bons_and_furious.default.properties`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/bons_and_furious.default.properties).
 
 ```properties
 # ----------------------------------------------------------------------------------------------
@@ -48,10 +48,10 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 - **The file is read before any game class is transformed.** A Mixin config plugin loads it, which Forge initialises before the game's main class is loaded.
 - **Fail-open.** If the file cannot be read or written, every patch stays enabled and the reason is logged; the mod never refuses to load. A UTF-8 byte-order mark at the start of the file is tolerated.
 
-At startup the log reports the outcome, for example:
+At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons Pure Optimizations 1.0.15: 72 of 74 optimizations enabled from C:\...\config\bons_pure_optimizations.properties; disabled: frame_pacing, adastra_gravity_primitive
+Bons and Furious 1.0.19: 76 of 78 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: frame_pacing, adastra_gravity_primitive
 ```
 
 ## JVM overrides
@@ -59,16 +59,20 @@ Bons Pure Optimizations 1.0.15: 72 of 74 optimizations enabled from C:\...\confi
 Any switch can also be forced off from the JVM command line, which wins over the file:
 
 ```text
--Dbons_pure.disabled.<key>=true
+-Dbons_and_furious.disabled.<key>=true
 ```
+
+1.0.15 and earlier use `-Dbons_pure.disabled.<key>=true`; newer builds still accept that spelling.
 
 Three older property names from before the switches existed are still honoured, and are set automatically when their key is disabled in the file:
 
 | Key | Legacy property |
 |---|---|
-| `frame_pacing` | `-Dbons.pure.framePacing=false` |
+| `frame_pacing` | `-Dbons_and_furious.framePacing=false` |
 | `terrain_density_memo` | `-Dac.terrain.enabled=false` |
-| `ambientsounds_terrain_scan_bound` | `-Dbons.pure.ambientHeight=false` |
+| `ambientsounds_terrain_scan_bound` | `-Dbons_and_furious.ambientHeight=false` |
+
+In 1.0.15 and earlier the first and third are spelled `-Dbons.pure.framePacing` and `-Dbons.pure.ambientHeight`. Newer builds still accept those spellings and log once that the flag uses the mod's former name.
 
 ## Which controls run where
 

@@ -12,7 +12,7 @@ Three small, exact optimizations: two in **Distant Horizons 3.2.0-b** and one in
 
 ### distanthorizons_cloud_scalars
 
-**Since:** 1.0.4 · **Script:** [`pure4-CloudRenderHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure4-CloudRenderHandler.js)
+**Since:** 1.0.4 · **Script:** [`furious4-CloudRenderHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious4-CloudRenderHandler.js)
 **Patched:** `com.seibel.distanthorizons.core.render.renderer.CloudRenderHandler.shouldCloudBeCulled`
 
 **What upstream did.** Distant Horizons' cloud culling built private temporary vectors for each cloud-corner test.
@@ -27,7 +27,7 @@ Three small, exact optimizations: two in **Distant Horizons 3.2.0-b** and one in
 
 ### distanthorizons_ignored_dimension_match
 
-**Since:** 1.0.6 · **Script:** [`pure6-IgnoredDimensionCsvHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure6-IgnoredDimensionCsvHandler.js)
+**Since:** 1.0.6 · **Script:** [`furious6-IgnoredDimensionCsvHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious6-IgnoredDimensionCsvHandler.js)
 **Patched:** `com.seibel.distanthorizons.core.config.eventHandlers.IgnoredDimensionCsvHandler.dimensionNameShouldBeIgnored`
 
 **What upstream did.** Every ignored-dimension check copied the part of the dimension name after the first `@` into a new `String` before comparing it with each configured entry.
@@ -42,7 +42,7 @@ Three small, exact optimizations: two in **Distant Horizons 3.2.0-b** and one in
 
 ### ryoamiclights_chunk_iteration
 
-**Since:** 1.0.3 · **Side:** CLIENT · **Scripts:** [`pure3-BlockEntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-BlockEntityMixin.js), [`pure3-EntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/pure3-EntityMixin.js)
+**Since:** 1.0.3 · **Side:** CLIENT · **Scripts:** [`furious3-BlockEntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-BlockEntityMixin.js), [`furious3-EntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious3-EntityMixin.js)
 **Patched:** `org.thinkingstudio.ryoamiclights.mixin.lightsource.BlockEntityMixin` and `EntityMixin` (`scheduleTrackedChunksRebuild`)
 
 **What upstream did.** Ryoamic Lights (dynamic lighting) tracks the chunks a light source touched in a `LongOpenHashSet` and, on every rebuild, iterated it through the **boxing** iterator, allocating a `Long` for every chunk position.

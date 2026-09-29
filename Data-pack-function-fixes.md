@@ -41,7 +41,7 @@ A crab in entity-ticking chunks still costs about 70–80 µs, of which 60–70 
 
 ### sakes_structure_check_once
 
-**Applied from:** a bundled pack (`bons_pure_packs/sakes_structure_check_once`, MIT-licensed target) that overrides `protected_structure_check.mcfunction` and adds `bons_pure/protected_structure_check_player.mcfunction`
+**Applied from:** a bundled pack (`bons_and_furious_packs/sakes_structure_check_once`, MIT-licensed target) that overrides `protected_structure_check.mcfunction` and adds `bons_and_furious/protected_structure_check_player.mcfunction`
 
 **What upstream did.** Sake's Structures' protected-structure check runs every 5 ticks and evaluated its structure predicate **three times per player**, plus four entity scans.
 

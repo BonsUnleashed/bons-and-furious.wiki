@@ -1,6 +1,6 @@
 # Structures and world generation
 
-One memory-retention optimization for Structurify and **six generation-context fixes**. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region.
+One memory-retention optimization for Structurify and **seven generation-context fixes**. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ One memory-retention optimization for Structurify and **six generation-context f
 | [`scuba_gear_generation_context`](#scuba_gear_generation_context) | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix |
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
 | [`structure_gel_lake_guard_region`](#structure_gel_lake_guard_region) | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix |
+| [`spawn_zombified_flower_floor`](#spawn_zombified_flower_floor) | Spawn 4.0.7-1.20.1 | BOTH | 1.0.19 | fix |
 
 ## Why generation context matters
 
@@ -26,7 +27,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### structurify_height_cache
 
 **Target:** Structurify 2.0.34+mc1.20.1 · **Side:** BOTH · **Since:** 1.0.2 · **Kind:** optimization
-**Patched:** `com.faboslav.structurify.common.world.level.chunk.ChunkGeneratorHeightCache` and `ChunkGeneratorHeightCacheKey` — scripts [`bons_pure_optimizations-ChunkGeneratorHeightCache.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ChunkGeneratorHeightCache.js), [`…HeightCacheKey.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ChunkGeneratorHeightCacheKey.js), [`…HeightCache_1.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ChunkGeneratorHeightCache_1.js)
+**Patched:** `com.faboslav.structurify.common.world.level.chunk.ChunkGeneratorHeightCache` and `ChunkGeneratorHeightCacheKey` — scripts [`bons_and_furious-ChunkGeneratorHeightCache.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCache.js), [`…HeightCacheKey.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCacheKey.js), [`…HeightCache_1.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCache_1.js)
 
 **What upstream did.** Structurify caches chunk-generator height lookups in a per-thread LRU cache. Each key held a **strong reference to the `LevelHeightAccessor`**, which during generation is the chunk being generated. A finished chunk therefore stayed reachable from the cache until the LRU happened to evict its keys, keeping otherwise dead chunk objects (and everything they reference) alive.
 
@@ -41,7 +42,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### hostilevillages_distant_generation_queue
 
 **Target:** Hostile Villages 1.20.1-5.7 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-10) · **Kind:** fix
-**Patched:** `com.hostilevillages.event.EventHandler.replaceEntityOnSpawn` — script [`bons_pure_optimizations-EventHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-EventHandler.js); helper [`agentcraft.hostilevillages.DistantGenerationCompat`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/hostilevillages/DistantGenerationCompat.java)
+**Patched:** `com.hostilevillages.event.EventHandler.replaceEntityOnSpawn` — script [`bons_and_furious-EventHandler.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-EventHandler.js); helper [`agentcraft.hostilevillages.DistantGenerationCompat`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/hostilevillages/DistantGenerationCompat.java)
 
 **What upstream did.** Hostile Villages replaces the villagers a village places. `replaceEntityOnSpawn` queues the replacement mob together with `accessor.getLevel()`, which is the **live** `ServerLevel`, and the next live `LevelTickEvent` adds and finalises it there. For a village generated inside a Distant Horizons temporary region, the queue carried a temporary entity into the live world, where `Slime.finalizeSpawn` / `refreshDimensions` forced chunk loading on the server thread.
 
@@ -56,7 +57,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### iceandfire_lake_guard_region
 
 **Target:** Ice and Fire 2.1.13-1.20.1-beta-5 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-09) · **Kind:** fix
-**Patched:** `com.github.alexthe666.iceandfire.mixin.gen.NoLakesInStructuresMixin.iaf_noLakesInMausoleum` (Ice and Fire's own Mixin into `LakeFeature.place`) — script [`bons_pure_optimizations-NoLakesInStructuresMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-NoLakesInStructuresMixin.js)
+**Patched:** `com.github.alexthe666.iceandfire.mixin.gen.NoLakesInStructuresMixin.iaf_noLakesInMausoleum` (Ice and Fire's own Mixin into `LakeFeature.place`) — script [`bons_and_furious-NoLakesInStructuresMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-NoLakesInStructuresMixin.js)
 
 **What upstream did.** Ice and Fire keeps lakes out of its structures. Its lake check fetched the structure manager of the **live `ServerLevel`** even when the lake was being placed in a generation region, so every protection check could force live chunks to load on the server thread. Under Distant Horizons generation this froze the server.
 
@@ -71,7 +72,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### iceandfire_pixie_village_difficulty
 
 **Target:** Ice and Fire 2.1.13-1.20.1-beta-5 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-10) · **Kind:** fix
-**Patched:** `com.github.alexthe666.iceandfire.world.gen.WorldGenPixieVillage.place` — script [`bons_pure_optimizations-WorldGenPixieVillage.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-WorldGenPixieVillage.js); helper [`agentcraft.iceandfire.PixieDifficultyCompat`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/iceandfire/PixieDifficultyCompat.java)
+**Patched:** `com.github.alexthe666.iceandfire.world.gen.WorldGenPixieVillage.place` — script [`bons_and_furious-WorldGenPixieVillage.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-WorldGenPixieVillage.js); helper [`agentcraft.iceandfire.PixieDifficultyCompat`](https://github.com/dialectikproductions/bons-and-furious/blob/main/src/agentcraft/iceandfire/PixieDifficultyCompat.java)
 
 **What upstream did.** Pixie village placement asks the level for the local difficulty at each house. Distant Horizons supplies extra temporary chunks *around* a region, but the inherited vanilla `WorldGenRegion.getCurrentDifficultyAt` checks the base region's bounds and **throws** for those positions, so pixie villages failed to generate there with an exception.
 
@@ -86,7 +87,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### scuba_gear_generation_context
 
 **Target:** Scuba Gear 1.0.6 · **Side:** BOTH · **Since:** 1.0.11 (first as patched JARs 2026-09-10 and 2026-09-11) · **Kind:** fix
-**Patched:** `com.legacy.scuba_gear.ScubaEvents` (new context-taking overloads of `onDrownedSpawn` and `isRuinOrWreckNearby`) and `com.legacy.scuba_gear.mixin.MobEntityMixin.finalizeSpawn` (Scuba Gear's Mixin into `Mob`) — scripts [`bons_pure_optimizations-ScubaEvents.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-ScubaEvents.js) and [`bons_pure_optimizations-MobEntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-MobEntityMixin.js). The two scripts depend on each other (the Mixin calls the overload the other script adds) and share this one switch.
+**Patched:** `com.legacy.scuba_gear.ScubaEvents` (new context-taking overloads of `onDrownedSpawn` and `isRuinOrWreckNearby`) and `com.legacy.scuba_gear.mixin.MobEntityMixin.finalizeSpawn` (Scuba Gear's Mixin into `Mob`) — scripts [`bons_and_furious-ScubaEvents.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ScubaEvents.js) and [`bons_and_furious-MobEntityMixin.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-MobEntityMixin.js). The two scripts depend on each other (the Mixin calls the overload the other script adds) and share this one switch.
 
 **What upstream did.** Scuba Gear equips drowned that spawn near ocean ruins and shipwrecks. Its `Mob.finalizeSpawn` Mixin *received* the `ServerLevelAccessor` but dropped it, so `ScubaEvents` searched the **live world's** `StructureManager` (up to 21,144 structure queries at radius 15) and drew from the **live world's random** even while the drowned was being created inside a generation region. Under Distant Horizons that blocked the server on live chunk loads; under C2ME the live random was read from a worker thread and `CheckedThreadLocalRandom` stopped generation with a `ConcurrentModificationException`.
 
@@ -101,7 +102,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### alexscaves_teletor_generation_context
 
 **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-11) · **Kind:** fix
-**Patched:** `com.github.alexmodguy.alexscaves.server.entity.living.TeletorEntity.finalizeSpawn` — script [`bons_pure_optimizations-TeletorEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-TeletorEntity.js)
+**Patched:** `com.github.alexmodguy.alexscaves.server.entity.living.TeletorEntity.finalizeSpawn` — script [`bons_and_furious-TeletorEntity.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-TeletorEntity.js)
 
 **What upstream did.** `TeletorEntity.finalizeSpawn` drew from the live world's random four times and added its floating weapon entity to the **live `Level`** even when it was handed a generation region. On a C2ME worker thread the random read stops generation with a `ConcurrentModificationException`, and the weapon insertion reaches into the live world from generation.
 
@@ -116,7 +117,7 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### structure_gel_lake_guard_region
 
 **Target:** Structure Gel API 2.16.2 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-09) · **Kind:** fix
-**Patched:** `com.legacy.structure_gel.core.asm_hooks.LakeFeatureHooks.checkForStructures` — script [`bons_pure_optimizations-LakeFeatureHooks.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_pure_optimizations-LakeFeatureHooks.js)
+**Patched:** `com.legacy.structure_gel.core.asm_hooks.LakeFeatureHooks.checkForStructures` — script [`bons_and_furious-LakeFeatureHooks.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/bons_and_furious-LakeFeatureHooks.js)
 
 **What upstream did.** Structure Gel's lake hook, which keeps lakes out of Structure Gel structures, had the same defect as Ice and Fire's lake guard: it took the live `ServerLevel`'s structure manager while a lake was being placed in a generation region, so its checks could force live chunks to load on the server thread.
 
@@ -125,3 +126,18 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 **What stays the same.** Every lake-protection check and its result; non-region contexts take the original path.
 
 **Measured.** Fixes a server freeze; it was the second of the two independent lake guards in the 2026-09-09 freeze (12 Structure Gel workers were blocked once Ice and Fire's guard was fixed). With both fixed: 3,700 ticks in 185.001 s (20 TPS), zero live-chunk waits.
+
+---
+
+### spawn_zombified_flower_floor
+
+**Target:** Spawn 4.0.7-1.20.1 · **Side:** BOTH · **Since:** 1.0.19 · **Kind:** fix
+**Patched:** `com.ninni.spawn.server.level.feature.ZombifiedFlowerFeature` — script [`furious19-spawn-ZombifiedFlowerFeature.js`](https://github.com/dialectikproductions/bons-and-furious/blob/main/resources/coremods/furious19-spawn-ZombifiedFlowerFeature.js) (exact fingerprint of the replaced method)
+
+**What upstream did.** The zombified-flower feature looks for ground by walking downwards "while the block is replaceable", with no lower limit. Inside a Distant Horizons generation region every block below the loaded terrain reads as air, so the walk continued to y −1,000,001 (about a million block reads and a new `Vec3i` per step) until Distant Horizons' bounds check threw, which aborted that chunk's **whole feature step**.
+
+**What the patch does.** The loop also stops at the level's minimum build height. In normal generation bedrock or ground always stops it first, so the placed flowers are the same; in an empty column it ends at the floor, finds no dirt and places nothing, as the original would have if it had terminated.
+
+**What stays the same.** Every placement outside an empty column: six seeded placements of `spawn:patch_zombified_flower` on a grass platform produced the identical 18 flower blocks with the switch on and off (same block-state hash).
+
+**Measured.** Native full-pack server fixture, 2026-09-28: over the End's empty void, where the original walk never ends, the patched feature reached the floor and returned in 476 ms including generating that chunk (823 ms in the 1.0.19 requalification run of 2026-09-29). Like the other six fixes this is a repair, not a throughput figure.
