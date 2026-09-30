@@ -5,14 +5,14 @@
 | | |
 |---|---|
 | Minecraft | Java Edition **1.20.1** only (`mods.toml` pins `[1.20.1]`). |
-| Loader | **Forge 47.3.22 or newer** within the 47.x line. 47.3.22 is the first build that ships coremods 5.2.4, which the scripts need (`ASMAPI.castNumber`). Tested with **47.4.16**. NeoForge and Fabric are not supported. |
+| Loader | **Forge 47.3.22 or newer** within the 47.x line. 47.3.22 is the declared floor (`mods.toml`); tested with **47.4.16**. NeoForge and Fabric are not supported. |
 | Java | Whatever your Forge 1.20.1 install uses (Java 17 or 21). The helper classes are compiled with `--release 17`. |
 | Dependencies | **None are mandatory.** Every target mod is declared optional with an open version range, so the mod loads in any 1.20.1 Forge pack. |
 | Sides | Install the **same JAR on both client and server**. Client-only entries (rendering, shaders, ambience) never load their classes on a dedicated server; server-side entries do nothing on a client that is not hosting a world. |
 
 ## Installing
 
-1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/BonsUnleashed/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
+1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/BonsUnleashed/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.21 JAR, `bons_and_furious-1.0.21.jar`, is 1,193,773 bytes with SHA-256 `335632b1ca59829d95cf3a0c436a955968f1b71df0d6c62e72307bdf9cec1531`; the 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
 2. Put it in `mods/` on the client and on the server.
 3. Start the game once. The mod writes `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) from its bundled defaults (every switch `true`) and logs how many controls are enabled.
 4. Optionally edit that file (see below) and restart.
@@ -51,7 +51,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.19: 76 of 78 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: frame_pacing, adastra_gravity_primitive
+Bons and Furious 1.0.21: 82 of 84 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: frame_pacing, adastra_gravity_primitive
 ```
 
 ## JVM overrides
@@ -76,7 +76,7 @@ In 1.0.15 and earlier the first and third are spelled `-Dbons.pure.framePacing` 
 
 ## Which controls run where
 
-Client-only controls (their target classes exist only on the client): `ambientsounds_biome_match_cache`, `ambientsounds_terrain_scan_bound`, `frame_pacing`, `presencefootsteps_duplicate_tracking`, `ryoamiclights_chunk_iteration`, every `oculus_*` control, every `embeddium_*` control, `immediatelyfast_offset_layer_prefixes` and `valkyrien_render_interpolation`. Everything else runs on both sides, and the generation-context fixes and data-pack function fixes matter on whichever side hosts the world (the dedicated server, or the client in single-player). The keys are present in both sides' config files; a client-only key on a server is simply never consulted.
+Client-only controls (their target classes exist only on the client): `ambientsounds_biome_match_cache`, `ambientsounds_terrain_scan_bound`, `frame_pacing`, `presencefootsteps_duplicate_tracking`, `ryoamiclights_chunk_iteration`, `ryoamiclights_block_entity_lock_skip`, `distanthorizons_render_param_inverse_reuse`, `vanilla_model_bone_lookup`, `etf_sprite_texture_id_memo`, `emf_block_entity_type_string`, every `oculus_*` control, every `embeddium_*` control, `immediatelyfast_offset_layer_prefixes` and `valkyrien_render_interpolation`. Everything else runs on both sides, and the generation-context fixes and data-pack function fixes matter on whichever side hosts the world (the dedicated server, or the client in single-player). The keys are present in both sides' config files; a client-only key on a server is simply never consulted.
 
 ## Entries that deliberately change behaviour
 

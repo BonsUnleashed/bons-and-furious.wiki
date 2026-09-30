@@ -1,6 +1,6 @@
 # All controls
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.19, alphabetically, with a link to its detailed section. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.21, alphabetically, with a link to its detailed section. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry.
 
 | Key | Target (tested version) | Side | Since | Kind | Details |
 |---|---|---|---|---|---|
@@ -16,17 +16,20 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | `bettercombat_offhand_lookup` | Better Combat 1.8.6+1.20.1-forge | BOTH | 1.0.19 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#bettercombat_offhand_lookup) |
 | `butterflies_landing_rule_lookup` | Butterflies 7.10.9 | BOTH | 1.0.13 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#butterflies_landing_rule_lookup) |
 | `crypticfoes_howler_bone_cache` | Cryptic Foes 1.0.4 | BOTH | 1.0.2 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#crypticfoes_howler_bone_cache) |
+| `crypticfoes_sound_listener_invariant` | Cryptic Foes 1.0.4 | BOTH | 1.0.21 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#crypticfoes_sound_listener_invariant) |
+| `curios_foreign_capability_fast_path` | Curios API 5.14.1+1.20.1 | BOTH | 1.0.21 | opt | [GeckoLib, Architectury and Curios](GeckoLib-Architectury-and-Curios#curios_foreign_capability_fast_path) |
 | `curios_lazy_modifier_map` | Curios API 5.14.1+1.20.1 | BOTH | 1.0.8 | opt | [GeckoLib, Architectury and Curios](GeckoLib-Architectury-and-Curios#curios_lazy_modifier_map) |
 | `curios_slot_map_lookup` | Curios API 5.14.1+1.20.1 | BOTH | 1.0.6 | opt | [GeckoLib, Architectury and Curios](GeckoLib-Architectury-and-Curios#curios_slot_map_lookup) |
-| `distanthorizons_cloud_scalars` | Distant Horizons 3.2.0-b | BOTH | 1.0.4 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#distanthorizons_cloud_scalars) |
-| `distanthorizons_ignored_dimension_match` | Distant Horizons 3.2.0-b | BOTH | 1.0.6 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#distanthorizons_ignored_dimension_match) |
+| `distanthorizons_cloud_scalars` | Distant Horizons 3.3.2 | BOTH | 1.0.4 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#distanthorizons_cloud_scalars) |
+| `distanthorizons_ignored_dimension_match` | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#distanthorizons_ignored_dimension_match) |
+| `distanthorizons_render_param_inverse_reuse` | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#distanthorizons_render_param_inverse_reuse) |
 | `embeddium_direct_upload_preparation` | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt | [Embeddium and ImmediatelyFast](Embeddium-and-ImmediatelyFast#embeddium_direct_upload_preparation) |
 | `embeddium_lazy_completed_jobs` | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt | [Embeddium and ImmediatelyFast](Embeddium-and-ImmediatelyFast#embeddium_lazy_completed_jobs) |
 | `embeddium_pending_upload_sum` | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt | [Embeddium and ImmediatelyFast](Embeddium-and-ImmediatelyFast#embeddium_pending_upload_sum) |
+| `embeddium_serializer_lookup_snapshot` | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.21 | opt | [Embeddium and ImmediatelyFast](Embeddium-and-ImmediatelyFast#embeddium_serializer_lookup_snapshot) |
 | `embeddium_upload_classification` | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt | [Embeddium and ImmediatelyFast](Embeddium-and-ImmediatelyFast#embeddium_upload_classification) |
-| `engineering_culture_controls` | Living Engineering 3.0.1 | BOTH | 1.0.3 | opt | [Living Engineering](Living-Engineering#engineering_culture_controls) |
-| `engineering_industry_recipe_index` | Living Engineering 3.0.1 | BOTH | 1.0.3 | opt | [Living Engineering](Living-Engineering#engineering_industry_recipe_index) |
-| `engineering_vat_growth_reuse` | Living Engineering 3.0.1 | BOTH | 1.0.3 | opt | [Living Engineering](Living-Engineering#engineering_vat_growth_reuse) |
+| `emf_block_entity_type_string` | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt | [Entity Texture Features and Entity Model Features](Entity-Texture-Features-and-Entity-Model-Features#emf_block_entity_type_string) |
+| `etf_sprite_texture_id_memo` | Entity Texture Features 7.1 | CLIENT | 1.0.21 | opt | [Entity Texture Features and Entity Model Features](Entity-Texture-Features-and-Entity-Model-Features#etf_sprite_texture_id_memo) |
 | `fowlplay_air_targets_loaded_only` | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.13 | change | [Mobs, animation and AI](Mobs-animation-and-AI#fowlplay_air_targets_loaded_only) |
 | `fowlplay_flock_vectors` | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.1 | opt | [Mobs, animation and AI](Mobs-animation-and-AI#fowlplay_flock_vectors) |
 | `frame_pacing` | Minecraft 1.20.1 client | CLIENT | 1.0.5 | change | [Minecraft itself](Minecraft-itself#frame_pacing) |
@@ -46,12 +49,14 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | `oculus_empty_sampler_fast_return` | Oculus 1.8.0 | CLIENT | 1.0.8 | opt | [Oculus](Oculus#oculus_empty_sampler_fast_return) |
 | `oculus_empty_transparency_graphs` | Oculus 1.8.0 | CLIENT | 1.0.12 | opt | [Oculus](Oculus#oculus_empty_transparency_graphs) |
 | `oculus_entity_vertex_reuse` | Oculus 1.8.0 | CLIENT | 1.0.4 | opt | [Oculus](Oculus#oculus_entity_vertex_reuse) |
+| `oculus_phase_labels` | Oculus 1.8.0 | CLIENT | 1.0.21 | opt | [Oculus](Oculus#oculus_phase_labels) |
 | `oculus_primitive_buffer_affinities` | Oculus 1.8.0 | CLIENT | 1.0.14 | opt | [Oculus](Oculus#oculus_primitive_buffer_affinities) |
 | `oculus_primitive_uniform_locations` | Oculus 1.8.0 | CLIENT | 1.0.12 | opt | [Oculus](Oculus#oculus_primitive_uniform_locations) |
 | `oculus_program_traversal` | Oculus 1.8.0 | CLIENT | 1.0.4 | opt | [Oculus](Oculus#oculus_program_traversal) |
 | `oculus_reuse_empty_graphs` | Oculus 1.8.0 | CLIENT | 1.0.14 | opt | [Oculus](Oculus#oculus_reuse_empty_graphs) |
 | `oculus_shadow_edge_vectors` | Oculus 1.8.0 | CLIENT | 1.0.6 | opt | [Oculus](Oculus#oculus_shadow_edge_vectors) |
 | `presencefootsteps_duplicate_tracking` | Presence Footsteps 1.20.1-1.9.1-beta.1 | CLIENT | 1.0.6 | opt | [AmbientSounds and Presence Footsteps](AmbientSounds-and-Presence-Footsteps#presencefootsteps_duplicate_tracking) |
+| `ryoamiclights_block_entity_lock_skip` | Ryoamic Lights 0.2.3+mc1.20.1 | CLIENT | 1.0.21 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#ryoamiclights_block_entity_lock_skip) |
 | `ryoamiclights_chunk_iteration` | Ryoamic Lights 0.2.3+mc1.20.1 | CLIENT | 1.0.3 | opt | [Distant Horizons and Ryoamic Lights](Distant-Horizons-and-Ryoamic-Lights#ryoamiclights_chunk_iteration) |
 | `sakes_structure_check_once` | Sake's Structures 0.2.1 | BOTH | 1.0.13 | opt (function pack) | [Data pack function fixes](Data-pack-function-fixes#sakes_structure_check_once) |
 | `scorched_sandcrab_burrow_gate` | Scorched 1.1.3e | BOTH | 1.0.13 | change (function pack) | [Data pack function fixes](Data-pack-function-fixes#scorched_sandcrab_burrow_gate) |
@@ -82,7 +87,8 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | `valkyrien_terrain_snapshot_order` | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix | [Valkyrien Skies](Valkyrien-Skies#valkyrien_terrain_snapshot_order) |
 | `valkyrien_weather_occlusion` | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix | [Valkyrien Skies](Valkyrien-Skies#valkyrien_weather_occlusion) |
 | `vanilla_data_merge_unchanged` | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt | [Minecraft itself](Minecraft-itself#vanilla_data_merge_unchanged) |
+| `vanilla_model_bone_lookup` | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt | [Minecraft itself](Minecraft-itself#vanilla_model_bone_lookup) |
 
-**Without a switch:** the [[Trackwork model repair]] (Trackwork 1.2.3, client resources), and two shared API classes other Bons mods link against, `agentcraft.pure.mixin.RecipeManagerAccess` and `agentcraft.pure.EncodedBurst`, which add no behaviour of their own (see [[How the patches are applied]]).
+**Without a switch:** the [[Trackwork model repair]] (Trackwork 1.2.3, client resources), and one shared helper class another Bons mod links against, `agentcraft.pure.EncodedBurst` (called by Kismet Gigabyte), which adds no behaviour of its own (see [[How the patches are applied]]).
 
-Totals: 78 keys — 67 optimizations (4 of them marked *change*) and 11 fixes; 19 are client-only and the other 59 run on both sides. 1.0.15 had 74 keys; 1.0.16 added `terrain_final_density_reuse`, 1.0.18 added `terrain_surface_estimate_share`, and 1.0.19 added `spawn_zombified_flower_floor` and `bettercombat_offhand_lookup`.
+Totals: 84 keys — 73 optimizations (4 of them marked *change*) and 11 fixes; 26 are client-only and the other 58 run on both sides. 1.0.19 had 78 keys; 1.0.20 rewrote every control as a mixin and moved the three `engineering_*` keys into Living Engineering 3.0.2; 1.0.21 added the nine keys marked *since 1.0.21*.

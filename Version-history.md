@@ -1,6 +1,6 @@
 # Version history
 
-The mod was developed in September 2026 as *Bons Pure Optimizations* and renamed **Bons and Furious** at 1.0.11 when it absorbed the first companion mod; its technical names followed at 1.0.16 (see [Naming](#naming)). 1.0.15 was the first public release and **1.0.19** is the second; 1.0.16, 1.0.17 and 1.0.18 were never published. Builds before 1.0.15 existed only in the author's pack; their contents are listed so the *Since* column on the control pages makes sense.
+The mod was developed in September 2026 as *Bons Pure Optimizations* and renamed **Bons and Furious** at 1.0.11 when it absorbed the first companion mod; its technical names followed at 1.0.16 (see [Naming](#naming)). 1.0.15 was the first public release, 1.0.19 the second and **1.0.21** the third; 1.0.16, 1.0.17, 1.0.18 and 1.0.20 were never published. Builds before 1.0.15 existed only in the author's pack; their contents are listed so the *Since* column on the control pages makes sense.
 
 | Version | Date | Added | Controls |
 |---|---|---|---|
@@ -23,9 +23,10 @@ The mod was developed in September 2026 as *Bons Pure Optimizations* and renamed
 | 1.0.16 | 2026-09-28 | `terrain_final_density_reuse`: the second density-graph pass of every `NoiseChunk` reuses what the first pass built (eight fingerprinted coremods on `NoiseChunk.<init>` and seven `DensityFunctions` `mapAll` methods). Ran in the author's pack only; not published. | 75 |
 | 1.0.17 | — | Reserved for an AmbientSounds frame-jitter candidate that has not shipped. No public build carries this number. | — |
 | 1.0.18 | 2026-09-29 | `terrain_surface_estimate_share`: neighbouring `NoiseChunk`s share their preliminary surface estimates through one audited, bounded table per world generator. Ran in the author's pack only; not published. | 76 |
-| **1.0.19** | **2026-09-29** | `spawn_zombified_flower_floor` (Spawn's zombified-flower ground search stops at the world floor: a Distant Horizons generation fix) and `bettercombat_offhand_lookup` (Better Combat's equipment hook returns early for non-offhand slots). **Second public release** (GitHub, CurseForge, Modrinth) and the first that carries the `bons_and_furious` technical names; the public JAR is built from the public 1.0.15 packaging plus the 1.0.16, 1.0.18 and 1.0.19 additions. SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`. | 78 |
+\1\n| 1.0.20 | 2026-09-30 | **Every patch rewritten as a Mixin** (suggested in [issue #1](https://github.com/BonsUnleashed/bons-and-furious/issues/1)): the 93 coremod scripts became 98 fingerprint-guarded mixins with the same all-or-nothing guard per switch; MixinExtras and MixinSquared bundled. One fix from the rewrite: villager level badges back in ImmediatelyFast's own layer order (`immediatelyfast_offset_layer_prefixes`, wrong since 1.0.14). The three `engineering_*` controls moved into Living Engineering 3.0.2. Ran in the author's pack only; not published. | 75 |
+| **1.0.21** | **2026-09-30** | Nine optimizations: `distanthorizons_render_param_inverse_reuse`, `ryoamiclights_block_entity_lock_skip`, `curios_foreign_capability_fast_path`, `crypticfoes_sound_listener_invariant`, `embeddium_serializer_lookup_snapshot`, `vanilla_model_bone_lookup`, `emf_block_entity_type_string`, `etf_sprite_texture_id_memo`, `oculus_phase_labels`; two new targets (Entity Texture Features 7.1, Entity Model Features 3.2.4). **Third public release** (GitHub, CurseForge, Modrinth). SHA-256 `335632b1ca59829d95cf3a0c436a955968f1b71df0d6c62e72307bdf9cec1531`. | 84 |
 
-Since 1.0.12 every release is a **delta build** on the installed predecessor: every prior JAR entry stays byte-identical except `coremods.json`, `mods.toml`, `MANIFEST.MF` and the default properties, and the build asserts that. The 1.0.16 technical rename is an exception: it also renames entries and the former names inside them (see [Naming](#naming)).
+Since 1.0.12 every release is a **delta build** on the installed predecessor: every prior JAR entry stays byte-identical except `coremods.json`, `mods.toml`, `MANIFEST.MF` and the default properties, and the build asserts that. The 1.0.16 technical rename is an exception: it also renames entries and the former names inside them (see [Naming](#naming)). 1.0.20 ended that scheme: with every patch a mixin, the build compiles the whole tree, and the published 1.0.21 JAR is the qualified build itself.
 
 ## Folded-in mods
 
@@ -36,7 +37,7 @@ Since 1.0.12 every release is a **delta build** on the installed predecessor: ev
 
 ## Why the version stays below 1.1.0
 
-Two other Bons mods declare a **mandatory** dependency on this mod's id (`bons_and_furious`; their builds for 1.0.15 and earlier name `bons_pure_optimizations`) with a version ceiling: *Living Engineering* (`[1.0.1,1.1.0)`) and *Kismet Gigabyte* (`[1.0.0,1.1.0)`). Forge's dependency gate refuses to boot a pack in which a mandatory dependency is outside its declared range, so a 1.1.0 build would break those packs until their ceilings are raised. Releases therefore continue in the 1.0.x line for now.
+*Kismet Gigabyte* declares a **mandatory** dependency on this mod's id with a version ceiling (`bons_and_furious [1.0.0,1.1.0)`; its builds for 1.0.15 and earlier name `bons_pure_optimizations`). *Living Engineering* did the same up to 3.0.1 and dropped the dependency in 3.0.2, when its three optimizations moved into that mod. Forge's dependency gate refuses to boot a pack in which a mandatory dependency is outside its declared range, so a 1.1.0 build would break those packs until their ceilings are raised. Releases therefore continue in the 1.0.x line for now.
 
 ## Naming
 
@@ -51,7 +52,7 @@ The display name changed at 1.0.11. The technical names kept the former name thr
 | Older flags | `-Dbons.pure.framePacing`, `-Dbons.pure.ambientHeight` | `-Dbons_and_furious.framePacing`, `-Dbons_and_furious.ambientHeight` |
 | Log prefix | `Bons Pure Optimizations` | `Bons and Furious` |
 | Mixin configs | `bons_pure_optimizations.mixins.json`, `bons_pure_pacing.mixins.json`, `bons_pure_valkyrien.mixins.json` | `bons_and_furious.mixins.json`, `bons_and_furious_pacing.mixins.json`, `bons_and_furious_valkyrien.mixins.json` |
-| Coremod scripts | `bons_pure_optimizations-*.js`, `pureN-*.js` | `bons_and_furious-*.js`, `furiousN-*.js` |
+| Coremod scripts | `bons_pure_optimizations-*.js`, `pureN-*.js` | `bons_and_furious-*.js`, `furiousN-*.js` (1.0.16 to 1.0.19); none from 1.0.20 on, every patch is a mixin |
 | Built-in data packs | `bons_pure_optimizations:<key>`, titled `Bons Pure: <title>` | `bons_and_furious:<key>`, titled `Bons and Furious: <title>` |
 
 Updating keeps your switches: the first start of 1.0.16 or newer writes `config/bons_and_furious.properties` from its defaults with every switch the old file set to `false` still `false`, and keeps the old file as `bons_pure_optimizations.properties.migrated`. The old JVM flag spellings are still accepted. Unchanged on purpose: the switch keys, `terrain_efficiency.mixins.json`, `-Dac.terrain.enabled` and the Java package and class names (`bons.pure.*`, `agentcraft.pure.*`, `agentcraft.consolidated.bons_pure_optimizations.*`), which only appear in stack traces. A mod that depends on this one has to name `bons_and_furious` from 1.0.16 on.

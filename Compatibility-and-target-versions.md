@@ -1,24 +1,25 @@
 # Compatibility and target versions
 
-Bons and Furious 1.0.19 targets vanilla Minecraft 1.20.1 plus the **34 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.21 targets vanilla Minecraft 1.20.1 plus the **35 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 ## Target table
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 5 | — |
+| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 6 | — |
 | Ad Astra (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
 | Alex's Caves (`alexscaves`) | 2.0.2 | BOTH | 3 | LGPL |
 | AmbientSounds (`ambientsounds`) | 6.3.8 | CLIENT | 2 | LGPL-3.0-only |
 | Architectury API (`architectury`) | 9.2.14 | BOTH | 1 | LGPL-3.0 |
 | Ars Nouveau (`ars_nouveau`) | 4.12.7 | BOTH | 2 | GPL |
 | Better Combat (`bettercombat`) | 1.8.6+1.20.1 (Forge) | BOTH | 1 | All Rights Reserved (repository LICENSE; the mods.toml says GPL-3.0) |
-| Living Engineering (`biomancy_engineering`) | 3.0.1 | BOTH | 3 | private Bons pack addon |
 | Butterflies (`butterflies`) | 7.10.9 | BOTH | 1 | All Rights Reserved |
-| Cryptic Foes (`crypticfoes`) | 1.0.4 | BOTH | 1 | All Rights Reserved |
-| Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 2 | LGPL-3.0-or-later |
-| Distant Horizons (`distanthorizons`) | 3.2.0-b | BOTH | 2 | LGPL |
-| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 4 | LGPL-3.0-only |
+| Cryptic Foes (`crypticfoes`) | 1.0.4 | BOTH | 2 | All Rights Reserved |
+| Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 3 | LGPL-3.0-or-later |
+| Distant Horizons (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 3 | LGPL |
+| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 5 | LGPL-3.0-only |
+| Entity Model Features (`entity_model_features`) | 3.2.4 | CLIENT | 1 | LGPL-3.0 |
+| Entity Texture Features (`entity_texture_features`) | 7.1 | CLIENT | 1 | LGPL-3.0 |
 | Fowl Play (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
 | GeckoLib (`geckolib`) | 4.8.4 | BOTH | 3 | MIT |
 | Goblins Tyranny (`goblins_tyranny`) | 1.2.3-forge-1.20.1 | BOTH | 2 | All Rights Reserved |
@@ -27,9 +28,9 @@ Bons and Furious 1.0.19 targets vanilla Minecraft 1.20.1 plus the **34 optional 
 | ImmediatelyFast (`immediatelyfast`) | 1.5.5 (Forge, `+1.20.4` build) | CLIENT | 1 | LGPL-3.0-or-later |
 | Nether Depths Upgrade (`netherdepthsupgrade`) | 3.1.5-1.20 | BOTH | 1 | MIT |
 | Occult (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
-| Oculus (`oculus`) | 1.8.0 | CLIENT | 8 | LGPL-3.0-only |
+| Oculus (`oculus`) | 1.8.0 | CLIENT | 9 | LGPL-3.0-only |
 | Presence Footsteps (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
-| Ryoamic Lights (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 1 | MIT |
+| Ryoamic Lights (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 2 | MIT |
 | Sake's Structures (`sakes_structures`) | 0.2.1-forge-1.20.1 | BOTH | 1 | MIT |
 | Scorched (`mr_scorched`) | 1.1.3e | BOTH | 1 | custom terms |
 | Scuba Gear (`scuba_gear`) | 1.20.1-1.0.6 | BOTH | 1 | Modding Legacy Lesser Terms |
@@ -42,7 +43,7 @@ Bons and Furious 1.0.19 targets vanilla Minecraft 1.20.1 plus the **34 optional 
 | Under the Moon (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
 | Valkyrien Skies (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
 
-The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its patch is a coremod on one of Better Combat's Mixin classes and needs no load ordering, and the guard still skips it on any other build.
+The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 
 ## Other versions of a target
 
@@ -69,14 +70,14 @@ Nothing in the mod can *break* a newer target: the worst case is a skipped optim
 The reference pack that every measurement comes from runs Embeddium, ImmediatelyFast, ModernFix, FerriteCore, Radium, C2ME, Distant Horizons, Oculus, Entity Texture Features, Embedded Block Entities, Better Combat and Vivecraft. Specific interactions that were checked:
 
 - **ModernFix**: its density-function wrapper cache is left intact by `terrain_density_memo`, which memoises at a different layer. The two 1.0.16/1.0.18 terrain controls were qualified in the same pack with ModernFix, C2ME and every other mod present; other mods' density functions and the Nether's y-reading `cache_2d` are exactly the cases they leave to vanilla code.
-- **Entity Texture Features**: injects into Oculus' `getBuffer`; `oculus_primitive_buffer_affinities` preserves those hooks, and the production method with them passes separate output tests.
-- **Embedded Block Entities, Oculus, Valkyrien Skies** all modify Embeddium's `RenderSectionManager`; the four `embeddium_*` scripts preserve those call sites, and the native transformed class was audited.
+- **Entity Texture Features**: injects into Oculus' `getBuffer`; `oculus_primitive_buffer_affinities` preserves those hooks, and the production method with them passes separate output tests. Since 1.0.21 ETF is a target itself: `etf_sprite_texture_id_memo` replaces ETF's own hook on `Material.buffer` with an equal one that remembers each sprite's texture id (MixinSquared cancels the original only while the switch applies; another ETF build keeps its own).
+- **Embedded Block Entities, Oculus, Valkyrien Skies** all modify Embeddium's `RenderSectionManager`; the five `embeddium_*` mixins preserve those call sites, and the native transformed class was audited.
 - **C2ME**: two generation-context fixes exist specifically because C2ME's `CheckedThreadLocalRandom` exposes mods that read the live world's random from a worker thread.
-- **Distant Horizons**: six generation-context fixes exist because content mods reach into the live world from DH's generation regions; DH itself is patched only in two exact rendering/config methods.
+- **Distant Horizons**: six generation-context fixes exist because content mods reach into the live world from DH's generation regions; DH itself is patched only in three exact rendering/config methods.
 - **Radium**: its hash palettes were included in the Valkyrien terrain-conversion oracles.
 - **Better Combat, Vivecraft**: their equipment hooks are in the Hell Strider fixture; custom player subclasses keep the original double read.
 
-This is a description of the tested pack, not a universal zero-overlap guarantee. If another mod's coremod transforms one of the same methods first, the fingerprint no longer matches and the Bons control skips itself.
+This is a description of the tested pack, not a universal zero-overlap guarantee. If another mod's transformer changes one of the same methods first, the fingerprint no longer matches and the Bons control skips itself.
 
 ## Mods that must *not* be installed together with this one
 

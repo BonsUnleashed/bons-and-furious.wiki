@@ -1,6 +1,6 @@
 # GeckoLib, Architectury and Curios
 
-Six controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
+Seven controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
 
 | Key | Target | Side | Since | Result |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ Six controls in three libraries that dozens of other mods call every tick or eve
 | [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib `AnimationController.getAnimationPointAtTick` | BOTH | 1.0.8 | 120 → 88 B per call |
 | [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib `RawAnimation.hashCode`, `Keyframe.hashCode` | BOTH | 1.0.8 | 80 → 0 B keyframe hash |
 | [`curios_slot_map_lookup`](#curios_slot_map_lookup) | Curios `CuriosEntityManager.getEntitySlots` | BOTH | 1.0.6 | 12.76 → 10.16 ns |
-| [`curios_lazy_modifier_map`](#curios_lazy_modifier_map) | Curios `CurioInventoryWrapper.clearCachedSlotModifiers` | BOTH | 1.0.8 | 392 → 0 B when idle |
+\1\n| [`curios_foreign_capability_fast_path`](#curios_foreign_capability_fast_path) | Curios `CurioInventoryCapability$Provider.getCapability` | BOTH | 1.0.21 | other capabilities skip the slot lookup |
 
 Structure Gel API is also a shared library, but its one entry is a generation fix and lives on [[Structures and world generation]].
 
@@ -17,8 +17,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### architectury_event_dispatch
 
-**Since:** 1.0.2 · **Script:** [`bons_and_furious-EventFactory.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-EventFactory.js)
+**Since:** 1.0.2 · **Script (1.0.19 and earlier):** `bons_and_furious-EventFactory.js`
 **Patched:** `dev.architectury.event.EventFactory.invokeMethod`
+**Mixin (since 1.0.20):** [`EventFactoryMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/architectury/EventFactoryMixin.java)
 
 **What upstream did.** Architectury dispatches every listener call through `MethodHandles.lookup().unreflect(method).bindTo(listener).invokeWithArguments(args)` — re-resolving a `MethodHandle` for **every listener on every event**, with no cache. In the reference pack the server tick alone fires this about 73,000 times per second (34 dimensions × 54 `LevelTick` subscribers × 2 phases × 20 tps), and Spark attributed 4.9–10.5 % of server-thread time to this dispatch.
 
@@ -32,8 +33,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_primitive_easing
 
-**Since:** 1.0.6 · **Script:** [`furious6-EasingType.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious6-EasingType.js) · **Helper:** [`agentcraft.pure.AcGeckoPrimitive`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/pure/AcGeckoPrimitive.java) (an empty marker interface)
+**Since:** 1.0.6 · **Script (1.0.19 and earlier):** `furious6-EasingType.js` · **Helper:** [`agentcraft.pure.AcGeckoPrimitive`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/pure/AcGeckoPrimitive.java) (an empty marker interface)
 **Patched:** `software.bernie.geckolib.core.animation.EasingType` (`apply`, the composition factories and GeckoLib's 29 own easing lambdas)
+**Mixin (since 1.0.20):** [`EasingTypeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/EasingTypeMixin.java)
 
 **What upstream did.** Easing functions are composed and evaluated through boxed `Double` dispatch (`Double2DoubleFunction` used as a generic function) at eight call sites, so every keyframe evaluation of a non-linear easing boxes and unboxes several times.
 
@@ -47,8 +49,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_keyframe_locals
 
-**Since:** 1.0.8 · **Script:** [`furious8-keyframe.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-keyframe.js)
+**Since:** 1.0.8 · **Script (1.0.19 and earlier):** `furious8-keyframe.js`
 **Patched:** `software.bernie.geckolib.core.animation.AnimationController.getAnimationPointAtTick`
+**Mixin (since 1.0.20):** [`AnimationControllerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/AnimationControllerMixin.java)
 
 **What upstream did.** Called a private helper that created a `KeyframeLocation` object only to unpack it immediately.
 
@@ -62,8 +65,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### geckolib_animation_hashes
 
-**Since:** 1.0.8 · **Scripts:** [`furious8-rawhash.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-rawhash.js), [`furious8-framehash.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-framehash.js)
+**Since:** 1.0.8 · **Scripts (1.0.19 and earlier):** `furious8-rawhash.js`, `furious8-framehash.js`
 **Patched:** `software.bernie.geckolib.core.animation.RawAnimation.hashCode` and `software.bernie.geckolib.core.keyframe.Keyframe.hashCode`
+**Mixins (since 1.0.20):** [`KeyframeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/KeyframeMixin.java), [`RawAnimationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/RawAnimationMixin.java)
 
 **What upstream did.** `RawAnimation.hashCode` used `Objects.hash(list)`, which allocates a one-element varargs array; `Keyframe.hashCode` built a five-element array and boxed its `double` length.
 
@@ -77,8 +81,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### curios_slot_map_lookup
 
-**Since:** 1.0.6 · **Script:** [`furious6-CuriosEntityManager.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious6-CuriosEntityManager.js)
+**Since:** 1.0.6 · **Script (1.0.19 and earlier):** `furious6-CuriosEntityManager.js`
 **Patched:** `top.theillusivec4.curios.common.data.CuriosEntityManager.getEntitySlots`
+**Mixin (since 1.0.20):** [`CuriosEntityManagerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/CuriosEntityManagerMixin.java)
 
 **What upstream did.** Probed the immutable entity-slot map twice (`containsKey`, then `get`).
 
@@ -92,8 +97,9 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 ### curios_lazy_modifier_map
 
-**Since:** 1.0.8 · **Script:** [`furious8-curios.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-curios.js)
+**Since:** 1.0.8 · **Script (1.0.19 and earlier):** `furious8-curios.js`
 **Patched:** `top.theillusivec4.curios.common.capability.CurioInventoryCapability$CurioInventoryWrapper.clearCachedSlotModifiers`
+**Mixin (since 1.0.20):** [`CurioInventoryWrapperMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/CurioInventoryWrapperMixin.java)
 
 **What upstream did.** Constructed a Guava `HashMultimap` with its bookkeeping and view wrappers even when no slot attribute would be added, on every call.
 
@@ -102,3 +108,18 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 **What stays the same.** Every inventory traversal, attribute event, removal callback and ordering; nothing is cached across calls. 280,852 additional comparisons against Guava covered collisions, duplicates, nulls and iteration order.
 
 **Measured.** No cached modifiers **64.88 → 20.52 ns and 392 → 0 B**; cached modifiers with empty items 219.05 → 178.37 ns and 392 → 0 B; actual slot-modifier removal 7,820.68 → 7,288.03 ns and 24,904 → 24,040 B.
+
+---
+
+### curios_foreign_capability_fast_path
+
+**Since:** 1.0.21 · **Side:** BOTH · **Mixin:** [`ForeignCapabilityMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/ForeignCapabilityMixin.java)
+**Patched:** `top.theillusivec4.curios.common.capability.CurioInventoryCapability$Provider.getCapability`
+
+**What upstream did.** Curios attaches its capability provider to living entities, and Forge asks that provider about every capability anyone queries on such an entity. The provider looked up the entity's slot map first and only then checked whether the query was for the Curios inventory at all, so every other mod's capability query paid a slot-map lookup.
+
+**What the patch does.** Returns `LazyOptional.empty()` at once for any capability other than the Curios inventory. That is the same empty singleton the original returns for such a query on both of its paths. Curios inventory queries run unchanged; the method body is otherwise Curios' own (LGPL-3.0).
+
+**What stays the same.** The object returned for every capability: in the 1.0.21 client run the providers of the client player and of the server player returned the same object as the original logic for all 159 registered capabilities and for a null capability.
+
+**Measured.** The slot-map lookup no longer runs for foreign queries; it was 0.25 % of the server thread and 0.09 % of the client render thread in profiles.

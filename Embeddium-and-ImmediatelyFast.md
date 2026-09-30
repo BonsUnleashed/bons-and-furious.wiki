@@ -1,23 +1,24 @@
 # Embeddium and ImmediatelyFast
 
-Five client-side controls inside two optimization mods: four for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping) and one for **ImmediatelyFast 1.5.5** (layer ordering). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
+Six client-side controls inside two optimization mods: five for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping and vertex serializer lookups) and one for **ImmediatelyFast 1.5.5** (layer ordering). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
 | [`embeddium_upload_classification`](#embeddium_upload_classification) | `RenderRegionManager.uploadMeshes` | 1.0.12 | −59.2 % with 8 outputs |
 | [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | `RenderSectionManager.uploadChunks` collector | 1.0.12 | 32 → 0 B per idle frame |
 | [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | `GlBufferArena.upload` | 1.0.12 | −58.3 % on the growth path |
-| [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | `RenderRegionManager` private upload routes → `GlBufferArena` | 1.0.14 | −55.5 % preparing an empty index upload |
+\1\n| [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | `VertexSerializerRegistryImpl.find` | 1.0.21 | −26 % per warm lookup, no read lock |
 | [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | `BatchableBufferSource.getLayerOrder` | 1.0.14 | −46.4 % horse, −30.0 % villager |
 
-All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 methods; other builds are skipped with one `WARN`. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the native transformed class was audited.
+All are **CLIENT** only. The switches fingerprint the exact 0.3.31 / 1.5.5 methods; other builds are skipped with one `WARN`. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the native transformed class was audited.
 
 ---
 
 ### embeddium_upload_classification
 
-**Since:** 1.0.12 · **Script:** [`furious10-classification.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-classification.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-classification.js`
 **Patched:** `me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegionManager.uploadMeshes`
+**Mixin (since 1.0.20):** [`RenderRegionManagerClassifyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/RenderRegionManagerClassifyMixin.java)
 
 **What upstream did.** For each region upload, Embeddium created one stream-filtered list of the outputs that need a full upload, performed those uploads, then created a second stream-filtered list of index-only resort uploads. Two stream pipelines per region, every frame that has finished chunk builds.
 
@@ -31,8 +32,9 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_lazy_completed_jobs
 
-**Since:** 1.0.12 · **Script:** [`furious10-collector.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-collector.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-collector.js`
 **Patched:** `me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager` (a new private lazy collector used by `uploadChunks`)
+**Mixin (since 1.0.20):** [`RenderSectionManagerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/RenderSectionManagerMixin.java)
 
 **What upstream did.** `collectChunkBuildResults` allocated an `ArrayList` *before* polling its concurrent queue, and `uploadChunks` returned immediately when that list came back empty. On every frame with no completed chunk build, that is an allocation for nothing.
 
@@ -46,8 +48,9 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_pending_upload_sum
 
-**Since:** 1.0.12 · **Script:** [`furious10-arena.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-arena.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-arena.js`
 **Patched:** `me.jellysquid.mods.sodium.client.gl.arena.GlBufferArena.upload`
+**Mixin (since 1.0.20):** [`GlBufferArenaPendingSumMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/GlBufferArenaPendingSumMixin.java)
 
 **What upstream did.** When the first upload attempt does not fit and the arena must grow, Embeddium built a second stream to sum the byte lengths of the remaining uploads.
 
@@ -59,8 +62,9 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### embeddium_direct_upload_preparation
 
-**Since:** 1.0.14 · **Scripts:** [`furious14-arena.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-arena.js) plus a coordinated extension of [`furious10-classification.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-classification.js); each switch is checked separately and all on/off combinations were tested
+**Since:** 1.0.14 · **Scripts (1.0.19 and earlier):** `furious14-arena.js` plus a coordinated extension of `furious10-classification.js`; each switch is checked separately and all on/off combinations were tested
 **Patched:** the private mesh and resort upload routes of `RenderRegionManager`, feeding `GlBufferArena.upload`
+**Mixins (since 1.0.20):** [`GlBufferArenaMappedUploadsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/GlBufferArenaMappedUploadsMixin.java), [`RenderRegionManagerDirectUploadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/RenderRegionManagerDirectUploadMixin.java)
 
 **What upstream did.** To hand vertex and index uploads to the arena, Embeddium built stream pipelines over its own local `ArrayList`s (map, filter out null index buffers, collect) into a `LinkedList` inside the arena. There are three such owned routes: vertex uploads, mesh index uploads and resort index uploads.
 
@@ -74,8 +78,9 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 
 ### immediatelyfast_offset_layer_prefixes
 
-**Since:** 1.0.14 · **Script:** [`furious14-substrings.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-substrings.js)
+**Since:** 1.0.14 · **Script (1.0.19 and earlier):** `furious14-substrings.js`
 **Patched:** `net.raphimc.immediatelyfast.feature.core.BatchableBufferSource.getLayerOrder`
+**Mixin (since 1.0.20):** [`BatchableBufferSourceLayerOrderMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/immediatelyfast/BatchableBufferSourceLayerOrderMixin.java)
 
 **What upstream did.** When sorting horse and villager render layers, ImmediatelyFast stripped the common texture-path prefix with `substring`, then performed further prefix checks on the new string, allocating twice per comparison.
 
@@ -84,6 +89,23 @@ All are **CLIENT** only. The scripts fingerprint the exact 0.3.31 / 1.5.5 method
 **What stays the same.** Every ordering branch, every special layer priority and the comparator behaviour. Tests included exact prefixes, truncated paths, matching and non-matching suffixes and Unicode paths.
 
 **Measured.** Horse layer ordering **28.85 → 15.46 ns (−46.4 %, 64 → 0 B)**; villager layer ordering 39.82 → 27.88 ns (−30.0 %, 64 → 0 B). Sorting cost outside these branches is unaffected.
+
+**Fixed in 1.0.20.** From 1.0.14 to 1.0.19 the patch left the third villager check (`profession_level/`) without its offset, so villager level badges got layer order 1 (the villager base layer) instead of ImmediatelyFast's 4 and were batched with the base layer. The mixin puts all three villager checks at the right offset; 49 texture-path cases, covering every horse and villager path shape, give the installed ImmediatelyFast order.
+
+---
+
+### embeddium_serializer_lookup_snapshot
+
+**Since:** 1.0.21 · **Mixin:** [`SerializerLookupSnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium/SerializerLookupSnapshotMixin.java)
+**Patched:** `me.jellysquid.mods.sodium.client.render.vertex.serializers.VertexSerializerRegistryImpl.find`
+
+**What upstream did.** Every copy between two vertex formats (text glyphs, entity cuboids, sprite expanders) looks up its serializer in a map guarded by a `StampedLock`, taking and releasing a read lock for each lookup.
+
+**What the patch does.** Entries are only ever added to that map, never replaced or removed. A hit is now answered from an immutable copy of the map published through a volatile field; a miss runs the original locked lookup, which also refreshes the copy when the map has grown (Oculus writes its four serializers straight into the map, which the size check picks up). The method body is otherwise Embeddium's own (LGPL-3.0).
+
+**What stays the same.** The serializer object returned: 400 randomized traces and a four-reader / one-writer stress test of 8 million lookups always returned the same object, and in the 1.0.21 client run every cached key and a missing key answered the same through the patch as through the locked map.
+
+**Measured.** 7.6 → 5.7 ns per warm, uncontended lookup on the transformed class (−26 %; the review model measured 7.2 → 4.2 ns). In two client profiles the lookup was 0.17 % / 0.21 % of the render thread.
 
 ---
 
@@ -95,4 +117,4 @@ For completeness, three Embeddium/ImmediatelyFast ideas were fully implemented, 
 - *Embeddium sparse draw commands* (`DefaultChunkRenderer.addDrawCommands`, 1.0.14 batch): identical command bytes and faster sparse sections, but dense batches regressed about 4.6 % (ZGC) and 13.6 % (repeat).
 - *ImmediatelyFast fallback-buffer lookup* (`BatchableBufferSource.getOrCreateBufferBuilder`, 1.0.14 batch): 7.8 % slower on the native hot path; a variant was 31.6 % slower and allocated 32 B. HotSpot had already eliminated the original iterator.
 
-Their scripts and switches are absent from every release; the original methods stay active.
+Their patches and switches are absent from every release; the original methods stay active.

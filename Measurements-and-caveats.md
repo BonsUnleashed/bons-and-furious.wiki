@@ -36,7 +36,7 @@ Where only a single unpaired run exists, the page says so (for example the clien
 
 Speed was never the first gate. For every control the build tooling and fixtures established, in this order:
 
-1. **Bytecode replay in Forge's own CoreModEngine sandbox**: enabled equals the intended class; disabled equals the untouched class; a never-loaded config still applies (fail-open); a target with a changed opcode or operand in any guarded method comes back untouched without an exception.
+1. **Bytecode replay in Forge's own CoreModEngine sandbox**: enabled equals the intended class; disabled equals the untouched class; a never-loaded config still applies (fail-open); a target with a changed opcode or operand in any guarded method comes back untouched without an exception. From 1.0.20 the same cases run through Mixin itself: every mixin config is applied offline to the tested target jars, a control pass with every switch off must apply nothing, and the transformed classes are compared with the originals.
 2. **Output oracles**: the original and patched code run on the same inputs (often millions: 8,000,000 GeckoLib float comparisons, 75.4 million Butterflies checks, 1.93 million Valkyrien oracle checks per run, 2,496,115 terrain assertions) and must agree bit-for-bit, including signed zero and NaN where relevant.
 3. **Native class dumps**: a dump agent captures every transformed class in a full-pack launch and compares it with the expected class, ignoring only Mixin's per-launch artifacts (handler session tags, merged-lambda prefixes, `@MixinMerged` session ids, generic-signature interface order).
 4. **Behaviour checks in real fixtures**: for example 1,010,364 client checks and 3,845 server checks for the 1.0.14 batch, 27,398 dedicated-server assertions for the TaCZ scope, 5 Trackwork models baking with the expected quad counts after a resource reload.
@@ -68,6 +68,18 @@ The exact 1.0.19 artifact (SHA-256 `32b1e645…`, the build of the public source
 
 As for 1.0.15, these are correctness and regression checks, separate from the historical timings quoted on the control pages.
 
+## What the published 1.0.21 JAR itself passed
+
+The 1.0.21 artifact (SHA-256 `335632b1…`, the build of the public tree, every patch a mixin) passed, on 2026-09-30:
+
+- every mixin config applied offline, with Mixin itself, to the tested target builds on both sides: no Mixin warning or error, no switch skipped, and a control pass with every switch off that applied nothing;
+- a differential proof of the nine new patches on the transformed classes against the installed originals: 37,243,482 comparisons equal (with the NaN-payload note on the Distant Horizons entry);
+- a 470-mod dedicated-server run with a fresh world: "84 of 84 optimizations enabled", the config carried over from the former name, the terrain probe's 1,404 assertions across 22 noise dimensions, 144 chunks generated with 95.2 % of surface estimates served from the shared table, no guard skipped, no Mixin problem;
+- the 471-mod Valkyrien Skies sweep-5, 6 and 7 regression (474 s, exit 0, ship save data clean) and the Spawn / Better Combat fixture (2,168 assertions, identical flower platform, non-offhand read 5.5 ns) with its control run;
+- a 509-mod client session with the pack's shader pack and Distant Horizons: 1,200 ticks, all 84 switches applied, and 18 in-game equivalence checks of the nine new patches against the original code on live objects (439 entity models and 5,800 bone names, 54,657 atlas sprites, 376 block entities, the players' Curios providers for 159 capabilities, 9,146 sampled Distant Horizons buffer events, all 24 Oculus phase labels), all equal.
+
+As for the earlier releases, these are correctness and regression checks, separate from the historical timings quoted on the control pages.
+
 ## Profiles referenced on this wiki
 
 | Reference | What it is |
@@ -81,4 +93,4 @@ As for 1.0.15, these are correctness and regression checks, separate from the hi
 
 ## Reproducing the build
 
-The public repository contains the complete source, the editable coremod scripts and `build.py`, which reproduces the JAR from your own Forge 1.20.1 SRG development classpath and the dependency builds listed in `upstream-credits.json`. The measurement harnesses, disposable fixture worlds and profiles were part of the author's private workspace and are not in the repository; the figures are quoted from the dated reports produced there.
+The public repository contains the complete source (every patch a mixin from 1.0.20) and `build.py`, which reproduces the JAR from your own Forge 1.20.1 SRG development classpath and the dependency builds listed in `upstream-credits.json`. The measurement harnesses, disposable fixture worlds and profiles were part of the author's private workspace and are not in the repository; the figures are quoted from the dated reports produced there.

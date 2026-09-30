@@ -10,7 +10,7 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 |---|---|---|
 | INFO | `wrote the default configuration to <path>` | First start: the file was created from the bundled defaults, everything enabled. |
 | INFO | `added missing switches to <path>` | After an update, new keys were appended with their defaults and comment blocks. |
-| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 78 for 1.0.19 (74 for 1.0.15). |
+| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 84 for 1.0.21 (78 for 1.0.19, 74 for 1.0.15). |
 | WARN | `'<key>' has invalid value '<v>'; using true` | The value was not `true`/`false`; the patch stays enabled. |
 | WARN | `unknown key '<key>' in <path> is ignored` | A key this build does not know (typo, or from another version). Harmless. |
 | INFO | `<key> disabled by JVM flag -Dbons_and_furious.disabled.<key>=true` | The command line overrode a `true` in the file. |
@@ -20,20 +20,20 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 | WARN | `could not carry <old path> over to <path> (…); reading <old path> for this session` | The new file could not be written; the old file's switches apply for this session. |
 | INFO | `JVM flag -Dbons.pure.<flag>=<value> uses the mod's former name; applied as -Dbons_and_furious.<flag>=<value>` | A launcher flag in the 1.0.15 spelling; it still works. |
 
-### Coremod scripts (one line per target class)
+### Patches (one line per target class)
 
 | Level | Message | Meaning |
 |---|---|---|
 | DEBUG | `<key> applied to <class>` | The patch is in. Not shown at the default log level. |
 | INFO | `<key> is disabled by config; <class> is left unchanged` | You switched it off. |
-| WARN | `<key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged` | The target is at another build, or another mod's coremod changed the method first. The control is inactive; nothing else is affected. See [[Compatibility and target versions]]. |
-| WARN | `configuration was not loaded before <script> transformed <class>; applying the optimization by default` | Loading-order surprise: the class was transformed before the config plugin ran. The patch is applied (fail-open). Please report this with your mod list; it should not happen on Forge 47. |
+| WARN | `<key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged` | The target is at another build, or another mod's transformer changed the method first. The whole switch is inactive; nothing else is affected. See [[Compatibility and target versions]]. |
+| DEBUG | `<key> not applied to <class>: <detail>` | A class or another mod's mixin the switch depends on is not there; the switch stays off for that class. Not shown at the default log level. |
 
-### Mixins
+### Mixins that predate 1.0.20
 
 | Level | Message | Meaning |
 |---|---|---|
-| INFO | `<key> is disabled by config; <mixin> is not applied to <class>` | One of the four switchable Mixins was turned off. |
+| INFO | `<key> is disabled by config; <mixin> is not applied to <class>` | One of `vanilla_data_merge_unchanged`, `terrain_density_memo` or `frame_pacing` was turned off; these log per mixin instead of the line above. |
 
 ### Data-pack function fixes
 
@@ -45,7 +45,7 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 | WARN | `<key> skipped because its built-in pack could not be read` / `… could not be registered (…)` | The pack resource could not be opened (a corrupted download, usually). |
 | WARN | `function fix index could not be read (…); no function fixes applied` | `bons_and_furious_packs/index.json` unreadable; both function fixes are inactive. |
 
-There is no message for a target mod that is **absent**: its classes are never loaded, so the scripts never run.
+There is no message for a target mod that is **absent**: its classes are never loaded, so its mixins never apply.
 
 ## Common situations
 
@@ -57,11 +57,11 @@ There is no message for a target mod that is **absent**: its classes are never l
 
 **Ships behave differently than in stock Valkyrien Skies.** Four `valkyrien_*` entries are fixes and change outcomes on purpose: terrain snapshot order, zero-vector back-off, weather occlusion and sculk vibrations. See [[Valkyrien Skies]] for what each changes; the eleven others are exact.
 
-**A crash report mentions `bons_and_furious`, `bons_pure_optimizations` (the mod id up to 1.0.15), `bons.pure.*`, `agentcraft.*` or `AcVs*` classes.** Please report it (see below). To keep playing meanwhile, disable the control whose class appears: the class names on the control pages map directly to keys, and any key can be disabled from the launcher's JVM arguments without editing files: `-Dbons_and_furious.disabled.<key>=true` (1.0.15 and earlier: `-Dbons_pure.disabled.<key>=true`).
+**A crash report mentions `bons_and_furious`, `bons_pure_optimizations` (the mod id up to 1.0.15), `bons.furious.*`, `bons.pure.*`, `agentcraft.*` or `AcVs*` classes.** Please report it (see below). To keep playing meanwhile, disable the control whose class appears: the class names on the control pages map directly to keys, and any key can be disabled from the launcher's JVM arguments without editing files: `-Dbons_and_furious.disabled.<key>=true` (1.0.15 and earlier: `-Dbons_pure.disabled.<key>=true`).
 
-**How to bisect.** Disable half of the keys (by area: all `oculus_*`, all `valkyrien_*`, …), restart, check; repeat. Every key is independent except the pairs documented on their pages (`valkyrien_entity_ship_collision` uses the cached path only when `valkyrien_chunk_set_version` is on; the two Scuba Gear scripts share one key; `oculus_reuse_empty_graphs` and `embeddium_direct_upload_preparation` extend earlier scripts but are switched separately).
+**How to bisect.** Disable half of the keys (by area: all `oculus_*`, all `valkyrien_*`, …), restart, check; repeat. Every key is independent except the pairs documented on their pages (`valkyrien_entity_ship_collision` uses the cached path only when `valkyrien_chunk_set_version` is on; the two Scuba Gear mixins share one key; `oculus_reuse_empty_graphs` and `embeddium_direct_upload_preparation` build on earlier patches but are switched separately).
 
-**Forge refuses to boot mentioning coremods or `ASMAPI.castNumber`.** You are on a Forge build older than 47.3.22. Update Forge within 47.x.
+**Forge refuses to load the mod.** You are on a Forge build older than 47.3.22 (the declared floor) or not on Minecraft 1.20.1. Update Forge within 47.x.
 
 **The game no longer starts after updating to 1.0.16 or newer, and the error names `bons.pure` or `agentcraft` packages in two modules (or two mods providing the same package).** Both `bons_pure_optimizations-<version>.jar` and `bons_and_furious-<version>.jar` are in `mods/`. Forge names each mod's module after its mod id, so the old and the new JAR would load the same packages twice. Remove the old JAR; your switches are carried over from its config file automatically.
 

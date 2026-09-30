@@ -1,6 +1,6 @@
 # Oculus
 
-Eight client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
+Nine client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -11,16 +11,17 @@ Eight client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They r
 | [`oculus_primitive_uniform_locations`](#oculus_primitive_uniform_locations) | `CustomUniforms.push` | 1.0.12 | −36.8 % with 24 uniforms |
 | [`oculus_empty_transparency_graphs`](#oculus_empty_transparency_graphs) | `GraphTranslucencyRenderOrderManager.getRenderOrder` | 1.0.12 | −79.9 % with empty graphs |
 | [`oculus_primitive_buffer_affinities`](#oculus_primitive_buffer_affinities) | `FullyBufferedMultiBufferSource` affinities | 1.0.14 | −51…55 % per lookup |
-| [`oculus_reuse_empty_graphs`](#oculus_reuse_empty_graphs) | `GraphTranslucencyRenderOrderManager.reset` | 1.0.14 | 166.37 → 16.38 ns, 808 → 0 B |
+\1\n| [`oculus_phase_labels`](#oculus_phase_labels) | `IrisRenderingPipeline.setPhase` | 1.0.21 | 32 → 1.4 ns per phase change |
 
-All are **CLIENT** only; a dedicated server never loads these classes. Every script fingerprints the Oculus 1.8.0 methods it replaces; another Oculus build is left untouched with one `WARN`.
+All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
 ---
 
 ### oculus_entity_vertex_reuse
 
-**Since:** 1.0.4 · **Script:** [`furious4-ModelToEntityVertexSerializer.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ModelToEntityVertexSerializer.js)
+**Since:** 1.0.4 · **Script (1.0.19 and earlier):** `furious4-ModelToEntityVertexSerializer.js`
 **Patched:** `net.irisshaders.iris.compat.sodium.impl.vertex_format.ModelToEntityVertexSerializer.serialize`
+**Mixin (since 1.0.20):** [`EntityVertexSerializerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/EntityVertexSerializerMixin.java)
 
 **What upstream did.** When Embeddium's model vertices are converted to Oculus' entity vertex format, the serializer re-read the UVs, the shader ids and the runtime stride **for every vertex of a quad**, and copied each vertex through a generic `memCopy`.
 
@@ -34,8 +35,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_program_traversal
 
-**Since:** 1.0.4 · **Scripts:** [`furious4-ProgramUniforms.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ProgramUniforms.js), [`furious4-ProgramSamplers.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-ProgramSamplers.js)
+**Since:** 1.0.4 · **Scripts (1.0.19 and earlier):** `furious4-ProgramUniforms.js`, `furious4-ProgramSamplers.js`
 **Patched:** `net.irisshaders.iris.gl.program.ProgramUniforms.updateStage` / `removeListeners` and `ProgramSamplers.update` / `removeListeners`
+**Mixins (since 1.0.20):** [`ProgramSamplersTraversalMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/ProgramSamplersTraversalMixin.java), [`ProgramUniformsTraversalMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/ProgramUniformsTraversalMixin.java)
 
 **What upstream did.** On every shader program change, the uniform and sampler updates iterated Guava `ImmutableList`s through temporary iterators.
 
@@ -49,8 +51,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_shadow_edge_vectors
 
-**Since:** 1.0.6 · **Script:** [`furious6-AdvancedShadowCullingFrustum.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious6-AdvancedShadowCullingFrustum.js)
+**Since:** 1.0.6 · **Script (1.0.19 and earlier):** `furious6-AdvancedShadowCullingFrustum.js`
 **Patched:** `net.irisshaders.iris.shadows.frustum.advanced.AdvancedShadowCullingFrustum.addEdgePlane`
+**Mixin (since 1.0.20):** [`ShadowEdgePlaneMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/ShadowEdgePlaneMixin.java)
 
 **What upstream did.** Building the advanced shadow frustum allocated two `Vector3f` cross products per edge plane.
 
@@ -64,8 +67,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_empty_sampler_fast_return
 
-**Since:** 1.0.8 · **Script:** [`furious8-samplers.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious8-samplers.js)
+**Since:** 1.0.8 · **Script (1.0.19 and earlier):** `furious8-samplers.js`
 **Patched:** `net.irisshaders.iris.gl.IrisRenderSystem.initRenderer`, `bindSamplerToUnit`, `unbindAllSamplers`
+**Mixin (since 1.0.20):** [`SamplerCleanupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/SamplerCleanupMixin.java)
 
 **What upstream did.** `unbindAllSamplers` scanned every texture unit's cached sampler even when the cache was already empty, which is the common case between passes.
 
@@ -79,8 +83,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_primitive_uniform_locations
 
-**Since:** 1.0.12 · **Script:** [`furious10-uniforms.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-uniforms.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-uniforms.js`
 **Patched:** `net.irisshaders.iris.uniforms.custom.CustomUniforms.push`
+**Mixin (since 1.0.20):** [`CustomUniformsPushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/CustomUniformsPushMixin.java)
 
 **What upstream did.** Custom-uniform upload invoked `Object2IntMap.forEach(BiConsumer)`. With the fastutil 8.5.9 that Minecraft bundles, that adapts each primitive location through an `Integer` box and a callback adapter for every uniform, every push.
 
@@ -94,8 +99,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_empty_transparency_graphs
 
-**Since:** 1.0.12 · **Script:** [`furious10-graphs.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-graphs.js`
 **Patched:** `net.irisshaders.batchedentityrendering.impl.ordering.GraphTranslucencyRenderOrderManager.getRenderOrder`
+**Mixin (since 1.0.20):** [`TransparencyGraphOrderMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/TransparencyGraphOrderMixin.java)
 
 **What upstream did.** The batched-entity-rendering order manager keeps one dependency graph per transparency category (six) and topologically sorts each one to decide draw order. It processed all six even when a graph had no vertices, allocating the feedback sets, sort lists and result appends for nothing.
 
@@ -107,8 +113,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_primitive_buffer_affinities
 
-**Since:** 1.0.14 · **Script:** [`furious14-affinities.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious14-affinities.js)
+**Since:** 1.0.14 · **Script (1.0.19 and earlier):** `furious14-affinities.js`
 **Patched:** `net.irisshaders.batchedentityrendering.impl.FullyBufferedMultiBufferSource` (the `affinities` map and its `getBuffer` path)
+**Mixin (since 1.0.20):** [`BufferAffinitiesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/BufferAffinitiesMixin.java)
 
 **What upstream did.** Oculus assigns render types to 32 existing segmented builders through an access-ordered `LinkedHashMap<RenderType, Integer>`. The map is cleared after preparation and repopulated every frame, allocating linked entries and boxed integers again; full-map eviction also called `remove` after an iterator had already removed the entry.
 
@@ -120,8 +127,9 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 
 ### oculus_reuse_empty_graphs
 
-**Since:** 1.0.14 · **Script:** a coordinated extension inside [`furious10-graphs.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-graphs.js) (the file checks this switch separately from `oculus_empty_transparency_graphs`; all four on/off combinations were tested)
+**Since:** 1.0.14 · **Script (1.0.19 and earlier):** a coordinated extension inside `furious10-graphs.js` (the file checks this switch separately from `oculus_empty_transparency_graphs`; all four on/off combinations were tested)
 **Patched:** `GraphTranslucencyRenderOrderManager.reset`
+**Mixin (since 1.0.20):** [`TransparencyGraphResetMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/TransparencyGraphResetMixin.java)
 
 **What upstream did.** `reset()` discarded all six category graphs and constructed six replacements every time, even when none contained a vertex, and cloned `TransparencyType.values()` on each reset.
 
@@ -130,3 +138,18 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every scr
 **What stays the same.** `begin`, group boundaries, edge weights, ordering and `currentTypes` behaviour; cyclic graphs, repeated resets and subsequent reuse were tested with the bundled graph implementation.
 
 **Measured.** All-empty graph reset **166.37 → 16.38 ns (−90.2 %), 808 → 0 B**.
+
+---
+
+### oculus_phase_labels
+
+**Since:** 1.0.21 · **Mixin:** [`PhaseLabelMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/PhaseLabelMixin.java) · **Helper:** [`bons.furious.patch.oculus.PhaseLabels`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/oculus/PhaseLabels.java)
+**Patched:** `net.irisshaders.iris.pipeline.IrisRenderingPipeline.setPhase`
+
+**What upstream did.** `setPhase` runs whenever the render state changes phase (entities, block entities, particles, terrain layers, sky: hundreds of times a frame) and rebuilt the phase's GL debug-group label each time with `toLowerCase`, `replace` and `capitalize`.
+
+**What the patch does.** Builds the 24 labels once, with the same expression, and issues the same `popGroup` / `pushGroup` calls in the same order. The method body is otherwise Oculus' own (LGPL-3.0).
+
+**What stays the same.** All 24 labels (checked in the 1.0.21 client run against the original expression) and the debug-group calls.
+
+**Measured.** 32 → 1.4 ns per phase change; 0.14 % / 0.06 % of the render thread in two client profiles.

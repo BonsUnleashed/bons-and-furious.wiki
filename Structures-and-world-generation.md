@@ -27,7 +27,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### structurify_height_cache
 
 **Target:** Structurify 2.0.34+mc1.20.1 · **Side:** BOTH · **Since:** 1.0.2 · **Kind:** optimization
-**Patched:** `com.faboslav.structurify.common.world.level.chunk.ChunkGeneratorHeightCache` and `ChunkGeneratorHeightCacheKey` — scripts [`bons_and_furious-ChunkGeneratorHeightCache.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCache.js), [`…HeightCacheKey.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCacheKey.js), [`…HeightCache_1.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ChunkGeneratorHeightCache_1.js)
+**Patched:** `com.faboslav.structurify.common.world.level.chunk.ChunkGeneratorHeightCache` and `ChunkGeneratorHeightCacheKey` — 1.0.19 scripts `bons_and_furious-ChunkGeneratorHeightCache.js`, `…HeightCacheKey.js`, `…HeightCache_1.js`
+**Mixins (since 1.0.20):** [`ChunkGeneratorHeightCacheKeyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/structurify/ChunkGeneratorHeightCacheKeyMixin.java), [`ChunkGeneratorHeightCacheMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/structurify/ChunkGeneratorHeightCacheMixin.java)
 
 **What upstream did.** Structurify caches chunk-generator height lookups in a per-thread LRU cache. Each key held a **strong reference to the `LevelHeightAccessor`**, which during generation is the chunk being generated. A finished chunk therefore stayed reachable from the cache until the LRU happened to evict its keys, keeping otherwise dead chunk objects (and everything they reference) alive.
 
@@ -42,7 +43,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### hostilevillages_distant_generation_queue
 
 **Target:** Hostile Villages 1.20.1-5.7 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-10) · **Kind:** fix
-**Patched:** `com.hostilevillages.event.EventHandler.replaceEntityOnSpawn` — script [`bons_and_furious-EventHandler.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-EventHandler.js); helper [`agentcraft.hostilevillages.DistantGenerationCompat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/hostilevillages/DistantGenerationCompat.java)
+**Patched:** `com.hostilevillages.event.EventHandler.replaceEntityOnSpawn` — 1.0.19 script `bons_and_furious-EventHandler.js`; helper [`agentcraft.hostilevillages.DistantGenerationCompat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/hostilevillages/DistantGenerationCompat.java)
+**Mixin (since 1.0.20):** [`DistantGenerationQueueMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/hostilevillages/DistantGenerationQueueMixin.java)
 
 **What upstream did.** Hostile Villages replaces the villagers a village places. `replaceEntityOnSpawn` queues the replacement mob together with `accessor.getLevel()`, which is the **live** `ServerLevel`, and the next live `LevelTickEvent` adds and finalises it there. For a village generated inside a Distant Horizons temporary region, the queue carried a temporary entity into the live world, where `Slime.finalizeSpawn` / `refreshDimensions` forced chunk loading on the server thread.
 
@@ -57,7 +59,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### iceandfire_lake_guard_region
 
 **Target:** Ice and Fire 2.1.13-1.20.1-beta-5 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-09) · **Kind:** fix
-**Patched:** `com.github.alexthe666.iceandfire.mixin.gen.NoLakesInStructuresMixin.iaf_noLakesInMausoleum` (Ice and Fire's own Mixin into `LakeFeature.place`) — script [`bons_and_furious-NoLakesInStructuresMixin.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-NoLakesInStructuresMixin.js)
+**Patched:** `com.github.alexthe666.iceandfire.mixin.gen.NoLakesInStructuresMixin.iaf_noLakesInMausoleum` (Ice and Fire's own Mixin into `LakeFeature.place`) — 1.0.19 script `bons_and_furious-NoLakesInStructuresMixin.js`
+**Mixin (since 1.0.20):** [`LakeGuardRegionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/iceandfire/LakeGuardRegionMixin.java)
 
 **What upstream did.** Ice and Fire keeps lakes out of its structures. Its lake check fetched the structure manager of the **live `ServerLevel`** even when the lake was being placed in a generation region, so every protection check could force live chunks to load on the server thread. Under Distant Horizons generation this froze the server.
 
@@ -72,7 +75,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### iceandfire_pixie_village_difficulty
 
 **Target:** Ice and Fire 2.1.13-1.20.1-beta-5 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-10) · **Kind:** fix
-**Patched:** `com.github.alexthe666.iceandfire.world.gen.WorldGenPixieVillage.place` — script [`bons_and_furious-WorldGenPixieVillage.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-WorldGenPixieVillage.js); helper [`agentcraft.iceandfire.PixieDifficultyCompat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/iceandfire/PixieDifficultyCompat.java)
+**Patched:** `com.github.alexthe666.iceandfire.world.gen.WorldGenPixieVillage.place` — 1.0.19 script `bons_and_furious-WorldGenPixieVillage.js`; helper [`agentcraft.iceandfire.PixieDifficultyCompat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/iceandfire/PixieDifficultyCompat.java)
+**Mixin (since 1.0.20):** [`PixieVillageDifficultyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/iceandfire/PixieVillageDifficultyMixin.java)
 
 **What upstream did.** Pixie village placement asks the level for the local difficulty at each house. Distant Horizons supplies extra temporary chunks *around* a region, but the inherited vanilla `WorldGenRegion.getCurrentDifficultyAt` checks the base region's bounds and **throws** for those positions, so pixie villages failed to generate there with an exception.
 
@@ -87,7 +91,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### scuba_gear_generation_context
 
 **Target:** Scuba Gear 1.0.6 · **Side:** BOTH · **Since:** 1.0.11 (first as patched JARs 2026-09-10 and 2026-09-11) · **Kind:** fix
-**Patched:** `com.legacy.scuba_gear.ScubaEvents` (new context-taking overloads of `onDrownedSpawn` and `isRuinOrWreckNearby`) and `com.legacy.scuba_gear.mixin.MobEntityMixin.finalizeSpawn` (Scuba Gear's Mixin into `Mob`) — scripts [`bons_and_furious-ScubaEvents.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-ScubaEvents.js) and [`bons_and_furious-MobEntityMixin.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-MobEntityMixin.js). The two scripts depend on each other (the Mixin calls the overload the other script adds) and share this one switch.
+**Patched:** `com.legacy.scuba_gear.ScubaEvents` (new context-taking overloads of `onDrownedSpawn` and `isRuinOrWreckNearby`) and `com.legacy.scuba_gear.mixin.MobEntityMixin.finalizeSpawn` (Scuba Gear's Mixin into `Mob`) — 1.0.19 scripts `bons_and_furious-ScubaEvents.js` and `bons_and_furious-MobEntityMixin.js`. The two scripts depend on each other (the Mixin calls the overload the other script adds) and share this one switch.
+**Mixins (since 1.0.20):** [`MobFinalizeSpawnMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/scuba_gear/MobFinalizeSpawnMixin.java), [`ScubaEventsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/scuba_gear/ScubaEventsMixin.java)
 
 **What upstream did.** Scuba Gear equips drowned that spawn near ocean ruins and shipwrecks. Its `Mob.finalizeSpawn` Mixin *received* the `ServerLevelAccessor` but dropped it, so `ScubaEvents` searched the **live world's** `StructureManager` (up to 21,144 structure queries at radius 15) and drew from the **live world's random** even while the drowned was being created inside a generation region. Under Distant Horizons that blocked the server on live chunk loads; under C2ME the live random was read from a worker thread and `CheckedThreadLocalRandom` stopped generation with a `ConcurrentModificationException`.
 
@@ -102,7 +107,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### alexscaves_teletor_generation_context
 
 **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-11) · **Kind:** fix
-**Patched:** `com.github.alexmodguy.alexscaves.server.entity.living.TeletorEntity.finalizeSpawn` — script [`bons_and_furious-TeletorEntity.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-TeletorEntity.js)
+**Patched:** `com.github.alexmodguy.alexscaves.server.entity.living.TeletorEntity.finalizeSpawn` — 1.0.19 script `bons_and_furious-TeletorEntity.js`
+**Mixin (since 1.0.20):** [`TeletorSpawnContextMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves/TeletorSpawnContextMixin.java)
 
 **What upstream did.** `TeletorEntity.finalizeSpawn` drew from the live world's random four times and added its floating weapon entity to the **live `Level`** even when it was handed a generation region. On a C2ME worker thread the random read stops generation with a `ConcurrentModificationException`, and the weapon insertion reaches into the live world from generation.
 
@@ -117,7 +123,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### structure_gel_lake_guard_region
 
 **Target:** Structure Gel API 2.16.2 · **Side:** BOTH · **Since:** 1.0.11 (first as a patched JAR 2026-09-09) · **Kind:** fix
-**Patched:** `com.legacy.structure_gel.core.asm_hooks.LakeFeatureHooks.checkForStructures` — script [`bons_and_furious-LakeFeatureHooks.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-LakeFeatureHooks.js)
+**Patched:** `com.legacy.structure_gel.core.asm_hooks.LakeFeatureHooks.checkForStructures` — 1.0.19 script `bons_and_furious-LakeFeatureHooks.js`
+**Mixin (since 1.0.20):** [`LakeFeatureHooksMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/structure_gel/LakeFeatureHooksMixin.java)
 
 **What upstream did.** Structure Gel's lake hook, which keeps lakes out of Structure Gel structures, had the same defect as Ice and Fire's lake guard: it took the live `ServerLevel`'s structure manager while a lake was being placed in a generation region, so its checks could force live chunks to load on the server thread.
 
@@ -132,7 +139,8 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 ### spawn_zombified_flower_floor
 
 **Target:** Spawn 4.0.7-1.20.1 · **Side:** BOTH · **Since:** 1.0.19 · **Kind:** fix
-**Patched:** `com.ninni.spawn.server.level.feature.ZombifiedFlowerFeature` — script [`furious19-spawn-ZombifiedFlowerFeature.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious19-spawn-ZombifiedFlowerFeature.js) (exact fingerprint of the replaced method)
+**Patched:** `com.ninni.spawn.server.level.feature.ZombifiedFlowerFeature` — 1.0.19 script `furious19-spawn-ZombifiedFlowerFeature.js` (exact fingerprint of the replaced method)
+**Mixin (since 1.0.20):** [`ZombifiedFlowerFloorMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn/ZombifiedFlowerFloorMixin.java)
 
 **What upstream did.** The zombified-flower feature looks for ground by walking downwards "while the block is replaceable", with no lower limit. Inside a Distant Horizons generation region every block below the loaded terrain reads as air, so the walk continued to y −1,000,001 (about a million block reads and a new `Vec3i` per step) until Distant Horizons' bounds check threw, which aborted that chunk's **whole feature step**.
 

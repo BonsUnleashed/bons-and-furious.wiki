@@ -15,8 +15,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### ars_primitive_mana_discounts
 
-**Since:** 1.0.12 · **Script:** [`furious10-mana.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-mana.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-mana.js`
 **Patched:** `com.hollingsworth.arsnouveau.api.util.ManaUtil.getPlayerDiscounts`
+**Mixin (since 1.0.20):** [`ManaUtilMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ars_nouveau/ManaUtilMixin.java)
 
 **What upstream did.** Allocated an `AtomicInteger` to carry a result out of a synchronous Curios `LazyOptional` callback, then kept using atomic additions for the armour slots and the casting item. This runs on every spell cost calculation (`SpellResolver` and both spell-book screens).
 
@@ -30,8 +31,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### ars_direct_perk_snapshots
 
-**Since:** 1.0.12 · **Script:** [`furious10-perks.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-perks.js)
+**Since:** 1.0.12 · **Script (1.0.19 and earlier):** `furious10-perks.js`
 **Patched:** `com.hollingsworth.arsnouveau.api.util.PerkUtil.getPerksFromLiving`
+**Mixin (since 1.0.20):** [`PerkUtilMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ars_nouveau/PerkUtilMixin.java)
 
 **What upstream did.** For every armour stack it called `getPerksFromItem`, which built an intermediate `ArrayList`, then copied that list into the final `ArrayList`: a temporary list and an extra array copy per slot, on every spell cast, spell/effect resolution and spell-damage hook.
 
@@ -45,8 +47,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### tacz_sync_scope
 
-**Since:** 1.0.0 · **Scripts:** [`bons_and_furious-SyncedEntityData.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-SyncedEntityData.js), [`bons_and_furious-LivingEntityMixin.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-LivingEntityMixin.js) · **Helper:** [`agentcraft.pure.TaCZScope`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/pure/TaCZScope.java)
+**Since:** 1.0.0 · **Scripts (1.0.19 and earlier):** `bons_and_furious-SyncedEntityData.js`, `bons_and_furious-LivingEntityMixin.js` · **Helper:** [`agentcraft.pure.TaCZScope`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/agentcraft/pure/TaCZScope.java)
 **Patched:** `com.tacz.guns.entity.sync.core.SyncedEntityData.getDataHolder` and TaCZ's `LivingEntityMixin.onTickServerSide`
+**Mixins (since 1.0.20):** [`SyncedEntityDataMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tacz/SyncedEntityDataMixin.java), [`TaczLivingEntityMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tacz/TaczLivingEntityMixin.java)
 
 **What upstream did.** TaCZ's server-side living-entity tick resolved the entity's synced-data capability holder **separately for each of eight adjacent state writes**, every tick, for every living entity.
 
@@ -60,8 +63,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### tacz_sync_collections
 
-**Since:** 1.0.1 · **Scripts:** [`bons_and_furious-DataHolder.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-DataHolder.js), [`bons_and_furious-SyncedEntityDataEvent.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/bons_and_furious-SyncedEntityDataEvent.js) · **Helper:** `AcCollections`
+**Since:** 1.0.1 · **Scripts (1.0.19 and earlier):** `bons_and_furious-DataHolder.js`, `bons_and_furious-SyncedEntityDataEvent.js` · **Helper:** `AcCollections`
 **Patched:** `DataHolder.gatherDirty` / `gatherAll` and `SyncedEntityDataEvent.onServerTick`
+**Mixins (since 1.0.20):** [`DataHolderMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tacz/DataHolderMixin.java), [`SyncedEntityDataEventMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tacz/SyncedEntityDataEventMixin.java)
 
 **What upstream did.** Built the per-tick dirty-data lists and the packet routing lists with stream collectors.
 
@@ -75,8 +79,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### iceandfire_lazy_reference_lists
 
-**Since:** 1.0.12 · **Scripts:** [`furious10-chains.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-chains.js) (`ChainData`), [`furious10-scepters.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious10-scepters.js) (`MiscData`)
+**Since:** 1.0.12 · **Scripts (1.0.19 and earlier):** `furious10-chains.js` (`ChainData`), `furious10-scepters.js` (`MiscData`)
 **Patched:** `com.github.alexthe666.iceandfire.entity.props.ChainData.initialize` / `serialize` and `MiscData.initialize`
+**Mixins (since 1.0.20):** [`ChainDataMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/iceandfire/ChainDataMixin.java), [`MiscDataMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/iceandfire/MiscDataMixin.java)
 
 **What upstream did.** The chain and scepter capability data allocated entity lists in `initialize` before knowing whether any saved reference resolves, and `ChainData.serialize` created a UUID `ListTag` even when `chainedTo` was null, a tag that was never inserted anywhere.
 
@@ -90,8 +95,9 @@ Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.
 
 ### adastra_gravity_primitive
 
-**Since:** 1.0.4 · **Script:** [`furious4-GravityApiImpl.js`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/resources/coremods/furious4-GravityApiImpl.js)
+**Since:** 1.0.4 · **Script (1.0.19 and earlier):** `furious4-GravityApiImpl.js`
 **Patched:** `earth.terrarium.adastra.common.systems.GravityApiImpl.getGravity(ResourceKey)`
+**Mixin (since 1.0.20):** [`GravityApiImplMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/adastra/GravityApiImplMixin.java)
 
 **What upstream did.** The dimension gravity lookup boxed the planet's gravity through an `Optional`/`Float` chain.
 
