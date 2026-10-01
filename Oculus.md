@@ -1,6 +1,6 @@
 # Oculus
 
-Nine client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
+Ten client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -11,7 +11,9 @@ Nine client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They re
 | [`oculus_primitive_uniform_locations`](#oculus_primitive_uniform_locations) | `CustomUniforms.push` | 1.0.12 | −36.8 % with 24 uniforms |
 | [`oculus_empty_transparency_graphs`](#oculus_empty_transparency_graphs) | `GraphTranslucencyRenderOrderManager.getRenderOrder` | 1.0.12 | −79.9 % with empty graphs |
 | [`oculus_primitive_buffer_affinities`](#oculus_primitive_buffer_affinities) | `FullyBufferedMultiBufferSource` affinities | 1.0.14 | −51…55 % per lookup |
-\1\n| [`oculus_phase_labels`](#oculus_phase_labels) | `IrisRenderingPipeline.setPhase` | 1.0.21 | 32 → 1.4 ns per phase change |
+| [`oculus_reuse_empty_graphs`](#oculus_reuse_empty_graphs) | `GraphTranslucencyRenderOrderManager.reset` | 1.0.14 | 166.37 → 16.38 ns, 808 → 0 B |
+| [`oculus_phase_labels`](#oculus_phase_labels) | `IrisRenderingPipeline.setPhase` | 1.0.21 | 32 → 1.4 ns per phase change |
+| [`oculus_dh_instance_lookup`](#oculus_dh_instance_lookup) | `LodRendererEvents.getInstance` | 1.0.23 | no `Optional` chain per DH render event |
 
 All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
@@ -153,3 +155,18 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every swi
 **What stays the same.** All 24 labels (checked in the 1.0.21 client run against the original expression) and the debug-group calls.
 
 **Measured.** 32 → 1.4 ns per phase change; 0.14 % / 0.06 % of the render thread in two client profiles.
+
+---
+
+### oculus_dh_instance_lookup
+
+**Since:** 1.0.23 · **Mixin:** [`DhInstanceLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus/DhInstanceLookupMixin.java)
+**Patched:** `net.irisshaders.iris.compat.dh.LodRendererEvents.getInstance` (with `PipelineManager.getPipeline` / `getPipelineNullable` and `DHCompat.getInstance` fingerprinted)
+
+**What upstream did.** Every Distant Horizons render event Oculus handles looked up its shader compatibility object through a chain of two or three `Optional` objects.
+
+**What the patch does.** The same lookup with plain null checks, returning the same object in every case. The method body is otherwise Oculus' own (LGPL-3.0).
+
+**What stays the same.** The instance: in game it matched the original lookup with shaders on, off and reloaded.
+
+**Measured.** No more `Optional`s on that path, which was 3.3 MB/s of render-thread allocation in review 8.

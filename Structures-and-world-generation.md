@@ -1,6 +1,6 @@
 # Structures and world generation
 
-One memory-retention optimization for Structurify and **seven generation-context fixes**. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
+Two Structurify optimizations (a memory-retention fix for its height cache and a single-walk settings lookup) and **seven generation-context fixes**. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ One memory-retention optimization for Structurify and **seven generation-context
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
 | [`structure_gel_lake_guard_region`](#structure_gel_lake_guard_region) | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix |
 | [`spawn_zombified_flower_floor`](#spawn_zombified_flower_floor) | Spawn 4.0.7-1.20.1 | BOTH | 1.0.19 | fix |
+| [`structurify_set_data_single_lookup`](#structurify_set_data_single_lookup) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.23 | optimization |
 
 ## Why generation context matters
 
@@ -149,3 +150,18 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 **What stays the same.** Every placement outside an empty column: six seeded placements of `spawn:patch_zombified_flower` on a grass platform produced the identical 18 flower blocks with the switch on and off (same block-state hash).
 
 **Measured.** Native full-pack server fixture, 2026-09-28: over the End's empty void, where the original walk never ends, the patched feature reached the floor and returned in 476 ms including generating that chunk (823 ms in the 1.0.19 requalification run of 2026-09-29). Like the other six fixes this is a repair, not a throughput figure.
+
+---
+
+### structurify_set_data_single_lookup
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixin:** [`StructureSetDataLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/structurify/StructureSetDataLookupMixin.java) · **Helper:** [`bons.furious.patch.structurify.SetDataLookup`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/structurify/SetDataLookup.java)
+**Patched:** the two map calls inside Structurify's `RandomSpreadUtil.getStructureSetData` (redirected; no Structurify code is in our source, its licence is CC BY-NC-ND 4.0)
+
+**What upstream did.** Every structure placement check asks Structurify for the set's spacing, separation, salt and frequency, and each answer walked Structurify's structure-set `TreeMap` twice (`containsKey`, then `get`).
+
+**What the patch does.** The first walk reads the value and hands it to the second; a missing key returns nothing exactly as before, and a different map (a config reload in between) is read for real.
+
+**What stays the same.** Every answer: in game all 1,073 structure sets answered identically with the switch on and off; 203,467 offline lookups identical.
+
+**Measured.** One map walk instead of two; the lookups were 1.3 % of worker time in review 8.

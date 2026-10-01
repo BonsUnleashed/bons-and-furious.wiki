@@ -1,12 +1,16 @@
 # Distant Horizons and Ryoamic Lights
 
-Five small, exact optimizations: three in **Distant Horizons 3.3.2** and two in **Ryoamic Lights 0.2.3+mc1.20.1**. The larger Distant Horizons work in this mod is not here but on [[Structures and world generation]]: the six generation-context fixes exist because content mods misbehave *inside Distant Horizons' generation regions*.
+Seven exact optimizations: five in **Distant Horizons 3.3.2** and two in **Ryoamic Lights 0.2.3+mc1.20.1**. The larger Distant Horizons work in this mod is not here but on [[Structures and world generation]]: the six generation-context fixes exist because content mods misbehave *inside Distant Horizons' generation regions*.
 
 | Key | Target | Side | Since | Result |
 |---|---|---|---|---|
 | [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | DH `CloudRenderHandler.shouldCloudBeCulled` | BOTH (client code) | 1.0.4 | cold path −48 %, warm −3.9 % |
 | [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | DH `IgnoredDimensionCsvHandler.dimensionNameShouldBeIgnored` | BOTH | 1.0.6 | 72 → 0 B per check |
-\1\n| [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | DH `DhApiRenderParam.update` | CLIENT | 1.0.21 | 76 → 51 ns per LOD buffer update |\n| [`ryoamiclights_block_entity_lock_skip`](#ryoamiclights_block_entity_lock_skip) | `RyoamicLights.containsLightSource` / `addLightSource` | CLIENT | 1.0.21 | 6.3 → 3.0 ns per check |
+| [`ryoamiclights_chunk_iteration`](#ryoamiclights_chunk_iteration) | `BlockEntityMixin` / `EntityMixin` rebuild loops | CLIENT | 1.0.3 | −24.3 % block-entity loop |
+| [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | DH `DhApiRenderParam.update` | CLIENT | 1.0.21 | 76 → 51 ns per LOD buffer update |
+| [`ryoamiclights_block_entity_lock_skip`](#ryoamiclights_block_entity_lock_skip) | `RyoamicLights.containsLightSource` / `addLightSource` | CLIENT | 1.0.21 | 6.3 → 3.0 ns per check |
+| [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | DH `DhRoughSurfaceGenerator` density | BOTH (client generator plan) | 1.0.23 | 3,351 → 494 µs per LOD column |
+| [`distanthorizons_cloud_pass_invariants`](#distanthorizons_cloud_pass_invariants) | DH `CloudRenderHandler.preRender` | CLIENT | 1.0.23 | two lookups per pass instead of per group |
 
 ---
 
@@ -85,3 +89,33 @@ Five small, exact optimizations: three in **Distant Horizons 3.3.2** and two in 
 **What stays the same.** Every answer: 2,000 randomized add/remove traces, including a block-entity class with an unusual `equals`, agreed with the original, and in the 1.0.21 client run all 376 loaded block entities gave the same answer as a locked lookup of the set.
 
 **Measured.** 6.3 → 3.0 ns per uncontended check, two per block-entity tick. In two client profiles the check was 0.31 % / 0.25 % of the render thread, almost all of it from block-entity ticks.
+
+---
+
+### distanthorizons_rough_surface_xz_cache
+
+**Since:** 1.0.23 · **Side:** BOTH (the client's generator plan uses this generator; a dedicated server's chunks-only plan does not) · **Mixin:** [`RoughSurfaceDensityMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons/RoughSurfaceDensityMixin.java) · **Helpers:** [`bons.furious.patch.distanthorizons.RoughSurfaceDensity`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/distanthorizons/RoughSurfaceDensity.java), [`bons.pure.terrain.XzCache`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/terrain/XzCache.java)
+**Patched:** DH's `DhRoughSurfaceGenerator$GenParams` constructor (the density field is replaced with our cached copy) and `isNoiseSolidAtBlockPos`
+
+**What upstream did.** DH's rough-surface generator finds each LOD column's surface with about 35 density probes at different heights, and each probe evaluates the whole terrain density, including the parts that depend only on x and z (continents, erosion, ridges and the splines over them).
+
+**What the patch does.** When DH prepares a level, the density is copied once with a per-thread cache on every part that reads only x and z: the same value at the same x and z, without recomputing it at each height. The copy is only used when the density contains only vanilla function types (Tectonic's reviewed `Invert` counts as vanilla; see `DensityAudit`) and when 256 probes of the copy and the original returned the same bits; otherwise DH keeps the original and logs why.
+
+**What stays the same.** The densities: 21,000 in-game densities bit-identical; DH's own surface search is unchanged.
+
+**Measured.** In game the overworld density (Tectonic terrain) keeps 36,205 two-dimensional parts cached; 494 µs instead of 3,351 µs per LOD column. The Nether caches 304 parts, other dimensions 18-3,972. DH world generation spent 82 % of its time in these probes in review 8.
+
+---
+
+### distanthorizons_cloud_pass_invariants
+
+**Since:** 1.0.23 · **Side:** CLIENT · **Mixins:** [`CloudPassInvariantsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons/CloudPassInvariantsMixin.java), [`GenericRenderPassMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons/GenericRenderPassMixin.java) · **Helper:** [`bons.furious.patch.distanthorizons.CloudPass`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/distanthorizons/CloudPass.java)
+**Patched:** DH's `CloudRenderHandler.preRender` (two lookups redirected), marked per pass in `GlGenericObjectRenderer.render`; `ClientLevelWrapper.getCloudColor` fingerprinted
+
+**What upstream did.** DH draws its clouds as 363 box groups, and every group's per-frame preparation asked for the client level wrapper (a synchronized map lookup) and computed the cloud colour as a new `Color`.
+
+**What the patch does.** Both answers are the same for every group of a frame, so within one generic-object render pass the first answers are reused for the other groups (the same immutable `Color` object for all of them). Outside that pass, or for another level or partial tick, every call goes through to DH's own lookups.
+
+**What stays the same.** The wrapper and the colour: 2,000 passes × 363 groups identical offline; in game the remembered wrapper and colour were used in every one of 1,994 passes.
+
+**Measured.** The two lookups were 2.7-3.3 % of the render thread and 5.6 MB/s of allocation in review 8.

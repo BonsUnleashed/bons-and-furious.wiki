@@ -9,7 +9,8 @@ Seven controls in three libraries that dozens of other mods call every tick or e
 | [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib `AnimationController.getAnimationPointAtTick` | BOTH | 1.0.8 | 120 → 88 B per call |
 | [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib `RawAnimation.hashCode`, `Keyframe.hashCode` | BOTH | 1.0.8 | 80 → 0 B keyframe hash |
 | [`curios_slot_map_lookup`](#curios_slot_map_lookup) | Curios `CuriosEntityManager.getEntitySlots` | BOTH | 1.0.6 | 12.76 → 10.16 ns |
-\1\n| [`curios_foreign_capability_fast_path`](#curios_foreign_capability_fast_path) | Curios `CurioInventoryCapability$Provider.getCapability` | BOTH | 1.0.21 | other capabilities skip the slot lookup |
+| [`curios_lazy_modifier_map`](#curios_lazy_modifier_map) | Curios `CurioInventoryWrapper.clearCachedSlotModifiers` | BOTH | 1.0.8 | 392 → 0 B when idle |
+| [`curios_foreign_capability_fast_path`](#curios_foreign_capability_fast_path) | Curios `CurioInventoryCapability$Provider.getCapability` | BOTH | 1.0.21 | other capabilities skip the slot lookup |
 
 Structure Gel API is also a shared library, but its one entry is a generation fix and lives on [[Structures and world generation]].
 

@@ -1,14 +1,16 @@
 # Embeddium and ImmediatelyFast
 
-Six client-side controls inside two optimization mods: five for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping and vertex serializer lookups) and one for **ImmediatelyFast 1.5.5** (layer ordering). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
+Seven client-side controls inside two optimization mods: five for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping and vertex serializer lookups) and two for **ImmediatelyFast 1.5.5** (layer ordering, and a known-safe core shader that keeps HUD batching on). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
 | [`embeddium_upload_classification`](#embeddium_upload_classification) | `RenderRegionManager.uploadMeshes` | 1.0.12 | −59.2 % with 8 outputs |
 | [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | `RenderSectionManager.uploadChunks` collector | 1.0.12 | 32 → 0 B per idle frame |
 | [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | `GlBufferArena.upload` | 1.0.12 | −58.3 % on the growth path |
-\1\n| [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | `VertexSerializerRegistryImpl.find` | 1.0.21 | −26 % per warm lookup, no read lock |
+| [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | `RenderRegionManager` private upload routes → `GlBufferArena` | 1.0.14 | −55.5 % preparing an empty index upload |
+| [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | `VertexSerializerRegistryImpl.find` | 1.0.21 | −26 % per warm lookup, no read lock |
 | [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | `BatchableBufferSource.getLayerOrder` | 1.0.14 | −46.4 % horse, −30.0 % villager |
+| [`immediatelyfast_known_core_shaders`](#immediatelyfast_known_core_shaders) | `MixinGameRenderer.checkForCoreShaderModifications` | 1.0.22 | HUD batching stays on with Call of Yucutan |
 
 All are **CLIENT** only. The switches fingerprint the exact 0.3.31 / 1.5.5 methods; other builds are skipped with one `WARN`. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the native transformed class was audited.
 
@@ -106,6 +108,21 @@ All are **CLIENT** only. The switches fingerprint the exact 0.3.31 / 1.5.5 metho
 **What stays the same.** The serializer object returned: 400 randomized traces and a four-reader / one-writer stress test of 8 million lookups always returned the same object, and in the 1.0.21 client run every cached key and a missing key answered the same through the patch as through the locked map.
 
 **Measured.** 7.6 → 5.7 ns per warm, uncontended lookup on the transformed class (−26 %; the review model measured 7.2 → 4.2 ns). In two client profiles the lookup was 0.17 % / 0.21 % of the render thread.
+
+---
+
+### immediatelyfast_known_core_shaders
+
+**Since:** 1.0.22 · **Mixin:** [`KnownCoreShaderMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/immediatelyfast/KnownCoreShaderMixin.java) · **Helper:** [`bons.furious.patch.immediatelyfast.KnownCoreShaders`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/immediatelyfast/KnownCoreShaders.java)
+**Patched:** the resource lookups inside ImmediatelyFast's `MixinGameRenderer.checkForCoreShaderModifications` (wrapped; `CoreShaderBlacklist` fingerprinted)
+
+**What upstream did.** ImmediatelyFast switches HUD batching off after every resource reload when a non-vanilla pack replaces one of the core shaders on its blacklist. Call of Yucutan 1.0.13 replaces `rendertype_entity_translucent_cull.fsh` through Forge's combined `mod_resources` pack, which cannot carry ImmediatelyFast's compatibility metadata, so HUD batching was off in every session of the pack this was built in (84 logs since August).
+
+**What the patch does.** That one file is vanilla's shader plus one per-pixel branch (alpha 254/255 = unlit, an emissive marker) and uses the same inputs and uniforms, so it is recognised by its exact SHA-256 and no longer counts against HUD batching. Any other file at that path, or any other blacklisted shader, is decided by ImmediatelyFast as before. The log says `… is a known batching-safe file; it does not switch HUD batching off`.
+
+**What stays the same.** What the HUD draws: with batching on, the HUD with Call of Yucutan's emissive items rendered the same as unbatched (screenshots in the rig runs).
+
+**Measured.** HUD batching stays on in game (`runtimeConfig.hud_batching=true`). HUD draw submission was about 1.1 % of the render thread in earlier profiles, so up to about 1 % (a ceiling, not a measurement).
 
 ---
 

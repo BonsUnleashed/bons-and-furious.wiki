@@ -10,7 +10,7 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 |---|---|---|
 | INFO | `wrote the default configuration to <path>` | First start: the file was created from the bundled defaults, everything enabled. |
 | INFO | `added missing switches to <path>` | After an update, new keys were appended with their defaults and comment blocks. |
-| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 84 for 1.0.21 (78 for 1.0.19, 74 for 1.0.15). |
+| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 107 for 1.0.23 (84 for 1.0.21, 78 for 1.0.19, 74 for 1.0.15). |
 | WARN | `'<key>' has invalid value '<v>'; using true` | The value was not `true`/`false`; the patch stays enabled. |
 | WARN | `unknown key '<key>' in <path> is ignored` | A key this build does not know (typo, or from another version). Harmless. |
 | INFO | `<key> disabled by JVM flag -Dbons_and_furious.disabled.<key>=true` | The command line overrode a `true` in the file. |
@@ -28,6 +28,21 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 | INFO | `<key> is disabled by config; <class> is left unchanged` | You switched it off. |
 | WARN | `<key> skipped for <class> because the installed class does not match the supported version (<reason>); the class is left unchanged` | The target is at another build, or another mod's transformer changed the method first. The whole switch is inactive; nothing else is affected. See [[Compatibility and target versions]]. |
 | DEBUG | `<key> not applied to <class>: <detail>` | A class or another mod's mixin the switch depends on is not there; the switch stays off for that class. Not shown at the default log level. |
+
+### Option restores and self-checks (1.0.22 and 1.0.23)
+
+| Level | Message | Meaning |
+|---|---|---|
+| INFO | `<key> switched Radium's <option> back on: the C2ME module that replaces it is off (<module> = false)` | A Radium option was given back (see [[Radium ModernFix and C2ME]]). Expected on a client with C2ME installed and those modules off. |
+| INFO | `<key> switched ModernFix's mixin.perf.cache_strongholds back on: C2ME <version> does not touch stronghold placement` | ModernFix's stronghold cache was given back. |
+| INFO | `<key> has nothing to do: …` / `<key> leaves Radium's <option> off …` | Nothing was changed: C2ME is absent, the option is already on, your Radium config sets it, or C2ME's own version of it is on. Each line says which. |
+| WARN | `<key> could not check Radium's <option> (…)` / `… could not read whether C2ME's module is on …` | Radium, ModernFix or C2ME is at another build; their options are left as they set them. |
+| INFO | `immediatelyfast_known_core_shaders: <file> from <pack> is a known batching-safe file; it does not switch HUD batching off` | Call of Yucutan's entity shader was recognised; HUD batching stays on. |
+| INFO | `vanilla_noise_column_cache keeps the original code for world generators with <density type>` / `vanilla_climate_sample_repeat keeps the original code for climate samplers with <type>` | A world generator uses another mod's density-function type that has not been reviewed, so that generator is not served from memory. Other generators still are. |
+| WARN | `vanilla_noise_column_cache switched itself off (…)` / `… switched off for one world generator: …` | The self-check found a served height that differed from a recomputed one; the table is off for that generator for the session. Please report it with the log. |
+| INFO | `distanthorizons_rough_surface_xz_cache caches <N> two-dimensional parts of the rough-surface density` | The cached density copy is in use for that level. |
+| INFO | `distanthorizons_rough_surface_xz_cache keeps the original density (…)` | The copy was not used for that level (another mod's density type, or a probe of the copy differed); DH's own density runs. |
+| INFO | `forge_render_layer_memo stays off because ItemBlockRenderTypes also carries <mixin>` | Another mod hooks the render-layer method; the memo is not used. |
 
 ### Mixins that predate 1.0.20
 

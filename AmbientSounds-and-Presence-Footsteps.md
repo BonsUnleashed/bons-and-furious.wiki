@@ -1,14 +1,15 @@
 # AmbientSounds and Presence Footsteps
 
-Three client-side controls for the two ambience mods: **AmbientSounds 6.3.8** (two entries: the biome regex memo and the terrain-scan bound) and **Presence Footsteps 1.20.1-1.9.1-beta.1** (footstep target selection). The AmbientSounds terrain-scan bound is the largest single client-phase result in the mod.
+Four client-side controls for the two ambience mods: **AmbientSounds 6.3.8** (three entries: the biome regex memo, the terrain-scan bound and the dimension patterns) and **Presence Footsteps 1.20.1-1.9.1-beta.1** (footstep target selection). The AmbientSounds terrain-scan bound is the largest single client-phase result in the mod.
 
 | Key | Target | Since | Result |
 |---|---|---|---|
 | [`ambientsounds_biome_match_cache`](#ambientsounds_biome_match_cache) | `BiomeEnvironment$BiomeArea.checkBiome` | 1.0.2 (memo redesigned in 1.0.5) | ambient tick p95 3.790 → 2.029 ms |
 | [`ambientsounds_terrain_scan_bound`](#ambientsounds_terrain_scan_bound) | `TerrainEnvironment.getHeightBlock` | 1.0.7 | terrain analysis p95 **−88.1 %** |
 | [`presencefootsteps_duplicate_tracking`](#presencefootsteps_duplicate_tracking) | `SoundEngine.getTargets` | 1.0.6 | 1,912 → 224 B per capped selection |
+| [`ambientsounds_dimension_patterns`](#ambientsounds_dimension_patterns) | `AmbientDimension.is` | 1.0.23 | patterns compiled once |
 
-All three are **CLIENT** only.
+All four are **CLIENT** only.
 
 ---
 
@@ -61,3 +62,18 @@ All three are **CLIENT** only.
 **What stays the same.** Hash collisions (the same hash is used, so the same pairs collide), getter and hash order, the current cap, player and camera exemptions, entity order, distance callbacks and audio cadence; the below-cap path is untouched.
 
 **Measured.** Duplicate tracking with cap 16: 1,635 → 1,334 ns and **1,912 → 224 B**; cap 64: 2,218 → 1,346 ns and 7,704 → 1,040 B. The 160-entity full selection allocated less (6,200 → 3,936 B and 14,440 → 5,664 B) but its timings varied between runs, so no full-query speedup is claimed.
+
+---
+
+### ambientsounds_dimension_patterns
+
+**Since:** 1.0.23 · **Mixin:** [`DimensionPatternMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ambientsounds/DimensionPatternMixin.java) · **Helper:** [`bons.furious.patch.ambientsounds.DimensionPatterns`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/ambientsounds/DimensionPatterns.java)
+**Patched:** `team.creative.ambientsounds.dimension.AmbientDimension.is`
+
+**What upstream did.** AmbientSounds tests the current dimension against its configured name patterns with a regular expression that was compiled again on every test.
+
+**What the patch does.** Each pattern is compiled once and kept; a pattern that does not compile still throws the same error on every test. Separate from `ambientsounds_biome_match_cache`, which covers biome conditions.
+
+**What stays the same.** Every answer: in game 308 dimension checks (11 dimensions × 28 levels) identical with compiled and string patterns; 18 patterns cached.
+
+**Measured.** One regex compile per pattern per session instead of one per check.

@@ -2,7 +2,7 @@
 
 Bons and Furious never ships modified copies of other mods. It changes target classes **while Forge loads them**, through three mechanisms, and every one of them is designed to fail safe: if a target is missing, at another version, or already changed by something else, the patch is skipped and the class is left exactly as it was.
 
-## 1. Mixins (103 mixins, 82 controls)
+## 1. Mixins (131 mixins, 105 controls)
 
 From 1.0.20 every code patch is a Mixin class under [`src/bons/furious/mixin/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/src/bons/furious/mixin) (older helpers live under `src/bons/pure/` and `src/agentcraft/`), with one mixin config per target mod in [`resources/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/resources) (`bons_and_furious.<mod>.mixins.json`), all sharing the config plugin [`PureMixinPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureMixinPlugin.java). Up to 1.0.19 the same patches were 93 generated JavaScript coremod scripts; the rewrite was suggested in [issue #1](https://github.com/BonsUnleashed/bons-and-furious/issues/1) so the changes can be read as Java and lifted into upstream pull requests. Each control page names the control's mixins and, for reference, the script that carried it before.
 
@@ -19,7 +19,11 @@ Each control's mixins are listed in [`patches/<mod>.json`](https://github.com/Bo
 
 Some guards list a whole class's declared-method set (`*`) when a patch relies on a class having no other way into a structure. One control, `etf_sprite_texture_id_memo`, cancels another mod's mixin through MixinSquared while its own replacement applies; the cancelled mixin is part of that switch's fingerprint set, so an unknown build of that mod keeps its own mixin.
 
-For targets whose licences do not permit redistributing rewritten method bodies (Terramity, Goblins Tyranny, Under the Moon, Spawn, Better Combat, Cryptic Foes and others; see `NOTICE.md`), and for Minecraft itself, the mixins contain only our own code attached with targeted injections; the unchanged instructions stay in the installed class. Where Mixin can only change such a method by replacing it whole, the replacement is written from the method's behaviour and marked `@Overwrite` with a reason in the source. For MIT, LGPL and GPL targets some mixins carry a modified copy of a target method, distributed with the source and the upstream notice.
+For targets whose licences do not permit redistributing rewritten method bodies (Terramity, Goblins Tyranny, Under the Moon, Spawn, Better Combat, Cryptic Foes, ChunkSending, Structurify and others; see `NOTICE.md`), and for Minecraft and Forge themselves, the mixins contain only our own code attached with targeted injections; the unchanged instructions stay in the installed class. Where Mixin can only change such a method by replacing it whole, the replacement is written from the method's behaviour and marked `@Overwrite` with a reason in the source. For MIT, LGPL and GPL targets some mixins carry a modified copy of a target method, distributed with the source and the upstream notice.
+
+### Options of other mods given back (since 1.0.22)
+
+Four controls do not patch a method at all: they switch an option of Radium Re-Reforged or ModernFix back on that those mods turn off whenever C2ME is installed. Their mixin config `bons_and_furious.c2me_compat.mixins.json` has priority 900, so Mixin prepares it after every config plugin has loaded (when Radium and ModernFix have built their options) and before theirs. Its plugin, [`C2meCompatPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/compat/C2meCompatPlugin.java), flips an option only when C2ME was the only reason it was off, the user's own config does not set it, the C2ME module that replaces it really is off, and the guarded methods match the tested builds; the trigger mixins that name the patched classes are never applied themselves. Details and the log lines are on [[Radium ModernFix and C2ME]].
 
 ### How the switch reaches a mixin
 

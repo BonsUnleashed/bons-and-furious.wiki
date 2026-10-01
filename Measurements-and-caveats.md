@@ -81,6 +81,18 @@ The 1.0.21 artifact (SHA-256 `335632b1…`, the build of the public tree, every 
 
 As for the earlier releases, these are correctness and regression checks, separate from the historical timings quoted on the control pages.
 
+## What the published 1.0.23 JAR itself passed
+
+The 1.0.23 artifact (SHA-256 `4c75c6c0…`, the build of the public tree) passed, on 2026-10-01:
+
+- every mixin config applied offline together with every other mod's mixins and access transformers on the same classes (the `neighbours` check: 36 foreign mixins on the terrain classes, 82 on the vanilla ones, 49 on Forge's, 7 on Oculus'), with Mixin itself, on both sides; two startup crashes found this way (Embeddium's redirect inside the render-layer method, TerraBlender's access transformer on a climate node method) were fixed before the build;
+- a differential proof of the eighteen new patches on the transformed classes against the installed originals (the mixed-class tests listed per control);
+- a 470-mod client session with the pack's shader pack and Distant Horizons: "107 of 107 optimizations enabled", 121 in-game checks, and 74 digests identical between the run with the eighteen switches on and the run with them off (render layers in five states including a fancy-graphics toggle and a shader reload, all 88,886 translations, column heights and biomes at spawn and 4,800 blocks out in 17 dimensions);
+- dedicated-server runs with 512-chunk pregens, switches on, off and off again: probe checks pass, the status ping carries Forge data, biomes identical; block-level differences between on and off (416 chunks) stay within the off/off baseline (423), because this pack's world generation is not block-deterministic between runs, and the three structure starts that differed were reproduced in-process as Structurify's first-come overlap claim, present without this mod;
+- the five 1.0.22 switches: their own client and dedicated-server rigs with C2ME on, C2ME off and the switches off (both Radium options restored, 507 chunk lookups identical to the holders' own results, all 1,458 drops through `updateChunkTracking`, HUD batching on), and `rename.py audit`.
+
+As for the earlier releases, these are correctness and regression checks, separate from the historical timings quoted on the control pages.
+
 ## Profiles referenced on this wiki
 
 | Reference | What it is |

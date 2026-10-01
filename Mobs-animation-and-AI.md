@@ -14,7 +14,8 @@ Fifteen controls in creature, combat and animation mods. Three of them (`fowlpla
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 `MagnetUtil.tickMagnetism` | BOTH | 1.0.2 | one POI query instead of two |
 | [`alexscaves_equipment_enumeration`](#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 `MagnetUtil.isDynamicallyMagnetic` | BOTH | 1.0.8 | 64 → 0 B per call |
 | [`occult_bed_scan_guard`](#occult_bed_scan_guard) | Occult Alpha 5 `TendrilsBedProcedure` | BOTH | 1.0.2, 1.0.10 | 3,071 → ~3 block reads per player tick |
-\1\n| [`crypticfoes_sound_listener_invariant`](#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 sound listeners | BOTH | 1.0.21 | 1,185 → 20 ns per non-bell sound with 3,000 entities |
+| [`bettercombat_offhand_lookup`](#bettercombat_offhand_lookup) | Better Combat 1.8.6 `PlayerEntityMixin` | BOTH | 1.0.19 | ~61 → ~6 ns per non-offhand equipment read |
+| [`crypticfoes_sound_listener_invariant`](#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 sound listeners | BOTH | 1.0.21 | 1,185 → 20 ns per non-bell sound with 3,000 entities |
 | [`spawn_sealife_tick`](#spawn_sealife_tick) | Spawn 4.0.7 `SeaLifeDecoBlockEntity.tick` | BOTH | 1.0.3 | 89.8 → 66.2 ns sea bunny |
 | [`netherdepths_reuse_enchantment_decode`](#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5 Hell Strider | BOTH | 1.0.14 | −50.0 % when enchanted |
 | [`bettercombat_offhand_lookup`](#bettercombat_offhand_lookup) | Better Combat 1.8.6 `PlayerEntityMixin` | BOTH | 1.0.19 | ~61 → ~6 ns per non-offhand equipment read |

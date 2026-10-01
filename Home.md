@@ -1,15 +1,15 @@
 # Bons and Furious wiki
 
-**Bons and Furious** (mod id `bons_and_furious`; 1.0.15 and earlier: `bons_pure_optimizations`) is a Minecraft 1.20.1 Forge mod that patches specific, measured hot spots in vanilla Minecraft and in 35 optional mods. Every patch is either a *behaviour-preserving optimization* (same answers, less work) or a clearly labelled *fix* for a reproduced stall, crash or defect. Each one has its own switch in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`), applies only when the exact supported version of its target is installed, and is skipped with a log line otherwise.
+**Bons and Furious** (mod id `bons_and_furious`; 1.0.15 and earlier: `bons_pure_optimizations`) is a Minecraft 1.20.1 Forge mod that patches specific, measured hot spots in vanilla Minecraft, in Forge itself and in 40 optional mods. Every patch is either a *behaviour-preserving optimization* (same answers, less work) or a clearly labelled *fix* for a reproduced stall, crash or defect. Each one has its own switch in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`), applies only when the exact supported version of its target is installed, and is skipped with a log line otherwise.
 
-This wiki describes **every one of the 84 controls plus the separate Trackwork model repair** in far more detail than the project pages: what the upstream code did, what the patch changes, what is deliberately kept identical, how it was measured, and what to expect when a target is missing or at another version.
+This wiki describes **every one of the 107 controls plus the separate Trackwork model repair** in far more detail than the project pages: what the upstream code did, what the patch changes, what is deliberately kept identical, how it was measured, and what to expect when a target is missing or at another version.
 
 | | |
 |---|---|
-| Current release | **1.0.21** (2026-09-30) — [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.21) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). New since 1.0.19: every patch is a mixin (1.0.20), nine more optimizations and two new targets (1.0.21); see [[Version history]]. |
+| Current release | **1.0.23** (2026-10-01) — [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.23) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). New since 1.0.21: five Radium, ModernFix and ImmediatelyFast options given back (1.0.22) and eighteen more optimizations with six new targets (1.0.23); see [[Version history]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.16). No mandatory mod dependencies. |
-| Contents | 84 switchable controls (73 optimizations, 11 fixes), 103 mixins (98 of them fingerprint-guarded), 2 built-in data-pack function fixes, 1 runtime resource repair |
-| Targets | Vanilla Minecraft plus 35 optional mods; see [[Compatibility and target versions]] |
+| Contents | 107 switchable controls (95 optimizations, 12 fixes), 131 mixins (126 of them fingerprint-guarded), 2 built-in data-pack function fixes, 1 runtime resource repair |
+| Targets | Vanilla Minecraft and Forge plus 40 optional mods; see [[Compatibility and target versions]] |
 | License | GPL-3.0-only, upstream notices retained; source at [github.com/BonsUnleashed/bons-and-furious](https://github.com/BonsUnleashed/bons-and-furious) |
 | Issues | [github.com/BonsUnleashed/bons-and-furious/issues](https://github.com/BonsUnleashed/bons-and-furious/issues) |
 
@@ -27,16 +27,19 @@ This wiki describes **every one of the 84 controls plus the separate Trackwork m
 
 | Page | Controls | Highlights |
 |---|---:|---|
-| [[Minecraft itself]] | 6 | \1; keyframe-animation bone lookup without stream pipelines (−92 % per frame); `/data merge` fast path; client frame pacing |
-| [[Structures and world generation]] | 8 | Structurify height-cache retention fix; seven generation-context fixes that stop Distant Horizons / C2ME generation from freezing or crashing the server, the newest for Spawn's zombified-flower search (1.0.19) |
+| [[Minecraft itself]] | 13 | Terrain preparation: pass-2 reuse (`NoiseChunk` construction −91 % CPU), shared ground-height estimates (95 % of scans skipped), density-graph memo (−59.6 % allocation); 1.0.23: repeated column heights, climate samples and tree searches answered from memory, flat climate bounds, ticking-level memo, fog colour once per frame; keyframe-animation bone lookup without stream pipelines (−92 % per frame); `/data merge` fast path; client frame pacing |
+| [[Forge]] | 3 | Block render layers remembered per block (122 → 50 ns, with Oculus), server-list ping channel groups (4.2-5.8 → 0.14-0.20 ms), plain translation strings skip the formatter |
+| [[Structures and world generation]] | 9 | Structurify height-cache retention fix and single-walk settings lookup; seven generation-context fixes that stop Distant Horizons / C2ME generation from freezing or crashing the server, the newest for Spawn's zombified-flower search (1.0.19) |
 | [[Valkyrien Skies]] | 15 | Ship chunk bookkeeping −87…94 %, physics terrain conversion −65…69 %, collision-check caching, four ship fixes (terrain snapshot order, NaN back-off, weather occlusion, sculk) |
 | [[Trackwork model repair]] | — | Five Trackwork wheel/track models repaired at load time (no switch) |
-| [[Oculus]] | 9 | \1, phase labels built once |
-| [[Embeddium and ImmediatelyFast]] | 6 | \1, serializer lookups without the read lock, layer-prefix comparisons |
-| [[Distant Horizons and Ryoamic Lights]] | 5 | Cloud culling scalars, LOD buffer matrix inverses reused within a pass, ignored-dimension matching, chunk-rebuild loops without boxing, block-entity light checks without the lock |
-| [[GeckoLib Architectury and Curios]] | 7 | \1, Curios lookups, lazy modifier maps and a fast path for other mods\' capabilities |
-| [[AmbientSounds and Presence Footsteps]] | 3 | Terrain-scan bound (phase p95 −88 %), biome regex memo, footstep duplicate tracking |
-| [[Mobs animation and AI]] | 15 | \1, Better Combat offhand lookup, Cryptic Foes sound listeners |
+| [[Radium ModernFix and C2ME]] | 4 | Radium's fast chunk access and player chunk tracking and ModernFix's stronghold cache given back while the C2ME module that would clash with each one is off; Radium's chunk drops routed through vanilla's `updateChunkTracking` so SecurityCraft's camera hook sees them (fix) |
+| [[Oculus]] | 10 | Empty shader-graph reset −90 %, vertex conversion −31…34 %, sampler cleanup, buffer affinities, custom uniforms, phase labels built once, Distant Horizons lookup without `Optional`s |
+| [[Embeddium and ImmediatelyFast]] | 7 | Upload classification −59 %, lazy job lists, direct upload preparation, serializer lookups without the read lock, layer-prefix comparisons, HUD batching kept on with Call of Yucutan's shader |
+| [[Distant Horizons and Ryoamic Lights]] | 7 | Rough-surface generation 3,351 → 494 µs per LOD column, cloud groups sharing per-frame lookups, cloud culling scalars, LOD buffer matrix inverses reused within a pass, ignored-dimension matching, chunk-rebuild loops without boxing, block-entity light checks without the lock |
+| [[GeckoLib Architectury and Curios]] | 7 | Primitive easing −49.6 %, Architectury dispatch 19×, Curios lookups, lazy modifier maps and a fast path for other mods' capabilities |
+| [[AmbientSounds and Presence Footsteps]] | 4 | Terrain-scan bound (phase p95 −88 %), biome regex memo, dimension patterns compiled once, footstep duplicate tracking |
+| [[EntityCulling ChunkSending and Colorwheel]] | 3 | Occlusion cache cleared only where the last pass wrote (64 → 18 µs, ~100× per second), chunk-packet expiry from a queue, render-phase labels built once |
+| [[Mobs animation and AI]] | 15 | Fowl Play flight targets in loaded chunks only, Occult bed scan, Butterflies landing rules, animation dispatch guards, Alex's Caves magnetism, Spawn sea life, Hell Strider, Better Combat offhand lookup, Cryptic Foes sound listeners |
 | [[Magic guns and space]] | 6 | Ars Nouveau perks/mana, TaCZ synced data, Ice and Fire reference lists, Ad Astra gravity |
 | [[Entity Texture Features and Entity Model Features]] | 2 | Sprite texture ids worked out once (−95 % per draw), block-entity type strings built once |
 | [[Data pack function fixes]] | 2 | Scorched buried sandcrabs (−92 % script time), Sakes Structures protected check |

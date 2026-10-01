@@ -1,4 +1,4 @@
-**Bons and Furious 1.0.21**
+**Bons and Furious 1.0.23**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -12,15 +12,18 @@
 
 **Controls by area**
 
-- [[Minecraft itself]] (6)
-- [[Structures and world generation]] (8)
+- [[Minecraft itself]] (13)
+- [[Forge]] (3)
+- [[Structures and world generation]] (9)
 - [[Valkyrien Skies]] (15)
 - [[Trackwork model repair]]
-- [[Oculus]] (9)
-- [[Embeddium and ImmediatelyFast]] (6)
-- [[Distant Horizons and Ryoamic Lights]] (5)
+- [[Radium ModernFix and C2ME]] (4)
+- [[Oculus]] (10)
+- [[Embeddium and ImmediatelyFast]] (7)
+- [[Distant Horizons and Ryoamic Lights]] (7)
 - [[GeckoLib Architectury and Curios]] (7)
-- [[AmbientSounds and Presence Footsteps]] (3)
+- [[AmbientSounds and Presence Footsteps]] (4)
+- [[EntityCulling ChunkSending and Colorwheel]] (3)
 - [[Mobs animation and AI]] (15)
 - [[Magic guns and space]] (6)
 - [[Entity Texture Features and Entity Model Features]] (2)

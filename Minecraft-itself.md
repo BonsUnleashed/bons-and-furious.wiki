@@ -1,14 +1,22 @@
 # Minecraft itself
 
-Six controls patch vanilla Minecraft 1.20.1 classes. Five are pure equivalences, three of them in world generation and one in client model animation; the sixth (`frame_pacing`) deliberately changes *when* the client waits for its FPS limiter and is the one entry on this page you may want to switch off if you prefer stock timing.
+Thirteen controls patch vanilla Minecraft 1.20.1 classes. Twelve are pure equivalences: seven in world generation, one in the `/data` command, one in server ticking, two in client rendering and one in client model animation; the thirteenth (`frame_pacing`) deliberately changes *when* the client waits for its FPS limiter and is the one entry on this page you may want to switch off if you prefer stock timing.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`terrain_density_memo`](#terrain_density_memo) | `NoiseChunk`, `DensityFunctions$HolderHolder` | BOTH | 1.0.2 | optimization |
 | [`terrain_final_density_reuse`](#terrain_final_density_reuse) | `NoiseChunk.<init>` and seven `DensityFunctions` `mapAll` methods | BOTH | 1.0.16 | optimization |
 | [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | `NoiseChunk.computePreliminarySurfaceLevel` | BOTH | 1.0.18 | optimization |
-\1\n| [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | `HierarchicalModel.getAnyDescendantWithName` | CLIENT | 1.0.21 | optimization |
+| [`vanilla_data_merge_unchanged`](#vanilla_data_merge_unchanged) | `DataCommands` (`/data merge`) | BOTH | 1.0.0 | optimization |
+| [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | `HierarchicalModel.getAnyDescendantWithName` | CLIENT | 1.0.21 | optimization |
 | [`frame_pacing`](#frame_pacing) | `Minecraft.runTick` | CLIENT | 1.0.5 | timing change |
+| [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | `NoiseBasedChunkGenerator` column height queries | BOTH | 1.0.23 | optimization |
+| [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | `Climate$Sampler.sample` | BOTH | 1.0.23 | optimization |
+| [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | `Climate$RTree.search` | BOTH | 1.0.23 | optimization |
+| [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | `Climate$RTree$Node.distance` | BOTH | 1.0.23 | optimization |
+| [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | `TickingTracker`, `DistanceManager` ticking checks | BOTH | 1.0.23 | optimization |
+| [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | `ClientLevel.doAnimateTick` biome lookup | CLIENT | 1.0.23 | optimization |
+| [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | `FogRenderer.setupColor` biome sample | CLIENT | 1.0.23 | optimization |
 
 The three world-generation controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on.
 
@@ -126,3 +134,108 @@ Other sessions' test servers shared the machine during every run, so single wall
 **What stays the same.** The part returned, or the exception thrown: 30,000 random trees over five children-map types (including null children) in the review, and in the 1.0.21 client run every one of the 5,800 bone names of all 439 loaded entity models gave the same part object as the stream expression.
 
 **Measured.** 120 → 10 µs per frame for a 47-part model with 18 animated bones.
+
+---
+
+### vanilla_noise_column_cache
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixin:** [`ColumnHeightShareMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/ColumnHeightShareMixin.java) · **Helper:** [`bons.furious.patch.terrain.ColumnHeightShare`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/terrain/ColumnHeightShare.java)
+**Patched:** `NoiseBasedChunkGenerator`, the two column height query methods (`getBaseHeight` and the column iteration behind it)
+
+**What upstream did.** Structure placement asks the noise generator for ground heights constantly, and each query builds a `NoiseChunk` for one column and fills its corner densities over the full world height. While this pack generated, 21 % of the queries asked again for a column already answered with the same heightmap type, three quarters of them from another worker thread.
+
+**What the patch does.** A query reads no world state (no terrain blending, no structures), so its height is a function of the world generator, the build height, the column and the heightmap type. Answered heights are kept in a bounded table per world generator (2^16 entries) and reused. A generator keeps the original code when its noise router contains another mod's density function type (Tectonic's `Invert` is reviewed and bound to its class hash by `DensityAudit`), when it is not the vanilla noise generator class, or when BetterEnd fills its slices. The first 256 reuses of every world, then one in 4,096, are recomputed and compared instead of served; a difference switches the table off for that generator and logs it.
+
+**What stays the same.** Every height: in game 400 queries in each of 13 noise dimensions, at two places, were identical to the original, and the self-check never fired. Lookups served from the table skip the whole `NoiseChunk` build; the first query of a column still does it.
+
+**Measured.** Pregenerating 512 chunks on the dedicated server, the table served 968 of 16,220 overworld queries (6 %, less than review 8's 21 % repeat estimate, which counted all threads over a longer session). An overworld column costs 3.5-4.7 ms here (Tectonic terrain), which a served query skips.
+
+---
+
+### vanilla_climate_sample_repeat
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixin:** [`ClimateSampleRepeatMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/ClimateSampleRepeatMixin.java) · **Helper:** [`bons.furious.patch.terrain.ClimateRepeat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/terrain/ClimateRepeat.java)
+**Patched:** `Climate$Sampler.sample`
+
+**What upstream did.** A biome lookup in this pack samples the climate at the same position several times in a row: Alex's Caves, ElysiumAPI, TerraBlender and vanilla each evaluate the six climate density functions there. 32.8 % of all samples repeated the previous sample of the same thread while generating.
+
+**What the patch does.** Each thread remembers its last sampler, position and result and returns that immutable result for the same sampler and position. A sampler whose density functions include another mod's type is never served from memory (the same audit as the column table).
+
+**What stays the same.** The sample values: 3,000 samples and 9,000 repeats identical in the offline mixed-class test, and in game every dimension's sampler (28 levels, 3,000 samples each) matched the original, overworld included.
+
+**Measured.** A repeated sample 6.8 → 2.3 µs. Samples were 13.3 % of world-generation worker time in review 8; pregenerating 512 chunks served 3.5 million repeats.
+
+---
+
+### vanilla_climate_search_repeat
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixin:** [`ClimateSearchRepeatMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/ClimateSearchRepeatMixin.java) · **Helper:** [`bons.furious.patch.terrain.ClimateRepeat`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/terrain/ClimateRepeat.java)
+**Patched:** `Climate$RTree.search` and the `SubTree` / `Leaf` search steps
+
+**What upstream did.** After a climate sample the biome lookup chain searches a climate tree, and 30.7 % of the searches repeated the previous search of the same thread with an equal target. A search starts from the leaf the thread found last and stores the leaf it finds.
+
+**What the patch does.** Each thread remembers its last tree, metric, target and result and returns the result for an identical next search, leaving the thread's remembered leaf exactly as the search would (right after a search for a target that leaf is the target's answer, and searching again from it finds and stores the same leaf).
+
+**What stays the same.** The result and the per-thread leaf state: 9,000 searches identical in the mixed class, including the thread's last-result state; in game 2,000 searches per biome tree matched the original.
+
+**Measured.** Searches were 5.9 % of worker time; pregenerating 512 chunks served 3.2 million repeats.
+
+---
+
+### vanilla_climate_rtree_flat_bounds
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixin:** [`ClimateNodeBoundsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/ClimateNodeBoundsMixin.java)
+**Patched:** `Climate$RTree$Node.distance` and the node constructor (an `@Overwrite` written from the behaviour; the body is our own flat-array computation)
+
+**What upstream did.** Every node a biome search visits computes the squared distance from the target to its seven climate ranges, reading each range from its own `Parameter` object.
+
+**What the patch does.** Each node also keeps the fourteen bounds in one `long` array, filled from the same parameters when the node is built, and the distance is the same integer sum read from that array. TerraBlender's and ElysiumAPI's access transformers make these node methods public, so the overwrite conforms its visibility to the installed class.
+
+**What stays the same.** Every node distance equals `Parameter.distance`: 9,112 nodes × 1,500 targets offline (a third with random 64-bit values) and every dimension's tree in game.
+
+**Measured.** 9.6-10.3 → 7.6-8.5 ns per node; node distances were 5.0 % of worker time.
+
+---
+
+### vanilla_block_ticking_range_memo
+
+**Since:** 1.0.23 · **Side:** BOTH · **Mixins:** [`TickingTrackerVersionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/TickingTrackerVersionMixin.java), [`DistanceManagerTickingMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/DistanceManagerTickingMixin.java) · **Helper:** [`bons.furious.patch.vanilla.TickingLevels`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/vanilla/TickingLevels.java)
+**Patched:** `TickingTracker` (level writes and the level lookup) and `DistanceManager`'s block-ticking and entity-ticking checks
+
+**What upstream did.** Every ticking block entity asks whether its chunk ticks, which looks the chunk up in the ticket tracker's map of ticking levels; entity ticking checks do the same lookup. Block entities of one chunk come one after another, so the same chunk was looked up again and again.
+
+**What the patch does.** The tracker remembers its last lookup together with a version that its only writing method advances before and after every change. A repeat of the same chunk with an unchanged version returns the remembered level; anything else reads the map.
+
+**What stays the same.** Every answer: in game 45,387 chunks × 4 lookups were identical with the memo on and off.
+
+**Measured.** 84 % of lookups answered from the memo in review 8, where the lookup was 2.8-3.0 % of the server thread.
+
+---
+
+### vanilla_animate_tick_uniform_biome
+
+**Since:** 1.0.23 · **Side:** CLIENT · **Mixin:** [`AnimateTickBiomeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/AnimateTickBiomeMixin.java) · **Helper:** [`bons.furious.patch.vanilla.AnimateTickBiome`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/vanilla/AnimateTickBiome.java)
+**Patched:** the biome lookup inside `ClientLevel.doAnimateTick` (`BiomeManager.getBiome` and the section read it reaches)
+
+**What upstream did.** The client picks 1,334 random blocks per tick for ambient particles and asks each one's biome, which compares eight candidate biome cells with a hash-based distance and returns the nearest.
+
+**What the patch does.** When all eight cells lie in one chunk section that holds a single biome, every candidate has that biome, so it is returned directly. In every other case (cells across a section border, a chunk not loaded, a mixed section) the original lookup runs. No random numbers are involved, so the particle sequence is unchanged. Embeddium replaces `doAnimateTick` with its own copy that keeps the same biome lookup; the shortcut applies there too.
+
+**What stays the same.** The biome: 300,000 positions around the player identical in game.
+
+**Measured.** 39 % of the lookups took the shortcut in the client run.
+
+---
+
+### vanilla_fog_color_sample_memo
+
+**Since:** 1.0.23 · **Side:** CLIENT · **Mixins:** [`FogColorSampleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/FogColorSampleMixin.java), [`GameRendererFrameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/GameRendererFrameMixin.java) · **Helper:** [`bons.furious.patch.vanilla.FogSample`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/patch/vanilla/FogSample.java)
+**Patched:** `FogRenderer.setupColor`'s biome sample (`CubicSampler.gaussianSampleVec3`), with a per-frame marker from `GameRenderer.render`
+
+**What upstream did.** The fog colour blends 216 biome fog colours around the camera, and in this pack it is computed up to three times per frame for the same camera and level: vanilla, Distant Horizons' fog and Ars Nouveau's sky.
+
+**What the patch does.** Within one frame the blended sample is reused when the level, biome manager, brightness and sample position are exactly the same; everything else in the fog colour computation still runs every time. Only dimensions with vanilla special effects are reused.
+
+**What stays the same.** The colour: in game bit-identical with the memo on and off, and the frame's later calls hit the memo (over Embeddium's fast sampler).
+
+**Measured.** The sample was 1.2 % of the render thread.
