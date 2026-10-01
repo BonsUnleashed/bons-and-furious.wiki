@@ -6,7 +6,7 @@ Every number on this wiki was produced for a specific control, on a specific his
 
 - **Each figure measures its named workload only**: one method, one phase, one reproduction. "−59.2 %" for Embeddium upload classification is the cost of *that classification step*, not of chunk uploads and not of a frame.
 - **Figures are not additive** and do **not** establish a combined FPS or TPS gain. A change that is −90 % on a path costing 0.1 % of a frame saves 0.09 % of the frame.
-- **The matched whole-modpack with/without comparison is still pending.** No aggregate performance claim is made anywhere on this wiki or on the project pages.
+- **The whole-modpack with/without comparison was measured on 30 September 2026** and has its own page, [[Whole-modpack benchmark]]. It is the only aggregate measurement; the control pages make none.
 - Several controls are kept although their *timing* was neutral or even slightly worse in a warmed JIT, because they are exact and remove allocation; their pages say so explicitly.
 
 ## The kinds of measurement
@@ -19,6 +19,7 @@ Every number on this wiki was produced for a specific control, on a specific his
 | **Reproduction** | A deterministic replay of a freeze or crash with and without the fix; the result is ticks completed per second and whether it completes at all. | Scuba Gear + Distant Horizons 6.057 → 20 TPS; the 172-chunk C2ME replay completing in 73 s |
 | **World A/B** | A throwaway full-pack server world run twice with the same JAR, once with the switches on and once off. | Fowl Play target search 3,394 → 18.8 µs; Scorched tick 8,941 → 739 µs; the 144-chunk generation run of 1.0.18, mean 162 → 75 s |
 | **Terrain oracle** | Inside the fixture server, every node or column the patched code reuses or shares is recomputed with vanilla code in the same `NoiseChunk` (or by a differently placed one) and must be the identical object or value; complete noise volumes, base columns and all six heightmaps are compared with the switch on and off. | 1.0.16: 28,285 assertions, Overworld 4,656 reusable nodes always identical; 1.0.18: 1,404 assertions per run, 22 noise dimensions |
+| **Whole-modpack A/B** | The same 470-mod pack run with the mod and with the mod removed, 4 matched runs each in alternating order, same seed and PC; medians, every run published, an exact permutation test. | 512 new chunks in 145 s with, 1,195 s without; 64 animated mobs in the same scene 72.6 FPS with, 66.1 without (see [[Whole-modpack benchmark]]) |
 
 Fixture settings (for the client benchmarks: the pack's JDK 21, ZGC, an 18 GiB heap, a 512 MiB code cache and six exposed processors; for the Valkyrien fixtures: Java 21, G1, four visible processors) are **fixture settings, not recommendations** for your own launcher.
 

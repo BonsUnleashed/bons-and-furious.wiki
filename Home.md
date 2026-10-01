@@ -19,6 +19,7 @@ This wiki describes **every one of the 84 controls plus the separate Trackwork m
 - [[How the patches are applied]] — mixins and the fingerprint guard that applies or skips every switch whole, the switch plumbing, function packs and the resource repair.
 - [[All controls]] — one table with every switch, its target, side, kind and a link to its detailed section.
 - [[Measurements and caveats]] — how the numbers on this wiki were produced and what they do and do not claim.
+- [[Whole-modpack benchmark]] — the pack run with and without the mod: world generation, new-world loading, the same scene's frame rate and tick time, cost.
 - [[Troubleshooting and log messages]] — what each log line means and how to bisect a problem.
 - [[Version history]] — what each release added, and why the version stays below 1.1.0.
 
@@ -44,6 +45,6 @@ The three Living Engineering controls of 1.0.19 moved into Living Engineering 3.
 
 ## What this mod is not
 
-- It is **not a claim of a combined FPS or TPS gain**. Every number here measures its named method, phase or reproduction on the historical build it was measured on. Results are not additive. The matched whole-modpack with/without comparison is still pending; see [[Measurements and caveats]].
+- It is **not a claim that the per-patch numbers add up**. Every number on the control pages measures its named method, phase or reproduction on the historical build it was measured on, and results are not additive. The whole-pack effect is a separate measurement with its own page: [[Whole-modpack benchmark]].
 - It is **not a replacement for your optimization stack**. Keep Embeddium, ImmediatelyFast, ModernFix, FerriteCore, Radium and C2ME. Bons adds separately implemented changes to paths that still did unnecessary work in the tested pack, including some inside those optimization mods.
 - It is **not version-agnostic**. Every patch is bound to the tested target version listed on its page. Other versions are left untouched with one `WARN` line.

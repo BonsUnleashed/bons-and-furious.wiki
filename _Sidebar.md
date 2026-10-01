@@ -5,6 +5,7 @@
 - [[How the patches are applied]]
 - [[All controls]]
 - [[Measurements and caveats]]
+- [[Whole-modpack benchmark]]
 - [[Troubleshooting and log messages]]
 - [[Compatibility and target versions]]
 - [[Version history]]
