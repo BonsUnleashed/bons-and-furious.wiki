@@ -28,6 +28,8 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 
 **What stays the same.** Listener order, arguments and exception behaviour are identical.
 
+**With Collections Of Optimizations** (tested 4.4, since 1.0.27). Its option `architectury.directEventDispatch` makes the same change. While that option is on, this control steps aside; while it is off, this control applies and leaves COO's copy out, so only one copy runs. See [[Compatibility and target versions]].
+
 **Measured.** **649 → 34 ns per invocation (19×)** in a 2,000,000-call JDK 17 harness. After installation, the client render-thread share of Architectury dispatch measured 0.39 %.
 
 ---
@@ -43,6 +45,8 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 **What the patch does.** Marks GeckoLib's own 29 lambda factories with the marker interface and calls the primitive `get(double)` for those. Custom easing functions supplied by other mods are not marked and keep the boxed dispatch.
 
 **What stays the same.** Null and map-absence behaviour, dynamic arguments, endpoint casts and every easing formula. 8,000,000 float-component comparisons were equal with JOML FMA both off and on.
+
+**With Collections Of Optimizations** (tested 4.4, since 1.0.27). Its option `geckolib.primitiveEasing` makes the same change. While that option is on, this control steps aside; while it is off, this control applies and leaves COO's copy out, so only one copy runs. See [[Compatibility and target versions]]. COO applies its copy on the client only.
 
 **Measured.** Mixed easing types **67.35 → 33.92 ns (−49.6 %)** and 135.76 → 58.67 B per evaluation; simple linear easing approximately neutral.
 

@@ -10,7 +10,9 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 |---|---|---|
 | INFO | `wrote the default configuration to <path>` | First start: the file was created from the bundled defaults, everything enabled. |
 | INFO | `added missing switches to <path>` | After an update, new keys were appended with their defaults and comment blocks. |
-| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 127 for 1.0.26 (107 for 1.0.23) (84 for 1.0.21, 78 for 1.0.19, 74 for 1.0.15). |
+| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 127 for 1.0.26 and 1.0.27 (107 for 1.0.23) (84 for 1.0.21, 78 for 1.0.19, 74 for 1.0.15). |
+| INFO | `Bons and Furious: <key> steps aside: <mod> <version> makes the same change (<mixin>, option <option> on); <class> is left unchanged by this switch` | Another installed mod patches the same code the same way (since 1.0.27: four controls, with Collections Of Optimizations). Only that mod's copy runs. Set that mod's option to false to use the Bons control instead. |
+| INFO | `Bons and Furious: <key> applies; the same change in <mod> <version> (<mixin>, option <option> off) is left out, so only one copy runs` | The other mod's copy is switched off in its own config, so the Bons control applies and that mod's mixin is not loaded. MixinSquared logs `Cancelled mixin ...` for it at the same moment. |
 | WARN | `'<key>' has invalid value '<v>'; using true` | The value was not `true`/`false`; the patch stays enabled. |
 | WARN | `unknown key '<key>' in <path> is ignored` | A key this build does not know (typo, or from another version). Harmless. |
 | INFO | `<key> disabled by JVM flag -Dbons_and_furious.disabled.<key>=true` | The command line overrode a `true` in the file. |

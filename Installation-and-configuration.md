@@ -51,7 +51,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.26: 125 of 127 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: frame_pacing, adastra_gravity_primitive
+Bons and Furious 1.0.27: 125 of 127 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: frame_pacing, adastra_gravity_primitive
 ```
 
 ## JVM overrides

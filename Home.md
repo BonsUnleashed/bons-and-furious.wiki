@@ -6,7 +6,7 @@ This wiki describes **every one of the 127 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current release | **1.0.26** (2026-10-02) — [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.26) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). Twenty controls since 1.0.23: the Hostile Villages queue fix, four performance integrations and fifteen optimizations; see [[Version history]]. |
+| Current release | **1.0.27** (2026-10-03): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.27) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). A compatibility release with the same 127 controls as 1.0.26; see [[Version history]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.16). No mandatory mod dependencies. |
 | Contents | 127 controls: 110 optimizations, 13 fixes and 4 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 44 optional mods; see [[Compatibility and target versions]] |

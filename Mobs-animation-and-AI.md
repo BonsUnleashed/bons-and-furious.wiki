@@ -138,6 +138,8 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 
 **What stays the same.** Force accumulation order, radius, per-tick response, motion, attachment and world-wide magnet operation; no persistent cache and no biome restriction. 1,772 assertions equal, including 250 raw-bit force/velocity comparisons with the original method.
 
+**With Collections Of Optimizations** (tested 4.4, since 1.0.27). Its option `alexscaves.singleMagnetQuery` makes the same change. While that option is on, this control steps aside; while it is off, this control applies and leaves COO's copy out, so only one copy runs. See [[Compatibility and target versions]]. With both copies (1.0.26 and earlier), Mixin refused COO's wrappers inside this patch and the game crashed on the first magnetism tick.
+
 **Measured.** The magnetism hotspot was about 3.8 % of sampled server-thread busy time in the profile that motivated this; that is a baseline cost, not a measured saving, because the assertion harness measured equivalence rather than time.
 
 ---

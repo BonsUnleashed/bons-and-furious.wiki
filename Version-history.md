@@ -31,6 +31,7 @@ The mod was developed in September 2026 as *Bons Pure Optimizations* and renamed
 | 1.0.24 | 2026-10-01 | Hostile Villages pending-chunk spawn queue fix; included in 1.0.26. | 108 |
 | 1.0.25 | 2026-10-02 | Four compatible performance paths: DH direct chunk reads with C2ME, block-entity state, POI sections and Radium ticket/spawning options; included in 1.0.26. | 112 |
 | **1.0.26** | **2026-10-02** | Fifteen new switches for Embeddium, Distant Horizons, EMF, JEI, Farmer's Delight, Fusion, Relics and vanilla; latest 30-run whole-pack benchmark. Fifth public release. SHA-256 `197c939fe6d9d1fa67c05980db327d21eafd371735236ac2b060b57728f78efa`. | 127 |
+| **1.0.27** | **2026-10-03** | Compatibility with Collections Of Optimizations 4.4: four controls step aside for its copies of the same patches, or leave them out, so only one copy runs (with 1.0.26, COO plus Alex's Caves crashed). No control added or changed. Sixth public release. SHA-256 `196e7bc1996495537c5e1f4cf8aa34cc6662cdc46600992b950de40ffc9ad0d6`. | 127 |
 
 Since 1.0.12 every release is a **delta build** on the installed predecessor: every prior JAR entry stays byte-identical except `coremods.json`, `mods.toml`, `MANIFEST.MF` and the default properties, and the build asserts that. The 1.0.16 technical rename is an exception: it also renames entries and the former names inside them (see [Naming](#naming)). 1.0.20 ended that scheme: with every patch a mixin, the build compiles the whole tree, and the published 1.0.21 and 1.0.23 JARs are the qualified builds themselves.
 

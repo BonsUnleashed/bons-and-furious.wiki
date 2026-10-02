@@ -1,4 +1,4 @@
-**Bons and Furious 1.0.26**
+**Bons and Furious 1.0.27**
 
 - [[Home]]
 - [[Installation and configuration]]
