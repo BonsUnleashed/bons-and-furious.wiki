@@ -2,7 +2,7 @@
 
 Bons and Furious never ships modified copies of other mods. It changes target classes **while Forge loads them**, through three mechanisms, and every one of them is designed to fail safe: if a target is missing, at another version, or already changed by something else, the patch is skipped and the class is left exactly as it was.
 
-## 1. Mixins (131 mixins, 105 controls)
+## 1. Mixins and guarded integrations (125 controls, plus two data-pack controls)
 
 From 1.0.20 every code patch is a Mixin class under [`src/bons/furious/mixin/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/src/bons/furious/mixin) (older helpers live under `src/bons/pure/` and `src/agentcraft/`), with one mixin config per target mod in [`resources/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/resources) (`bons_and_furious.<mod>.mixins.json`), all sharing the config plugin [`PureMixinPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureMixinPlugin.java). Up to 1.0.19 the same patches were 93 generated JavaScript coremod scripts; the rewrite was suggested in [issue #1](https://github.com/BonsUnleashed/bons-and-furious/issues/1) so the changes can be read as Java and lifted into upstream pull requests. Each control page names the control's mixins and, for reference, the script that carried it before.
 
@@ -64,3 +64,10 @@ Each control's page names the exact target build it was written against (for exa
 ## Why the mods.toml declares every target optional with an open range
 
 Forge 47 refuses to boot when an *optional* dependency is present at a version outside its declared range. Earlier Bons builds pinned exact target versions (`[4.8.4]`, `[5.14.1+1.20.1]`, …) and would have blocked any pack with a different GeckoLib, Curios, Oculus, Ad Astra or Distant Horizons. Since 1.0.9 every target is `mandatory=false`, `versionRange="[0,)"`, `ordering="AFTER"`, and version safety is enforced by the bytecode guard instead.
+
+
+## Guard fingerprints and Forge (1.0.26)
+
+The build now replays Forge's field-to-method coremod before calculating fingerprints. The runtime bytecode provider sees that coremod's output; a raw-JAR fingerprint of ItemStack would incorrectly skip Farmer's Delight's control. The replay was cross-checked against Forge's real transformer on all 318 methods of its eight affected classes on both sides.
+
+The four 1.0.25 integrations are detailed under [[Minecraft itself]], [[Distant Horizons and Ryoamic Lights]] and [[Radium ModernFix and C2ME]]. They preserve the user's explicit settings and check the relevant active modules before applying.

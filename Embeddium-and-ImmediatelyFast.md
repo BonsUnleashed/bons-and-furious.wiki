@@ -1,16 +1,19 @@
 # Embeddium and ImmediatelyFast
 
-Seven client-side controls inside two optimization mods: five for **Embeddium 0.3.31+mc1.20.1** (chunk-mesh upload bookkeeping and vertex serializer lookups) and two for **ImmediatelyFast 1.5.5** (layer ordering, and a known-safe core shader that keeps HUD batching on). "Even the optimizer has more to give": these paths still built stream pipelines, temporary lists and substrings on every region upload or layer sort in the tested pack. The changes remove that scaffolding; they do not change which meshes upload, when they become visible, or how draw commands are issued.
+Ten client-side controls inside two optimization mods: eight for **Embeddium 0.3.31+mc1.20.1** and two for **ImmediatelyFast 1.5.5**. The new 1.0.26 controls cover hidden Fusion faces, weighted model selection and fluid vertex buffers. These gains are on top of the work those optimization mods already do; the hidden-face control reduced the tested chunk-meshing workload by 25% with byte-identical vertices and indices.
 
-| Key | Patched | Since | Result |
-|---|---|---|---|
-| [`embeddium_upload_classification`](#embeddium_upload_classification) | `RenderRegionManager.uploadMeshes` | 1.0.12 | −59.2 % with 8 outputs |
-| [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | `RenderSectionManager.uploadChunks` collector | 1.0.12 | 32 → 0 B per idle frame |
-| [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | `GlBufferArena.upload` | 1.0.12 | −58.3 % on the growth path |
-| [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | `RenderRegionManager` private upload routes → `GlBufferArena` | 1.0.14 | −55.5 % preparing an empty index upload |
-| [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | `VertexSerializerRegistryImpl.find` | 1.0.21 | −26 % per warm lookup, no read lock |
-| [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | `BatchableBufferSource.getLayerOrder` | 1.0.14 | −46.4 % horse, −30.0 % villager |
-| [`immediatelyfast_known_core_shaders`](#immediatelyfast_known_core_shaders) | `MixinGameRenderer.checkForCoreShaderModifications` | 1.0.22 | HUD batching stays on with Call of Yucutan |
+| Key | Target | Side | Since | Kind |
+|---|---|---|---|---|
+| [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt |
+| [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
+| [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
+| [`embeddium_section_cache_prefix_cleanup`](#embeddium_section_cache_prefix_cleanup) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.26 | opt |
+| [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.21 | opt |
+| [`embeddium_upload_classification`](#embeddium_upload_classification) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
+| [`embeddium_visible_faces_first`](#embeddium_visible_faces_first) | Embeddium 0.3.31 with Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
+| [`embeddium_weighted_pick_table`](#embeddium_weighted_pick_table) | Embeddium 0.3.31 (Minecraft 1.20.1 weighted block models) | CLIENT | 1.0.26 | opt |
+| [`immediatelyfast_known_core_shaders`](#immediatelyfast_known_core_shaders) | ImmediatelyFast 1.5.5 | CLIENT | 1.0.22 | opt |
+| [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | ImmediatelyFast 1.5.5 | CLIENT | 1.0.14 | opt |
 
 All are **CLIENT** only. The switches fingerprint the exact 0.3.31 / 1.5.5 methods; other builds are skipped with one `WARN`. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the native transformed class was audited.
 
@@ -135,3 +138,44 @@ For completeness, three Embeddium/ImmediatelyFast ideas were fully implemented, 
 - *ImmediatelyFast fallback-buffer lookup* (`BatchableBufferSource.getOrCreateBufferBuilder`, 1.0.14 batch): 7.8 % slower on the native hot path; a variant was 31.6 % slower and allocated 32 B. HotSpot had already eliminated the original iterator.
 
 Their patches and switches are absent from every release; the original methods stay active.
+
+
+---
+
+### embeddium_section_cache_prefix_cleanup
+
+**Since:** 1.0.26 · **Target:** Embeddium 0.3.31+mc1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`SectionCachePrefixCleanupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_cache/SectionCachePrefixCleanupMixin.java)
+
+Embeddium keeps up to 512 cloned chunk sections for its chunk builders and, every frame, checked every one of them for having gone unused for 5 seconds. The cache is ordered by last use (a section that is used again moves to the end), so the expired sections are always the oldest ones at its front: the check now removes from the front and stops at the first section that is still in use. The same sections are removed in the same order. If the clock ever runs backwards, or the order is not confirmed, the original full check runs until a check of the whole cache confirms the order again.
+
+**Measured:** 3.1 million offline checks against Embeddium's own class, 0 differences; a cleanup with 512 cached sections 772 -> 45 ns. The full check was 2.0% of the render thread while flying over new terrain.
+
+
+---
+
+### embeddium_visible_faces_first
+
+**Since:** 1.0.26 · **Target:** Embeddium 0.3.31 with Fusion 1.3.14+a · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`VisibleFacesFirstMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_meshing/VisibleFacesFirstMixin.java), [`EntryModelsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_meshing/EntryModelsMixin.java), [`VariantAllowlistMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_meshing/VariantAllowlistMixin.java)
+
+Embeddium builds each face's quads first and asks afterwards whether the face can be seen, throwing the quads away when it cannot. For Fusion's connected-texture models that ran the whole texture pipeline for faces hidden behind other blocks. For models made only of known parts (vanilla simple and weighted models, Fusion's base models and Fusion's random-offset groups of those), a hidden face now returns no quads straight away, and a visible face is not asked twice. Hidden faces never draw anything, and a visible face's quads do not depend on what was skipped, because the random source is reset for every face. Every other model keeps the original order.
+
+**Measured:** in game with this pack's resource packs, meshing the 733 non-empty sections around the player took 3.9 s instead of 5.2 s per full rebuild (median of 6 alternating rounds), and every section's vertex and index data came out byte-identical.
+
+
+---
+
+### embeddium_weighted_pick_table
+
+**Since:** 1.0.26 · **Target:** Embeddium 0.3.31 (Minecraft 1.20.1 weighted block models) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`WeightedPickTableMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_meshing/WeightedPickTableMixin.java)
+
+A block with weighted random models (xali's sand has 28 variants, netherrack 36) picks its variant for every face and render-layer query by walking the list until the drawn number runs out. The model now keeps the running totals of its weights, built once, and finds the variant with a short search. The random draw is the same call as before; weights are never negative, so the first total above the drawn number is exactly where the walk stopped, and a negative draw still picks the first entry.
+
+**Measured:** in a harness running Embeddium's and Fusion's own classes, a mix of real variant lists picked in 34 ns instead of 81 (2.4x faster) and netherrack's 36 variants 1.6x faster; lists that nearly always stop at the first entry stay about the same; no allocation. Picking was about 2-3% of chunk meshing time.
+
+In-game section comparisons found no differing vertex/index data. The isolated in-game timing difference was inside the rig's noise; the method-level speedup above is not a demonstrated whole-meshing or FPS gain. The separate BonsFusion changes are not part of this JAR.

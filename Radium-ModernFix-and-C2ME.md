@@ -1,13 +1,14 @@
 # Radium, ModernFix and C2ME
 
-Four controls, added in 1.0.22, for the pack's own performance mods. Radium Re-Reforged and ModernFix switch some of their optimizations off whenever C2ME is installed, even when the C2ME module that would clash with them is turned off in `c2me.toml`, so neither version ran. Three controls give those options back; the fourth is a fix for Radium's player chunk tracking that applies with or without C2ME. None of the three mods' code is carried: a small config plugin flips their own options, and two redirects call vanilla methods.
+Five controls for the existing performance stack: four added in 1.0.22 and one in 1.0.25. Radium Re-Reforged and ModernFix disable some options when C2ME is installed, even where the overlapping C2ME module is off. Four controls restore compatible optimizations while respecting explicit user settings; the fifth repairs Radium player chunk tracking. C2ME itself is inspected, not patched.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`radium_c2me_chunk_access`](#radium_c2me_chunk_access) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | optimization (option restored) |
-| [`radium_c2me_player_chunk_tick`](#radium_c2me_player_chunk_tick) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | optimization (option restored) |
+| [`modernfix_c2me_cache_strongholds`](#modernfix_c2me_cache_strongholds) | ModernFix 5.27.77 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
+| [`radium_c2me_chunk_access`](#radium_c2me_chunk_access) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
+| [`radium_c2me_player_chunk_tick`](#radium_c2me_player_chunk_tick) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
+| [`radium_experimental_tickets_spawning`](#radium_experimental_tickets_spawning) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.25 | opt |
 | [`radium_untrack_chunk_hooks`](#radium_untrack_chunk_hooks) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.22 | fix |
-| [`modernfix_c2me_cache_strongholds`](#modernfix_c2me_cache_strongholds) | ModernFix 5.27.77 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | optimization (option restored) |
 
 ## How an option is given back
 
@@ -72,3 +73,16 @@ Radium and ModernFix decide their mixins from live option objects while Mixin pr
 **What stays the same.** The positions: the cache is ModernFix's own code with ModernFix's own invalidation.
 
 **Measured.** With C2ME installed, every ring set of every level was read from the cache ("Using cached stronghold positions" × 10). A miss costs about 5 s of ring search per 128-position set at world load (four sets per load in the pack this was built for). Load-time only.
+
+
+---
+
+### radium_experimental_tickets_spawning
+
+**Since:** 1.0.25 · **Target:** Radium Re-Reforged 0.14.3 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`RadiumExperimentalOptionTrigger`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/c2me_compat/RadiumExperimentalOptionTrigger.java)
+
+Radium's mixin.experimental.chunk_tickets (ticket expiry looks only at chunks with expiring tickets) and mixin.experimental.spawning (the mob cap count walks the entity sections in chunk order) are both on by default in later Lithium versions. lithium.properties cannot switch on just these two: Radium copies a user-set parent's value onto every child option, so mixin.experimental=true also switches on the experimental entity block caching, whatever the child lines say, and its block_touching part skips Valkyrien Skies', Bumblezone's and Dimensional Doors' block-contact hooks. This switch sets Radium's live options after that copy: the experimental group on, its entity part off. Nothing changes when lithium.properties or another mod sets any of these options. No mod in this pack removes the timed tickets that make chunk_tickets throw (Lithium #535/#571).
+
+**Measured:** in the client and server rigs Radium applied its chunk_tickets and spawning mixins and none of its entity block caching. The code they replace was 0.9-1.7% (ticket expiry) and 0.4-0.8% (mob cap count) of the integrated server thread in the 2026-10-01 client recordings, 0.24% and 0.35% of busy time in a dedicated-server profile.

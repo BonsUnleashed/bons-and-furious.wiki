@@ -107,3 +107,10 @@ As for the earlier releases, these are correctness and regression checks, separa
 ## Reproducing the build
 
 The public repository contains the complete source (every patch a mixin from 1.0.20) and `build.py`, which reproduces the JAR from your own Forge 1.20.1 SRG development classpath and the dependency builds listed in `upstream-credits.json`. The measurement harnesses, disposable fixture worlds and profiles were part of the author's private workspace and are not in the repository; the figures are quoted from the dated reports produced there.
+
+
+## Published 1.0.26 artifact and latest benchmark
+
+SHA-256 `197c939fe6d9d1fa67c05980db327d21eafd371735236ac2b060b57728f78efa`. The exact JAR passed the final client/server confirmations and the 30-run benchmark on 2 October. The 20 controls added since 1.0.23 are documented on their control pages, including in-game differential checks, byte-identical section meshes and recipe-content comparisons. Full-pack world comparisons were assessed against same-version repeats: biomes identical; block variation remained inside the pack's own baseline. The guard builder now replays Forge's field-to-method coremod before fingerprinting.
+
+[[Whole-modpack benchmark]] separates the latest generation/start-up results from the retained 1.0.21 FPS results. All prominent baseline performance mods remain enabled in both arms. No FPS gain is extrapolated from method timings.

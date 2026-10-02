@@ -1,22 +1,27 @@
 # Minecraft itself
 
-Thirteen controls patch vanilla Minecraft 1.20.1 classes. Twelve are pure equivalences: seven in world generation, one in the `/data` command, one in server ticking, two in client rendering and one in client model animation; the thirteenth (`frame_pacing`) deliberately changes *when* the client waits for its FPS limiter and is the one entry on this page you may want to switch off if you prefer stock timing.
+Eighteen controls patch vanilla Minecraft 1.20.1 classes. Seventeen preserve results while reducing repeated work in world generation, server ticking, recipes, rendering and model animation. `frame_pacing` deliberately changes when the client waits for its FPS limiter; its section explains the tradeoff.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`terrain_density_memo`](#terrain_density_memo) | `NoiseChunk`, `DensityFunctions$HolderHolder` | BOTH | 1.0.2 | optimization |
-| [`terrain_final_density_reuse`](#terrain_final_density_reuse) | `NoiseChunk.<init>` and seven `DensityFunctions` `mapAll` methods | BOTH | 1.0.16 | optimization |
-| [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | `NoiseChunk.computePreliminarySurfaceLevel` | BOTH | 1.0.18 | optimization |
-| [`vanilla_data_merge_unchanged`](#vanilla_data_merge_unchanged) | `DataCommands` (`/data merge`) | BOTH | 1.0.0 | optimization |
-| [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | `HierarchicalModel.getAnyDescendantWithName` | CLIENT | 1.0.21 | optimization |
-| [`frame_pacing`](#frame_pacing) | `Minecraft.runTick` | CLIENT | 1.0.5 | timing change |
-| [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | `NoiseBasedChunkGenerator` column height queries | BOTH | 1.0.23 | optimization |
-| [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | `Climate$Sampler.sample` | BOTH | 1.0.23 | optimization |
-| [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | `Climate$RTree.search` | BOTH | 1.0.23 | optimization |
-| [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | `Climate$RTree$Node.distance` | BOTH | 1.0.23 | optimization |
-| [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | `TickingTracker`, `DistanceManager` ticking checks | BOTH | 1.0.23 | optimization |
-| [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | `ClientLevel.doAnimateTick` biome lookup | CLIENT | 1.0.23 | optimization |
-| [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | `FogRenderer.setupColor` biome sample | CLIENT | 1.0.23 | optimization |
+| [`frame_pacing`](#frame_pacing) | Minecraft 1.20.1 client | CLIENT | 1.0.5 | change |
+| [`terrain_density_memo`](#terrain_density_memo) | Minecraft 1.20.1 world generation | BOTH | 1.0.2 | opt |
+| [`terrain_final_density_reuse`](#terrain_final_density_reuse) | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt |
+| [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt |
+| [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
+| [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.16 | BOTH | 1.0.25 | opt |
+| [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | Minecraft 1.20.1 | BOTH | 1.0.23 | opt |
+| [`vanilla_camera_fluid_memo`](#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
+| [`vanilla_chunk_status_name_memo`](#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
+| [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_data_merge_unchanged`](#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
+| [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
+| [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
+| [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_noise_wrap_presize`](#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
+| [`vanilla_poi_chunk_sections`](#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 
 The three world-generation controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on.
 
@@ -239,3 +244,68 @@ Other sessions' test servers shared the machine during every run, so single wall
 **What stays the same.** The colour: in game bit-identical with the memo on and off, and the frame's later calls hit the memo (over Embeddium's fast sampler).
 
 **Measured.** The sample was 1.2 % of the render thread.
+
+
+---
+
+### vanilla_block_entity_tick_state
+
+**Since:** 1.0.25 · **Target:** Minecraft 1.20.1 / Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`BlockEntityTickStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/BlockEntityTickStateMixin.java), [`BlockEntityStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/BlockEntityStateAccessor.java), [`LevelChunkBlockEntityStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/LevelChunkBlockEntityStateMixin.java)
+
+Every tick of every ticking block entity (furnaces, hoppers, machines, chests on the client...) looked its block state up in the chunk and then asked BlockEntityType.isValid, which five mods in this pack hook. Radium's mixin.world.block_entity_ticking.support_cache removes both steps, but Radium Re-Reforged ships it off: its LevelChunk part cannot apply on Forge. This switch does the same with Forge-safe hooks: the tick takes the state from the block entity's own field, which LevelChunk.setBlockState keeps equal to the block in the world (also in the two cases where vanilla leaves it behind, when a block's placement code changes its own state), and remembers the isValid answer per state until tags are reloaded. Radium's three support_cache mixins are cancelled while this applies.
+
+**Measured:** in every rig run all ticking block entities (about 2,460) had the same state as the block in the world, and a hopper powered at placement kept its item as in vanilla (with the switch off, its block entity kept the unpowered state). Timed in one game run, alternating so machine load hits both alike: the two calls this switch takes out of every tick (the chunk lookup and isValid with its five hooks) cost 26.3 ns per block entity, their replacement 7.3 ns. Block entity ticking was 2.9-3.3% of the render thread in the 2026-10-01 client profiles.
+
+
+---
+
+### vanilla_camera_fluid_memo
+
+**Since:** 1.0.26 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`CameraFluidMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_camera/CameraFluidMemoMixin.java), [`CameraFluidFrameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_camera/CameraFluidFrameMixin.java)
+
+The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCamera, which vanilla and about twenty mods ask for every frame. Each call recomputed the camera's near plane, up to eleven block and fluid lookups and the work of the six hooks other mods put on it (Valkyrien Skies twice, Clockwork, Alex's Caves, Blast from the Past, Snow! Real Magic). Within one render pass the answer is now reused while the camera, its level, position, block position and rotation, the window size and the FOV setting are exactly the same; the blocks, effects and ships the answer depends on only change between render passes. The switch stands down by itself when a mod it was not tested with hooks the camera. -Dbons_and_furious.cameraFluidMemoShadow=true computes both answers on every call and logs any difference (for testing).
+
+**Measured:** 1.2 million offline calls through the camera with all six hooks applied, every reused answer equal to the original; 405 -> 22 ns and 1.5 KB -> 16 bytes per call. 2.9% of the render thread and 9.6 MB/s of its allocation before.
+
+
+---
+
+### vanilla_chunk_status_name_memo
+
+**Since:** 1.0.26 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ChunkStatusNameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla/ChunkStatusNameMixin.java)
+
+ChunkStatus.toString() looks the status up in the chunk-status registry (Forge's wrapper, a reverse lookup) and builds a new string on every call. C2ME's profiling hook calls it for every chunk request that is not finished yet, before its profiler decides whether to record anything. The first string is now kept and handed back again: a registered status keeps its key forever, so the text is the same. A status asked before it has a key runs the original.
+
+**Measured:** offline on the transformed class all 12 statuses gave the same text as the original and the registry key; 26.3 -> 3.9 ns per call with vanilla's registry (Forge's registry wrapper costs more). The call was 0.8-1.2% of the integrated server thread while terrain loaded, 0.55% of the dedicated server's with C2ME.
+
+
+---
+
+### vanilla_noise_wrap_presize
+
+**Since:** 1.0.26 · **Target:** Minecraft 1.20.1 (with or without ModernFix) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`NoiseChunkWrapPresizeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/NoiseChunkWrapPresizeMixin.java), [`RandomStateWrapSizeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/RandomStateWrapSizeMixin.java)
+
+Every NoiseChunk (one per generated chunk and one per terrain-height query) wraps the noise router through a private table of the density functions it has already wrapped. ModernFix's perf.worldgen_allocation makes it a default-size fastutil map, which re-hashes every key each time it grows, and the keys are density records whose hash codes walk their whole subtree. The still-empty table is now replaced by one of the same class sized for the entry count the previous NoiseChunk of the same world reached. Same keys, same values, same objects; the table is never iterated by the game (Bons and Furious' own terrain_final_density_reuse reads it order-independently).
+
+**Measured:** offline on vanilla's overworld with ModernFix's table, 300 table pairs (class, size, keys) and 1,200 heights identical with the switch off and on; median of 20 rounds 543 -> 482 us per NoiseChunk and 1,314 -> 1,214 us per height query. The growth re-hashing was 2.0-2.3% of world-generation worker time.
+
+
+---
+
+### vanilla_poi_chunk_sections
+
+**Since:** 1.0.25 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`PoiChunkSectionsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/PoiChunkSectionsMixin.java), [`SectionStorageAccess`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/SectionStorageAccess.java)
+
+Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every search for beds, job sites, bee nests, portals or modded points of interest (Quark's feeding troughs search 216 sections each) runs vanilla's getInChunk for each chunk in range: a stream pipeline and a new SectionPos for every section of the column. The same sections are now looked up in the same order and just as lazily, without them; the records and their order are unchanged. Applied only while Radium's own ai.poi is not.
+
+**Measured:** timed in one game run, alternating so machine load hits both alike, getInChunk took 788 ns per chunk against 2022 ns for a compiled copy of vanilla's pipeline over the same 121 chunks. The records and their order equalled vanilla's pipeline in every run, and findFirst looked up the same number of sections.

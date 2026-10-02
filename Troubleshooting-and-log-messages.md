@@ -10,7 +10,7 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 |---|---|---|
 | INFO | `wrote the default configuration to <path>` | First start: the file was created from the bundled defaults, everything enabled. |
 | INFO | `added missing switches to <path>` | After an update, new keys were appended with their defaults and comment blocks. |
-| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 107 for 1.0.23 (84 for 1.0.21, 78 for 1.0.19, 74 for 1.0.15). |
+| INFO | `Bons and Furious <version>: N of M optimizations enabled from <path>; disabled: a, b` | The start-up summary. `M` is 127 for 1.0.26 (107 for 1.0.23) (84 for 1.0.21, 78 for 1.0.19, 74 for 1.0.15). |
 | WARN | `'<key>' has invalid value '<v>'; using true` | The value was not `true`/`false`; the patch stays enabled. |
 | WARN | `unknown key '<key>' in <path> is ignored` | A key this build does not know (typo, or from another version). Harmless. |
 | INFO | `<key> disabled by JVM flag -Dbons_and_furious.disabled.<key>=true` | The command line overrode a `true` in the file. |

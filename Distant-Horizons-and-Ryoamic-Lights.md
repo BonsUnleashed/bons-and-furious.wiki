@@ -1,16 +1,18 @@
 # Distant Horizons and Ryoamic Lights
 
-Seven exact optimizations: five in **Distant Horizons 3.3.2** and two in **Ryoamic Lights 0.2.3+mc1.20.1**. The larger Distant Horizons work in this mod is not here but on [[Structures and world generation]]: the six generation-context fixes exist because content mods misbehave *inside Distant Horizons' generation regions*.
+Nine controls: seven in **Distant Horizons 3.3.2** and two in **Ryoamic Lights 0.2.3+mc1.20.1**. These include the 1.0.25 C2ME direct-read integration and 1.0.26 ignored-dimension key cache. Content-mod fixes for work inside DH generation regions are documented under [[Structures and world generation]].
 
-| Key | Target | Side | Since | Result |
+| Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | DH `CloudRenderHandler.shouldCloudBeCulled` | BOTH (client code) | 1.0.4 | cold path −48 %, warm −3.9 % |
-| [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | DH `IgnoredDimensionCsvHandler.dimensionNameShouldBeIgnored` | BOTH | 1.0.6 | 72 → 0 B per check |
-| [`ryoamiclights_chunk_iteration`](#ryoamiclights_chunk_iteration) | `BlockEntityMixin` / `EntityMixin` rebuild loops | CLIENT | 1.0.3 | −24.3 % block-entity loop |
-| [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | DH `DhApiRenderParam.update` | CLIENT | 1.0.21 | 76 → 51 ns per LOD buffer update |
-| [`ryoamiclights_block_entity_lock_skip`](#ryoamiclights_block_entity_lock_skip) | `RyoamicLights.containsLightSource` / `addLightSource` | CLIENT | 1.0.21 | 6.3 → 3.0 ns per check |
-| [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | DH `DhRoughSurfaceGenerator` density | BOTH (client generator plan) | 1.0.23 | 3,351 → 494 µs per LOD column |
-| [`distanthorizons_cloud_pass_invariants`](#distanthorizons_cloud_pass_invariants) | DH `CloudRenderHandler.preRender` | CLIENT | 1.0.23 | two lookups per pass instead of per group |
+| [`distanthorizons_c2me_direct_reads`](#distanthorizons_c2me_direct_reads) | Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.25 | opt |
+| [`distanthorizons_cloud_pass_invariants`](#distanthorizons_cloud_pass_invariants) | Distant Horizons 3.3.2 | CLIENT | 1.0.23 | opt |
+| [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | BOTH | 1.0.4 | opt |
+| [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
+| [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
+| [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
+| [`distanthorizons_update_queue_wait`](#distanthorizons_update_queue_wait) | Distant Horizons 3.3.2 | BOTH | 1.0.26 | opt |
+| [`ryoamiclights_block_entity_lock_skip`](#ryoamiclights_block_entity_lock_skip) | Ryoamic Lights 0.2.3+mc1.20.1 | CLIENT | 1.0.21 | opt |
+| [`ryoamiclights_chunk_iteration`](#ryoamiclights_chunk_iteration) | Ryoamic Lights 0.2.3+mc1.20.1 | CLIENT | 1.0.3 | opt |
 
 ---
 
@@ -119,3 +121,29 @@ Seven exact optimizations: five in **Distant Horizons 3.3.2** and two in **Ryoam
 **What stays the same.** The wrapper and the colour: 2,000 passes × 363 groups identical offline; in game the remembered wrapper and colour were used in every one of 1,994 passes.
 
 **Measured.** The two lookups were 2.7-3.3 % of the render thread and 5.6 MB/s of allocation in review 8.
+
+
+---
+
+### distanthorizons_c2me_direct_reads
+
+**Since:** 1.0.25 · **Target:** Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`DistantHorizonsDirectReadsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/c2me_compat/DistantHorizonsDirectReadsMixin.java)
+
+For its distant terrain, Distant Horizons reads chunks that are already saved, normally itself, on its own worker threads. Whenever C2ME is installed it switches every level ("C2ME detected" in the log) to queueing those reads on Minecraft's single chunk IO thread, and the chunk parsing that follows then runs on that thread too, in the same queue as the game's own chunk loads and saves. The reason is C2ME's replacement chunk IO; c2me.toml in this pack switches that off, and C2ME's async chunk IO and reduced-allocation serializer as well. While those three C2ME modules are off (read from C2ME's own enabled flags), Distant Horizons keeps its direct reads, exactly as without C2ME. Nothing changes when any of them is on, when another C2ME version is installed, or when C2ME is not installed.
+
+**Measured:** in a client copy of a saved world (C2ME installed as here), all 625 saved chunks around the player read on Distant Horizons' direct path were identical to Minecraft's IO-thread reads; on 8 threads they took 48-165 ms against 236-455 ms queued on the IO thread (warm files, 5 runs), and Distant Horizons' chunk parsing no longer runs on that thread, which the game's own chunk loads and saves share.
+
+
+---
+
+### distanthorizons_update_queue_wait
+
+**Since:** 1.0.26 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`UpdateQueueWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons/UpdateQueueWaitMixin.java)
+
+Distant Horizons holds every chunk update back for 250 ms. Its update-queue thread only slept when both of its queues were empty, so while the closest update was still inside that window the thread popped it, put it back and went straight round again: busy work on a full core for as long as updates were waiting (during loading, pregeneration and after every burst of block changes). A round that does no work now parks the thread for about a millisecond. Same updates, same order, same LOD data; a due update leaves the queue at most about a millisecond (plus the OS timer tick) later, against the 250 ms DH waits anyway.
+
+**Measured:** offline on Distant Horizons' own queue and loop thread, 600 updates left in the same order, each exactly once; while they waited out the debounce the queue thread used 203 ms of CPU, now less than one 16 ms timer tick, and a due update left 1.9 ms (mean) instead of 3.9 ms after its debounce. In game, with the switch alternating every 2 s while the world loaded and the player travelled, the queue thread used 0-2% of a core instead of 10-12% (two runs).

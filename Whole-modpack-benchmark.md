@@ -1,145 +1,184 @@
 # Whole-modpack benchmark
 
-The project pages quote one number per patch, each measured in its own fixture. This page is the other kind of measurement: the same 470-mod pack run with Bons and Furious 1.0.21 and with the mod removed, on the same PC, with the same world seed, 4 matched runs per version. It was measured on 30 September 2026 with the published 1.0.21 JAR (SHA-256 `335632b1…`).
+## Measured on top of an already optimized modpack
 
-The short version: in this pack the mod makes world generation about 8 times faster and gets a new world ready about 4 times sooner, cuts the singleplayer server's tick time by a quarter, raises the frame rate where the processor is the limit and removes stutter where the graphics card is, and costs nothing at start-up or in memory.
+**5.6× faster world generation. 4.8× faster spawn preparation. Previously measured: +10% average FPS with 64 animated mobs and +29% 1% lows in a GPU-bound scene.**
+
+**These gains are ON TOP of the major performance mods already running in the test pack.** Both sides of the comparison keep **ModernFix, FerriteCore, Radium and C2ME**; the client also keeps **Embeddium, ImmediatelyFast and EntityCulling**, along with **Oculus, Distant Horizons, Complementary shaders and Fresh Animations**. The comparison adds or removes Bons and Furious from that existing setup. The figures below separate the latest 1.0.26 benchmark from the earlier clean FPS test.
+
+### Latest whole-pack results — 1.0.26, 2 October 2026
+
+Four matched runs per arm, ABBA-ABBA order, same PC and seed; the reference pack had 471 server / 510 client mod JARs at the snapshot. C2ME was enabled on both sides, with `reduceLockRadius=false` throughout this test.
+
+| Workload | With Bons and Furious 1.0.26 | Same stack without Bons | Result |
+| --- | ---: | ---: | --- |
+| Dedicated server, 512 new chunks | 102 s | 567 s | **5.6× throughput** |
+| First 4 chunks of a new world | 23.5 s | 238 s | **90% less time** |
+| New singleplayer world, spawn preparation | 58 s | 277 s | **4.8× faster** |
+| Game launch to standing in a new world | 242 s | 482 s | **50% less time** |
+| CPU time per generated chunk | 0.56 s | 2.91 s | **81% less CPU** |
+| Memory allocated per generated chunk | 308 MB | 2,460 MB | **87% less allocation** |
+| Distant Horizons LOD records, same 4-minute session | 8,259 | 1,960 | **4.2× as many records built** |
+
+Client start-up before loading a world was 128 vs 136 s (6% faster). Server start-up was unchanged; live heap after server start-up was **70 MB higher** (2.30 vs 2.23 GB). Allocation saved while generating is separate from memory retained. These are whole-modpack results for this PC, pack and seed, not promises for every setup.
+
+### Measured FPS gains — earlier 1.0.21 benchmark, 30 September 2026
+
+The same saved scenes were drawn with the client optimization stack above enabled in both arms, shaders and resource packs on, Distant Horizons generation off, four runs each. These are **measured 1.0.21 results**, retained as historical evidence; they are not a new 1.0.26 FPS measurement.
+
+| Same-scene rendering workload | With Bons 1.0.21 | Same stack without Bons | Result |
+| --- | ---: | ---: | --- |
+| 64 animated mobs, average FPS | 72.6 | 66.1 | **+10%** |
+| 64 animated mobs, 1% low FPS | 40 | 35 | **+16%** (from unrounded data) |
+| GPU-bound overlook, 1% low FPS | 89 | 69 | **+29%** |
+| GPU-bound overlook, average FPS | 172 | 171 | No significant change |
+
+The 1.0.26 saved-world baseline froze its integrated server in all four runs, while the Bons runs kept 20 TPS. That is documented as a stability result, not used to inflate the FPS comparison. New-world sessions also draw more terrain with Bons, so their frame rates are not a like-for-like comparison.
+
+The individual runs, baseline versions and method follow below.
+
+## Charts
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/10-whole-pack-world-generation.png">
-  <img alt="Whole modpack: world generation with and without Bons and Furious 1.0.21, six panels with the four runs of each version" src="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/10-whole-pack-world-generation-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark-1.0.26/10-whole-pack-world-generation.png">
+  <img alt="Measured 1.0.26 gains on top of the existing performance stack" src="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark-1.0.26/10-whole-pack-world-generation-light.png">
 </picture>
 
-## What was compared
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark-1.0.26/11-whole-pack-same-scene.png">
+  <img alt="Historical measured FPS gains from 1.0.21, same client optimization stack" src="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark-1.0.26/11-whole-pack-same-scene-light.png">
+</picture>
 
-| | With | Without |
+## Optimization stack retained in both arms
+
+| Mod | Tested version | Where |
 |---|---|---|
-| Mod files | the pack's 469 server / 508 client mods plus `bons_and_furious-1.0.21.jar` | the same mods without the jar |
-| Config | written by the mod from its defaults: 84 of 84 switches on | none |
+| ModernFix | 5.27.77 | Client and dedicated server |
+| FerriteCore | 6.0.1 | Client and dedicated server |
+| Radium Re-Reforged | 0.14.3 | Client and dedicated server |
+| C2ME (Forge port) | 0.2.0+alpha.12 | Client and dedicated server |
+| Embeddium | 0.3.31+mc1.20.1 | Client |
+| ImmediatelyFast | 1.5.5 Forge | Client |
+| EntityCulling | 1.10.5 | Client |
 
-One private add-on in the pack (Kismet Gigabyte) declares Bons and Furious as a required dependency; the runs without the mod used a copy of it with only that declaration removed (every other file in the jar identical). No run logged an error from it.
+The earlier FPS test also retained this client stack. Its dedicated-server generation arm had C2ME off, which is why the old 8.2× generation result and the current 5.6× result must not be compared as if only Bons changed. The newest benchmark uses C2ME on the server too. Other performance and compatibility mods remain part of each pack snapshot; these are the prominent baseline components, not an exhaustive mod list.
 
-Two extra server runs locate the gain: one with the jar installed and every switch off, one with every switch on except the three vanilla terrain switches (`terrain_density_memo`, `terrain_final_density_reuse`, `terrain_surface_estimate_share`).
+The 510 figure is the managed client snapshot count; the client rig's manifest records 508 base JARs before adding back Kismet Gigabyte and the on/absent Bons choice, plus the benchmark probe. The dedicated rig records 471 with Bons and 470 without. The absent arm uses a rig-only Kismet Gigabyte copy differing only in the dependency declaration required to launch without Bons; no code is changed. The same shaders, resource packs, settings and workload are used within each comparison.
 
-## Dedicated server: generating new terrain
+[Full historical 1.0.21 benchmark and FPS data](Whole-modpack-benchmark-1.0.21)
 
-A copy of the pack's own dedicated server (16 GB heap, its usual G1 flags) creates a fresh world and pre-generates two 16 × 16 chunk areas far from spawn with Chunk Pregenerator, 512 new chunks in all. Medians of 4 runs; every run is in the table further down.
+## Test hardware
 
-| | With | Without | Change |
-|---|---:|---:|---:|
-| 512 new chunks, wall time | 145 s | 1,195 s | −88 % |
-| Chunks per second | 3.53 | 0.43 | 8.2× |
-| First 4 chunks of a brand-new world | 36 s | 324 s | −89 % |
-| Processor time per chunk | 0.83 s | 4.09 s | −80 % |
-| Memory allocated per chunk | 395 MB | 4,150 MB | −90 % |
-| Garbage-collection pause time per chunk | 2.0 ms | 3.5 ms | −42 % |
-| Server start-up | 120 s | 121 s | none |
-| Live heap after start-up | 2.12 GB | 2.14 GB | none |
+AMD Ryzen 9 5900X, 64 GB RAM, GeForce RTX 3080, Windows 10; Temurin 21.0.12.1, Forge 47.4.16. Client at 1920 × 1080, render distance 11, FPS cap removed.
 
-The slowest run with the mod (148 s) beat the fastest run without it (1,190 s). Without the mod, generation waits on one worker thread placing structures: Lithostitched's placement conditions evaluate density functions (terrain-height queries) for many candidate positions per structure, one chunk at a time, while the other workers idle. That is the path the terrain switches make cheaper.
+## Where the world-generation gain comes from (one run each)
 
-**Where the gain comes from.** With the jar installed and every switch off, the 512 chunks took 1,262 s (no speed-up). With only the three terrain switches off, 1,155 s. Essentially the whole world-generation gain in this pack is those three switches; the other 81 target rendering, mobs, ships, sounds and other mods' paths.
+| Run (512 chunks) | Switches on | Time |
+|---|---:|---:|
+| on (median of 4) | 127 of 127 | 101.8 s |
+| srv11_nogivenback: the 8 switches that turn other mods' disabled options back on, off | 119 of 127 | 100.8 s |
+| srv10_noterrain: only the 3 vanilla terrain switches off | 124 of 127 | 543.2 s |
+| absent (median of 4) | mod removed | 567.1 s |
+| srv09_off: every switch off | 0 of 127 | 560.9 s |
 
-## Singleplayer: a new world
+Same answer as the first benchmark: the generation gain is the three terrain switches (`terrain_density_memo`,
+`terrain_final_density_reuse`, `terrain_surface_estimate_share`); every switch off gives no gain; and the 1.0.22/1.0.25
+"options given back" switches (Radium/ModernFix/DH/ImmediatelyFast with C2ME) make no difference to this pregen workload.
 
-The pack's client as played (Complementary Unbound r5.7.1 with Euphoria Patches 1.8.6, 19 resource packs including Fresh Animations, Distant Horizons 3.3.2, render distance 11), window 1920 × 1080, FPS cap removed. Each run creates a new world from the same seed and runs a fixed script in spectator mode: 60 s above spawn while the world generates, a 90 s straight flight east at sprinting speed (5 blocks per second) into never-generated terrain, then a fixed overlook and a scene with 64 no-AI mobs.
+## The singleplayer freeze without Bons
 
-| | With | Without | Change |
-|---|---:|---:|---:|
-| Game launch to world start (mods, resources) | 137 s | 136 s | none |
-| "Preparing spawn area" (the game's own timer) | 56 s | 268 s | −79 % |
-| World start to standing in the world | 128 s | 341 s | −63 % |
-| Game launch to standing in the world | 264 s | 478 s | −45 % |
-| Flight: chunks loaded within render distance of the player (of 529), mean | 446 | 327 | +36 % |
-| Flight: fewest chunks around the player | 345 | 97 | 3.6× |
-| Flight: share of time with 90 % of the view loaded | 44 % | 17 % | |
-| Fully generated chunks saved after the 4-minute session | 1,246 | 940 | +33 % |
-| Distant Horizons LOD records after the session | 2,584 | 2,002 | +29 % |
-| Integrated-server tick time while arriving / flying | 14.1 / 11.7 ms | 18.7 / 15.3 ms | −25 % / −24 % |
+In the same-scene test both versions load one saved world (1,185 chunks, a 21,852-record Distant Horizons database made
+complete beforehand by a 10-minute settle session, DH distant generation off). **In all four runs without Bons the
+integrated server stopped ticking 22-25 s after joining** and never recovered before the run ended: ModernFix's watchdog
+logged "A single server tick has taken 40001, more than 40000 milliseconds", 0 ticks were recorded in the overlook and
+mob phases, and the game took 3-4 minutes to shut down. With Bons the server ran at 20 TPS throughout (600 ticks per
+30 s phase, 13 s shutdown).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/12-whole-pack-flight.png">
-  <img alt="Chunks loaded around the player during the 90-second sprint, with and without the mod" src="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/12-whole-pack-flight-light.png">
-</picture>
+The watchdog's thread dump shows the server thread stuck in recursively nested chunk waits:
+`ServerChunkCache.getChunk` → `managedBlock` → runs another queued task → which is another `getChunk` (submitted from a
+non-server thread via `ServerChunkCache$MainThreadExecutor`) → `managedBlock` → ... many levels deep. That is the pattern
+of chunk reads from worker threads being routed through the main thread; in this pack the most likely source is
+Distant Horizons reading saved chunks while C2ME is installed, which is what 1.0.25's `distanthorizons_c2me_direct_reads`
+("keeps Distant Horizons reading saved chunks itself") addresses. **The switch is not proven to be the cause**: no client
+attribution run was made. Cheapest proof: one fixed-profile client run with Bons on and only that switch off.
 
-Frame rate during these sessions is not comparable between the two versions: with the mod about a third more terrain is loaded and drawn around the player, so the mod's runs did more rendering work. Those averages are left out on purpose.
+The new-world sessions (fresh world) did not freeze in either version.
 
-## The same scene, drawn by both versions
+## Frame rate: what can and cannot be claimed
 
-Both versions load a copy of one saved world (made by a run with the mod: 1,245 chunks, its Distant Horizons data and the 64-mob scene) with Distant Horizons' distant generation switched off, so nothing new is generated and every run draws the same chunks and mobs. Distant Horizons still finished LOD records for already-saved chunks, slightly more with the mod (2,798 against 2,657 rows), so the mod's runs drew a little more, not less.
-
-| Same scene, medians of 4 | With | Without | Change |
-|---|---:|---:|---:|
-| 64 animated mobs: average FPS (GPU 37 % busy) | 72.6 | 66.1 | +10 % |
-| 64 animated mobs: 1 % low FPS | 40.3 | 34.8 | +16 % |
-| 64 animated mobs: 99th-percentile frame time | 22.7 ms | 26.0 ms | −13 % |
-| Overlook: average FPS (GPU 99 % busy) | 171.8 | 171.0 | none |
-| Overlook: 1 % low FPS | 88.7 | 68.6 | +29 % |
-| Overlook: 99th-percentile frame time | 10.2 ms | 12.4 ms | −18 % |
-| First 30 s after joining: average FPS | 116.5 | 96.6 | +21 % |
-| Integrated-server tick time, overlook / mobs | 10.3 / 9.7 ms | 13.9 / 13.4 ms | −26 % / −27 % |
-| Existing world: world start to standing in it | 74 s | 77 s | −4 % |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/11-whole-pack-same-scene.png">
-  <img alt="The same scene with and without the mod: frame rate, 1 percent lows and tick time, six panels" src="https://raw.githubusercontent.com/wiki/BonsUnleashed/bons-and-furious/images/benchmark/11-whole-pack-same-scene-light.png">
-</picture>
-
-Where the processor is the limit the mod raises the frame rate; where the graphics card is the limit the average cannot move and the mod removes the stutter instead (the 1 % low). Nothing was being generated in these runs, so the tick-time rows are the ordinary running cost of the pack's singleplayer server.
+- **Same scene (fixed profile):** with Bons the overlook ran 119 vs 115 FPS (+3%, not significant) and the 64-mob scene
+  72 vs 67 FPS (+7%, not significant); 1% lows +45% and +55%, frames over 50 ms 0 vs 3. But the version without Bons was
+  drawing on top of a frozen server, so this is not a clean rendering comparison; do not quote these as frame-rate gains.
+  The first benchmark's clean same-scene result (1.0.21, no freeze): +10% average FPS with 64 mobs, unchanged when
+  GPU-bound.
+- **New-world sessions:** with Bons far more terrain and 4.2× the Distant Horizons LOD data are loaded and drawn (sprint
+  175 vs 259 FPS, overlook 152 vs 175, mob scene 61 vs 68). The two versions draw different scenes; never quote these.
+- The integrated-server and start-up numbers above are unaffected by this and stand.
 
 ## Same world, faster
 
-Biomes were identical in every compared chunk section (24,288 sections per pair of worlds). Block content differs by about 7 % of sections between any two runs of this pack, including two runs of the same version with identical settings (underground ores, cave plants, one structure that depends on thread timing). Pairs with and without the mod differ by the same 7 %. The mod changes how fast the world is made, not what is made.
+Biomes were identical in every compared section of every pair (552 fully generated chunks, 24,288 sections per pair).
+Block sections equal: with vs without 91.7% and 91.4%; same version without 91.8% and 91.6%; same version with 92.3% and
+90.7% (the world-identity comparisons). The pack's own run-to-run variation grew from about 7% to 8-9% of sections with
+C2ME on; the with/without difference is inside it.
 
-## Every run
+## Conditions and caveats
 
-Dedicated server, in the order the runs were made:
+- Pack as of the morning of 2026-10-02: server 471 mods with C2ME, its own Temurin 21.0.12.1 (run.bat), G1 GC log,
+  DH server threads 8, spark tickguard.2 at stock settings in both arms;
+  client 510 mods with C2ME, the Complementary + Euphoria Patches + ACLight shader pack, Fresh Animations and the other
+  active resource packs.
+- **C2ME `threadedWorldGen.reduceLockRadius` was false throughout.** A later pack configuration change to true is not part of these measurements.
+- One PC, one pack, one seed; 4 runs per arm; the three attribution runs are single runs. The absent arm used the
+  rig-only Kismet Gigabyte copy without its bons_and_furious dependency (no EncodedBurst error in any run).
+- The session running the harness stayed idle between check-ins; background CPU from other programs was 0.55 vs 0.54
+  cores during the pregen windows (equal in both arms).
+- Valid-run rules: exit 0, the expected start-up line ("Bons and Furious 1.0.26: 127 of 127" / 0 / 124 / 119 of 127, none
+  without the jar), all pregen areas complete, no crash report.
 
-| Run | Version | Start-up (s) | First 4 chunks (s) | 512 chunks (s) | Chunks per s | CPU-s per chunk | MB per chunk | Live heap (MB) |
+## Per-run values
+
+Server (in run order):
+
+| Run | Arm | Start-up (s) | First 4 chunks (s) | 512 chunks (s) | Chunks/s | CPU-s/chunk | MB/chunk | Live heap (MB) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | with | 127.5 | 36.3 | 144.7 | 3.54 | 0.83 | 395 | 2,121 |
-| 2 | without | 123.1 | 323.1 | 1,190.0 | 0.43 | 4.02 | 4,146 | 2,139 |
-| 3 | without | 119.3 | 318.9 | 1,197.7 | 0.43 | 4.20 | 4,126 | 2,153 |
-| 4 | with | 118.6 | 35.3 | 145.7 | 3.51 | 0.84 | 396 | 2,152 |
-| 5 | with | 121.7 | 35.8 | 140.1 | 3.66 | 0.80 | 388 | 2,123 |
-| 6 | without | 119.2 | 335.6 | 1,241.5 | 0.41 | 4.16 | 4,258 | 2,134 |
-| 7 | without | 129.3 | 323.9 | 1,192.6 | 0.43 | 3.92 | 4,153 | 2,137 |
-| 8 | with | 119.0 | 37.3 | 148.2 | 3.46 | 0.83 | 407 | 2,121 |
-| extra | every switch off | 136.7 | 350.9 | 1,261.8 | 0.41 | | | |
-| extra | only the 3 terrain switches off | | | 1,155.3 | 0.44 | | | |
+| srv01_on | on | 121.2 | 24.2 | 102.8 | 4.98 | 0.61 | 299 | 2,296 |
+| srv02_absent | absent | 123.3 | 235.3 | 562.9 | 0.91 | 2.86 | 2456 | 2,238 |
+| srv03_absent | absent | 123.2 | 241.3 | 569.9 | 0.90 | 2.91 | 2464 | 2,225 |
+| srv04_on | on | 116.7 | 22.7 | 102.9 | 4.98 | 0.57 | 324 | 2,276 |
+| srv05_on | on | 121.4 | 21.2 | 99.3 | 5.16 | 0.55 | 311 | 2,309 |
+| srv06_absent | absent | 122.7 | 244.9 | 580.0 | 0.88 | 2.95 | 2481 | 2,207 |
+| srv07_absent | absent | 123.3 | 233.3 | 564.4 | 0.91 | 2.91 | 2432 | 2,234 |
+| srv08_on | on | 129.1 | 24.2 | 100.9 | 5.08 | 0.56 | 304 | 2,303 |
+| srv09_off | off | 134.4 | 234.8 | 560.9 | 0.91 | 2.89 | 2437 | 2,274 |
+| srv10_noterrain | noterrain | 120.9 | 231.8 | 543.2 | 0.94 | 2.60 | 2272 | 2,250 |
+| srv11_nogivenback | nogivenback | 120.0 | 21.2 | 100.8 | 5.08 | 0.59 | 304 | 2,243 |
 
-Singleplayer, new world:
+Client, new world as played:
 
-| Run | Version | Start-up (s) | Spawn area (s) | World start to in game (s) | Flight chunks, mean / fewest | Chunks saved |
-|---|---|---:|---:|---:|---|---:|
-| 1 | with | 147.8 | 57.1 | 130.1 | 445 / 344 | 1,246 |
-| 2 | without | 135.5 | 264.6 | 338.1 | 328 / 97 | 933 |
-| 3 | without | 137.1 | 273.0 | 347.8 | 322 / 97 | 928 |
-| 4 | with | 137.0 | 56.3 | 127.4 | 453 / 356 | 1,286 |
-| 5 | with | 135.5 | 55.9 | 126.7 | 446 / 345 | 1,246 |
-| 6 | without | 136.9 | 267.0 | 341.8 | 326 / 93 | 946 |
-| 7 | without | 135.7 | 268.6 | 341.0 | 329 / 110 | 949 |
-| 8 | with | 136.1 | 55.8 | 127.9 | 446 / 344 | 1,245 |
+| Run | Arm | Start-up (s) | Spawn area (s) | World start to in game (s) | Sprint chunks mean / fewest | Chunks saved | DH records |
+|---|---|---:|---:|---:|---|---:|---:|
+| cli01_on | on | 126.5 | 57.9 | 114.8 | 412 / 261 | 1,163 | 7,978 |
+| cli02_absent | absent | 137.0 | 266.3 | 335.0 | 310 / 67 | 905 | 1,953 |
+| cli03_absent | absent | 135.7 | 282.4 | 350.7 | 313 / 65 | 917 | 1,940 |
+| cli04_on | on | 129.5 | 58.0 | 113.7 | 411 / 260 | 1,160 | 8,539 |
+| cli05_on | on | 127.4 | 57.7 | 113.0 | 408 / 255 | 1,177 | 7,918 |
+| cli06_absent | absent | 139.2 | 271.4 | 338.9 | 315 / 69 | 919 | 2,001 |
+| cli07_absent | absent | 135.4 | 286.8 | 355.9 | 311 / 64 | 916 | 1,966 |
+| cli08_on | on | 128.8 | 58.1 | 114.3 | 409 / 258 | 1,184 | 9,226 |
 
-Singleplayer, the same scene:
+Client, saved world (same scene; server ticks in the 30 s overlook phase, 600 = 20 TPS, 0 = frozen):
 
-| Run | Version | 64 mobs, average FPS | 64 mobs, 1 % low | Overlook, average FPS | Overlook, 1 % low | Overlook tick (ms) | First 30 s, average FPS |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | with | 68.6 | 39.7 | 171.6 | 89.1 | 10.7 | 116.9 |
-| 2 | without | 66.0 | 35.2 | 170.2 | 66.0 | 14.3 | 97.0 |
-| 3 | without | 65.3 | 34.7 | 171.7 | 71.7 | 13.2 | 96.2 |
-| 4 | with | 73.1 | 40.8 | 172.0 | 90.7 | 10.8 | 115.1 |
-| 5 | with | 73.7 | 40.8 | 171.1 | 88.3 | 9.5 | 116.0 |
-| 6 | without | 67.9 | 33.8 | 170.0 | 66.9 | 13.6 | 92.5 |
-| 7 | without | 66.3 | 35.0 | 171.7 | 70.4 | 14.1 | 99.4 |
-| 8 | with | 72.2 | 38.7 | 172.1 | 86.2 | 9.8 | 118.4 |
+| Run | Arm | World start to in game (s) | First 30 s FPS | First 30 s TPS | Overlook FPS / 1% low | Mobs FPS / 1% low | Overlook server ticks |
+|---|---|---:|---:|---:|---|---|---:|
+| fix01_on | on | 54.0 | 66.7 | 20.1 | 120.3 / 53.5 | 72.7 / 41.9 | 600 |
+| fix02_absent | absent | 67.1 | 53.0 | 14.2 | 114.6 / 37.7 | 68.4 / 28.6 | 0 |
+| fix03_absent | absent | 68.5 | 54.4 | 16.4 | 115.2 / 35.2 | 69.6 / 29.3 | 0 |
+| fix04_on | on | 54.8 | 64.0 | 20.2 | 109.6 / 39.8 | 70.7 / 41.5 | 600 |
+| fix05_on | on | 54.0 | 65.8 | 20.1 | 118.9 / 54.7 | 67.6 / 37.6 | 601 |
+| fix06_absent | absent | 68.2 | 55.5 | 15.4 | 116.0 / 35.2 | 65.7 / 19.5 | 0 |
+| fix07_absent | absent | 68.3 | 55.2 | 12.6 | 115.3 / 37.3 | 62.8 / 25.1 | 0 |
+| fix08_on | on | 54.1 | 66.8 | 20.2 | 119.3 / 51.4 | 74.3 / 42.2 | 601 |
 
-## Method
+The tables above retain the individual run values. Machine-readable summaries are in [benchmarks](https://github.com/BonsUnleashed/bons-and-furious/tree/main/benchmarks).
 
-- PC: AMD Ryzen 9 5900X, 64 GB RAM, GeForce RTX 3080, Windows 10. Temurin 21.0.12.1 (the pack's JDK), Forge 47.4.16.
-- Server: a copy of the pack's dedicated server (mods hard-linked, configs copied), `-Xms16G -Xmx16G` with the pack's G1 flags, a fresh world with seed 2026091605, 30 s settle, live heap from a full-collection class histogram, then Chunk Pregenerator areas: a 2 × 2 warm-up (reported above as the first 4 chunks) and two 16 × 16 areas. Per area: wall time, JVM processor time, processor time of every other process on the machine (an interference check), allocation and pauses from the GC log.
-- Client: a copy of the client instance (every active mod, the active resource packs and shader pack, config and options; stateful folders restored from a pristine copy before every run), the launcher profile's JVM flags (18 GB generational ZGC), a fixture mod that records every frame start, every integrated-server tick and a chunk sample every 10 client ticks, plus `nvidia-smi` once a second.
-- Order: with, without, without, with, with, without, without, with, for every series, with one unmeasured warm-up run before each. Nothing else ran on the PC apart from the test harness and the editor session that started it.
-- Statistics: medians of 4 runs per version, every run listed above, an exact two-sided permutation test on the difference of means. Every change quoted above has non-overlapping ranges (p = 0.029, the smallest value possible with 4 + 4 runs). Rows marked "none" did not differ significantly.
-- Limits: one PC, one pack, one seed. Packs without structure mods that query terrain height will gain less in generation; packs with other supported mods will differ.
-
-The medians on this page and the charts are generated by script from the same run files; nothing is estimated or entered by hand. The harness, the probe and the analysis were prepared with AI assistance, as disclosed on the project pages.

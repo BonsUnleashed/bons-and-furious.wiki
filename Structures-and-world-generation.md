@@ -4,15 +4,16 @@ Two Structurify optimizations (a memory-retention fix for its height cache and a
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`structurify_height_cache`](#structurify_height_cache) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.2 | optimization |
+| [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
 | [`hostilevillages_distant_generation_queue`](#hostilevillages_distant_generation_queue) | Hostile Villages 1.20.1-5.7 | BOTH | 1.0.11 | fix |
+| [`hostilevillages_pending_chunk_queue`](#hostilevillages_pending_chunk_queue) | Hostile Villages 1.20.1-5.7 | BOTH | 1.0.24 | fix |
 | [`iceandfire_lake_guard_region`](#iceandfire_lake_guard_region) | Ice and Fire 2.1.13-1.20.1-beta-5 | BOTH | 1.0.11 | fix |
 | [`iceandfire_pixie_village_difficulty`](#iceandfire_pixie_village_difficulty) | Ice and Fire 2.1.13-1.20.1-beta-5 | BOTH | 1.0.11 | fix |
 | [`scuba_gear_generation_context`](#scuba_gear_generation_context) | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix |
-| [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
-| [`structure_gel_lake_guard_region`](#structure_gel_lake_guard_region) | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix |
 | [`spawn_zombified_flower_floor`](#spawn_zombified_flower_floor) | Spawn 4.0.7-1.20.1 | BOTH | 1.0.19 | fix |
-| [`structurify_set_data_single_lookup`](#structurify_set_data_single_lookup) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.23 | optimization |
+| [`structure_gel_lake_guard_region`](#structure_gel_lake_guard_region) | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix |
+| [`structurify_height_cache`](#structurify_height_cache) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.2 | opt |
+| [`structurify_set_data_single_lookup`](#structurify_set_data_single_lookup) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.23 | opt |
 
 ## Why generation context matters
 
@@ -165,3 +166,18 @@ Vanilla features receive a `WorldGenLevel`/`ServerLevelAccessor` for exactly thi
 **What stays the same.** Every answer: in game all 1,073 structure sets answered identically with the switch on and off; 203,467 offline lookups identical.
 
 **Measured.** One map walk instead of two; the lookups were 1.3 % of worker time in review 8.
+
+
+---
+
+### hostilevillages_pending_chunk_queue
+
+**Since:** 1.0.24 · **Target:** Hostile Villages 1.20.1-5.7 · **Side:** BOTH · **Kind:** fix
+
+**Mixins:** [`PendingChunkQueueMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/hostilevillages/PendingChunkQueueMixin.java)
+
+Hostile Villages replaces the villagers a structure template creates: worldgen threads put the replacement mob into a list, and at the end of every level tick EventHandler.addToWorld empties it, adding each mob and calling finalizeSpawn with getCurrentDifficultyAt(mob position). Vanilla reads the chunk there whenever it holds a full-status ticket, also while it is still generating, so for a village that a pregenerator or a player's view distance had asked for, the server thread waited for that chunk and its neighbours behind the whole worker queue. The loop now stops at a queue head whose chunk is in exactly that state and processes it, and everything behind it, on a later tick: once the chunk is finished, or once nothing asks for it any more (the original reads no chunk then either). Queue order, the mobs and their setup are unchanged; an entry that has held the queue for five minutes is processed with the original call. The list becomes a synchronized list, because worldgen threads add to it while the server thread removes from it. Mobs join seconds later than before, which no player can see (an unfinished chunk is not shown); the local difficulty and Hostile Villages' per-village extras (Mending chest piece, loot minecarts) are taken at that later moment.
+
+**Measured:** Fixes a server freeze: during a Chunk Pregenerator run with C2ME off, a 41 s freeze and 2-12 s stalls every one to three minutes; every server-thread chunk wait in a 10-minute recording (19 of 19) was this call.
+
+Controlled queued-mob reproduction: the original held a tick for 8.4–17.0 s; the patch kept the longest tick at 46 ms (47 ms with C2ME). The six mobs joined after their chunks finished. This is a specific reproduction, not a whole-pack tick-rate multiplier.

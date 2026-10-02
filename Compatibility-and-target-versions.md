@@ -1,12 +1,12 @@
 # Compatibility and target versions
 
-Bons and Furious 1.0.23 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **40 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.26 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **44 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 ## Target table
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 13 | — |
+| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 18 | — |
 | Forge (`forge`) | 47.4.16 | BOTH / CLIENT | 3 | LGPL-2.1 |
 | Ad Astra (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
 | Alex's Caves (`alexscaves`) | 2.0.2 | BOTH | 3 | LGPL |
@@ -20,15 +20,15 @@ Bons and Furious 1.0.23 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, 
 | Colorwheel (`colorwheel`) | 1.3.0+mc1.20.1 | CLIENT | 1 | LGPL-3.0 |
 | Cryptic Foes (`crypticfoes`) | 1.0.4 | BOTH | 2 | All Rights Reserved |
 | Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 3 | LGPL-3.0-or-later |
-| Distant Horizons (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 5 | LGPL |
-| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 5 | LGPL-3.0-only |
-| Entity Model Features (`entity_model_features`) | 3.2.4 | CLIENT | 1 | LGPL-3.0 |
+| Distant Horizons (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 7 | LGPL |
+| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 8 | LGPL-3.0-only |
+| Entity Model Features (`entity_model_features`) | 3.2.4 | CLIENT | 3 | LGPL-3.0 |
 | Entity Texture Features (`entity_texture_features`) | 7.1 | CLIENT | 1 | LGPL-3.0 |
 | EntityCulling (`entityculling`) | 1.10.5 | CLIENT | 1 | tr7zw Protective License; the patched classes are the bundled OcclusionCulling library (MIT) |
 | Fowl Play (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
 | GeckoLib (`geckolib`) | 4.8.4 | BOTH | 3 | MIT |
 | Goblins Tyranny (`goblins_tyranny`) | 1.2.3-forge-1.20.1 | BOTH | 2 | All Rights Reserved |
-| Hostile Villages (`hostilevillages`) | 1.20.1-5.7 | BOTH | 1 | All rights reserved |
+| Hostile Villages (`hostilevillages`) | 1.20.1-5.7 | BOTH | 2 | All rights reserved |
 | Ice and Fire (`iceandfire`) | 2.1.13-1.20.1-beta-5 | BOTH | 3 | LGPL |
 | ImmediatelyFast (`immediatelyfast`) | 1.5.5 (Forge, `+1.20.4` build) | CLIENT | 2 | LGPL-3.0-or-later |
 | ModernFix (`modernfix`) | 5.27.77 | BOTH | 1 | LGPL-3.0 |
@@ -36,7 +36,7 @@ Bons and Furious 1.0.23 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, 
 | Occult (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
 | Oculus (`oculus`) | 1.8.0 | CLIENT | 10 | LGPL-3.0-only |
 | Presence Footsteps (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
-| Radium Re-Reforged (`radium`) | 0.14.3 | BOTH | 3 | LGPL-3.0-only |
+| Radium Re-Reforged (`radium`) | 0.14.3 | BOTH | 4 | LGPL-3.0-only |
 | Ryoamic Lights (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 2 | MIT |
 | Sake's Structures (`sakes_structures`) | 0.2.1-forge-1.20.1 | BOTH | 1 | MIT |
 | Scorched (`mr_scorched`) | 1.1.3e | BOTH | 1 | custom terms |
@@ -49,6 +49,10 @@ Bons and Furious 1.0.23 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, 
 | Trackwork (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
 | Under the Moon (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
 | Valkyrien Skies (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
+| Farmer's Delight (`farmersdelight`) | 1.20.1-1.3.4 | BOTH | 1 | MIT |
+| Fusion (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
+| JEI (`jei`) | 15.59.0.212 | CLIENT | 2 | MIT |
+| Relics (`relics`) | 0.8.0.13 | BOTH | 1 | All Rights Reserved; our own early-return injection only |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 
@@ -61,7 +65,7 @@ The guard compares **bytecode**, not version strings. In practice:
 - For the two data-pack function fixes the comparison is a SHA-256 of the original function files; a changed Scorched or Sakes Structures keeps its own functions.
 - For the Trackwork repair the comparison is a SHA-256 of each model file; a changed model is served unmodified.
 
-Nothing in the mod can *break* a newer target: the worst case is a skipped optimization. If you update a target and see the skip line, that control is simply inactive until a Bons build supports the new version.
+The guards are intended to leave changed targets untouched. They reduce compatibility risk; they do not guarantee compatibility with every combination of other mods. If a target update produces a skip line, that control is inactive until a Bons build supports it.
 
 ## Loader and game versions
 
@@ -78,9 +82,9 @@ The reference pack that every measurement comes from runs Embeddium, Immediately
 
 - **ModernFix**: its density-function wrapper cache is left intact by `terrain_density_memo`, which memoises at a different layer. The two 1.0.16/1.0.18 terrain controls were qualified in the same pack with ModernFix, C2ME and every other mod present; other mods' density functions and the Nether's y-reading `cache_2d` are exactly the cases they leave to vanilla code.
 - **Entity Texture Features**: injects into Oculus' `getBuffer`; `oculus_primitive_buffer_affinities` preserves those hooks, and the production method with them passes separate output tests. Since 1.0.21 ETF is a target itself: `etf_sprite_texture_id_memo` replaces ETF's own hook on `Material.buffer` with an equal one that remembers each sprite's texture id (MixinSquared cancels the original only while the switch applies; another ETF build keeps its own).
-- **Embedded Block Entities, Oculus, Valkyrien Skies** all modify Embeddium's `RenderSectionManager`; the five `embeddium_*` mixins preserve those call sites, and the native transformed class was audited.
+- **Embedded Block Entities, Oculus, Valkyrien Skies** all modify Embeddium's `RenderSectionManager`; the Embeddium controls preserve those call sites, and the native transformed class was audited.
 - **C2ME**: two generation-context fixes exist specifically because C2ME's `CheckedThreadLocalRandom` exposes mods that read the live world's random from a worker thread.
-- **Distant Horizons**: six generation-context fixes exist because content mods reach into the live world from DH's generation regions; DH itself is patched in five exact rendering, generation and config methods (the rough-surface density copy is only used after 256 probes of the copy and the original agree).
+- **Distant Horizons**: six generation-context fixes exist because content mods reach into the live world from DH's generation regions; DH itself now has seven controls covering rendering, generation, configuration and C2ME integration (the rough-surface density copy is only used after 256 probes of the copy and the original agree).
 - **Radium**: its hash palettes were included in the Valkyrien terrain-conversion oracles. Since 1.0.22 Radium is a target itself: two of its options are given back while the C2ME module that replaces each one is off, and its chunk drops go through vanilla's `updateChunkTracking` (see [[Radium ModernFix and C2ME]]). Radium's `mixin.ai.poi` stays off (Valkyrien Skies forces it off; the two cannot coexist), and so does `mixin.block.moving_block_shapes` (Supplementaries' sliding blocks).
 - **ModernFix (C2ME)**: `mixin.perf.cache_strongholds` is given back with exactly C2ME 0.2.0+alpha.12; `release_protochunks`, `paper_chunk_patches` and `chunk_deadlock` stay off because C2ME modules that are on here really overlap them.
 - **C2ME**: not patched. The restores read C2ME's own module entry points to see whether a module is on; the pack's C2ME profile itself is unchanged.
