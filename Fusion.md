@@ -1,5 +1,7 @@
 # Fusion connected textures
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Controls added in 1.0.26. Every target is optional; the tested builds and per-control measurements are below.
 
 

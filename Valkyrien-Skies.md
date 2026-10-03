@@ -1,5 +1,7 @@
 # Valkyrien Skies
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Fifteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and four fixes. They are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it.
 
 | Key | Patched class | Kind | Since sweep |

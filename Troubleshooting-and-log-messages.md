@@ -1,5 +1,7 @@
 # Troubleshooting and log messages
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `Bons Pure Optimizations`, the mod's former name). Search `latest.log` for that prefix to see exactly what happened at start-up.
 
 ## Log messages and what they mean

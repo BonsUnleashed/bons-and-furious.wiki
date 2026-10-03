@@ -1,5 +1,7 @@
 # Mobs, animation and AI
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Fifteen controls in creature, combat and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
 
 | Key | Target | Side | Since | Result |

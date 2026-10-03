@@ -1,5 +1,7 @@
 # Trackwork model repair
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 A compatibility repair for **Trackwork 1.20.1-1.2.3** that has **no switch** and is separate from the 78 controls. It is client-side only (it touches client resources) and does nothing unless Trackwork is installed.
 
 ## What was wrong

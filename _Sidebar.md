@@ -1,4 +1,10 @@
-**Bons and Furious 1.0.27**
+**Bons and Furious**
+
+- [[Minecraft 1.21.1 NeoForge]]
+- [[NeoForge 1.21.1 control coverage]]
+- [[NeoForge 1.21.1 test results]]
+
+**Minecraft 1.20.1 / Forge 1.0.27**
 
 - [[Home]]
 - [[Installation and configuration]]

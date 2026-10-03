@@ -1,5 +1,7 @@
 # Magic, guns and space
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Six controls in **Ars Nouveau 4.12.7**, **Timeless and Classics Zero (TaCZ) 1.1.5**, **Ice and Fire 2.1.13-1.20.1-beta-5** and **Ad Astra 1.15.20**. Ice and Fire's two generation fixes are on [[Structures and world generation]]; the entry here is its capability bookkeeping.
 
 | Key | Target | Side | Since | Result |

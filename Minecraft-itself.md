@@ -1,5 +1,7 @@
 # Minecraft itself
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Eighteen controls patch vanilla Minecraft 1.20.1 classes. Seventeen preserve results while reducing repeated work in world generation, server ticking, recipes, rendering and model animation. `frame_pacing` deliberately changes when the client waits for its FPS limiter; its section explains the tradeoff.
 
 | Key | Target | Side | Since | Kind |

@@ -1,5 +1,7 @@
 # Installation and configuration
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 ## Requirements
 
 | | |

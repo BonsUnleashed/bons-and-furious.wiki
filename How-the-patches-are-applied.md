@@ -1,5 +1,7 @@
 # How the patches are applied
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Bons and Furious never ships modified copies of other mods. It changes target classes **while Forge loads them**, through three mechanisms, and every one of them is designed to fail safe: if a target is missing, at another version, or already changed by something else, the patch is skipped and the class is left exactly as it was.
 
 ## 1. Mixins and guarded integrations (125 controls, plus two data-pack controls)

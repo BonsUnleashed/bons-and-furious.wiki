@@ -1,5 +1,7 @@
 # Entity Texture Features and Entity Model Features
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
 Four client-side controls for Traben's **Entity Texture Features 7.1** and **Entity Model Features 3.2.4** (both LGPL-3.0): two added in 1.0.21 and two in 1.0.26. They remove repeated texture, block-entity and model-animation bookkeeping; the individual sections distinguish per-call benchmarks from complete frame measurements.
 
 | Key | Target | Side | Since | Kind |

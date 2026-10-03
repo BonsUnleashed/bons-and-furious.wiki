@@ -1,5 +1,11 @@
 # Version history
 
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.27+mc1.21.1 — 2026-10-03 (Minecraft 1.21.1 / NeoForge)
+
+Separate port of 1.0.27: 82 controls, 13 retired after upstream changes and 32 without compatible targets. Java 21 and NeoForge 21.1.252+. Dedicated-server, Iris with shaders and Embeddium checks passed. No new speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.27+mc1.21.1).
+
 The mod was developed in September 2026 as *Bons Pure Optimizations* and renamed **Bons and Furious** at 1.0.11 when it absorbed the first companion mod; its technical names followed at 1.0.16 (see [Naming](#naming)). 1.0.15 was the first public release, 1.0.19 the second, 1.0.21 the third and 1.0.23 the fourth and **1.0.26** the fifth; 1.0.16, 1.0.17, 1.0.18, 1.0.20, 1.0.22, 1.0.24 and 1.0.25 were not published separately. Builds before 1.0.15 existed only in the author's pack; their contents are listed so the *Since* column on the control pages makes sense.
 
 | Version | Date | Added | Controls |
