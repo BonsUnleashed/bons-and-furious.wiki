@@ -1,6 +1,6 @@
 # EntityCulling, ChunkSending and Colorwheel
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for three small performance and rendering mods, added in 1.0.23. EntityCulling's patched classes are the bundled OcclusionCulling library (MIT), so that mixin carries a modified copy of the methods it replaces; Colorwheel is LGPL-3.0 and its one method is carried the same way; ChunkSending is All Rights Reserved, so its mixin holds only two injectors that call our own helper and ChunkSending's code stays in its jar.
 

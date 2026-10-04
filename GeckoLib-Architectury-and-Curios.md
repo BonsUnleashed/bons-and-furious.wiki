@@ -1,6 +1,6 @@
 # GeckoLib, Architectury and Curios
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Twelve controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
 

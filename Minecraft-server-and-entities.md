@@ -1,6 +1,6 @@
 # Minecraft: server and entities
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Twenty-three controls added in 1.0.30 for vanilla Minecraft 1.20.1 code that runs on the server: block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, saving and packet sending. In singleplayer the same code runs on the integrated server. Each one gives the same results as the original code; the one fix (`vanilla_entity_section_x_overflow`) removes a crash far from the world origin. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms). The world-generation and client controls for vanilla code are on [[Minecraft itself]].
 

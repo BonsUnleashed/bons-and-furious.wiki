@@ -1,6 +1,6 @@
 # Libraries, recipes and menus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Fourteen controls added in 1.0.30 for shared libraries and smaller content mods: Almost Unified, Kiwi, Placebo, Pehkui, L2 Library, FancyMenu, CIT Reforged, Particular, Artifacts, Simply Swords, Regions Unexplored, Jaden's Nether Expansion and Dungeons Delight. Every target is optional.
 

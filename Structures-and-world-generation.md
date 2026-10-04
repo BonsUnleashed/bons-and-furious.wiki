@@ -1,6 +1,6 @@
 # Structures and world generation
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Structurify optimizations (a memory-retention fix for its height cache, a single-walk settings lookup and, since 1.0.30, a slimmer memo of checked structure starts), **seven generation-context fixes**, and since 1.0.30 world-generation controls for TerraBlender, Oh The Biomes We've Gone, Alex's Caves and Dynamic Trees. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
 

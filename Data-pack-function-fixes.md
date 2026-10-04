@@ -1,6 +1,6 @@
 # Data pack function fixes
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls that replace `.mcfunction` files of data-pack style mods with cheaper equivalents. They are not coremods: they are **built-in data packs** registered by [`FunctionFixPacks`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java) only when the switch is on, the target is installed and every replaced function is **byte-identical (SHA-256) to the version the fix was written for**. An updated Scorched or Sakes Structures keeps its own functions, with one `WARN` line. See [[How the patches are applied]] for the mechanism. Both matter on whichever side hosts the world.
 

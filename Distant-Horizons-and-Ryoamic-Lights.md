@@ -1,6 +1,6 @@
 # Distant Horizons and Ryoamic Lights
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Eighteen controls: sixteen in **Distant Horizons 3.3.2** and two in **Ryoamic Lights 0.2.3+mc1.20.1**. These include the 1.0.25 C2ME direct-read integration and 1.0.26 ignored-dimension key cache. Content-mod fixes for work inside DH generation regions are documented under [[Structures and world generation]].
 

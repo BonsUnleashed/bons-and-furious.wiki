@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.30+mc1.21.1, 2026-10-04 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.30: 165 of its 248 controls (41 retired on 1.21.1, 42 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. Fixes the start-up crashes of 1.0.27+mc1.21.1 with Accelerated Rendering plus Iris and with Bye Pregen. Dedicated-server, Iris with shaders, Embeddium and Accelerated Rendering checks passed. No speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.30%2Bmc1.21.1).
 
 ## 1.0.27+mc1.21.1 — 2026-10-03 (Minecraft 1.21.1 / NeoForge)
 

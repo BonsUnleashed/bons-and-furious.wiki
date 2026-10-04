@@ -1,6 +1,6 @@
 # Radium, ModernFix and C2ME
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Twelve controls for the existing performance stack: four added in 1.0.22, one in 1.0.25 and the rest in 1.0.30 (Radium: a start-up memo and three fixes; ModernFix: three client optimizations). Radium Re-Reforged and ModernFix disable some options when C2ME is installed, even where the overlapping C2ME module is off. Four controls restore compatible optimizations while respecting explicit user settings; the fifth repairs Radium player chunk tracking. C2ME itself is inspected, not patched.
 

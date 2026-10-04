@@ -1,6 +1,6 @@
 # Create and automation
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Thirteen controls added in 1.0.30 for Create 6.0.8 and for storage, pipe and machine mods: Pipez, Storage Drawers, Cucumber, CoFH Core, Immersive Engineering, Slice & Dice and Cooking for Blockheads. Every target is optional. The tested builds are in each section; another build is left untouched with one `WARN` line.
 

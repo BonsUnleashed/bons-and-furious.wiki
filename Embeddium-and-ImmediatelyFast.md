@@ -1,6 +1,6 @@
 # Embeddium and ImmediatelyFast
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Sixteen client-side controls inside two optimization mods: thirteen for **Embeddium 0.3.31+mc1.20.1** and three for **ImmediatelyFast 1.5.5**. The new 1.0.26 controls cover hidden Fusion faces, weighted model selection and fluid vertex buffers. These gains are on top of the work those optimization mods already do; the hidden-face control reduced the tested chunk-meshing workload by 25% with byte-identical vertices and indices.
 

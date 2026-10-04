@@ -1,6 +1,6 @@
 # Minecraft itself
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Twenty-seven controls on this page patch vanilla Minecraft 1.20.1 classes. All but one preserve results while reducing repeated work in world generation, server ticking, recipes, rendering and model animation. The server-side controls added in 1.0.30 (ticking, entities, saving, networking) are on [[Minecraft server and entities]]. `frame_pacing` deliberately changes when the client waits for its FPS limiter; its section explains the tradeoff.
 

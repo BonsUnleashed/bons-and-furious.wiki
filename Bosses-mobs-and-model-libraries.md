@@ -1,6 +1,6 @@
 # Bosses, mobs and model libraries
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Fourteen controls added in 1.0.30 for creature and boss mods and the libraries they draw their models with: Alex's Mobs, Mowzie's Mobs, Mutant Monsters, Critters and Companions, Bosses of Mass Destruction, FD Bosses, Legendary Monsters, Ribbits, SlashBlade: Resharped, Citadel and Lionfish API. Every target is optional. The older creature controls are on [[Mobs animation and AI]].
 

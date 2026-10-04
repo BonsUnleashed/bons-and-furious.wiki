@@ -1,6 +1,6 @@
 # AmbientSounds and Presence Footsteps
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four client-side controls for the two ambience mods: **AmbientSounds 6.3.8** (three entries: the biome regex memo, the terrain-scan bound and the dimension patterns) and **Presence Footsteps 1.20.1-1.9.1-beta.1** (footstep target selection). The AmbientSounds terrain-scan bound is the largest single client-phase result in the mod.
 
