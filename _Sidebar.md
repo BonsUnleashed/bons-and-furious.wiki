@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.27**
+**Minecraft 1.20.1 / Forge 1.0.30**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -18,26 +18,30 @@
 
 **Controls by area**
 
-- [[Minecraft itself]] (18)
-- [[Forge]] (3)
-- [[Structures and world generation]] (10)
+- [[Minecraft itself]] (27)
+- [[Forge]] (5)
+- [[Structures and world generation]] (17)
 - [[Valkyrien Skies]] (15)
 - [[Trackwork model repair]]
-- [[Radium ModernFix and C2ME]] (5)
-- [[Oculus]] (10)
-- [[Embeddium and ImmediatelyFast]] (10)
-- [[Distant Horizons and Ryoamic Lights]] (9)
-- [[GeckoLib Architectury and Curios]] (7)
+- [[Radium ModernFix and C2ME]] (12)
+- [[Oculus]] (12)
+- [[Embeddium and ImmediatelyFast]] (16)
+- [[Distant Horizons and Ryoamic Lights]] (18)
+- [[GeckoLib Architectury and Curios]] (12)
 - [[AmbientSounds and Presence Footsteps]] (4)
 - [[EntityCulling ChunkSending and Colorwheel]] (3)
-- [[Mobs animation and AI]] (15)
-- [[Magic guns and space]] (6)
-- [[Entity Texture Features and Entity Model Features]] (4)
+- [[Mobs animation and AI]] (17)
+- [[Magic guns and space]] (9)
+- [[Entity Texture Features and Entity Model Features]] (5)
 - [[Living Engineering]] (moved out in 1.0.20)
 - [[Data pack function fixes]] (2)
 
 - [[Fusion]] (2)
-- [[JEI Farmers Delight and Relics]] (4)
+- [[JEI Farmers Delight and Relics]] (8)
+- [[Minecraft server and entities]] (23)
+- [[Create and automation]] (13)
+- [[Bosses mobs and model libraries]] (14)
+- [[Libraries recipes and menus]] (14)
 
 **Links**
 

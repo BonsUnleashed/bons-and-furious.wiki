@@ -116,3 +116,9 @@ The public repository contains the complete source (every patch a mixin from 1.0
 SHA-256 `197c939fe6d9d1fa67c05980db327d21eafd371735236ac2b060b57728f78efa`. The exact JAR passed the final client/server confirmations and the 30-run benchmark on 2 October. The 20 controls added since 1.0.23 are documented on their control pages, including in-game differential checks, byte-identical section meshes and recipe-content comparisons. Full-pack world comparisons were assessed against same-version repeats: biomes identical; block variation remained inside the pack's own baseline. The guard builder now replays Forge's field-to-method coremod before fingerprinting.
 
 [[Whole-modpack benchmark]] separates the latest generation/start-up results from the retained 1.0.21 FPS results. All prominent baseline performance mods remain enabled in both arms. No FPS gain is extrapolated from method timings.
+
+## Published 1.0.30 artifact
+
+SHA-256 `3b32a46648a917e085f7fa8b21c749c869a409444008ddfbe790a10dd02d1a50`. The 121 controls added since 1.0.27 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off. Figures marked "public value" come from the offline comparison only, because that code hardly runs in the reference pack.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.30. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

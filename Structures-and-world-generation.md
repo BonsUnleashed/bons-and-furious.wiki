@@ -2,11 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two Structurify optimizations (a memory-retention fix for its height cache and a single-walk settings lookup) and **seven generation-context fixes**. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
+Structurify optimizations (a memory-retention fix for its height cache, a single-walk settings lookup and, since 1.0.30, a slimmer memo of checked structure starts), **seven generation-context fixes**, and since 1.0.30 world-generation controls for TerraBlender, Oh The Biomes We've Gone, Alex's Caves and Dynamic Trees. The fixes are the reason the mod carries `[FIX]` entries at all: each one stops a specific reproduced server freeze, worker-thread crash or generation exception that appears when a content mod's generation code reaches into the *live* world from inside a generation region, or, in the Spawn case, never terminates there.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`alexscaves_rare_biome_column_memo`](#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt |
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
+| [`biomeswevegone_foreign_chunk_skip`](#biomeswevegone_foreign_chunk_skip) | Oh The Biomes We've Gone 1.8.0 | SERVER | 1.0.28 | opt |
+| [`dynamictrees_rot_cycle_guard`](#dynamictrees_rot_cycle_guard) | Dynamic Trees 1.20.1-1.4.11 | BOTH | 1.0.30 | fix |
+| [`dynamictrees_thick_shape_memo`](#dynamictrees_thick_shape_memo) | Dynamic Trees 1.20.1-1.4.11 | BOTH | 1.0.30 | opt |
 | [`hostilevillages_distant_generation_queue`](#hostilevillages_distant_generation_queue) | Hostile Villages 1.20.1-5.7 | BOTH | 1.0.11 | fix |
 | [`hostilevillages_pending_chunk_queue`](#hostilevillages_pending_chunk_queue) | Hostile Villages 1.20.1-5.7 | BOTH | 1.0.24 | fix |
 | [`iceandfire_lake_guard_region`](#iceandfire_lake_guard_region) | Ice and Fire 2.1.13-1.20.1-beta-5 | BOTH | 1.0.11 | fix |
@@ -14,8 +18,11 @@ Two Structurify optimizations (a memory-retention fix for its height cache and a
 | [`scuba_gear_generation_context`](#scuba_gear_generation_context) | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix |
 | [`spawn_zombified_flower_floor`](#spawn_zombified_flower_floor) | Spawn 4.0.7-1.20.1 | BOTH | 1.0.19 | fix |
 | [`structure_gel_lake_guard_region`](#structure_gel_lake_guard_region) | Structure Gel API 2.16.2 | BOTH | 1.0.11 | fix |
+| [`structurify_check_memo_slim`](#structurify_check_memo_slim) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.30 | opt |
 | [`structurify_height_cache`](#structurify_height_cache) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.2 | opt |
 | [`structurify_set_data_single_lookup`](#structurify_set_data_single_lookup) | Structurify 2.0.34+mc1.20.1 | BOTH | 1.0.23 | opt |
+| [`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
+| [`terrablender_namespace_rule_memo`](#terrablender_namespace_rule_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
 
 ## Why generation context matters
 
@@ -183,3 +190,93 @@ Hostile Villages replaces the villagers a structure template creates: worldgen t
 **Measured:** Fixes a server freeze: during a Chunk Pregenerator run with C2ME off, a 41 s freeze and 2-12 s stalls every one to three minutes; every server-thread chunk wait in a 10-minute recording (19 of 19) was this call.
 
 Controlled queued-mob reproduction: the original held a tick for 8.4–17.0 s; the patch kept the longest tick at 46 ms (47 ms with C2ME). The six mobs joined after their chunks finished. This is a specific reproduction, not a whole-pack tick-rate multiplier.
+
+---
+
+### terrablender_namespace_rule_memo
+
+**Since:** 1.0.28 · **Target:** TerraBlender 3.0.1.10 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`NamespacedRuleMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender/NamespacedRuleMemoMixin.java)
+
+**TerraBlender surface rule picked once per biome.** TerraBlender's surface rule runs for every stone block a chunk's surface pass visits (about 150,000 per 768-high chunk) and each time works out the biome's namespace again: a lambda, two string lookups and an Optional. Its map is fixed for the rule's lifetime and a biome's key never changes, so the rule now keeps the last biome object and the namespace rule picked for it, and picks again only when the biome object changes.
+
+**Measured:** 38.9 -> 13.4 ns per stone block on real classes (5.8 -> 2.0 ms per 768-high chunk); 2,783,033 checks identical.
+
+
+---
+
+### terrablender_lazy_namespace_rules
+
+**Since:** 1.0.28 · **Target:** TerraBlender 3.0.1.10 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`NamespacedSourceDeferMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender/NamespacedSourceDeferMixin.java)
+
+**TerraBlender builds only the surface rules a chunk uses.** For every chunk's surface pass TerraBlender builds the full surface rule tree of every namespace it knows (Minecraft plus every mod that registered surface rules), hundreds of objects each, although a chunk normally reaches one or two of them (review-8 profile: 4.5-25% of all world generation worker allocation sits there). A namespace made only of vanilla rule sources is now built at its first use in the chunk, with the very same call; one that contains any other mod's rule source is built up front as before.
+
+**Measured:** 16,478,967 in-game per-block comparisons with every namespace built up front, all identical (shadow mode, dedicated server without C2ME, 516 new chunks); not benchmarked on its own (review-8 profile: 4.5-25% of all world generation worker allocation sat in this method). With C2ME installed it stands down by itself: C2ME changes a vanilla rule source this switch relies on.
+
+
+---
+
+### alexscaves_rare_biome_column_memo
+
+**Since:** 1.0.28 · **Target:** Alex's Caves 2.0.2 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`RareBiomeColumnMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves/RareBiomeColumnMixin.java)
+
+**Alex's Caves rare-biome lookup once per column.** Alex's Caves asks, before every overworld noise-biome lookup, whether a rare cave biome sits at that spot: a Voronoi cell search with two noise samples and its own allocations. The answer does not depend on height, yet a chunk's biome fill asks it for every quart of every section: 3,072 times per 768-high chunk for the same 16 columns. Each world generation thread now keeps the answers for the columns it is filling, keyed by the seed, the column, Alex's Caves' width-randomness setting and its configuration generation, and hands back the object Alex's Caves returned for that key. Every other lookup runs Alex's Caves' own code.
+
+**Measured:** 112 -> 20 ns and 422 -> 5 B per lookup on real classes (0.34 -> 0.06 ms per 768-high chunk); 907,201 checks identical.
+
+
+---
+
+### biomeswevegone_foreign_chunk_skip
+
+**Since:** 1.0.28 · **Target:** Oh The Biomes We've Gone 1.8.0 · **Side:** SERVER · **Kind:** opt
+
+**Mixins:** [`SurfaceRegionCaptureMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/biomeswevegone/SurfaceRegionCaptureMixin.java), [`SurfaceRegionReleaseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/biomeswevegone/SurfaceRegionReleaseMixin.java), [`CragGardenSkipMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/biomeswevegone/CragGardenSkipMixin.java), [`BasaltBarreraSkipMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/biomeswevegone/BasaltBarreraSkipMixin.java)
+
+**BWG terrain passes skipped where their biome cannot be.** After every chunk's surface step, in every dimension, BWG runs its Crag Gardens and Basalt Barrera terrain passes: each builds noise objects and then looks up the biome of every column, changing only columns in its own biome. That lookup can only reach the noise biomes of this chunk and its eight neighbours. When all nine are present and past the biome step and none of their biome palettes can hold the pass's biome, no column can match and the pass is skipped. In every other case, and in any chunk where the biome could appear, the pass runs as before.
+
+**Measured:** the check costs 3.3 us per pass on real classes, against 70-120 us for a pass that finds nothing; 15,760 checks identical.
+
+
+---
+
+### dynamictrees_rot_cycle_guard
+
+**Since:** 1.0.30 · **Target:** Dynamic Trees 1.20.1-1.4.11 · **Side:** BOTH (world generation; singleplayer runs it on the integrated server) · **Kind:** fix
+
+**Mixins:** [`RotCycleBranchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/RotCycleBranchMixin.java), [`RotCycleRootsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/RotCycleRootsMixin.java), [`RotCycleOuterMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/RotCycleOuterMixin.java), [`RotWriteBreakMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/RotWriteBreakMixin.java), [`RotWriteFeatureMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/RotWriteFeatureMixin.java)
+
+**Dynamic Trees: rapid rot no longer loops until the stack overflows at a generation region's edge.** When a generated tree's branch is left without support, Dynamic Trees rots it away at once: the branch checks its neighbours, removes itself and checks them again, one inside the other. During world generation a feature may only write one chunk out from the chunk being decorated. A branch beyond that edge cannot be removed: the removal is refused, Dynamic Trees still counts it as rotted, and two such branches next to each other check each other forever, until the thread's stack overflows (Dynamic Trees issue 1150, still reachable in 1.4.11: the chunk's generation dies with a StackOverflowError and takes the server down). A check that comes back to the same branch with the same radius while no rot write has succeeded since the last visit can only repeat itself, so that repeat now stops and the branch stays (where the original crashed). Every cascade that ends in the original is left exactly as it is. Species, features or blocks that replace Dynamic Trees' own rot code, and fertile branch cascades, always run the original.
+
+**Measured:** offline on Dynamic Trees' own classes, issue 1150's layout overflowed the stack in the original (on a real generation region too) and ended after one stop with the switch. In 6,000 random worlds (49 million traced steps), the 5,568 that end in the original were identical with the switch (blocks, results, random state) and the 432 that overflowed ended, identical up to the first stop.
+
+
+---
+
+### dynamictrees_thick_shape_memo
+
+**Since:** 1.0.30 · **Target:** Dynamic Trees 1.20.1-1.4.11 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ThickShapeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/ThickShapeMixin.java), [`TrunkShellShapeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dynamictrees_c2/TrunkShellShapeMixin.java)
+
+**Dynamic Trees: thick trunk and trunk shell shapes are built once per size.** Thick trunks (radius 9 to 24) and the shell blocks around them built a new shape from a box on every shape query (collisions, block outlines, pathfinding). There are only 16 thick sizes and a shell sits at one of a few offsets around its trunk, so those shapes are now built once and handed back again. A box that is not exactly one of those sizes and offsets is built as before. Shapes cannot be changed after they are built, so a shared one answers the same.
+
+**Measured:** offline on Dynamic Trees' own blocks, every radius, waterlogged or not, 40 neighbour layouts and every shell position gave the same geometry as the original (405,508 checks). A thick trunk query took 38 instead of 54 ns and 64 instead of 264 bytes, a shell query 174 instead of 222 ns and 288 instead of 688 bytes.
+
+
+---
+
+### structurify_check_memo_slim
+
+**Since:** 1.0.30 · **Target:** Structurify 2.0.34+mc1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`StructureCheckMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/structurify_c2/StructureCheckMemoMixin.java)
+
+**Structurify: each checked structure start is remembered once instead of four times.** Structurify remembers, per structure and chunk, whether a structure start passed its overlap, biome and flatness checks, and never forgets it during a session. Besides the overall answer it also stored each of the three partial answers in a map of its own, and nothing ever reads those three maps: they are only written inside the overall computation, which runs once per start. The three checks now run exactly as before, in the same order and with the same results, but their partial answers are no longer stored, so every structure start checked during a session (new ones and every start loaded from disk) keeps one entry instead of four for as long as the server runs. Whether Structurify's checks are switched on or off does not matter.
+
+**Measured:** on Structurify's own class, 333 instead of 83 bytes kept per checked structure start (100,000 starts; a long pregeneration checks hundreds of thousands), and 1,272 instead of 564 bytes allocated for each first check; 60,004 checks against the untransformed class with identical answers and maps, 8 threads, and 920,940 shadow comparisons.

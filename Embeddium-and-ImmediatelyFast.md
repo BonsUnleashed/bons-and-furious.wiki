@@ -2,18 +2,24 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Ten client-side controls inside two optimization mods: eight for **Embeddium 0.3.31+mc1.20.1** and two for **ImmediatelyFast 1.5.5**. The new 1.0.26 controls cover hidden Fusion faces, weighted model selection and fluid vertex buffers. These gains are on top of the work those optimization mods already do; the hidden-face control reduced the tested chunk-meshing workload by 25% with byte-identical vertices and indices.
+Sixteen client-side controls inside two optimization mods: thirteen for **Embeddium 0.3.31+mc1.20.1** and three for **ImmediatelyFast 1.5.5**. The new 1.0.26 controls cover hidden Fusion faces, weighted model selection and fluid vertex buffers. These gains are on top of the work those optimization mods already do; the hidden-face control reduced the tested chunk-meshing workload by 25% with byte-identical vertices and indices.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt |
+| [`embeddium_draw_batch_cache`](#embeddium_draw_batch_cache) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
+| [`embeddium_entity_sort_radix`](#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
 | [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
+| [`embeddium_merged_draws`](#embeddium_merged_draws) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
+| [`embeddium_search_replay`](#embeddium_search_replay) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_section_cache_prefix_cleanup`](#embeddium_section_cache_prefix_cleanup) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.26 | opt |
 | [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.21 | opt |
+| [`embeddium_sprite_tick_frame_times`](#embeddium_sprite_tick_frame_times) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.29 | opt |
 | [`embeddium_upload_classification`](#embeddium_upload_classification) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_visible_faces_first`](#embeddium_visible_faces_first) | Embeddium 0.3.31 with Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
 | [`embeddium_weighted_pick_table`](#embeddium_weighted_pick_table) | Embeddium 0.3.31 (Minecraft 1.20.1 weighted block models) | CLIENT | 1.0.26 | opt |
+| [`immediatelyfast_idle_layer_skip`](#immediatelyfast_idle_layer_skip) | ImmediatelyFast 1.5.5+1.20.4 (Forge) | CLIENT | 1.0.28 | opt |
 | [`immediatelyfast_known_core_shaders`](#immediatelyfast_known_core_shaders) | ImmediatelyFast 1.5.5 | CLIENT | 1.0.22 | opt |
 | [`immediatelyfast_offset_layer_prefixes`](#immediatelyfast_offset_layer_prefixes) | ImmediatelyFast 1.5.5 | CLIENT | 1.0.14 | opt |
 
@@ -181,3 +187,88 @@ A block with weighted random models (xali's sand has 28 variants, netherrack 36)
 **Measured:** in a harness running Embeddium's and Fusion's own classes, a mix of real variant lists picked in 34 ns instead of 81 (2.4x faster) and netherrack's 36 variants 1.6x faster; lists that nearly always stop at the first entry stay about the same; no allocation. Picking was about 2-3% of chunk meshing time.
 
 In-game section comparisons found no differing vertex/index data. The isolated in-game timing difference was inside the rig's noise; the method-level speedup above is not a demonstrated whole-meshing or FPS gain. The separate BonsFusion changes are not part of this JAR.
+
+---
+
+### immediatelyfast_idle_layer_skip
+
+**Since:** 1.0.28 · **Target:** ImmediatelyFast 1.5.5+1.20.4 (Forge) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`BatchableBufferSourceIdleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/immediatelyfast/BatchableBufferSourceIdleMixin.java)
+
+**ImmediatelyFast flushes skip idle layers.** ImmediatelyFast's batching buffer source ends every fixed layer (29 in vanilla, more with mods) on each flush, wrapping each one in a new one-element set although almost none were drawn into. In the review-8 profile that class was 2.5-4.2% of the render thread's allocation. A flush now leaves out a layer only when ending it could not draw or change anything but one Iris flag, which ends where ImmediatelyFast leaves it. Fixed builders are ended without the set, lookups are single, drawn fallback sets are reused, and new sources start small. Subclasses keep ImmediatelyFast's code in full.
+
+**Measured:** GUI flush 1,179 ns and 2,152 B -> 743 ns and 504 B; world flush 1,422 ns and 2,811 B -> 1,101 ns and 1,163 B, on real classes; 478,984 checks identical.
+
+
+---
+
+### embeddium_sprite_tick_frame_times
+
+**Since:** 1.0.29 · **Target:** Embeddium 0.3.31 (Minecraft 1.20.1) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`SpriteTickerFrameTimesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_sprites/SpriteTickerFrameTimesMixin.java)
+
+**Invisible animated textures advance from a copy of their frame times.** With Embeddium's "animate only visible textures", every animated texture that was not drawn since the last tick still steps its frame counter once per tick. To read the current frame's length Embeddium walks four separate objects (animation, frame list, its array, frame), and with a pack's 2,000-3,000 animated textures they are cold in the CPU cache every tick. The frame lengths never change (the list and its entries are immutable), so each texture now copies them once into a small array and steps from that: the same counters, in the same order, to the same values. Textures on screen, the option turned off, and any list that is not one of the immutable kinds still use Embeddium's code.
+
+**Measured:** offline on the transformed classes 3.6 million checks over 3,000 texture pairs and 400 ticks (423,468 steps on the new path) all identical; 94-138 -> 49-79 ns per texture per tick with a cold cache and 17-27 -> 6-14 ns warm (2,500-10,000 textures, the client's ZGC and ParallelGC), no allocation. Embeddium's step was 2.5-7.3% of the render thread in the 1.0.26 client recording.
+
+
+---
+
+### embeddium_draw_batch_cache
+
+**Since:** 1.0.30 · **Target:** Embeddium 0.3.31 (Minecraft 1.20.1) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`DefaultChunkRendererBatchCacheMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_draw/DefaultChunkRendererBatchCacheMixin.java), [`SectionRenderDataStorageVersionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_draw/SectionRenderDataStorageVersionMixin.java), [`ChunkRenderListAccessMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_draw/ChunkRenderListAccessMixin.java)
+
+**Terrain draw commands are reused while nothing they come from changes.** Every frame, and with Oculus shadows twice, Embeddium rebuilds each region's list of draw commands from its sections' mesh data. Each region pass now keeps the commands of its last two builds with everything they were built from: its mesh data's version (bumped by every upload, removal, resort and buffer move), the list of sections, the pass, the face-culling setting and the camera's position relative to the region's sections as Embeddium's face test sees it. When all of these are equal the kept commands are copied back instead of rebuilt; they are the same commands, byte for byte. A build whose inputs changed costs a little more than before (the copy that is kept).
+
+**Idea:** Sodium 0.7 draw-batch caching, idea text only
+
+**Measured:** 2,690,603 checks over 300,000 builds (uploads, removals, resorts, buffer moves, list and camera changes, both passes, switch toggles), 0 mismatches; unchanged regions 80-89% less time (hot 503 -> 58 us, cold 1,498 -> 262 us per frame for 432 regions), changed regions +14-28%; 2.0% of the render thread with a still camera (1.6% shadow pass)
+
+
+---
+
+### embeddium_merged_draws
+
+**Since:** 1.0.30 · **Target:** Embeddium 0.3.31 (Minecraft 1.20.1) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`DefaultChunkRendererMergeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_draw/DefaultChunkRendererMergeMixin.java)
+
+**Touching terrain draw commands are merged.** Embeddium issues one draw command per face direction of every section, even when consecutive commands read vertex ranges that touch (a section's face directions are stored back to back). In the solid and cutout passes such commands are now issued as one, which draws the same triangles in the same order with the same vertex numbers. Sorted translucent passes are left alone. A shader pack that reads per-draw numbers (gl_PrimitiveID, gl_DrawID, gl_BaseVertex) keeps the unmerged commands; the pack's files are checked once when it is loaded. With embeddium_draw_batch_cache on, the merge runs only when a region's commands are rebuilt.
+
+**Idea:** Sodium 0.7 combined draw commands, idea text only
+
+**Measured:** 1,000,000 command lists (311 million commands, edge cases) and 120,701 real builds, each merge equal to an independent triangle-by-triangle expansion, 0 mismatches; draw commands 54,418 -> 30,680 (main view) and 93,107 -> 15,640 (shadow pass) per frame in the bench world; the merge costs 3.4-4.3 ns per command when it runs; in game with a shader pack and the graphics card at 96% load, about 1% more frames per second (ahead in all three paired runs)
+
+
+---
+
+### embeddium_search_replay
+
+**Since:** 1.0.30 · **Target:** Embeddium 0.3.31 (Minecraft 1.20.1) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`OcclusionCullerReplayMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_search/OcclusionCullerReplayMixin.java), [`RenderSectionManagerEpochMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_search/RenderSectionManagerEpochMixin.java), [`ViewportAccessMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_search/ViewportAccessMixin.java), [`RenderSectionInfoEpochMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_search/RenderSectionInfoEpochMixin.java)
+
+**A section search whose inputs are all unchanged replays the previous one.** Every frame Embeddium searches the chunk sections outward from the camera to find the ones to draw, and with Oculus shadows it searches twice (shadow pass and main view). With a still view it repeats the same walk. A search depends only on the section links, the sections' visibility data, the camera section, the occlusion setting, the distance test's inputs and the frustum's own numbers. Once a view stands still, the switch records a search (the sections it reported, in order, with their answers) under a key of all those inputs, bit for bit. A later search with exactly that key stamps the same sections with the new frame and reports them to Embeddium's own list builder in the same order, so render lists, rebuild queues and the translucency check come out as before. Any change, an unknown frustum or list builder, or another mod's mixin on these classes runs the full search; a view that keeps moving is only checked now and then.
+
+**Idea:** Sodium 0.6.1 graph-search gating and Iris's shadow-list reuse, idea text only
+
+**Measured:** 120,209,862 checks against the shipped class over 12,000 searches (still, moving, turning, sun steps, link and build-state changes, loads, switch toggles), 0 mismatches; still view 58-68% less time per search (hot 65 -> 21 and 106 -> 37 us, cold 193 -> 78 and 378 -> 158 us); moving view +0.5-0.6 us per search hot, +4-6 us cold (1-3%); the search is 14.3% of the render thread with a still camera in the 1.0.26 recording (10.6% shadow pass)
+
+
+---
+
+### embeddium_entity_sort_radix
+
+**Since:** 1.0.30 · **Target:** Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`VertexSorterRadixMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_sorting/VertexSorterRadixMixin.java)
+
+**Translucent quad sort by packed keys.** Embeddium orders every translucent quad buffer that is sorted on upload (translucent entities, items, beacon beams; with Oculus each batched segment) with a merge sort over an index array that compares squared distances through the index. For keys without NaN that is exactly the stable "farthest first" order. From 64 quads on, the switch packs each distance and its index into one long and sorts those with a byte-wise radix sort, which gives that same order; shorter buffers and any NaN key still go through Embeddium's own sort, and only the returned array is allocated.
+
+**Idea:** Sodium 0.7.0's faster vertex sorting (radix sort), idea text only
+
+**Measured:** 218,751 checks + 2 x 265,634 (both packed-sort paths), 0 mismatches; 1.5-1.7x at 96 quads, 2-2.8x at 256, 3-3.9x at 1,024, 3.5-5.8x at 16,384 (sort incl. distances, ParallelGC and ZGC), a third less allocation; below 64 quads unchanged (one length test); 0.25% of the render thread in an entity-heavy scene before, near 0 elsewhere

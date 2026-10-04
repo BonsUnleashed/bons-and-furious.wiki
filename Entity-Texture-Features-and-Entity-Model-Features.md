@@ -2,11 +2,12 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four client-side controls for Traben's **Entity Texture Features 7.1** and **Entity Model Features 3.2.4** (both LGPL-3.0): two added in 1.0.21 and two in 1.0.26. They remove repeated texture, block-entity and model-animation bookkeeping; the individual sections distinguish per-call benchmarks from complete frame measurements.
+Five client-side controls for Traben's **Entity Texture Features 7.1** and **Entity Model Features 3.2.4** (both LGPL-3.0): two added in 1.0.21, two in 1.0.26 and one in 1.0.30. They remove repeated texture, block-entity and model-animation bookkeeping; the individual sections distinguish per-call benchmarks from complete frame measurements.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`emf_block_entity_type_string`](#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
+| [`emf_cube_vertex_vector`](#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 | [`emf_variable_index`](#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 | [`etf_sprite_texture_id_memo`](#etf_sprite_texture_id_memo) | Entity Texture Features 7.1 | CLIENT | 1.0.21 | opt |
@@ -68,3 +69,15 @@ While EMF sets up a model variant's animations it looks up the part named at the
 EMF compiles every animated entity model variant into bytecode at each resource reload. Its variable handler kept the variable names in two lists, answered every variable reference with two list scans, and after every animation line compared every number variable with every true/false variable to check that no name was both. With Fresh Animations' player models (370-840 lines, about 500 and 90 names per variant, compiled again for every renderer that bakes a player layer) that was millions of string comparisons per variant. The handler now keeps two name-to-slot maps beside the lists and remembers whether a name ever landed in both: the same slots, the same lists and the same errors in the same order.
 
 **Measured:** in game with Fresh Animations and its add-ons, rebuilding the entity renderers (every EMF animation compile, as at a resource reload) took 8.8 s instead of 15.1-16.6 s with this switch and emf_hierarchical_id_memo together, and 5.1 million of its answers checked against the original in game all matched. Offline on all 253 animated models plus 3 000 random sequences: identical slots, emitted code, lists and errors.
+
+---
+
+### emf_cube_vertex_vector
+
+**Since:** 1.0.29 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EmfCubeVertexVectorMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_vertices/EmfCubeVertexVectorMixin.java)
+
+**EMF model cubes transform their vertices in one reused vector.** Entity Model Features draws its custom model cubes (Fresh Animations and other EMF models) by creating a new vector for every vertex of every cube on every frame, and in play the JVM does not optimise it away: with many mobs on screen it was the largest single source of the render thread's garbage. On the render thread each vertex now goes through one reused vector holding the same four numbers, transformed by EMF's own call, so every vertex gets the same position. Other threads still create their own vector.
+
+**Measured:** offline on the transformed class 1,083,028 vertex calls (60,000 cube renders, nested renders and another thread included) identical to the bit; 32 -> 0 bytes and 13.3 -> 11.5 ns per vertex with the client's ZGC when the JVM keeps the vector (as it does in play), no change when it removes it. EMF allocated 710 MB of these vectors in 38 s, 14.9% of the render thread's allocation, in the 1.0.26 client recording's crowded-mobs window.

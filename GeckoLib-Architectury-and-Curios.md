@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
+Twelve controls in three libraries that dozens of other mods call every tick or every frame: **GeckoLib 4.8.4** (animation), **Architectury API 9.2.14** (event dispatch) and **Curios API 5.14.1+1.20.1** (equipment slots). Because these are shared, a small saving per call is multiplied by every mod that uses them.
 
 | Key | Target | Side | Since | Result |
 |---|---|---|---|---|
@@ -13,6 +13,11 @@ Seven controls in three libraries that dozens of other mods call every tick or e
 | [`curios_slot_map_lookup`](#curios_slot_map_lookup) | Curios `CuriosEntityManager.getEntitySlots` | BOTH | 1.0.6 | 12.76 → 10.16 ns |
 | [`curios_lazy_modifier_map`](#curios_lazy_modifier_map) | Curios `CurioInventoryWrapper.clearCachedSlotModifiers` | BOTH | 1.0.8 | 392 → 0 B when idle |
 | [`curios_foreign_capability_fast_path`](#curios_foreign_capability_fast_path) | Curios `CurioInventoryCapability$Provider.getCapability` | BOTH | 1.0.21 | other capabilities skip the slot lookup |
+| [`curios_slotless_tick_skip`](#curios_slotless_tick_skip) | Curios API 5.14.1+1.20.1 | BOTH | 1.0.28 | 409 → 9 ns per tick handler call with 25 capability providers |
+| [`geckolib_bone_queue_reuse`](#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | 855 → 552 ns and 6,920 → 40 B per 20-bone controller per frame |
+| [`geckolib_quad_vectors`](#geckolib_quad_vectors) | GeckoLib 4.8.4 | CLIENT | 1.0.28 | 128 → 0 B per quad |
+| [`curios_tag_predicate_keys`](#curios_tag_predicate_keys) | Curios API 5.14.1+1.20.1 | BOTH | 1.0.30 | 161 → 41 ns and 96 → 0 bytes per slot tag test |
+| [`curios_thread_safe_caches`](#curios_thread_safe_caches) | Curios API 5.14.1+1.20.1 | BOTH | 1.0.30 | fix: 11,439 errors with 8 threads before, none after |
 
 Structure Gel API is also a shared library, but its one entry is a generation fix and lives on [[Structures and world generation]].
 
@@ -130,3 +135,69 @@ Structure Gel API is also a shared library, but its one entry is a generation fi
 **What stays the same.** The object returned for every capability: in the 1.0.21 client run the providers of the client player and of the server player returned the same object as the original logic for all 159 registered capabilities and for a null capability.
 
 **Measured.** The slot-map lookup no longer runs for foreign queries; it was 0.25 % of the server thread and 0.09 % of the client render thread in profiles.
+
+---
+
+### curios_slotless_tick_skip
+
+**Since:** 1.0.28 · **Target:** Curios API 5.14.1+1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`CuriosEventHandlerSlotlessMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/CuriosEventHandlerSlotlessMixin.java), [`CapabilityProviderCuriosAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/CapabilityProviderCuriosAccessor.java), [`LivingEntityCuriosStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios/LivingEntityCuriosStateMixin.java)
+
+**Curios tick skips the lookup on entities without slots.** Curios' tick handler runs for every living entity every tick and starts by looking up the Curios inventory: a walk over all of the entity's capability providers. For an entity type no datapack gives slots to (animals, fish, villagers, most modded mobs) Curios' own provider answers empty and the walk finds nothing. Once that walk has come back empty on an entity, the answer is reused while the type still has no slots and the entity keeps the same, valid capabilities. An entity on which another mod answers the inventory is never skipped, and a datapack reload that adds slots is seen at once.
+
+**Measured:** 409 -> 9 ns per tick handler call with 25 capability providers, 16 -> 9 ns with Curios' provider alone, on real classes; 317,976 checks identical.
+
+
+---
+
+### geckolib_bone_queue_reuse
+
+**Since:** 1.0.28 · **Target:** GeckoLib 4.8.4 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`AnimationControllerQueueMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/AnimationControllerQueueMixin.java)
+
+**GeckoLib animation queues reused per bone.** Every rendered frame, every playing GeckoLib animation controller rebuilt its bone-queue map with a new record and nine new queue lists per bone: ten objects per bone per controller per frame. The map now receives the same clear and put calls in the same order, and a bone keeps its record from the previous frame with its queues emptied, which equals the new record GeckoLib would have made. Same keys, same layout, same iteration order.
+
+**Measured:** 855 ns and 6,920 B -> 552 ns and 40 B per 20-bone controller per frame on real classes; 5,275,383 checks identical (with the vertex switch below).
+
+
+---
+
+### geckolib_quad_vectors
+
+**Since:** 1.0.28 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeoRendererQuadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/GeoRendererQuadMixin.java)
+
+**GeckoLib quads without a new vector per vertex.** Every GeckoLib entity, block, item and armour renderer transformed each vertex through a new vector. In play the JIT does not remove it (review-8 profile: 69 MB in 38 seconds, 0.9% of the render thread's time). On the render thread the vertex is now transformed in one reused vector with the same matrix call, so the same floats reach the vertex call. Other threads, and renderers that override the method, keep GeckoLib's code.
+
+**Measured:** 128 -> 0 B per quad on real classes; 5,275,383 checks identical (with the queue switch above).
+
+
+---
+
+### curios_tag_predicate_keys
+
+**Since:** 1.0.30 · **Target:** Curios API 5.14.1+1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`TagPredicateKeysMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios_tooltip/TagPredicateKeysMixin.java)
+
+**Curios slot tag keys kept.** Curios checks whether an item fits a slot with its built-in "curios:tag" test, which builds two resource locations and looks up two tag keys every time it runs. Every item tooltip runs it once per slot type of the player (14 here), and JEI's search index asks for the tooltip of every item when you join a world. Now the two tag keys are made once per slot id and kept; they are the very keys the test would build, and the item checks run as before, so every answer is the same. Slot ids that are not plain lowercase paths still build their keys every time, exactly as before.
+
+**Idea:** found in our own join profile (Curios' tooltip handler was 12% of JEI's index build); no outside mod
+
+**Measured:** offline on Curios' own classes, 188,081 checks identical (82,040 answers, 23,445 exceptions, 8 threads, tag reloads); the test took 161 -> 41 ns and 96 -> 0 bytes per call, one item tooltip's slot checks 2.7 -> 1.1 us.
+
+
+---
+
+### curios_thread_safe_caches
+
+**Since:** 1.0.30 · **Target:** Curios API 5.14.1+1.20.1 · **Side:** BOTH · **Kind:** fix
+
+**Mixins:** [`SlotAttributeMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios_c2/SlotAttributeMapMixin.java), [`SlotUuidMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/curios_c2/SlotUuidMapMixin.java)
+
+**Curios: the shared slot-attribute and slot-UUID caches can no longer be corrupted by two threads.** Curios keeps two plain hash maps, one object per slot type (the slot's attribute) and one UUID per slot, filled by whichever thread asks first. In single player the client asks while drawing item tooltips and the built-in server asks while equipment changes, so both threads can fill the same map at once. That can throw an error out of the middle of a tooltip or an equipment update, or lose an entry so that one slot type ends up with two attribute objects (bonuses added under one and removed under the other). Each map has a single method that reads and fills it; that method now runs under its own lock. The maps, the order of their calls and every answer stay exactly the same for a single thread, including unusual slot names, so nothing changes except that two threads take turns.
+
+**Measured:** offline on Curios' own classes, 8 threads filling the caches together (300 rounds) gave 11,439 errors and 183 slot types with two attribute objects before the fix and none after; 17,179 single-thread checks identical (classes, names, UUIDs, which calls create a new object, map order).

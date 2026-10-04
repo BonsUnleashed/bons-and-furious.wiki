@@ -2,13 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Three controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Two are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Five controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). All but one are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
 | [`forge_render_layer_memo`](#forge_render_layer_memo) | `ItemBlockRenderTypes.getRenderLayers` (with Oculus 1.8.0's hook) | CLIENT | 1.0.23 | 122 → 50 ns per call |
 | [`forge_status_ping_channel_groups`](#forge_status_ping_channel_groups) | `ServerStatusPing.toBuf` | BOTH | 1.0.23 | 4.2-5.8 → 0.14-0.20 ms per ping |
 | [`forge_plain_translation_format`](#forge_plain_translation_format) | `ForgeI18n.parseFormat` | BOTH | 1.0.23 | formatter skipped for 85,518 of 88,886 strings |
+| [`forge_object_holder_pass_index`](#forge_object_holder_pass_index) | `GameData, ObjectHolderRegistry` | BOTH | 1.0.29 | about 150 → 2.5 ns per holder at start-up |
+| [`forge_status_ping_memo`](#forge_status_ping_memo) | `ServerStatusPing` | BOTH | 1.0.29 | 4.5 → 0.15 ms per status update with 440 mods |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -56,3 +58,28 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **What stays the same.** The formatted text: in game all 85,518 plain templates among the pack's 88,886 translations format identically (compared with Forge's own formatter); the 2,607 malformed ones throw exactly as before.
 
 **Measured.** The formatter was 2.3 % of integrated-server allocation in review 8.
+
+---
+
+### forge_object_holder_pass_index
+
+**Since:** 1.0.29 · **Target:** Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`HolderPassGameDataMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/HolderPassGameDataMixin.java), [`HolderPassRegistryMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/HolderPassRegistryMixin.java), [`RegistryObjectAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/RegistryObjectAccessor.java), [`RegistryObjectHandlerAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/RegistryObjectHandlerAccessor.java)
+
+**Forge: after each registry is registered at startup, only that registry's object holders are updated.** At startup Forge registers about 300 registries one after another, and after each one it walks every object holder of every mod (about 100,000 in this pack, one per registered block, item, sound and so on) to update the few that belong to that registry. Each holder remembers which registry it belongs to, so the walk now keeps one list of the holders in Forge's own order and, for each registry, calls just the holders of that registry (plus any holder of an unknown kind, and each holder once more until its first registry check has run). The same holders are updated in the same order with the same errors; the list is rebuilt whenever a holder is added or removed.
+
+**Measured:** offline on Forge's own classes, 178 registry passes compared with the switch off and on from the same state (holders updated, errors and their order, a holder added mid-pass) were identical on both sides; 300 passes over 103,000 holders took 4.2-4.6 s -> 76 ms (about 150 -> 2.5 ns per holder). In this pack's profiles the walk was 7% of the dedicated server's startup thread (about 1.1 s) and 2.7% of the client's (about 1.5 s).
+
+
+---
+
+### forge_status_ping_memo
+
+**Since:** 1.0.29 · **Target:** Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ServerStatusPingMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_status/ServerStatusPingMemoMixin.java)
+
+**Forge: the mod and channel part of the server-list status is reused while it is unchanged.** The server-list status carries every mod and network channel in a packed string. Forge rebuilt that string from scratch on every status update (comparing every mod with every channel), every 5 seconds normally and every tick while Chunk Pregenerator shows its progress in the server list. The mod list cannot change in a running game, so the last result is reused when the mods and channels, in the same order, are the same as last time; anything else is rebuilt.
+
+**Measured:** offline on Forge's own class, the status text came out identical for pack-sized, truncated, reordered, changed and empty mod lists; 4.5 ms -> 0.15 ms per status update with 440 mods. During a pregeneration it was 16.6% of the dedicated server thread.

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Eighteen controls patch vanilla Minecraft 1.20.1 classes. Seventeen preserve results while reducing repeated work in world generation, server ticking, recipes, rendering and model animation. `frame_pacing` deliberately changes when the client waits for its FPS limiter; its section explains the tradeoff.
+Twenty-seven controls on this page patch vanilla Minecraft 1.20.1 classes. All but one preserve results while reducing repeated work in world generation, server ticking, recipes, rendering and model animation. The server-side controls added in 1.0.30 (ticking, entities, saving, networking) are on [[Minecraft server and entities]]. `frame_pacing` deliberately changes when the client waits for its FPS limiter; its section explains the tradeoff.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,19 +11,28 @@ Eighteen controls patch vanilla Minecraft 1.20.1 classes. Seventeen preserve res
 | [`terrain_final_density_reuse`](#terrain_final_density_reuse) | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt |
 | [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt |
 | [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
+| [`vanilla_aquifer_candidate_cache`](#vanilla_aquifer_candidate_cache) | Minecraft 1.20.1 (Forge 47.4.16; with YUNG's Cave Biomes 2.0.5) | BOTH | 1.0.30 | opt |
+| [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.16; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
+| [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.16 | BOTH | 1.0.25 | opt |
+| [`vanilla_block_state_air_flag`](#vanilla_block_state_air_flag) | Minecraft 1.20.1 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
 | [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | Minecraft 1.20.1 | BOTH | 1.0.23 | opt |
 | [`vanilla_camera_fluid_memo`](#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
 | [`vanilla_chunk_status_name_memo`](#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
+| [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_data_merge_unchanged`](#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
 | [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
+| [`vanilla_layer_bake_streamless`](#vanilla_layer_bake_streamless) | Minecraft 1.20.1 | CLIENT | 1.0.30 | opt |
 | [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
 | [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_noise_wrap_presize`](#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
 | [`vanilla_poi_chunk_sections`](#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
+| [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | SERVER | 1.0.28 | opt |
 
 The three world-generation controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on.
 
@@ -144,6 +153,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 
 **Measured.** 120 → 10 µs per frame for a 47-part model with 18 animated bones.
 
+**Since 1.0.30.** When Embeddium's own stream-free lookup is active (Embeddium without Oculus), this control steps aside with one log line. Before, that combination crashed the game at start.
+
 ---
 
 ### vanilla_noise_column_cache
@@ -204,6 +215,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 
 **Measured.** 9.6-10.3 → 7.6-8.5 ns per node; node distances were 5.0 % of worker time.
 
+**Since 1.0.30.** Nodes with equal bounds share one array: the region trees of a modded overworld repeat the same climate ranges. In the reference pack's dedicated server 228,371 arrays (29.2 MB) became 19,154 (2.5 MB), with 1,080,600 node distances and 115,500 searches identical with sharing as without it.
+
 ---
 
 ### vanilla_block_ticking_range_memo
@@ -218,6 +231,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 **What stays the same.** Every answer: in game 45,387 chunks × 4 lookups were identical with the memo on and off.
 
 **Measured.** 84 % of lookups answered from the memo in review 8, where the lookup was 2.8-3.0 % of the server thread.
+
+**Since 1.0.30.** Stands down for subclasses of the ticking tracker (for example the one of C2ME's notickvd module), which are then asked every time.
 
 ---
 
@@ -313,3 +328,127 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every search for beds, job sites, bee nests, portals or modded points of interest (Quark's feeding troughs search 216 sections each) runs vanilla's getInChunk for each chunk in range: a stream pipeline and a new SectionPos for every section of the column. The same sections are now looked up in the same order and just as lazily, without them; the records and their order are unchanged. Applied only while Radium's own ai.poi is not.
 
 **Measured:** timed in one game run, alternating so machine load hits both alike, getInChunk took 788 ns per chunk against 2022 ns for a compiled copy of vanilla's pipeline over the same 121 chunks. The records and their order equalled vanilla's pipeline in every run, and findFirst looked up the same number of sections.
+
+---
+
+### worldgen_empty_beardifier_marker
+
+**Since:** 1.0.28 · **Target:** Minecraft 1.20.1 world generation (Forge 47.4.16) · **Side:** SERVER · **Kind:** opt
+
+**Mixins:** [`BeardifierEmptyFillMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/BeardifierEmptyFillMixin.java), [`NoiseChunkFillStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/NoiseChunkFillStateAccessor.java), [`CreateNoiseChunkMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/CreateNoiseChunkMixin.java)
+
+**Empty beardifier filled without a per-block loop.** Every generated chunk asks its beardifier (structure terrain adaptation) for a value at every block: 98,304 calls in a vanilla-height chunk, 196,608 in a 768-high one, each through a megamorphic call plus the handlers mods such as Integrated API, YUNG's API and Moog's Structure Lib inject into it. Most chunks have no structure piece near them and every one of those calls returns +0.0. The switch flags such a beardifier once per chunk, right after it is built, and only when that is provable: vanilla's piece and junction lists and every adaptation list those mods keep are empty, and every mod that changes the beardifier is a build whose code was read (checked once per run by the SHA-256 of its class files; unknown code anywhere and the switch stands down with one log line). A flagged beardifier fills its cache cells with +0.0 directly and leaves the noise chunk in the state the loop leaves it in. Same object, same bounds, same values for every block; chunks with structures run the original code unchanged.
+
+**Measured:** 7.2 ns -> 0.06 ns per block on real classes (0.7 ms saved per vanilla-height chunk, 1.4 ms per 768-high chunk; in-game JFR before: 1.9-2.6% of world generation worker time); identical blocks, heightmaps and post-processing lists for 150 whole chunks with and without structures, 63,562 checks.
+
+
+---
+
+### vanilla_climate_tree_sort_keys
+
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ClimateTreeSortMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_build/ClimateTreeSortMixin.java), [`ClimateNodeSpaceAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_build/ClimateNodeSpaceAccessor.java)
+
+**Minecraft: building a biome search tree sorts its nodes once per sort by keys worked out in advance.** Every biome source builds search trees over its climate points (TerraBlender one per region at each server start, Blueprint one when the world settings are read). Building one sorts the points eight times per tree level, and every comparison worked the sort key out again from the point's climate ranges. The keys are now worked out once per sort and the points sorted by them; equal keys keep their order, as before, so every tree comes out node for node the same.
+
+**Measured:** offline on Minecraft's own class, 96 trees (vanilla's 7,593 overworld points and synthetic sets of up to 20,000 with ties and overflowing values) and 1,680 direct sorts were identical; the overworld tree built in 29.9 -> 19.1 ms, a 10,000-point tree in 95 -> 47 ms. In this pack's profiles these sorts were 1.5% of all server startup samples (about 0.8 s) and 0.5% of the client's world load (about 1.4 s).
+
+
+---
+
+### vanilla_climate_tree_span_bounds
+
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ClimateTreeSpanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_build/ClimateTreeSpanMixin.java), [`ClimateNodeSpanAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_build/ClimateNodeSpanAccessor.java)
+
+**Minecraft: the climate ranges of biome search tree branches are worked out without creating an object per step.** Each branch of a biome search tree records the climate ranges its points cover. Working them out created a new range object for every point and every one of the seven climate values, about two million short-lived objects for the overworld tree alone. The smallest and largest values are now collected directly and one range object made per value, with the same results (a branch with a single point still shares that point's own range objects, as before).
+
+**Measured:** offline on Minecraft's own class, 400 direct calls and the same 96 trees were identical; together with the sort keys above the overworld tree built in 29.9 -> 15.1 ms and a 10,000-point tree in 95 -> 40 ms (span bounds alone: 29.9 -> 25.1 ms and 95 -> 86 ms).
+
+
+---
+
+### vanilla_block_state_air_flag
+
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 with Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`BlockBehaviourAirInvoker`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mesh_air/BlockBehaviourAirInvoker.java), [`BlockStateAirFlagMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mesh_air/BlockStateAirFlagMixin.java)
+
+**Minecraft (Forge): each block state remembers whether it is air.** Forge turns the "is this block air" check into a call on the block that reads the answer back from the state. Because two blocks in this pack answer that call their own way, every check has to look up the block and its type first. Each state now keeps its answer after the first check when its block uses Forge's standard air check (a fixed property of the state); blocks with their own air check (Ars Nouveau's intangible air, Immersive Engineering's fake light) are asked every time.
+
+**Measured:** offline on the game's own block-state classes with the changes of all 23 other mods that patch them applied: the same answer in every case (192 kinds of state, a block whose answer changes, 8 threads racing); one check 3.2 -> 1.5 ns with the states cached, no consistent change when they come from memory. In the test flight this check was the busiest single spot of the chunk-mesh builders (18% of their time).
+
+
+---
+
+### vanilla_aquifer_candidate_cache
+
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16; with YUNG's Cave Biomes 2.0.5) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
+
+**Mixin:** [`AquiferCandidateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/AquiferCandidateMixin.java)
+
+**Minecraft: aquifers find the nearest water sources from a small table instead of recomputing them for every block.** Every block of new terrain that is not solid (the whole air column above the ground, water and caves) asks the aquifer what it holds. Each time the aquifer worked out the twelve candidate water sources around the block again (grid index, stored position, unpacking, distance) and looked the three nearest up again by position. It now keeps the twelve candidates of each grid cell in a small table, ranks their distances without branches (equal distances in the same order as before), and reads the nearest ones by index. Water levels are computed by the game's own code, in the same order and number as before (YUNG's Cave Biomes looks up a biome whenever one is computed, so that order matters), and a cell whose positions are not computed yet runs the original code. Only aquifers with no unknown mod code use it.
+
+**Idea:** C2ME (unmerged pull requests 557/558), idea text only
+
+**Measured:** offline on Minecraft's own class with YUNG's mixins applied: 60 whole chunks (384 and 768 high), 1,125 column queries and 520,000 direct calls gave identical blocks, flags, caches and the same sequence of water-level computations. At the pack's 768 height computeSubstance took 99-126 -> 73-86 ns of thread CPU per call (per-round ratio 0.67-0.71 over three runs; 0.63-0.83 at 384 high) and a chunk's noise fill 52-57 -> 44-47 ms CPU (ratio 0.78-0.85; busy machine, medians of 13 interleaved rounds). In this pack's pregeneration profile the method was 8.2% (self) of all samples.
+
+
+---
+
+### vanilla_aquifer_high_air
+
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
+
+**Mixins:** [`AquiferHighAirMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/AquiferHighAirMixin.java), [`FluidStatusLevelAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/FluidStatusLevelAccessor.java)
+
+**Minecraft: blocks high above all nearby water levels skip the aquifer's pressure checks (needs the switch above).** Close to the border between two water sources the aquifer weighs their "pressure" before it decides a block is air. When the block is at least 5 above all three nearest water levels and the second and third sources are already known, that check can only end in air (every weight is zero or negative there), so the answer is given at once. It never computes a water level the game would not have computed at that moment, and never skips one it would have.
+
+**Idea:** C2ME (unmerged pull request 559), idea text only
+
+**Measured:** same proof as above (and 2.55 million shadow comparisons, 401,000 of them decided by this shortcut, no difference); 64-72% fewer bytes per call (9.6 -> 3.5 B at 768 high, 6.9 -> 1.9 B at 384: about 1.2 MB less garbage per 768-high chunk); thread CPU per call a further 0-6% at 768 high (inside the busy machine's noise) and 2-20% at 384.
+
+
+---
+
+### vanilla_beardifier_influence_bounds
+
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) · **Side:** BOTH (world generation) · **Kind:** opt
+
+**Mixin:** [`BeardifierBoundsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_beardifier_bounds/BeardifierBoundsMixin.java)
+
+**Minecraft: the terrain blending around structures only looks at the pieces that can reach each block.** In a chunk near villages, ruins and other structures that blend into the terrain, every block (196,608 in a 768-high chunk) adds up a term for every structure piece and every jigsaw junction nearby, although a piece only reaches 5-12 blocks around its box. Now each chunk's pieces are looked at once, and each block only adds the terms of the pieces whose reach holds it, in the same order. Every term it leaves out is exactly zero, so the sum is the same to the last bit. The other mods' terrain-adaptation code still runs as before; pieces of fdbosses' boss arenas keep the full list. It only acts where the Beardifier check of worldgen_empty_beardifier_marker trusts every mod's code in this class.
+
+**Idea:** C2ME (pull request 552; Mojang did the same in 26.1.2), idea text only
+
+**Measured:** offline on Minecraft's own class with the pack's ten Beardifier mixins: 300 random structure sets (7.1 million positions, subclassed and fdbosses boxes included) and 40 whole chunks gave bit-identical results; a shadow run checked 113.7 million left-out terms (all exactly zero). Per block: 24 pieces + 80 junctions 1,209 -> 58 ns (768 high, about 238 -> 11 ms per chunk), 6 pieces + 12 junctions 297 -> 38 ns, 1 piece 42 -> 31 ns. In this pack's pregeneration profile the blending was 3.0% of all samples (1.0.26, before the empty-chunk marker).
+
+
+---
+
+### vanilla_biome_fiddle_mask
+
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`BiomeFiddleMaskMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_biome_fiddle/BiomeFiddleMaskMixin.java)
+
+**Minecraft: biome lookups work out their border blur offsets with a bit mask instead of a signed remainder.** Every biome lookup at a block position (mob spawning, particles, snow and ice, feature placement, height queries of other mods, ...) blurs biome borders by giving each of the 8 surrounding biome cells three pseudo-random offsets. Each offset takes the remainder of a 64-bit number divided by 1024, rounded towards minus infinity, and the sign correction that needs is a branch the processor cannot predict, 24 times per lookup. For a divisor of 1024 that remainder is exactly the lowest 10 bits of the number, for negative numbers too, so it is now read with a bit mask. Every offset, distance and chosen biome is the same.
+
+**Idea:** Tpsum (its BiomeLookup notes), idea text only
+
+**Measured:** offline on Minecraft's own class: 200 million random numbers and 4 million lookups (64 seeds, positions up to 30 million blocks out) gave identical results; a lookup took 293 -> 172 ns of thread CPU (ratio 0.59, 15 interleaved rounds of 4 million lookups, busy machine). In this pack's profiles biome lookups were 0.17-0.69% of the client's samples and 0.92% of the server's during pregeneration.
+
+
+---
+
+### vanilla_layer_bake_streamless
+
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`LayerBakeStreamlessMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/armorbake_c2/LayerBakeStreamlessMixin.java)
+
+**Vanilla: model layers are baked with plain loops.** Turning a model layer definition into model parts built two stream pipelines for every part. Many armour mods (Clothing of the Lowlands, Terramity, Aquamirae and others built from the same template) bake their armour model again on every render call, three times per chestplate, for every entity wearing it. The same parts are now built with plain loops: children in the same order, the same map and list types, the same cubes, the same poses, and other mods' hooks on the bake still run. Runtime flag: none (it replaces a Minecraft method; switch it off here, which takes effect at the next start).
+
+**Measured:** offline, all 204 vanilla layers and the 53 armour layers that installed armour mods bake per render call give trees identical to vanilla's own bake; against the unchanged game code with ModernFix in the same run, 6.9 -> 6.2 us and 11.5 -> 7.6 KB per layer bake (median of 7 rounds). A chestplate of these mods bakes 3 layers per render.

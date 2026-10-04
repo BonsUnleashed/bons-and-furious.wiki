@@ -2,16 +2,16 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.26 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **44 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.30 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **79 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 ## Target table
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT | 18 | — |
-| Forge (`forge`) | 47.4.16 | BOTH / CLIENT | 3 | LGPL-2.1 |
+| Minecraft (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 50 | — |
+| Forge (`forge`) | 47.4.16 | BOTH / CLIENT | 5 | LGPL-2.1 |
 | Ad Astra (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
-| Alex's Caves (`alexscaves`) | 2.0.2 | BOTH | 3 | LGPL |
+| Alex's Caves (`alexscaves`) | 2.0.2 | BOTH / SERVER | 4 | LGPL |
 | AmbientSounds (`ambientsounds`) | 6.3.8 | CLIENT | 3 | LGPL-3.0-only |
 | Architectury API (`architectury`) | 9.2.14 | BOTH | 1 | LGPL-3.0 |
 | Ars Nouveau (`ars_nouveau`) | 4.12.7 | BOTH | 2 | GPL |
@@ -21,40 +21,75 @@ Bons and Furious 1.0.26 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, 
 | ChunkSending (`chunksending`) | 3.7 | BOTH | 1 | All Rights Reserved |
 | Colorwheel (`colorwheel`) | 1.3.0+mc1.20.1 | CLIENT | 1 | LGPL-3.0 |
 | Cryptic Foes (`crypticfoes`) | 1.0.4 | BOTH | 2 | All Rights Reserved |
-| Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 3 | LGPL-3.0-or-later |
-| Distant Horizons (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 7 | LGPL |
-| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 8 | LGPL-3.0-only |
-| Entity Model Features (`entity_model_features`) | 3.2.4 | CLIENT | 3 | LGPL-3.0 |
+| Curios API (`curios`) | 5.14.1+1.20.1 | BOTH | 6 | LGPL-3.0-or-later |
+| Distant Horizons (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 16 | LGPL |
+| Embeddium (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 13 | LGPL-3.0-only |
+| Entity Model Features (`entity_model_features`) | 3.2.4 | CLIENT | 4 | LGPL-3.0 |
 | Entity Texture Features (`entity_texture_features`) | 7.1 | CLIENT | 1 | LGPL-3.0 |
 | EntityCulling (`entityculling`) | 1.10.5 | CLIENT | 1 | tr7zw Protective License; the patched classes are the bundled OcclusionCulling library (MIT) |
 | Fowl Play (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
-| GeckoLib (`geckolib`) | 4.8.4 | BOTH | 3 | MIT |
+| GeckoLib (`geckolib`) | 4.8.4 | BOTH / CLIENT | 5 | MIT |
 | Goblins Tyranny (`goblins_tyranny`) | 1.2.3-forge-1.20.1 | BOTH | 2 | All Rights Reserved |
 | Hostile Villages (`hostilevillages`) | 1.20.1-5.7 | BOTH | 2 | All rights reserved |
-| Ice and Fire (`iceandfire`) | 2.1.13-1.20.1-beta-5 | BOTH | 3 | LGPL |
-| ImmediatelyFast (`immediatelyfast`) | 1.5.5 (Forge, `+1.20.4` build) | CLIENT | 2 | LGPL-3.0-or-later |
-| ModernFix (`modernfix`) | 5.27.77 | BOTH | 1 | LGPL-3.0 |
+| Ice and Fire (`iceandfire`) | 2.1.13-1.20.1-beta-5 | BOTH / CLIENT | 6 | LGPL |
+| ImmediatelyFast (`immediatelyfast`) | 1.5.5 (Forge, `+1.20.4` build) | CLIENT | 3 | LGPL-3.0-or-later |
+| ModernFix (`modernfix`) | 5.27.77 | BOTH / CLIENT | 4 | LGPL-3.0 |
 | Nether Depths Upgrade (`netherdepthsupgrade`) | 3.1.5-1.20 | BOTH | 1 | MIT |
 | Occult (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
-| Oculus (`oculus`) | 1.8.0 | CLIENT | 10 | LGPL-3.0-only |
+| Oculus (`oculus`) | 1.8.0 | CLIENT | 12 | LGPL-3.0-only |
 | Presence Footsteps (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
-| Radium Re-Reforged (`radium`) | 0.14.3 | BOTH | 4 | LGPL-3.0-only |
+| Radium Re-Reforged (`radium`) | 0.14.3 | BOTH | 8 | LGPL-3.0-only |
 | Ryoamic Lights (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 2 | MIT |
 | Sake's Structures (`sakes_structures`) | 0.2.1-forge-1.20.1 | BOTH | 1 | MIT |
 | Scorched (`mr_scorched`) | 1.1.3e | BOTH | 1 | custom terms |
 | Scuba Gear (`scuba_gear`) | 1.20.1-1.0.6 | BOTH | 1 | Modding Legacy Lesser Terms |
-| Spawn (`spawn`) | 4.0.7-1.20.1 | BOTH | 2 | All Rights Reserved |
+| Spawn (`spawn`) | 4.0.7-1.20.1 | BOTH | 4 | All Rights Reserved |
 | Structure Gel API (`structure_gel`) | 1.20.1-2.16.2 | BOTH | 1 | GPL-3.0 |
-| Structurify (`structurify`) | 2.0.34+mc1.20.1 | BOTH | 2 | CC BY-NC-ND 4.0 |
+| Structurify (`structurify`) | 2.0.34+mc1.20.1 | BOTH | 3 | CC BY-NC-ND 4.0 |
 | Timeless and Classics Zero (`tacz`) | 1.20.1-1.1.5 | BOTH | 2 | GPL-3.0 / CC BY-NC-ND 4.0 |
 | Terramity (`terramity`) | 0.9.8-forge-1.20.1 | BOTH | 1 | All Rights Reserved |
 | Trackwork (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
 | Under the Moon (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
 | Valkyrien Skies (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
-| Farmer's Delight (`farmersdelight`) | 1.20.1-1.3.4 | BOTH | 1 | MIT |
+| Farmer's Delight (`farmersdelight`) | 1.20.1-1.3.4 | BOTH / CLIENT | 2 | MIT |
 | Fusion (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
-| JEI (`jei`) | 15.59.0.212 | CLIENT | 2 | MIT |
-| Relics (`relics`) | 0.8.0.13 | BOTH | 1 | All Rights Reserved; our own early-return injection only |
+| JEI (`jei`) | 15.59.0.212 | CLIENT | 4 | MIT |
+| Relics (`relics`) | 0.8.0.13 | BOTH | 2 | All Rights Reserved; our own early-return injection only |
+| Alex's Mobs (`alexsmobs`) | 1.22.9 | BOTH | 2 | LGPL |
+| Almost Unified (`almostunified`) | 0.11.0 | BOTH | 1 | LGPL-3.0 |
+| Artifacts (`artifacts`) | 9.5.16 | BOTH | 1 | MIT |
+| Bosses of Mass Destruction (`bosses_of_mass_destruction`) | 1.1.2 | BOTH | 1 | LGPL |
+| CIT Reforged (`citreforged`) | 1.0.2 | BOTH | 1 | MIT |
+| Citadel (`citadel`) | 2.6.1 | CLIENT | 1 | LGPL |
+| CoFH Core (`cofh_core`) | 11.0.2 | CLIENT | 1 | CoFH "Don't Be A Jerk" license |
+| Cooking for Blockheads (`cookingforblockheads`) | 16.0.15 (Minecraft 1.20.1) | BOTH | 1 | All Rights Reserved |
+| Create (`create`) | 6.0.8 | BOTH | 4 | MIT |
+| Critters and Companions (`crittersandcompanions`) | 2.3.5 (Minecraft 1.20.1) | BOTH | 1 | MIT |
+| Cucumber (`cucumber`) | 7.0.16 | BOTH | 1 | MIT |
+| Dungeons Delight (`dungeonsdelight`) | 1.2.10 | BOTH | 1 | AZURUNE License |
+| Dynamic Trees (`dynamictrees`) | 1.20.1-1.4.11 | BOTH | 2 | MIT |
+| FancyMenu (`fancymenu`) | 3.9.14 | CLIENT | 1 | DSMSL v3.1 |
+| FD Bosses (`fdbosses`) | 3.1.0.3 (Minecraft 1.20.1) | BOTH / CLIENT | 2 | All Rights Reserved |
+| Immersive Engineering (`immersiveengineering`) | 10.2.0-183 | CLIENT | 1 | Blu's License of Common Sense |
+| Jaden's Nether Expansion (`netherexp`) | 2.3.5 | BOTH | 1 | CC BY-NC-SA 4.0 |
+| Kiwi (`kiwi`) | 11.8.28 | BOTH | 1 | MIT |
+| L2 Library (`l2library`) | 2.5.1-slim (inside Ars Delight 1.2.2); 2.5.1 (inside Ars Delight 1.2.2) | BOTH / CLIENT | 2 | LGPL-2.1 |
+| Legendary Monsters (`legendary_monsters`) | 2.2.2 | CLIENT | 1 | All Rights Reserved |
+| Lionfish API (`lionfishapi`) | 2.8 (3.0 has the same check); 3.0 (L_Ender's Cataclysm) | BOTH / CLIENT | 2 | LGPL |
+| Mowzie's Mobs (`mowziesmobs`) | 1.7.3 | BOTH | 1 | custom terms |
+| Mutant Monsters (`mutantmonsters`) | 8.0.7 | BOTH | 1 | AGPL-3.0-or-later |
+| Oh The Biomes We've Gone (`biomeswevegone`) | 1.8.0 | SERVER | 1 | All Rights Reserved |
+| Particular (`particular`) | 1.2.7 | CLIENT | 1 | MIT |
+| Pehkui (`pehkui`) | 3.8.2 | BOTH | 1 | MIT |
+| Pipez (`pipez`) | 1.20.1-1.2.26 | BOTH | 2 | All Rights Reserved |
+| Placebo (`placebo`) | 8.6.3 | BOTH | 1 | MIT |
+| Regions Unexplored (`regions_unexplored`) | 0.5.6+1.20.1 | BOTH | 1 | All Rights Reserved |
+| Ribbits (`ribbits`) | 3.0.2 | BOTH | 1 | LGPL-3.0 |
+| Simply Swords (`simplyswords`) | 1.56.0-1.20.1 | BOTH | 1 | Timefall Development License |
+| SlashBlade: Resharped (`slashblade`) | 1.9.65 | CLIENT | 1 | MIT (art: All Rights Reserved) |
+| Slice & Dice (`sliceanddice`) | 3.6.0 | BOTH | 1 | see the project's LICENSE.txt |
+| Storage Drawers (`storagedrawers`) | 12.15.1; 1.20.1-12.15.1 | BOTH / CLIENT | 2 | MIT |
+| TerraBlender (`terrablender`) | 3.0.1.10 | SERVER | 2 | LGPL-3.0 |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 

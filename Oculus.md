@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Ten client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
+Twelve client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -16,6 +16,8 @@ Ten client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They rem
 | [`oculus_reuse_empty_graphs`](#oculus_reuse_empty_graphs) | `GraphTranslucencyRenderOrderManager.reset` | 1.0.14 | 166.37 → 16.38 ns, 808 → 0 B |
 | [`oculus_phase_labels`](#oculus_phase_labels) | `IrisRenderingPipeline.setPhase` | 1.0.21 | 32 → 1.4 ns per phase change |
 | [`oculus_dh_instance_lookup`](#oculus_dh_instance_lookup) | `LodRendererEvents.getInstance` | 1.0.23 | no `Optional` chain per DH render event |
+| [`oculus_shadow_search_replay`](#oculus_shadow_search_replay) | `MixinAdvancedShadowCullingFrustum, MixinBoxCullingFrustum` | 1.0.30 | shadow pass 60-68 % less time per still-view search |
+| [`oculus_shadow_outline_discard`](#oculus_shadow_outline_discard) | `ShadowRenderer, MixinRenderBuffers` | 1.0.30 | outline buffer stays at its first-pass size (2 MB → 4 MB after 60 passes before) |
 
 All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
@@ -34,6 +36,8 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every swi
 **What stays the same.** Float addition order, tangent math, the 56-byte runtime stride, every attribute and every padding byte. Random raw inputs, partial counts and overlapping buffers produced equal output.
 
 **Measured.** vertex-4 **60.30 → 41.76 ns (−30.7 %)**, vertex-64 969.72 → 648.79 ns (−33.1 %), vertex-256 3,920.09 → 2,599.90 ns (−33.7 %), with zero allocation both ways.
+
+**Since 1.0.30.** Works together with Accelerated Rendering, which moves three of these offsets: its change now applies on top of this patch. Before, the two crashed the game when entities were drawn with shaders on.
 
 ---
 
@@ -172,3 +176,32 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every swi
 **What stays the same.** The instance: in game it matched the original lookup with shaders on, off and reloaded.
 
 **Measured.** No more `Optional`s on that path, which was 3.3 MB/s of render-thread allocation in review 8.
+
+---
+
+### oculus_shadow_search_replay
+
+**Since:** 1.0.30 · **Target:** Oculus 1.8.0 (Minecraft 1.20.1) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ShadowFrustumMarkerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_search/ShadowFrustumMarkerMixin.java)
+
+**The section search replay also serves Oculus's shadow pass.** Lets embeddium_search_replay replay the shadow pass's search too. Oculus's shadow frusta answer the visibility test from their own numbers only, which this switch's fingerprints confirm for Oculus 1.8.0, and the replay keys those numbers bit for bit. The shadow frustum follows the sun, which moves at most once per game tick, so with a still view the shadow search replays between ticks (two to four of every five frames at 60-100 FPS). Nothing in Oculus changes; with another Oculus build the shadow pass searches as before.
+
+**Idea:** Iris's draft to skip the shadow-pass search, idea text only
+
+**Measured:** in the embeddium_search_replay harness with all six Oculus shadow frusta, 0 mismatches; shadow pass 60-68% less time per still-view search (hot 65 -> 21 us, cold 193 -> 78 us)
+
+
+---
+
+### oculus_shadow_outline_discard
+
+**Since:** 1.0.30 · **Target:** Oculus 1.8.0 (with or without ImmediatelyFast 1.5.5) · **Side:** CLIENT · **Kind:** fix
+
+**Mixins:** [`ShadowOutlineDiscardMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_outline/ShadowOutlineDiscardMixin.java), [`OutlineSourceAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_outline/OutlineSourceAccessor.java), [`BufferSourceAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_outline/BufferSourceAccessor.java)
+
+**Shader shadow pass outline discard.** Oculus renders the shadow pass with its own render buffers, and nothing ever ends their outline batch. Armor renderers that pick the outline buffer themselves (GeckoLib 4.8.4 and AzureLib armor: Ars Nouveau, Mowzie's Mobs, Fantasy Armor, Goblin's Tyranny and more) write a glowing wearer's outline into it on every shadow pass, so it grows without limit (with ImmediatelyFast) or is later drawn into the shadow buffers (without it). The switch ends that pending outline batch at the end of each shadow pass without drawing it: what ending the batch does, minus the draw. The main pass, which draws the real glow outline from its own buffers, is untouched.
+
+**Idea:** ImmediatelyFast 1.6.9 / 1.8.5 (shadow pass outline buffer clearing), idea text only
+
+**Measured:** reproduced offline (600 outline quads per pass: 144,000 vertices and 2 MB -> 4 MB after 60 passes, on both the vanilla and the ImmediatelyFast buffer source); with the switch the buffer stays at its first-pass size and the next pass writes the same bytes as a fresh buffer (925 checks, 0 failures)

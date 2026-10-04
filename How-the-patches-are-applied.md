@@ -4,7 +4,7 @@
 
 Bons and Furious never ships modified copies of other mods. It changes target classes **while Forge loads them**, through three mechanisms, and every one of them is designed to fail safe: if a target is missing, at another version, or already changed by something else, the patch is skipped and the class is left exactly as it was.
 
-## 1. Mixins and guarded integrations (125 controls, plus two data-pack controls)
+## 1. Mixins and guarded integrations (246 controls, plus two data-pack controls)
 
 From 1.0.20 every code patch is a Mixin class under [`src/bons/furious/mixin/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/src/bons/furious/mixin) (older helpers live under `src/bons/pure/` and `src/agentcraft/`), with one mixin config per target mod in [`resources/`](https://github.com/BonsUnleashed/bons-and-furious/tree/main/resources) (`bons_and_furious.<mod>.mixins.json`), all sharing the config plugin [`PureMixinPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureMixinPlugin.java). Up to 1.0.19 the same patches were 93 generated JavaScript coremod scripts; the rewrite was suggested in [issue #1](https://github.com/BonsUnleashed/bons-and-furious/issues/1) so the changes can be read as Java and lifted into upstream pull requests. Each control page names the control's mixins and, for reference, the script that carried it before.
 

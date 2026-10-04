@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 82-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifteen controls in creature, combat and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
+Seventeen controls in creature, combat and animation mods. Three of them (`fowlplay_air_targets_loaded_only`, `occult_bed_scan_guard`, and the deliberate RNG detail inside it) change *when* work happens and are called out as such; the rest are exact.
 
 | Key | Target | Side | Since | Result |
 |---|---|---|---|---|
@@ -16,11 +16,13 @@ Fifteen controls in creature, combat and animation mods. Three of them (`fowlpla
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 `MagnetUtil.tickMagnetism` | BOTH | 1.0.2 | one POI query instead of two |
 | [`alexscaves_equipment_enumeration`](#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 `MagnetUtil.isDynamicallyMagnetic` | BOTH | 1.0.8 | 64 → 0 B per call |
 | [`occult_bed_scan_guard`](#occult_bed_scan_guard) | Occult Alpha 5 `TendrilsBedProcedure` | BOTH | 1.0.2, 1.0.10 | 3,071 → ~3 block reads per player tick |
-| [`bettercombat_offhand_lookup`](#bettercombat_offhand_lookup) | Better Combat 1.8.6 `PlayerEntityMixin` | BOTH | 1.0.19 | ~61 → ~6 ns per non-offhand equipment read |
+| [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 `ModelHowler` | BOTH | 1.0.2 | animation bones looked up once instead of a part-tree walk per bone per frame |
 | [`crypticfoes_sound_listener_invariant`](#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 sound listeners | BOTH | 1.0.21 | 1,185 → 20 ns per non-bell sound with 3,000 entities |
 | [`spawn_sealife_tick`](#spawn_sealife_tick) | Spawn 4.0.7 `SeaLifeDecoBlockEntity.tick` | BOTH | 1.0.3 | 89.8 → 66.2 ns sea bunny |
 | [`netherdepths_reuse_enchantment_decode`](#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5 Hell Strider | BOTH | 1.0.14 | −50.0 % when enchanted |
 | [`bettercombat_offhand_lookup`](#bettercombat_offhand_lookup) | Better Combat 1.8.6 `PlayerEntityMixin` | BOTH | 1.0.19 | ~61 → ~6 ns per non-offhand equipment read |
+| [`spawn_flyless_particle_check`](#spawn_flyless_particle_check) | Spawn 4.0.7 | BOTH | 1.0.29 | 44.1 → 21.6 ns and 22.4 → 7.5 B per call |
+| [`spawn_sealife_waterlogged_memo`](#spawn_sealife_waterlogged_memo) | Spawn 4.0.7 | BOTH | 1.0.30 | 9.6 → 4.7 ns per check |
 
 Alex's Caves' third control, the Teletor generation fix, is on [[Structures and world generation]].
 
@@ -258,3 +260,30 @@ The same fast return for Under the Moon's dispatcher (22 type branches, all veri
 **What stays the same.** Every equipment read. In the fixture a player holding a two-handed weapon with a shield in the offhand, and one holding a one-handed weapon, read every slot the same with the switch on and off: the shield still hidden behind the two-handed weapon, still visible behind the one-handed one.
 
 **Measured.** Native full-pack server fixture, 2026-09-28: a non-offhand `getItemBySlot` call took about **6 ns with the switch on and about 61 ns off** (10 million calls each). In the 1.0.19 requalification run (2026-09-29) the non-offhand read took 5.1 ns and the untouched offhand path 47.6 ns. Equipment reads happen on every render and tick path that inspects a player's gear, so this is a small constant saving many times per tick, not a frame-time figure.
+
+---
+
+### spawn_flyless_particle_check
+
+**Since:** 1.0.29 · **Target:** Spawn 4.0.7 · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`FlyDataIdleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_flies/FlyDataIdleMixin.java)
+
+**Spawn's fly check skips entities without flies between its rolls.** Spawn runs its fly-particle check for every living entity every tick. For an entity without flies it only asks whether the entity is in water or a bubble column (a block read, which Valkyrien Skies wraps) and whether it is on fire, and on every hundredth tick draws one random number for a sound that can never play. The switch asks the tick first and makes the same two checks and the same draw only on those ticks. Same random numbers, no particles or sounds either way. Entities with flies, entity classes with their own water or fire checks or their own water update, and entities whose Forge data tag does not exist yet (Create's fire-immunity check creates it) run Spawn's code unchanged.
+
+**Measured:** offline on the real classes (with Create's fire-immunity hook) 44.1 -> 21.6 ns and 22.4 -> 7.5 B per call (an earlier run: 53.5 -> 25.0 ns); 400,000 calls identical (1.6 million checks), the entity's saved Forge data identical over 150 ticks in and out of water. 13 of the pack's 1,404 mob classes keep Spawn's code because of their own water update. In-game JFR before: Spawn's check was 0.6-1.7% of the integrated server thread (Bons and Furious 1.0.26).
+
+
+---
+
+### spawn_sealife_waterlogged_memo
+
+**Since:** 1.0.30 · **Target:** Spawn 4.0.7 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`SeaLifeWaterloggedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/state_memo/SeaLifeWaterloggedMixin.java)
+
+**Spawn: sea-life decorations remember whether their block state is waterlogged.** Spawn's sea bunnies, sea stars, sea urchins and other sea-life decorations tick on both sides for every decoration in loaded chunks, and each tick first asks whether the block state is waterlogged (with FerriteCore a hash lookup of the state's properties). The answer is now remembered per block state, as for Particular's chests above (one shared table), and is always the very value the state gives. The rest of the tick is unchanged; spawn_sealife_tick's changes still apply. What else the tick costs is the read of each decoration's own target position, which any exact version must keep.
+
+**Idea:** our own (found in our own 1.0.26 profile: Spawn's sea-life ticker, 0.25-0.65% of the client main thread, 0.04-0.22% of it this check).
+
+**Measured:** offline on the real classes with FerriteCore's state map: 9.6 -> 4.7 ns per check (2.1x), 257 -> 240 ns with other block-state work in between (1.07x), no allocation; the same exactness run as [`particular_chest_waterlogged_memo`](Libraries-recipes-and-menus#particular_chest_waterlogged_memo).
