@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.30**
+**Minecraft 1.20.1 / Forge 1.0.33**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,8 +26,8 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (50)
-- [[Forge]] (5)
+- [[Minecraft]] (51)
+- [[Forge]] (6)
 - [[Ad Astra]] (1)
 - [Alex's Caves](Alexs-Caves) (4)
 - [Alex's Mobs](Alexs-Mobs) (2)
@@ -69,7 +69,7 @@
 - [[ImmediatelyFast]] (3)
 - [[Immersive Engineering]] (1)
 - [Jaden's Nether Expansion](Jadens-Nether-Expansion) (1)
-- [[JEI]] (4)
+- [[JEI]] (7)
 - [[Kiwi]] (1)
 - [[L2 Library]] (2)
 - [[Legendary Monsters]] (1)

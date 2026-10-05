@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.30 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **79 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.33 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **79 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -10,8 +10,8 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 50 | — |
-| [Forge](Forge) (`forge`) | 47.4.16 | BOTH / CLIENT | 5 | LGPL-2.1 |
+| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 51 | — |
+| [Forge](Forge) (`forge`) | 47.4.16 | BOTH / CLIENT | 6 | LGPL-2.1 |
 | [Ad Astra](Ad-Astra) (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
 | [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / SERVER | 4 | LGPL |
 | [AmbientSounds](AmbientSounds) (`ambientsounds`) | 6.3.8 | CLIENT | 3 | LGPL-3.0-only |
@@ -55,7 +55,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
 | [Farmer's Delight](Farmers-Delight) (`farmersdelight`) | 1.20.1-1.3.4 | BOTH / CLIENT | 2 | MIT |
 | [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
-| [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 4 | MIT |
+| [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 7 | MIT |
 | [Relics](Relics) (`relics`) | 0.8.0.13 | BOTH | 2 | All Rights Reserved; our own early-return injection only |
 | [Alex's Mobs](Alexs-Mobs) (`alexsmobs`) | 1.22.9 | BOTH | 2 | LGPL |
 | [Almost Unified](Almost-Unified) (`almostunified`) | 0.11.0 | BOTH | 1 | LGPL-3.0 |
@@ -128,12 +128,12 @@ The reference pack that every measurement comes from runs Embeddium, Immediately
 - **ModernFix (C2ME)**: `mixin.perf.cache_strongholds` is given back with exactly C2ME 0.2.0+alpha.12; `release_protochunks`, `paper_chunk_patches` and `chunk_deadlock` stay off because C2ME modules that are on here really overlap them.
 - **C2ME**: not patched. The restores read C2ME's own module entry points to see whether a module is on; the pack's C2ME profile itself is unchanged.
 - **Better Combat, Vivecraft**: their equipment hooks are in the Hell Strider fixture; custom player subclasses keep the original double read.
-- **Collections Of Optimizations** (tested 4.4): 24 controls make the same change as one of its options (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.30 on 5 October 2026: generated terrain was identical with and without Bons and Furious.
+- **Collections Of Optimizations** (tested 4.4): 24 controls make the same change as one of its options (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.33 on 5 October 2026: generated terrain was identical with and without Bons and Furious.
 - **Accelerated Rendering** (tested 1.0.14 with Oculus 1.8.0): works together since 1.0.30; see [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse). With 1.0.27 the two crashed the game when entities were drawn with shaders on.
 - **TaCZ Tweaks**: works together since 1.0.30; `tacz_sync_scope` steps aside while it is installed (see [TaCZ](TaCZ#tacz_sync_scope)). With 1.0.27 the game stopped at start.
-- **FastChunkGen** (tested 0.3) and **LighterCitadel** (tested 1.0): run together with 1.0.30 on 5 October 2026 without errors; details on [[Redundant mods]].
-- **Bye Pregen** (tested 1.1.2.4 for Forge 1.20.1): run together with 1.0.30 on 5 October 2026; details on [[Redundant mods]].
-- **More mods run together with 1.0.30** on 5 October 2026, among them Canary, ServerCore, Krypton Reforged, Noisium and Rubidium: the results are on [[Compatibility]], the cases worth knowing on [[Known conflicts and workarounds]].
+- **FastChunkGen** (tested 0.3) and **LighterCitadel** (tested 1.0): run together with 1.0.33 on 5 October 2026 without errors; details on [[Redundant mods]].
+- **Bye Pregen** (tested 1.1.2.4 for Forge 1.20.1): run together with 1.0.33 on 5 October 2026; details on [[Redundant mods]].
+- **More mods run together with 1.0.33** on 5 October 2026, among them Canary, ServerCore, Krypton Reforged, Noisium and Rubidium: the results are on [[Compatibility]], the cases worth knowing on [[Known conflicts and workarounds]].
 
 Which of these mods Bons and Furious replaces, which it only overlaps and which to keep is on [[Redundant mods]].
 

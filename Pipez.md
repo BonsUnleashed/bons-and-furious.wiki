@@ -36,3 +36,5 @@ Two controls for **Pipez 1.20.1-1.2.26** (mod id `pipez`): pipes stop re-sorting
 **Idea:** our own finding (found while reading Pipez for the Pipez Optimizer idea, idea text only)
 
 **Measured:** public value; not visible in this pack. Offline on the real classes (untransformed classes as the baseline, 11 interleaved rounds, median): item check 133 -> 3.6 ns and 880 -> 0 B per call, fluid check 120 -> 4.9 ns and 816 -> 0 B; 5,803 random checks (empty, missing and filled filter lists of all kinds) answered like the original.
+
+**Known conflict (1.0.30 and 1.0.33).** With Pipez Optimizer 1.0.7 installed and Mekanism not installed, the game fails while mods load: Pipez Optimizer loads Pipez's gas pipe class without Mekanism, and the gas-pipe part of this control then needs Mekanism's classes. Set this key to `false` or install Mekanism. Pipez without Pipez Optimizer is not affected.

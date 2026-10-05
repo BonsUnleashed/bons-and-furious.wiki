@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifty controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
+Fifty-one controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (15) · [Client](#client) (6) · [Server, entities and general](#server-entities-and-general) (29)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (16) · [Client](#client) (6) · [Server, entities and general](#server-entities-and-general) (29)
 
 ---
 
@@ -23,6 +23,7 @@ The three terrain controls compose: the memo removes repeated transformation of 
 | [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_sample_xz_parts`](#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
@@ -46,6 +47,8 @@ The three terrain controls compose: the memo removes repeated transformation of 
 **Measured.** Per-thread CPU **−56.3 %** and allocation **−59.6 % (1.474 GB → 0.595 GB)** for 64 Overworld base-column queries in three warmed ABBA trials. In one host-confounded trial, 144 requested FULL chunks generated in 70.7 s versus 96.0 s. Equivalence: 2,496,115 native assertions equal, including 2,457,600 block states. This is a measurement of terrain *preparation*; it is not a claim about total world-generation speed.
 
 **Switching it off.** Also honours the legacy property `-Dac.terrain.enabled=false`, which the loader sets when the key is `false`.
+
+**Since 1.0.33.** When another mod also changes the call inside the `NoiseChunk` constructor that this control prepares, the control steps aside with one log line that names that mod's mixin, and the constructor runs as with the switch off. With 1.0.30 the game crashed while a world was being created next to the c2meforge port of C2ME (tested 0.2.0-forge.9.8). Where no other mod touches that call, nothing changes.
 
 ---
 
@@ -72,6 +75,8 @@ The three terrain controls compose: the memo removes repeated transformation of 
 In a generation-worker recording of the reference pack, pass 2 was 22.7 % of worker CPU, so roughly a fifth less CPU can be expected in chunk generation wherever structures are placed, exploration and Distant Horizons LOD generation included. This is not a measured whole-world speed or TPS figure: chunk generation in that pack was found latency-bound (C2ME workers idle 56–74 %), so wall-clock gains can be smaller than CPU gains.
 
 **Switching it off.** `terrain_final_density_reuse=false`, or `-Dbons_and_furious.finalDensityReuse=false`. `-Dbons_and_furious.finalDensityReuse.metrics=true` logs reuse counters (fixture use).
+
+**Since 1.0.33.** When another mod also changes the call inside the `NoiseChunk` constructor that this control prepares, the control steps aside with one log line that names that mod's mixin, and the constructor runs as with the switch off. With 1.0.30 the game crashed while a world was being created next to the c2meforge port of C2ME (tested 0.2.0-forge.9.8). Where no other mod touches that call, nothing changes. Next to Bye Pregen 1.1.2.4 it keeps working: that mod changes the same call but hands this control's part on, and one log line says so.
 
 ---
 
@@ -160,6 +165,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 
 **Since 1.0.30.** Nodes with equal bounds share one array: the region trees of a modded overworld repeat the same climate ranges. In the reference pack's dedicated server 228,371 arrays (29.2 MB) became 19,154 (2.5 MB), with 1,080,600 node distances and 115,500 searches identical with sharing as without it.
 
+**Since 1.0.33.** The replaced method is declared public, which is what Biolith's access transformer asks for. Up to 1.0.30 it was declared protected, as in Minecraft itself, and that took back Biolith's change: with Biolith installed the first biome lookup of a new world failed with an `IllegalAccessError` and the game crashed. The computation is unchanged, and terrain is the same with the control on and off.
+
 ---
 
 ### vanilla_noise_wrap_presize
@@ -171,6 +178,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 Every NoiseChunk (one per generated chunk and one per terrain-height query) wraps the noise router through a private table of the density functions it has already wrapped. ModernFix's perf.worldgen_allocation makes it a default-size fastutil map, which re-hashes every key each time it grows, and the keys are density records whose hash codes walk their whole subtree. The still-empty table is now replaced by one of the same class sized for the entry count the previous NoiseChunk of the same world reached. Same keys, same values, same objects; the table is never iterated by the game (Bons and Furious' own terrain_final_density_reuse reads it order-independently).
 
 **Measured:** offline on vanilla's overworld with ModernFix's table, 300 table pairs (class, size, keys) and 1,200 heights identical with the switch off and on; median of 20 rounds 543 -> 482 us per NoiseChunk and 1,314 -> 1,214 us per height query. The growth re-hashing was 2.0-2.3% of world-generation worker time.
+
+**Since 1.0.33.** When another mod also changes the call inside the `NoiseChunk` constructor that this control prepares, the control steps aside with one log line that names that mod's mixin, and the constructor runs as with the switch off. With 1.0.30 the game crashed while a world was being created next to the c2meforge port of C2ME (tested 0.2.0-forge.9.8). Where no other mod touches that call, nothing changes.
 
 ---
 
@@ -250,6 +259,8 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 **Measured:** offline on Minecraft's own class with the pack's ten Beardifier mixins: 300 random structure sets (7.1 million positions, subclassed and fdbosses boxes included) and 40 whole chunks gave bit-identical results; a shadow run checked 113.7 million left-out terms (all exactly zero). Per block: 24 pieces + 80 junctions 1,209 -> 58 ns (768 high, about 238 -> 11 ms per chunk), 6 pieces + 12 junctions 297 -> 38 ns, 1 piece 42 -> 31 ns. In this pack's pregeneration profile the blending was 3.0% of all samples (1.0.26, before the empty-chunk marker).
 
+**Since 1.0.33.** Steps aside, with one log line, while Generator Accelerator is installed. That mod replaces the method this control adjusts, and with 1.0.30 a dedicated server stopped at the first world load. Tested with Generator Accelerator 1.4.10-3.1: the server starts, generates, saves and stops, and the terrain equals a run with Generator Accelerator alone.
+
 ---
 
 ### vanilla_biome_fiddle_mask
@@ -263,6 +274,18 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 **Idea:** Tpsum (its BiomeLookup notes), idea text only
 
 **Measured:** offline on Minecraft's own class: 200 million random numbers and 4 million lookups (64 seeds, positions up to 30 million blocks out) gave identical results; a lookup took 293 -> 172 ns of thread CPU (ratio 0.59, 15 interleaved rounds of 4 million lookups, busy machine). In this pack's profiles biome lookups were 0.17-0.69% of the client's samples and 0.92% of the server's during pregeneration.
+
+---
+
+### vanilla_climate_sample_xz_parts
+
+**Since:** 1.0.32 · **Target:** Minecraft (world generation) 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ClimateSamplerPartsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_columns/ClimateSamplerPartsMixin.java), [`RandomStatePartsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_columns/RandomStatePartsMixin.java)
+
+**Vanilla terrain: climate samples outside chunk generation compute each two-dimensional part once per column.** Biome lookups made outside chunk generation (structure biome checks, Distant Horizons' distant terrain, surface biome lookups, /locate, the spawn search) use a climate sampler whose six density functions keep no cache at all, so one sample evaluates the same shift noises up to eight times and continentalness, erosion and ridges twice, and a sample one block higher in the same column repeats everything. Such a sampler now evaluates copies of its functions in which each part the world generator marks as two-dimensional (flat_cache / cache_2d) and that reads only x and z is remembered per thread for its column and shared by every function that reads it. A sampler is used this way only when all of its density functions are known vanilla (or reviewed) types and the copies return the same bits as the original at 256 test positions; its first 64 real samples are also compared with the original.
+
+**Measured:** on the transformed classes the samplers of all seven vanilla world types returned the same bits as the original in 1,294,477 checks (scattered positions, whole columns, extreme coordinates, two samplers interleaved, eight threads). Per sample of the vanilla overworld sampler: 5.0-5.6 -> 1.7-1.9 us at scattered positions, 5.0-5.5 -> 0.25-0.34 us down a column.
 
 ---
 

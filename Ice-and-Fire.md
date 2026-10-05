@@ -75,6 +75,8 @@ Six controls for **Ice and Fire 2.1.13-1.20.1-beta-5** (mod id `iceandfire`). Tw
 
 **Measured:** offline on Forge's own class loader over this pack's 506 jars, 66,640 checks identical; the 192 model lookups 244-327 -> 10-14 ms.
 
+**Since 1.0.33.** In 1.0.30 this control switched itself off at every start. The lookup index it shares with two other controls first checks the versions of two Forge libraries, and it could not read the version of one of them, so it logged `game-layer resource index off` and left the original lookups in place. It reads that version correctly now and the control runs.
+
 ---
 
 ### iceandfire_entity_tag_keys

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.30 and was last checked on 5 October 2026.
+Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.33 and was last checked on 5 October 2026.
 
 | Page | What is on it |
 |---|---|
@@ -17,7 +17,7 @@ Bons and Furious needs no other mod and is meant to run next to whatever a pack 
 Every entry in this section says which kind of check stands behind it.
 
 - **Runs in the test pack.** The mod is installed in the large pack Bons and Furious is developed in. Before a release is published it is started in a copy of that pack, on the client and on a dedicated server.
-- **Run together.** The mod was put into a small test game with only the mods it needs, once without and once with Bons and Furious. A server run starts a dedicated server, generates test terrain (chunks in the Overworld, heights and biomes in the Nether and the End as well), spawns and ticks mobs, saves and stops; the terrain of both runs is then compared. A client run joins a flat world, draws mobs for twenty seconds and takes a screenshot. Both kinds of run load every class Bons and Furious changes, so that both mods' changes meet. No player joins the server run, and nobody plays in the client run.
+- **Run together.** The mod was put into a small test game with only the mods it needs, once without and once with Bons and Furious. A server run starts a dedicated server, generates test terrain (chunks in the Overworld, heights and biomes in the Nether and the End as well), spawns and ticks mobs, saves and stops; the terrain of both runs is then compared. A client run joins a flat world, draws mobs for twenty seconds and takes a screenshot. Both kinds of run load every class Bons and Furious changes that exists in that game, so that both mods' changes meet. No player joins the server run, and nobody plays in the client run.
 - **Patches compared.** A tool read the mod's patches and compared them with ours, looking for the combinations the game refuses to load and for places where both mods change the same call. The mod was not run.
 
 None of this is a promise for every combination of mods. If something breaks, look at [[Known conflicts and workarounds]] first, then report it.
@@ -28,7 +28,7 @@ Every control is one switch, and it looks before it changes anything.
 
 1. **The target mod is missing.** Nothing is patched and nothing is logged.
 2. **The target is at another build.** A control compares the code it would change with the build it was tested on. If the code differs, the whole control is skipped with `skipped for` lines in the log, and everything else keeps working. See [[How the patches are applied]].
-3. **Another mod makes the same change.** A control can step aside so that only one copy runs. The log then says `steps aside` and names the other mod. In 1.0.30, 24 controls do this for Collections Of Optimizations, two for GeckolibBetterFPS and one each for ServerCore and Valkyrien Skies.
+3. **Another mod makes the same change.** A control can step aside so that only one copy runs. The log then says `steps aside` and names the other mod. In 1.0.33, 24 controls do this for Collections Of Optimizations, two for GeckolibBetterFPS and one each for Generator Accelerator, ServerCore and Valkyrien Skies. Since 1.0.33, three terrain controls (`terrain_density_memo`, `terrain_final_density_reuse` and `vanilla_noise_wrap_presize`) also step aside when another mod changes the same call in a chunk's terrain set-up. This was seen with FastChunkGen and the `c2meforge` port of C2ME. Bye Pregen 1.1.2.4 changes one of these calls too. Its change was checked for that version, so `terrain_final_density_reuse` keeps working next to it and says so in the log.
 4. **Another mod changed the same code in its own way.** Some controls look at the finished class while the game runs. If they find code from a mod they were not checked with, they stand down with one `stands down` line and the original code runs. The world-generation controls for aquifers and for terrain around structures work this way.
 5. **You decide.** Every control can be switched off by hand: set its key to `false` in `config/bons_and_furious.properties`, or start the game with `-Dbons_and_furious.disabled.<key>=true`.
 
@@ -59,7 +59,7 @@ Keep your optimization mods. Bons and Furious does not replace Embeddium, Immedi
 | Vivecraft | 1.3.15 | Works together. |
 | Memory Leak Fix, FastSuite, FastFurnace, FastWorkbench, Clumps, Async Locator, AI Improvements: Performance Tuning, Cull Leaves, Recipe Essentials, Packet Fixer, Better Fps - Render Distance, AttributeFix, EnlightenedBlockEntities | see [[Tested mod list]] | Work together. |
 
-### Run together with 1.0.30
+### Run together with 1.0.33
 
 All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" say which kind of run was made. "Same terrain" means the generated terrain was identical without and with Bons and Furious.
 
@@ -77,17 +77,17 @@ All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" 
 | Polytone | 3.5.26 | Client | Works together. |
 | Accelerated Rendering | 1.0.14 | Client | Works together since 1.0.30. Run with Embeddium, Oculus and Complementary Unbound switched on. |
 | Just Enough Freezes (FastJEI) | 2.0 | Client | Works together. Run with JEI 15.59.0.212; the game joined a world with both. |
-| FastChunkGen | 0.3 | Server | Works together; same terrain, with and without ModernFix. Some world-generation controls stand down or have nothing to do; see [[Known conflicts and workarounds]]. |
+| FastChunkGen | 0.3 | Server | Works together; same terrain, with and without ModernFix. Some world-generation controls stand down or step aside for its versions; see [[Known conflicts and workarounds]]. |
 | LighterCitadel | 1.0 | Server and client | Works together. Run with Citadel 2.6.1. No method in common. |
 | Bye Pregen | 1.1.2.4 | Server | Works together; same terrain, with and without ModernFix. Three world-generation controls stand down for its versions; see [[Known conflicts and workarounds]]. |
 | Collections Of Optimizations | 4.4 | Server and client | Works together since 1.0.27; same terrain. Run with Alex's Caves, GeckoLib and Architectury. For every change both mods make, exactly one copy runs; see [[Known conflicts and workarounds]]. |
-| C2ME, the `c2meforge` port | 0.2.0-forge.9.8 | Server | Does not start with the default settings. One switch avoids it; see [[Known conflicts and workarounds]]. |
-| Biolith | 1.0.1-beta.1 | Server | Does not start with the default settings. One switch avoids it; see [[Known conflicts and workarounds]]. |
+| C2ME, the `c2meforge` port | 0.2.0-forge.9.8 | Server | Works together since 1.0.33; same terrain. Three terrain controls step aside for it and three more stand down; see [[Known conflicts and workarounds]]. With 1.0.30 the world did not load. |
+| Biolith | 1.0.1-beta.1 | Server | Works together since 1.0.33; same terrain. With 1.0.30 the world did not load; see [[Known conflicts and workarounds]]. |
 | TaCZ Tweaks, with Timeless and Classics Zero | 2.5.0 with TaCZ 1.1.5, 2.14.2 with TaCZ 1.1.8 | Server | Works together since 1.0.30; same terrain. On TaCZ 1.1.5 `tacz_sync_scope` steps aside for it; on TaCZ 1.1.8 that control is skipped anyway. |
 | Fast Async World Save | 2.6 | Server | Works together; same terrain. |
 | Tritium | 26.10-hotfix | Server and client | Works together; same terrain. |
 | Krypton Hybrid | 0.2.33 | Server and client | Works together; same terrain. |
-| Generator Accelerator | 1.4.10-3.1 | Server | Not with 1.0.30 as it comes: the world does not load. With `vanilla_beardifier_influence_bounds=false` the two run together and the terrain is the same; see [[Known conflicts and workarounds]]. |
+| Generator Accelerator | 1.4.10-3.1 | Server | Works together since 1.0.33; same terrain. `vanilla_beardifier_influence_bounds` steps aside for it. `vanilla_aquifer_candidate_cache` and `worldgen_empty_beardifier_marker` stand down. With 1.0.30 the world did not load next to it. |
 | Noise Boost | 1.2.2 | Server | Works together; same terrain. `vanilla_aquifer_candidate_cache`, `vanilla_beardifier_influence_bounds` and `worldgen_empty_beardifier_marker` stand down. |
 | TerraBlenderFix | 0.0.1 | Server | Works together; same terrain. |
 | Harium | 2.0 | Server | Works together; same terrain. `radium_world_border_keep_listeners` is skipped. The other Radium controls found the same code in it and apply. |
@@ -98,7 +98,7 @@ All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" 
 | Flerovium | 1.2.19 | Client | Works together. |
 | Kerria | 1.3.2 | Client | Works together. |
 | Jasione | 1.0.9 | Client | Works together. |
-| Pipez Optimizer | 1.0.7 | Server | Yes when Mekanism is installed. Without Mekanism, 1.0.30 as it comes stops the game while it loads the mods; `pipez_empty_filter_fast_path=false` avoids that. See [[Known conflicts and workarounds]]. |
+| Pipez Optimizer | 1.0.7 | Server | Works together when Mekanism is installed. Without Mekanism, 1.0.33 as it comes stops the game while it loads the mods; `pipez_empty_filter_fast_path=false` avoids that. See [[Known conflicts and workarounds]]. |
 | Alex's Mobs: Tweaks | 1.3.3 | Server | Works together; same terrain. |
 | Create Repair | 1.3.0 | Server and client | Works together; same terrain. |
 | Immersive Fixes | 1.7.0 | Server and client | Works together; same terrain. |
@@ -109,14 +109,14 @@ These optimization mods were not run. Their patches were compared with ours and 
 
 ## Mods players asked about
 
-| Asked about | Does it work with Bons and Furious 1.0.30? |
+| Asked about | Does it work with Bons and Furious 1.0.33? |
 |---|---|
 | FastChunkGen 0.3 | Yes. Run together on a dedicated server; the terrain was the same with and without Bons and Furious. Details on [[Redundant mods]]. |
 | LighterCitadel 1.0 | Yes. Run together on a dedicated server and on a client. The two change no method in common. |
 | Accelerated Rendering 1.0.14 | Yes, since 1.0.30. Run together with Oculus and a shader pack switched on. With 1.0.27 the two crashed. |
 | TaCZ Tweaks | Yes, since 1.0.30. `tacz_sync_scope` steps aside with one log line while TaCZ Tweaks is installed. Run together on a dedicated server (TaCZ 1.1.5 with TaCZ Tweaks 2.5.0, and TaCZ 1.1.8 with TaCZ Tweaks 2.14.2). With 1.0.27 the game stopped at start. |
 | Bye Pregen 1.1.2.4 | Yes. Run together on a dedicated server; same terrain. On Minecraft 1.21.1 a start-up crash with it is fixed since 1.0.30+mc1.21.1. |
-| Biolith (on Minecraft 1.21.1 it is inside Quark) | On Forge 1.20.1, not with 1.0.30 as it comes: the world does not load. Set `vanilla_climate_rtree_flat_bounds=false` and the two run together. A fix is built for the next release. On Minecraft 1.21.1 the same crash is fixed since 1.0.30.1+mc1.21.1. |
+| Biolith (on Minecraft 1.21.1 it is inside Quark) | Yes, since 1.0.33, and since 1.0.30.1+mc1.21.1 on Minecraft 1.21.1. Older releases need `vanilla_climate_rtree_flat_bounds=false`. |
 | Collections Of Optimizations 4.4 | Yes, since 1.0.27. |
 
 ## Shaders, resource packs and VR

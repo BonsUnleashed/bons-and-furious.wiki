@@ -224,6 +224,8 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 
 **Measured:** offline on Forge's own class loader over this pack's 506 jars, 66,640 checks identical (31,856 names incl. every root file, jar order, multi-release redirects, a live folder); 13 script lookups 10.5-16.3 -> 0.7-0.9 ms per database (one-time listing set-up about 50-70 ms).
 
+**Since 1.0.33.** In 1.0.30 this control switched itself off at every start. The lookup index it shares with two other controls first checks the versions of two Forge libraries, and it could not read the version of one of them, so it logged `game-layer resource index off` and left the original lookups in place. It reads that version correctly now and the control runs.
+
 ---
 
 ### distanthorizons_world_change_biome_reset

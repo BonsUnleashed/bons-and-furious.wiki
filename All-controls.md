@@ -2,14 +2,14 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.30, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.33, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
 | Mod | Controls | Tested build |
 |---|---:|---|
-| [[Minecraft]] | 50 | 1.20.1 |
-| [[Forge]] | 5 | 47.4.16 |
+| [[Minecraft]] | 51 | 1.20.1 |
+| [[Forge]] | 6 | 47.4.16 |
 | [[Ad Astra]] | 1 | 1.15.20 |
 | [Alex's Caves](Alexs-Caves) | 4 | 2.0.2 |
 | [Alex's Mobs](Alexs-Mobs) | 2 | 1.22.9 |
@@ -51,7 +51,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[ImmediatelyFast]] | 3 | 1.5.5 (Forge, `+1.20.4` build) |
 | [[Immersive Engineering]] | 1 | 10.2.0-183 |
 | [Jaden's Nether Expansion](Jadens-Nether-Expansion) | 1 | 2.3.5 |
-| [[JEI]] | 4 | 15.59.0.212 |
+| [[JEI]] | 7 | 15.59.0.212 |
 | [[Kiwi]] | 1 | 11.8.28 |
 | [[L2 Library]] | 2 | 2.5.1-slim (inside Ars Delight 1.2.2); 2.5.1 (inside Ars Delight 1.2.2) |
 | [[Legendary Monsters]] | 1 | 2.2.2 |
@@ -111,6 +111,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_chunk_status_name_memo`](Minecraft#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
 | [`vanilla_climate_rtree_flat_bounds`](Minecraft#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](Minecraft#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_sample_xz_parts`](Minecraft#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
 | [`vanilla_climate_search_repeat`](Minecraft#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_tree_sort_keys`](Minecraft#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](Minecraft#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
@@ -148,6 +149,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
+| [`forge_custom_payload_heap_copy`](Forge#forge_custom_payload_heap_copy) | Forge 47.4.16 (Minecraft 1.20.1) | BOTH | 1.0.32 | fix |
 | [`forge_object_holder_pass_index`](Forge#forge_object_holder_pass_index) | Forge 47.4.16 | BOTH | 1.0.29 | opt |
 | [`forge_plain_translation_format`](Forge#forge_plain_translation_format) | Forge 47.4.16 | BOTH | 1.0.23 | opt |
 | [`forge_render_layer_memo`](Forge#forge_render_layer_memo) | Forge 47.4.16 with Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
@@ -469,8 +471,11 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`jei_baked_index_background_grams`](JEI#jei_baked_index_background_grams) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
+| [`jei_brewing_lookup`](JEI#jei_brewing_lookup) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
+| [`jei_hidden_menu_sync`](JEI#jei_hidden_menu_sync) | JEI 15.59.0.212 / Minecraft 1.20.1 | CLIENT | 1.0.31 | opt |
 | [`jei_server_item_registry`](JEI#jei_server_item_registry) | JEI 15.59.0.212 + Forge 47.4.16 | CLIENT | 1.0.26 | opt |
 | [`jei_sort_index_keys`](JEI#jei_sort_index_keys) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
+| [`jei_tooltip_words`](JEI#jei_tooltip_words) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
 | [`jei_typed_stack_cache`](JEI#jei_typed_stack_cache) | JEI 15.59.0.212 | CLIENT | 1.0.26 | opt |
 
 ## Kiwi

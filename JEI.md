@@ -2,13 +2,16 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seven controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`jei_baked_index_background_grams`](#jei_baked_index_background_grams) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
+| [`jei_brewing_lookup`](#jei_brewing_lookup) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
+| [`jei_hidden_menu_sync`](#jei_hidden_menu_sync) | JEI 15.59.0.212 / Minecraft 1.20.1 | CLIENT | 1.0.31 | opt |
 | [`jei_server_item_registry`](#jei_server_item_registry) | JEI 15.59.0.212 + Forge 47.4.16 | CLIENT | 1.0.26 | opt |
 | [`jei_sort_index_keys`](#jei_sort_index_keys) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
+| [`jei_tooltip_words`](#jei_tooltip_words) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
 | [`jei_typed_stack_cache`](#jei_typed_stack_cache) | JEI 15.59.0.212 | CLIENT | 1.0.26 | opt |
 
 ---
@@ -62,3 +65,37 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 **Idea:** JEIOptimizer (cheaper single-threaded JEI index build), idea text only; the keyed sort itself is ours
 
 **Measured:** offline on JEI's own sorter and config classes, 425 sorts (873,838 list positions: this pack's item list with every supported stage order, synthetic lists with ties, partial order files, lists JEI had not seen) came out identical, incl. the list's change counter and the config files written; this pack's list sorted in 383-688 ms -> 63-126 ms (loaded machine).
+
+---
+
+### jei_brewing_lookup
+
+**Since:** 1.0.31 · **Target:** JEI 15.59.0.212 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`BrewingLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/BrewingLookupMixin.java)
+
+**JEI: find an existing brewing recipe by its ID during recipe generation.** JEI checks new brewing recipes against those already found. A lookup belonging to that one build replaces repeated scans of the growing recipe set. The original set still controls membership and iteration order; recipe factories, ingredients and outputs are unchanged. Custom recipe classes, missing IDs and iterator mutations use the original scan. Nothing is cached across recipe builds or world joins.
+
+**Measured:** transformed-code checks compare identity and order during 20,000 random set mutations. In a focused worker measurement, 10,000 lookups over 5,000 recipes took 0.64 ms instead of 253 ms; this is not a whole-pack timing.
+
+---
+
+### jei_tooltip_words
+
+**Since:** 1.0.31 · **Target:** JEI 15.59.0.212 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`TooltipWordsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/TooltipWordsMixin.java)
+
+**JEI: read tooltip search words without regex matching or temporary split arrays.** Formatting codes and spaces are scanned directly, producing the same search words in the same set order. Tooltip callbacks, component text and JEI's locale conversion stay on their original thread and run afresh. Dynamic tooltips, language changes, repeated spaces and leading empty words retain JEI's original behavior.
+
+**Measured:** 20,000 randomized tooltip lists across four locales matched the original transformed JEI method. A focused worker measurement of 30,000 lines took 7.86 ms instead of 12.40 ms, not a whole-pack timing.
+
+---
+
+### jei_hidden_menu_sync
+
+**Since:** 1.0.31 · **Target:** JEI 15.59.0.212 / Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`AnvilSimulationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/AnvilSimulationMixin.java), [`GrindstoneSimulationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/GrindstoneSimulationMixin.java), [`HiddenMenuSyncMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/HiddenMenuSyncMixin.java)
+
+**JEI: skip synchronization scans on its unobserved anvil and grindstone simulation menus.** Only JEI's own fake menus qualify, and only while they have no listeners or network synchronizer. Every recipe calculation, slot change and Forge event still runs. If an addon attaches an observer, pending snapshots are brought up to date first. Real player menus are unchanged; generated repair and enchantment recipes stay in JEI. Verified in the full-pack fixture with full-NBT recipe comparisons and a listener attached after a hidden update.

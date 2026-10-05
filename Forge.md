@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Five controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). All but one are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Six controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Four are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Five controls patch **Forge 47.4.16** itself (the loader's own classes, not a mo
 | [`forge_plain_translation_format`](#forge_plain_translation_format) | `ForgeI18n.parseFormat` | BOTH | 1.0.23 | formatter skipped for 85,518 of 88,886 strings |
 | [`forge_object_holder_pass_index`](#forge_object_holder_pass_index) | `GameData, ObjectHolderRegistry` | BOTH | 1.0.29 | about 150 → 2.5 ns per holder at start-up |
 | [`forge_status_ping_memo`](#forge_status_ping_memo) | `ServerStatusPing` | BOTH | 1.0.29 | 4.5 → 0.15 ms per status update with 440 mods |
+| [`forge_custom_payload_heap_copy`](#forge_custom_payload_heap_copy) | `ClientboundCustomPayloadPacket` | BOTH | 1.0.32 | fix: mod packets no longer leave direct memory behind on a connected client |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -83,3 +84,17 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **Forge: the mod and channel part of the server-list status is reused while it is unchanged.** The server-list status carries every mod and network channel in a packed string. Forge rebuilt that string from scratch on every status update (comparing every mod with every channel), every 5 seconds normally and every tick while Chunk Pregenerator shows its progress in the server list. The mod list cannot change in a running game, so the last result is reused when the mods and channels, in the same order, are the same as last time; anything else is rebuilt.
 
 **Measured:** offline on Forge's own class, the status text came out identical for pack-sized, truncated, reordered, changed and empty mod lists; 4.5 ms -> 0.15 ms per status update with 440 mods. During a pregeneration it was 16.6% of the dedicated server thread.
+
+---
+
+### forge_custom_payload_heap_copy
+
+**Since:** 1.0.32 · **Target:** Forge 47.4.16 (Minecraft 1.20.1) · **Side:** BOTH · **Kind:** fix
+
+**Mixin:** [`CustomPayloadHeapCopyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_payload/CustomPayloadHeapCopyMixin.java)
+
+**Forge: mod network packets no longer leave a direct memory buffer behind on the client.** When a client is connected to a server, every packet a mod sends through Forge's network channels is copied once for Forge's network event, and that copy, a pooled direct buffer, is never released, so memory outside the Java heap grows with every mod packet until the game is closed. The copy is now an ordinary heap buffer with the same bytes, positions and sizes, which the garbage collector frees like any other object. Singleplayer does not take this path. Forge 47.4.24 and newer make the same change; there this switch does not apply.
+
+**Idea:** Forge issue 10861 and the Forge 47.4.24 change log, idea text only
+
+**Measured:** on the transformed packet class, 20,000 packets (decoded from pooled direct network buffers and built from heap data, empty to 40 KB) gave the same bytes, positions, capacity and maximum capacity as the original copy. 5,000 copies of 2 KB packets kept the way Forge's event keeps them: pooled direct memory +8 MiB with the original copy, +0 with the switch.

@@ -122,3 +122,9 @@ SHA-256 `197c939fe6d9d1fa67c05980db327d21eafd371735236ac2b060b57728f78efa`. The 
 SHA-256 `3b32a46648a917e085f7fa8b21c749c869a409444008ddfbe790a10dd02d1a50`. The 121 controls added since 1.0.27 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off. Figures marked "public value" come from the offline comparison only, because that code hardly runs in the reference pack.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.30. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.33 artifact
+
+SHA-256 `dbb479dd0151538c904bec668413b3e71ccc989d9caf33522243ecf3eb2a4683`. The five controls added since 1.0.30 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.33. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

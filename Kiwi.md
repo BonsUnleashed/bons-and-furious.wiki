@@ -21,3 +21,5 @@ One control for **Kiwi 11.8.28** (mod id `kiwi`): its module manifests are found
 **Idea:** lazyyyyy (faster Kiwi manifest finding), idea text only
 
 **Measured:** offline on Forge's own class loader over this pack's 506 jars, 66,640 checks identical; Kiwi's 606 lookups 441-614 -> 37-52 ms (one-time listing set-up about 50 ms).
+
+**Since 1.0.33.** In 1.0.30 this control switched itself off at every start. The lookup index it shares with two other controls first checks the versions of two Forge libraries, and it could not read the version of one of them, so it logged `game-layer resource index off` and left the original lookups in place. It reads that version correctly now and the control runs.
