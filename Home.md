@@ -57,6 +57,7 @@ Every run, the retained earlier results, the baseline mod versions and the metho
 - [[Installation and configuration]] — installing on client and server, the config file, JVM overrides, upgrading from the retired companion mods.
 - [[How the patches are applied]] — mixins and the fingerprint guard that applies or skips every switch whole, the switch plumbing, function packs and the resource repair.
 - [[All controls]] — every switch under the mod it patches, with its side, kind and a link to its detailed section.
+- [[Compatibility]] — how it gets along with other mods: other optimization mods, the mods it was tested with, known conflicts and the switch that avoids each one.
 - [[Redundant mods]] — which other mods Bons and Furious replaces, which it only overlaps and which to keep, including the mods players asked about.
 - [[Measurements and caveats]] — how the numbers on this wiki were produced and what they do and do not claim.
 - [[Whole-modpack benchmark]] — the pack run with and without the mod: world generation, new-world loading, the same scene's frame rate and tick time, cost.

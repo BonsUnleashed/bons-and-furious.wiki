@@ -10,13 +10,19 @@
 - [[Installation and configuration]]
 - [[How the patches are applied]]
 - [[All controls]]
-- [[Redundant mods]]
 - [[Measurements and caveats]]
 - [[Whole-modpack benchmark]]
 - [[Troubleshooting and log messages]]
-- [[Compatibility and target versions]]
 - [[Generation context fixes]]
 - [[Version history]]
+
+**Compatibility**
+
+- [[Compatibility]]
+- [[Known conflicts and workarounds]]
+- [[Tested mod list]]
+- [[Redundant mods]]
+- [[Compatibility and target versions]]
 
 **Controls by mod**
 
