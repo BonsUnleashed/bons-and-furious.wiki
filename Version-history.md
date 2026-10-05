@@ -2,6 +2,10 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
+## 1.0.30.1+mc1.21.1, 2026-10-05 (Minecraft 1.21.1 / NeoForge)
+
+Fixes a crash while generating a world with Biolith installed, which Quark 4.1 bundles ([issue #2](https://github.com/BonsUnleashed/bons-and-furious/issues/2)): `vanilla_climate_rtree_flat_bounds` declared the method it replaces protected although Biolith needs it public. The same 165 controls as 1.0.30+mc1.21.1; nothing else changed. Tested on dedicated servers with Quark 4.1-486 and with TerraBlender 4.1.0.8 added. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.30.1%2Bmc1.21.1).
+
 ## 1.0.30+mc1.21.1, 2026-10-04 (Minecraft 1.21.1 / NeoForge)
 
 Port of 1.0.30: 165 of its 248 controls (41 retired on 1.21.1, 42 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. Fixes the start-up crashes of 1.0.27+mc1.21.1 with Accelerated Rendering plus Iris and with Bye Pregen. Dedicated-server, Iris with shaders, Embeddium and Accelerated Rendering checks passed. No speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.30%2Bmc1.21.1).

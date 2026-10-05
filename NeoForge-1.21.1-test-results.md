@@ -1,5 +1,20 @@
 # Qualification — 2026-10-04
 
+## 1.0.30.1+mc1.21.1, 5 October 2026
+
+`bons_and_furious-neoforge-1.0.30.1+mc1.21.1.jar`, SHA-256 `ebcd2416c3451e9063f04ecea3f40e434445f632ebde4bf339b5f288ee866304`. One class differs from 1.0.30+mc1.21.1: the control `vanilla_climate_rtree_flat_bounds` now declares the method it replaces public, because Biolith needs that. The checks further down this page were run on 1.0.30+mc1.21.1 and were not repeated. The checks for the change itself:
+
+| Check | Result |
+| --- | --- |
+| Dedicated server with Quark 4.1-486 (bundles Biolith 3.0.14), new world | 1.0.30+mc1.21.1 and 1.0.27+mc1.21.1 crash with an `IllegalAccessError`; 1.0.30.1+mc1.21.1 runs |
+| The same with TerraBlender 4.1.0.8 added | The earlier build crashes in Biolith's TerraBlender code; 1.0.30.1+mc1.21.1 runs |
+| Terrain with Biolith, control on against control off | Identical blocks and biomes across 3,670,016 blocks in the Overworld, Nether and End |
+| Without Biolith, 1.0.30.1+mc1.21.1 against 1.0.30+mc1.21.1 | Identical worlds, and the same decision for every switch tested |
+| Rebuild from the source ZIP alone | The same JAR, byte for byte |
+| Mixin crash-class check over 472 mod jars, method-access check over 473 | No crash class |
+
+Not run for this build: the client checks below. The changed class belongs to world generation and no client code changed.
+
 **PASS** for `bons_and_furious-neoforge-1.0.30+mc1.21.1.jar`.
 
 SHA-256: `351cd7f41311348c307cf6c05c6020dcbc2d25f50d42b4b6672f1320468267d9`

@@ -116,7 +116,7 @@ These optimization mods were not run. Their patches were compared with ours and 
 | Accelerated Rendering 1.0.14 | Yes, since 1.0.30. Run together with Oculus and a shader pack switched on. With 1.0.27 the two crashed. |
 | TaCZ Tweaks | Yes, since 1.0.30. `tacz_sync_scope` steps aside with one log line while TaCZ Tweaks is installed. Run together on a dedicated server (TaCZ 1.1.5 with TaCZ Tweaks 2.5.0, and TaCZ 1.1.8 with TaCZ Tweaks 2.14.2). With 1.0.27 the game stopped at start. |
 | Bye Pregen 1.1.2.4 | Yes. Run together on a dedicated server; same terrain. On Minecraft 1.21.1 a start-up crash with it is fixed since 1.0.30+mc1.21.1. |
-| Biolith (on Minecraft 1.21.1 it is inside Quark) | Not with 1.0.30 as it comes: the world does not load. Set `vanilla_climate_rtree_flat_bounds=false` and the two run together. A fix is built for the next release. |
+| Biolith (on Minecraft 1.21.1 it is inside Quark) | On Forge 1.20.1, not with 1.0.30 as it comes: the world does not load. Set `vanilla_climate_rtree_flat_bounds=false` and the two run together. A fix is built for the next release. On Minecraft 1.21.1 the same crash is fixed since 1.0.30.1+mc1.21.1. |
 | Collections Of Optimizations 4.4 | Yes, since 1.0.27. |
 
 ## Shaders, resource packs and VR
