@@ -37,7 +37,7 @@ Every line the mod writes starts with `Bons and Furious` (1.0.15 and earlier: `B
 
 | Level | Message | Meaning |
 |---|---|---|
-| INFO | `<key> switched Radium's <option> back on: the C2ME module that replaces it is off (<module> = false)` | A Radium option was given back (see [[Radium ModernFix and C2ME]]). Expected on a client with C2ME installed and those modules off. |
+| INFO | `<key> switched Radium's <option> back on: the C2ME module that replaces it is off (<module> = false)` | A Radium option was given back (see [[Radium Re-Reforged]]). Expected on a client with C2ME installed and those modules off. |
 | INFO | `<key> switched ModernFix's mixin.perf.cache_strongholds back on: C2ME <version> does not touch stronghold placement` | ModernFix's stronghold cache was given back. |
 | INFO | `<key> has nothing to do: …` / `<key> leaves Radium's <option> off …` | Nothing was changed: C2ME is absent, the option is already on, your Radium config sets it, or C2ME's own version of it is on. Each line says which. |
 | WARN | `<key> could not check Radium's <option> (…)` / `… could not read whether C2ME's module is on …` | Radium, ModernFix or C2ME is at another build; their options are left as they set them. |
@@ -78,7 +78,7 @@ There is no message for a target mod that is **absent**: its classes are never l
 
 **A crash report mentions `bons_and_furious`, `bons_pure_optimizations` (the mod id up to 1.0.15), `bons.furious.*`, `bons.pure.*`, `agentcraft.*` or `AcVs*` classes.** Please report it (see below). To keep playing meanwhile, disable the control whose class appears: the class names on the control pages map directly to keys, and any key can be disabled from the launcher's JVM arguments without editing files: `-Dbons_and_furious.disabled.<key>=true` (1.0.15 and earlier: `-Dbons_pure.disabled.<key>=true`).
 
-**How to bisect.** Disable half of the keys (by area: all `oculus_*`, all `valkyrien_*`, …), restart, check; repeat. Every key is independent except the pairs documented on their pages (`valkyrien_entity_ship_collision` uses the cached path only when `valkyrien_chunk_set_version` is on; the two Scuba Gear mixins share one key; `oculus_reuse_empty_graphs` and `embeddium_direct_upload_preparation` build on earlier patches but are switched separately).
+**How to bisect.** Disable half of the keys (by mod: all `oculus_*`, all `valkyrien_*`, …), restart, check; repeat. Every key is independent except the pairs documented on their pages (`valkyrien_entity_ship_collision` uses the cached path only when `valkyrien_chunk_set_version` is on; the two Scuba Gear mixins share one key; `oculus_reuse_empty_graphs` and `embeddium_direct_upload_preparation` build on earlier patches but are switched separately).
 
 **Forge refuses to load the mod.** You are on a Forge build older than 47.3.22 (the declared floor) or not on Minecraft 1.20.1. Update Forge within 47.x.
 

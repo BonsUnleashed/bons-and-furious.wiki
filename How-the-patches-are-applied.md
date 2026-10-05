@@ -25,7 +25,7 @@ For targets whose licences do not permit redistributing rewritten method bodies 
 
 ### Options of other mods given back (since 1.0.22)
 
-Four controls do not patch a method at all: they switch an option of Radium Re-Reforged or ModernFix back on that those mods turn off whenever C2ME is installed. Their mixin config `bons_and_furious.c2me_compat.mixins.json` has priority 900, so Mixin prepares it after every config plugin has loaded (when Radium and ModernFix have built their options) and before theirs. Its plugin, [`C2meCompatPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/compat/C2meCompatPlugin.java), flips an option only when C2ME was the only reason it was off, the user's own config does not set it, the C2ME module that replaces it really is off, and the guarded methods match the tested builds; the trigger mixins that name the patched classes are never applied themselves. Details and the log lines are on [[Radium ModernFix and C2ME]].
+Four controls do not patch a method at all: they switch an option of Radium Re-Reforged or ModernFix back on that those mods turn off whenever C2ME is installed. Their mixin config `bons_and_furious.c2me_compat.mixins.json` has priority 900, so Mixin prepares it after every config plugin has loaded (when Radium and ModernFix have built their options) and before theirs. Its plugin, [`C2meCompatPlugin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/compat/C2meCompatPlugin.java), flips an option only when C2ME was the only reason it was off, the user's own config does not set it, the C2ME module that replaces it really is off, and the guarded methods match the tested builds; the trigger mixins that name the patched classes are never applied themselves. Details and the log lines are on [Radium Re-Reforged](Radium-Re-Reforged#how-an-option-is-given-back).
 
 ### How the switch reaches a mixin
 
@@ -72,4 +72,4 @@ Forge 47 refuses to boot when an *optional* dependency is present at a version o
 
 The build now replays Forge's field-to-method coremod before calculating fingerprints. The runtime bytecode provider sees that coremod's output; a raw-JAR fingerprint of ItemStack would incorrectly skip Farmer's Delight's control. The replay was cross-checked against Forge's real transformer on all 318 methods of its eight affected classes on both sides.
 
-The four 1.0.25 integrations are detailed under [[Minecraft itself]], [[Distant Horizons and Ryoamic Lights]] and [[Radium ModernFix and C2ME]]. They preserve the user's explicit settings and check the relevant active modules before applying.
+The four 1.0.25 integrations are detailed under [[Minecraft]], [[Distant Horizons]] and [[Radium Re-Reforged]]. They preserve the user's explicit settings and check the relevant active modules before applying.

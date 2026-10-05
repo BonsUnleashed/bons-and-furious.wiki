@@ -25,7 +25,7 @@ Bons and Furious absorbed two former companion mods. **Remove their JARs**; the 
 
 | Retired mod | Folded in at | What it carried |
 |---|---|---|
-| **Bons Worldgen Compatibility 1.0.0** | 1.0.11 | The six generation-context fixes on [[Structures and world generation]]. |
+| **Bons Worldgen Compatibility 1.0.0** | 1.0.11 | The six generation-context fixes of 1.0.11; see [[Generation context fixes]]. |
 | **Bons Valkyrien Fixes 1.3.0** (displayed as *Bons to Be Afloat*) | 1.0.15 | All 15 `valkyrien_*` controls on [[Valkyrien Skies]] and the [[Trackwork model repair]]. |
 
 **Technical names changed in 1.0.16.** Up to 1.0.15 the mod id (`bons_pure_optimizations`), the JAR and config file names, the JVM property names and the `Bons Pure Optimizations` log prefix kept the mod's former name; from 1.0.16 on they use `bons_and_furious` / `Bons and Furious` (full list on [[Version history]]). Updating keeps your switches: the first start of 1.0.16 or newer writes `config/bons_and_furious.properties` from its defaults with every switch your old `config/bons_pure_optimizations.properties` set to `false` still `false`, and keeps the old file as `bons_pure_optimizations.properties.migrated`. The old JVM flag spellings are still accepted. Because the file name changed, the new JAR does not replace the old one: **remove `bons_pure_optimizations-<version>.jar` from `mods/` on the client and the server.** With both JARs present Forge refuses to start, because the two mod ids would load the same packages twice. A mod that declares a dependency on this one must name `bons_and_furious` from 1.0.16 on.
@@ -84,11 +84,11 @@ Client-only controls (their target classes exist only on the client): `ambientso
 
 Most controls are pure equivalences: same answers, same random draws, same update cadence. A few change *when* or *where* something happens, and their pages say exactly how. Switch them off individually if you want stock behaviour:
 
-- `frame_pacing` — moves the FPS-limiter wait before the display update (timing only). [[Minecraft itself]]
-- `occult_bed_scan_guard` — draws the 1-in-1000 roll before reading blocks and never loads chunks for the scan. [[Mobs animation and AI]]
-- `fowlplay_air_targets_loaded_only` — birds only pick flight targets in chunks that are already loaded. [[Mobs animation and AI]]
-- `scorched_sandcrab_burrow_gate` — buried sandcrabs are processed only within 192 blocks of a player. [[Data pack function fixes]]
-- The six generation-context fixes keep generation-time work inside the generation region; two of them draw their random numbers from the region's random instead of the live world's. [[Structures and world generation]]
+- `frame_pacing` — moves the FPS-limiter wait before the display update (timing only). [[Minecraft]]
+- `occult_bed_scan_guard` — draws the 1-in-1000 roll before reading blocks and never loads chunks for the scan. [[Occult]]
+- `fowlplay_air_targets_loaded_only` — birds only pick flight targets in chunks that are already loaded. [[Fowl Play]]
+- `scorched_sandcrab_burrow_gate` — buried sandcrabs are processed only within 192 blocks of a player. [[Scorched]]
+- The six generation-context fixes keep generation-time work inside the generation region; two of them draw their random numbers from the region's random instead of the live world's. [[Generation context fixes]]
 - The four Valkyrien fixes (`valkyrien_terrain_snapshot_order`, `valkyrien_backoff_nan`, `valkyrien_weather_occlusion`, `valkyrien_sculk_vibrations`) correct defects, so by definition they change an outcome. [[Valkyrien Skies]]
 
 ## Dedicated servers and modpacks

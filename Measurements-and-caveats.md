@@ -44,7 +44,7 @@ Speed was never the first gate. For every control the build tooling and fixtures
 3. **Native class dumps**: a dump agent captures every transformed class in a full-pack launch and compares it with the expected class, ignoring only Mixin's per-launch artifacts (handler session tags, merged-lambda prefixes, `@MixinMerged` session ids, generic-signature interface order).
 4. **Behaviour checks in real fixtures**: for example 1,010,364 client checks and 3,845 server checks for the 1.0.14 batch, 27,398 dedicated-server assertions for the TaCZ scope, 5 Trackwork models baking with the expected quad counts after a resource reload.
 
-Candidates that passed all of that but regressed in native timing were **withheld**; see the list at the end of [[Embeddium and ImmediatelyFast]] and the Valkyrien sweep-4 note on [[Valkyrien Skies]].
+Candidates that passed all of that but regressed in native timing were **withheld**; see the lists at the end of [[Embeddium]] and [[ImmediatelyFast]] and the Valkyrien sweep-4 note on [[Valkyrien Skies]].
 
 ## What the published 1.0.15 JAR itself passed
 

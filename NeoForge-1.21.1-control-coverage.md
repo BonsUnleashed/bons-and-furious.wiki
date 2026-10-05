@@ -230,7 +230,7 @@ All 248 controls of Bons and Furious 1.0.30 are accounted for. The port ships 16
 | `vanilla_entity_section_x_overflow` | 1.0.30 | ported | [FIX] EntitySectionStorage and the SectionPos packing are unchanged on 1.21.1. |
 | `vanilla_fire_scan_loop` | 1.0.28 | ported | The fire/lava check in Entity.move and Level.getBlockStatesIfLoaded are the same code on 1.21.1. |
 | `vanilla_fog_color_sample_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
-| `vanilla_framed_map_holder_scan` | 1.0.30 | ported | Adapted: 1.21.1's tickCarriedBy uses Inventory.contains(Predicate); the wrap targets that call with the same contains || isFramed() result. |
+| `vanilla_framed_map_holder_scan` | 1.0.30 | ported | Adapted: 1.21.1's tickCarriedBy uses Inventory.contains(Predicate); the wrap targets that call with the same `contains \|\| isFramed()` result. |
 | `vanilla_game_event_registry_lookup` | 1.0.30 | ported | Only descriptors changed (Holder<GameEvent>); bodies identical. Steps aside for Radium's game-event dispatch mixin. |
 | `vanilla_goal_flags_none_disabled` | 1.0.30 | ported | GoalSelector.goalContainsAnyFlags is identical on 1.21.1. |
 | `vanilla_item_merge_candidates` | 1.0.30 | ported | Adapted to 1.21.1's areMergable order (count test, then isSameItemSameComponents) and NeoForge's IItemExtension; steps aside for Radium's item-merging mixin. |
