@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.33+mc1.21.1, 2026-10-06 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.33: 169 of its 253 controls (42 retired on 1.21.1, 42 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. Four new controls (three for JEI, one for world generation). Fixes the stop at the first world load next to Generator Accelerator 1.6.2 of the two earlier 1.21.1 builds, and Distant Horizons' script lookup index that never switched on there. Dedicated-server, Iris with shaders, Embeddium, Accelerated Rendering, Generator Accelerator and Bye Pregen checks passed. No speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.33%2Bmc1.21.1).
 
 ## 1.0.30.1+mc1.21.1, 2026-10-05 (Minecraft 1.21.1 / NeoForge)
 

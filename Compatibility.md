@@ -1,6 +1,6 @@
 # Compatibility
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.33 and was last checked on 5 October 2026.
 
@@ -87,7 +87,7 @@ All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" 
 | Fast Async World Save | 2.6 | Server | Works together; same terrain. |
 | Tritium | 26.10-hotfix | Server and client | Works together; same terrain. |
 | Krypton Hybrid | 0.2.33 | Server and client | Works together; same terrain. |
-| Generator Accelerator | 1.4.10-3.1 | Server | Works together since 1.0.33; same terrain. `vanilla_beardifier_influence_bounds` steps aside for it. `vanilla_aquifer_candidate_cache` and `worldgen_empty_beardifier_marker` stand down. With 1.0.30 the world did not load next to it. |
+| Generator Accelerator | 1.4.10-3.1; 1.6.2 on Minecraft 1.21.1 | Server | Works together since 1.0.33, and since 1.0.33+mc1.21.1 on Minecraft 1.21.1; same terrain. `vanilla_beardifier_influence_bounds` steps aside for it. `vanilla_aquifer_candidate_cache` and `worldgen_empty_beardifier_marker` stand down. With 1.0.30, and on Minecraft 1.21.1 with the 1.0.30 and 1.0.30.1 ports, the world did not load next to it. |
 | Noise Boost | 1.2.2 | Server | Works together; same terrain. `vanilla_aquifer_candidate_cache`, `vanilla_beardifier_influence_bounds` and `worldgen_empty_beardifier_marker` stand down. |
 | TerraBlenderFix | 0.0.1 | Server | Works together; same terrain. |
 | Harium | 2.0 | Server | Works together; same terrain. `radium_world_border_keep_listeners` is skipped. The other Radium controls found the same code in it and apply. |

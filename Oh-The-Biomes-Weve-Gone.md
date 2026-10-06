@@ -1,6 +1,6 @@
 # Oh The Biomes We've Gone
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Oh The Biomes We've Gone 1.8.0** (mod id `biomeswevegone`), a world-generation control: its terrain passes are skipped in chunks where its biomes cannot be. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Dynamic Trees
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Dynamic Trees 1.20.1-1.4.11** (mod id `dynamictrees`): thick trunk and trunk shell shapes are built once per size, and a fix stops rapid rot from looping until the stack overflows at the edge of a generation region. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

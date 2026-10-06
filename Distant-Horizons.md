@@ -1,6 +1,6 @@
 # Distant Horizons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Sixteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, and one fix that empties its biome caches when a world is left. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Forge
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Four are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 

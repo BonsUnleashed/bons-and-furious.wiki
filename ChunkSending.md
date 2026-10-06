@@ -1,6 +1,6 @@
 # ChunkSending
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **ChunkSending 3.7** (mod id `chunksending`): cached chunk packets expire from a queue instead of a pass over every entry each tick. ChunkSending is All Rights Reserved, so the mixin holds only two injectors that call our own helper; ChunkSending's code stays in its jar. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

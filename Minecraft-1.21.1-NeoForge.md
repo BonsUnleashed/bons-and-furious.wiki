@@ -1,14 +1,14 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.30. It uses mod ID `bons_and_furious`, version
-`1.0.30.1+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.0.33. It uses mod ID `bons_and_furious`, version
+`1.0.33+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.30.1+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.30.1+mc1.21.1). This is a separate build from Forge 1.20.1. Version 1.0.30.1 fixes a crash while generating a world with Biolith installed, which Quark 4.1 bundles; nothing else changed since 1.0.30.
+[Download 1.0.33+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.33+mc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.30.1+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.0.33+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
@@ -18,8 +18,8 @@ dedicated servers, where client-only target mods should not be installed.
 
 ## Coverage and compatibility
 
-The port ships **165 controls**: 161 switches guarded by 1,296 method or class-shape checks, three
-legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.30 has 248 controls in all; 41 are
+The port ships **169 controls**: 165 switches guarded by 1,320 method or class-shape checks, three
+legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.33 has 253 controls in all; 42 are
 retired because the 1.21.1 target changed or already does the work, and 42 depend on target mods with no 1.21.1
 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every one of them.
 
@@ -29,8 +29,9 @@ Native Lithium owns block-entity state and POI indexing when installed. The Radi
 0.13.1, not native Lithium.
 
 Some switches step aside on purpose because another mod replaces the same code: five with C2ME
-(`0.4.0-alpha.0.122+1.21.1`, the reviewed build), four with Radium 0.13.1, one with native Lithium's game-event
-dispatch, one with ServerCore 1.5.19, and the beardifier switch whenever another mod adds code to `Beardifier`. The game
+(`0.4.0-alpha.0.122+1.21.1`, the reviewed build), whose density-function compiler also makes the three NoiseChunk
+switches stand down; four with Radium 0.13.1; one with native Lithium's game-event dispatch; one with ServerCore 1.5.19;
+two with Generator Accelerator 1.6.2; and the beardifier switch whenever another mod adds code to `Beardifier`. The game
 log names each one and the reason. Distant Horizons direct reads stay disabled when C2ME's replacement chunk IO is active.
 
 The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata, including side lists and
@@ -38,7 +39,7 @@ The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata,
 build of that mod exists to test them against. Missing, changed or unknown targets stay unpatched.
 
 Exact dependency versions, authors, licenses and hashes are in
-[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.30.1+mc1.21.1/source/upstream-credits.json). They describe development targets, including targets
+[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.33+mc1.21.1/source/upstream-credits.json). They describe development targets, including targets
 inspected and then retired, not required installation lists.
 
 ## Validation
@@ -50,7 +51,7 @@ long-session test. No 1.20.1 performance claim is reused for this port.
 
 ## Build
 
-Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.30.1+mc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
+Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.33+mc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
 JDK:
 
 ```text
@@ -65,11 +66,11 @@ directories. It does not install those mods into a game.
 
 `build` checks all fingerprints against the pinned targets and refuses a stale guard table. Do not refresh fingerprints
 merely to silence a mismatch: review the target's behavior first. Nineteen methods have explicitly reviewed alternate
-fingerprints for the equivalent NeoForm development and Mojang production instruction layouts. No wildcard hashes are
-accepted.
+fingerprints for the equivalent NeoForm development and Mojang production instruction layouts (21 guard
+entries). No wildcard hashes are accepted.
 
 The output is in `build/libs/`. `src/probe` is a separate qualification mod; `gradlew.bat probeJar` builds it
 separately. It is excluded from the release JAR. The archive order, timestamps and compression are deterministic.
 
-License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.30.1+mc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.30.1+mc1.21.1/source/NOTICE.md). Optional target
+License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.33+mc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.33+mc1.21.1/source/NOTICE.md). Optional target
 JARs, Minecraft, shader packs, game worlds and local account data are not included in the source archive.

@@ -1,6 +1,6 @@
 # Scorched
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Scorched 1.1.3e** (mod id `mr_scorched`): buried sandcrabs are processed only within 192 blocks of a player. This deliberately changes when a buried crab emerges; the section explains why that distance is safe. It is not a mixin. Bons and Furious registers a **built-in data pack** (through [`FunctionFixPacks`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/fixes/FunctionFixPacks.java)) that replaces `scorched:tick` and `scorched:mob/sandcrab/burrow_stay`, and only when the switch is on, the mod is installed and every replaced function is **byte-identical (SHA-256) to the version the fix was written for**. An updated Scorched keeps its own functions, with one `WARN` line. See [[How the patches are applied]] for the mechanism. It matters on whichever side hosts the world.
 

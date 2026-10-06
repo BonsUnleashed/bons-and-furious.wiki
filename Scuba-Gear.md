@@ -1,6 +1,6 @@
 # Scuba Gear
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Scuba Gear 1.20.1-1.0.6** (mod id `scuba_gear`), a fix: the equipment it gives drowned is set up inside the generation region (structure lookup and random source), which stops a server freeze with Distant Horizons and a crash with C2ME. Background on [[Generation context fixes]]. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

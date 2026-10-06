@@ -1,6 +1,6 @@
 # Known conflicts and workarounds
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 165-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 These are all the cases known on 5 October 2026 in which release 1.0.33 and another mod do not get along, or get along in a way worth knowing. The page is part of [[Compatibility]].
 
@@ -43,7 +43,7 @@ In these cases nothing breaks. One of the two mods does the work and the other s
 |---|---|---|
 | Biolith 1.0.1-beta.1, and the Biolith inside Quark on Minecraft 1.21.1 | With 1.0.30 the world did not load: the log showed `IllegalAccessError` and named `Climate$RTree$Node` and Biolith. On Minecraft 1.21.1 the same happened with the Biolith that Quark contains. On the older releases `vanilla_climate_rtree_flat_bounds=false` avoids it. | 1.0.33; on Minecraft 1.21.1 in 1.0.30.1+mc1.21.1 |
 | C2ME, the `c2meforge` port 0.2.0-forge.9.8 from CurseForge | With 1.0.30 the world did not load: the log showed `InvalidInjectionException` and named `acTerrain$memoizeRouter`. The port changes the same call as `terrain_density_memo`. The control now steps aside for it. On 1.0.30, `terrain_density_memo=false` avoids the crash. | 1.0.33 |
-| Generator Accelerator 1.4.10-3.1 | With 1.0.30 the world did not load: the log showed `Critical injection failure` and named `BeardifierBoundsMixin`. Generator Accelerator replaces the structure-blending method that `vanilla_beardifier_influence_bounds` changes. The control now steps aside for it. On 1.0.30, `vanilla_beardifier_influence_bounds=false` avoids the crash. | 1.0.33 |
+| Generator Accelerator 1.4.10-3.1, and 1.6.2 on Minecraft 1.21.1 | With 1.0.30 the world did not load: the log showed `Critical injection failure` and named `BeardifierBoundsMixin`. Generator Accelerator replaces the structure-blending method that `vanilla_beardifier_influence_bounds` changes. The control now steps aside for it. On Minecraft 1.21.1 the first world load failed the same way with the 1.0.30 and 1.0.30.1 ports. On those releases, `vanilla_beardifier_influence_bounds=false` avoids the crash. | 1.0.33; on Minecraft 1.21.1 in 1.0.33+mc1.21.1 |
 | TaCZ Tweaks 1.4.0 and newer | With 1.0.27 the game stopped while starting, on the client and on the server. TaCZ Tweaks builds on a piece of TaCZ code that `tacz_sync_scope` replaced. The control now steps aside while TaCZ Tweaks is installed. | 1.0.30 |
 | Accelerated Rendering 1.0.14 with Oculus | With 1.0.27 the game crashed the first time entities were drawn with shaders on. Both mods changed the same Oculus code. | 1.0.30 |
 | Embeddium without Oculus | From 1.0.21 to 1.0.27 the game crashed while starting. Embeddium replaces a model lookup itself when Oculus is absent. `vanilla_model_bone_lookup` now steps aside for it. | 1.0.30 |
