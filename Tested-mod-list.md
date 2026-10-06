@@ -6,7 +6,7 @@ This page is part of [[Compatibility]]. It lists the mods Bons and Furious is kn
 
 ## Mods that run in the test pack
 
-Bons and Furious is developed in one large Forge 1.20.1 pack. Before a release is published it is started in a copy of that pack, on the client and on a dedicated server, with checks switched on that compare the results of the changed code with the original code while the game runs. Release 1.0.33 was started this way on 5 October 2026.
+Bons and Furious is developed in one large Forge 1.20.1 pack. Before a release is published it is started in a copy of that pack, on the client and on a dedicated server, with checks switched on that compare the results of the changed code with the original code while the game runs. Release 1.0.34 was started this way on 6 October 2026.
 
 The 456 mods below are the public mods of that pack on 5 October 2026: 419 run on the client and the dedicated server, 37 on the client only. A mod is listed only when the exact file in the pack is a published file on Modrinth or CurseForge. Files that were changed locally or never released are left out. The mods Bons and Furious patches are in this list too; they are described on [[Compatibility and target versions]].
 
@@ -473,7 +473,7 @@ What this shows: the pack starts with all of these mods and Bons and Furious, jo
 
 ## Mods run together one by one
 
-These mods were put into a small test game together with Bons and Furious 1.0.33 on 5 October 2026, as described on [[Compatibility]]. Some of them are also in the test pack at the same or another version. "Server" and "client" say which kind of run was made.
+These mods were put into a small test game together with Bons and Furious 1.0.34 on 6 October 2026, as described on [[Compatibility]]. Some of them are also in the test pack at the same or another version. "Server" and "client" say which kind of run was made.
 
 | Mod | Version | Run | Result |
 |---|---|---|---|
@@ -495,7 +495,7 @@ These mods were put into a small test game together with Bons and Furious 1.0.33
 | Fast Tag | 26.1 | Server | Works together; same terrain. |
 | FastChunkGen | 0.3 | Server | Works together; same terrain, with and without ModernFix. Some world-generation controls stand down or step aside for its versions; see [[Known conflicts and workarounds]]. |
 | Flerovium | 1.2.19 | Client | Works together. |
-| FramePacer | 1.2 | Client | Works together. Under a limit of 60 frames per second the game drew 1,160 frames in twenty seconds without Bons and Furious and 1,160 with it. |
+| FramePacer | 1.2 | Client | Works together. Under a limit of 60 frames per second the game drew 1,160 frames in twenty seconds without Bons and Furious and 1,159 with it. |
 | GeckolibBetterFPS | 1.0.2 | Client | Works together. `geckolib_bone_queue_reuse` and `geckolib_quad_vectors` step aside for it. |
 | Generator Accelerator | 1.4.10-3.1 | Server | Works together since 1.0.33; same terrain. `vanilla_beardifier_influence_bounds` steps aside for it. `vanilla_aquifer_candidate_cache` and `worldgen_empty_beardifier_marker` stand down. With 1.0.30 the world did not load next to it. |
 | Gradium | 1.0 | Server | Works together; same terrain. |
@@ -513,13 +513,13 @@ These mods were put into a small test game together with Bons and Furious 1.0.33
 | lazyyyyy | 0.14.19 | Client | Works together. |
 | Lean Object | 26.9.2 | Server and client | Works together; same terrain. On the server it did not start alone in the test, because it needs MixinExtras from another mod; the terrain was compared with a server that has neither mod. |
 | LighterCitadel | 1.0 | Server and client | Works together. Run with Citadel 2.6.1. No method in common. |
-| Lite FPS | 1.0.0 | Client | Works together. Under a limit of 60 frames per second the game drew 1,164 frames in twenty seconds without Bons and Furious and 1,161 with it. |
+| Lite FPS | 1.0.0 | Client | Works together. Under a limit of 60 frames per second the game drew 1,164 frames in twenty seconds without Bons and Furious and 1,159 with it. |
 | Lomka | 0.6.0 | Server and client | Works together; same terrain. |
 | ModernFix (newer build) | 5.27.85 | Server | Works together. Run with TerraBlender and Biomes O' Plenty; same terrain. No control was skipped on this build. |
 | Noise Boost | 1.2.2 | Server | Works together; same terrain. `vanilla_aquifer_candidate_cache`, `vanilla_beardifier_influence_bounds` and `worldgen_empty_beardifier_marker` stand down. |
 | Noisium | 2.3.0 | Server | Works together; same terrain. No change in common, and the terrain controls did the same amount of work as without it. |
 | Pehkui | 3.8.2 | Server | Works together; same terrain. It is a target itself; see [[Pehkui]]. |
-| Pipez Optimizer | 1.0.7 | Server | Works together when Mekanism is installed. Without Mekanism, 1.0.33 as it comes stops the game while it loads the mods; `pipez_empty_filter_fast_path=false` avoids that. See [[Known conflicts and workarounds]]. |
+| Pipez Optimizer | 1.0.7 | Server | Works together since 1.0.34; same terrain. Without Mekanism, 1.0.30 and 1.0.33 stopped the game while it loaded the mods. |
 | Polytone | 3.5.26 | Client | Works together. |
 | Rubidium | 0.7.1 | Client | Starts and runs. Ten of the thirteen Embeddium controls skip themselves on it, because its code differs from Embeddium 0.3.31. |
 | Saturn, Starlight, Alternate Current, Smooth Boot (Reloaded) | 0.1.3, 1.1.2, 1.7.0, 0.0.4 | Server and client | Work together; same terrain. Run in one game with ModernFix, FerriteCore, Memory Leak Fix, AI Improvements, Clumps, Noisium and Krypton Reforged, and on the client also with Embeddium, Oculus, Canary, Connectivity and JEI. |

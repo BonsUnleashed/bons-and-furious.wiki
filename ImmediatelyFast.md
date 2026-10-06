@@ -43,6 +43,8 @@ Three controls for **ImmediatelyFast 1.5.5 (Forge, `+1.20.4` build)** (mod id `i
 
 **Measured.** HUD batching stays on in game (`runtimeConfig.hud_batching=true`). HUD draw submission was about 1.1 % of the render thread in earlier profiles, so up to about 1 % (a ceiling, not a measurement).
 
+**Note.** The same check also decides ImmediatelyFast's font atlas resizing, so that stays on as well. Text is drawn with the `rendertype_text` shaders, which Call of Yucutan does not replace.
+
 ---
 
 ### immediatelyfast_idle_layer_skip

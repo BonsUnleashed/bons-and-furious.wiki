@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.33, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.34, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
@@ -32,7 +32,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Cryptic Foes]] | 2 | 1.0.4 |
 | [[Cucumber]] | 1 | 7.0.16 |
 | [[Curios API]] | 6 | 5.14.1+1.20.1 |
-| [[Distant Horizons]] | 16 | 3.3.2 |
+| [[Distant Horizons]] | 17 | 3.3.2 |
 | [[Dungeons Delight]] | 1 | 1.2.10 |
 | [[Dynamic Trees]] | 2 | 1.20.1-1.4.11 |
 | [[Embeddium]] | 13 | 0.3.31+mc1.20.1 |
@@ -143,7 +143,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_ticker_range_memo`](Minecraft#vanilla_ticker_range_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_ticking_chunk_memo`](Minecraft#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.16; with or without ModernFix) | BOTH | 1.0.29 | opt |
 | [`vanilla_turtle_egg_search_sections`](Minecraft#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`worldgen_empty_beardifier_marker`](Minecraft#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | SERVER | 1.0.28 | opt |
+| [`worldgen_empty_beardifier_marker`](Minecraft#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | BOTH | 1.0.28 | opt |
 
 ## Forge
 
@@ -312,8 +312,9 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`distanthorizons_biome_blend_memo`](Distant-Horizons#distanthorizons_biome_blend_memo) | Distant Horizons 3.3.2 | CLIENT | 1.0.28 | opt |
 | [`distanthorizons_c2me_direct_reads`](Distant-Horizons#distanthorizons_c2me_direct_reads) | Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.25 | opt |
 | [`distanthorizons_cloud_pass_invariants`](Distant-Horizons#distanthorizons_cloud_pass_invariants) | Distant Horizons 3.3.2 | CLIENT | 1.0.23 | opt |
-| [`distanthorizons_cloud_scalars`](Distant-Horizons#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | BOTH | 1.0.4 | opt |
+| [`distanthorizons_cloud_scalars`](Distant-Horizons#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | CLIENT | 1.0.4 | opt |
 | [`distanthorizons_ignored_dimension_match`](Distant-Horizons#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
+| [`distanthorizons_join_config_resend`](Distant-Horizons#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_lod_biome_memo`](Distant-Horizons#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](Distant-Horizons#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](Distant-Horizons#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
@@ -502,7 +503,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`lionfishapi_fluid_walk_scan`](Lionfish-API#lionfishapi_fluid_walk_scan) | Lionfish API 2.8 (3.0 has the same check) | BOTH | 1.0.30 | opt |
-| [`lionfishapi_model_vertices`](Lionfish-API#lionfishapi_model_vertices) | LionfishAPI 3.0 (L_Ender's Cataclysm) | CLIENT | 1.0.28 | opt |
+| [`lionfishapi_model_vertices`](Lionfish-API#lionfishapi_model_vertices) | LionfishAPI 2.8 (L_Ender's Cataclysm) | CLIENT | 1.0.28 | opt |
 
 ## ModernFix
 

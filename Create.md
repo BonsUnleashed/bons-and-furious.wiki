@@ -61,7 +61,7 @@ Four controls for **Create 6.0.8** (mod id `create`), all added in 1.0.30: contr
 
 **Mixins:** [`InvManipulationExtractMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/create_logistics/InvManipulationExtractMixin.java), [`FilteringBehaviourAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/create_logistics/FilteringBehaviourAccessor.java)
 
-**Create funnels extract in one pass.** When a funnel takes items out of an inventory, Create first runs the whole extraction simulated and then again for real. For funnels with no filter or a plain item filter on Forge's and Minecraft's own inventory classes, the simulated pass changes nothing, so the real pass alone gives the same items and leaves the same inventory.
+**Create funnels extract in one pass.** When a funnel takes items out of an inventory, Create first runs the whole extraction simulated and then again for real. For funnels with no filter or a plain item filter on Forge's and Minecraft's own inventory classes, the simulated pass changes nothing, so the real pass alone gives the same items and leaves the same inventory. Since 1.0.34 it also works on its own: with create_item_helper_empty_slots switched off (or skipped), double chests and sided inventories (furnaces, brewing stands, shulker boxes) keep Create's own two passes instead of stopping the server.
 
 **Idea:** Create PR #9706 (1.21.1) and Create Repair, idea text only
 

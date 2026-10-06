@@ -29,7 +29,7 @@ The three terrain controls compose: the memo removes repeated transformation of 
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_noise_wrap_presize`](#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
-| [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | SERVER | 1.0.28 | opt |
+| [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | BOTH | 1.0.28 | opt |
 
 ---
 
@@ -103,6 +103,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 
 **Switching it off.** `terrain_surface_estimate_share=false`, or `-Dbons_and_furious.surfaceEstimateShare=false`. `-Dbons_and_furious.surfaceEstimateShare.metrics=true` logs hit, miss and bypass counters (fixture use).
 
+**Since 1.0.34.** The check of a world generator also looks inside a `weird_scaled_sampler`'s input for function types of other mods, and refuses a terrain with a beardifier (each chunk's own structure terrain adaptation). Either keeps the original code for that world generator.
+
 ---
 
 ### vanilla_noise_column_cache
@@ -132,6 +134,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 **What stays the same.** The sample values: 3,000 samples and 9,000 repeats identical in the offline mixed-class test, and in game every dimension's sampler (28 levels, 3,000 samples each) matched the original, overworld included.
 
 **Measured.** A repeated sample 6.8 → 2.3 µs. Samples were 13.3 % of world-generation worker time in review 8; pregenerating 512 chunks served 3.5 million repeats.
+
+**Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
 
 ---
 
@@ -185,7 +189,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### worldgen_empty_beardifier_marker
 
-**Since:** 1.0.28 · **Target:** Minecraft 1.20.1 world generation (Forge 47.4.16) · **Side:** SERVER · **Kind:** opt
+**Since:** 1.0.28 · **Target:** Minecraft 1.20.1 world generation (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
 
 **Mixins:** [`BeardifierEmptyFillMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/BeardifierEmptyFillMixin.java), [`NoiseChunkFillStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/NoiseChunkFillStateAccessor.java), [`CreateNoiseChunkMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/CreateNoiseChunkMixin.java)
 
@@ -283,9 +287,11 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 **Mixins:** [`ClimateSamplerPartsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_columns/ClimateSamplerPartsMixin.java), [`RandomStatePartsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_columns/RandomStatePartsMixin.java)
 
-**Vanilla terrain: climate samples outside chunk generation compute each two-dimensional part once per column.** Biome lookups made outside chunk generation (structure biome checks, Distant Horizons' distant terrain, surface biome lookups, /locate, the spawn search) use a climate sampler whose six density functions keep no cache at all, so one sample evaluates the same shift noises up to eight times and continentalness, erosion and ridges twice, and a sample one block higher in the same column repeats everything. Such a sampler now evaluates copies of its functions in which each part the world generator marks as two-dimensional (flat_cache / cache_2d) and that reads only x and z is remembered per thread for its column and shared by every function that reads it. A sampler is used this way only when all of its density functions are known vanilla (or reviewed) types and the copies return the same bits as the original at 256 test positions; its first 64 real samples are also compared with the original.
+**Vanilla terrain: climate samples outside chunk generation compute each two-dimensional part once per column.** Biome lookups made outside chunk generation (structure biome checks, Distant Horizons' distant terrain, surface biome lookups, /locate, the spawn search) use a climate sampler whose six density functions keep no cache at all, so one sample evaluates the same shift noises up to eight times and continentalness, erosion and ridges twice, and a sample one block higher in the same column repeats everything. Such a sampler now evaluates copies of its functions in which each part the world generator marks as two-dimensional (flat_cache / cache_2d) and that reads only x and z is remembered per thread for its column and shared by every function that reads it (since 1.0.34 a part that is a bare constant is left as it is, as the original sees it). A sampler is used this way only when all of its density functions are known vanilla (or reviewed) types and the copies return the same bits as the original at 256 test positions; its first 64 real samples are also compared with the original.
 
 **Measured:** on the transformed classes the samplers of all seven vanilla world types returned the same bits as the original in 1,294,477 checks (scattered positions, whole columns, extreme coordinates, two samplers interleaved, eight threads). Per sample of the vanilla overworld sampler: 5.0-5.6 -> 1.7-1.9 us at scattered positions, 5.0-5.5 -> 0.25-0.34 us down a column.
+
+**Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes. It also no longer stops the game when another mod changes the same climate calls first.
 
 ---
 
@@ -530,7 +536,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Mixin:** [`EntityFireScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_entity/EntityFireScanMixin.java)
 
-**Fire check of moving entities without a stream.** At the end of every movement, every moving entity checks whether it touches fire or lava through a Java stream over the blocks in its box (a spliterator, a pipeline, a map stage and the match operation's objects). The check now asks the same chunk-loaded question first and reads the same blocks in the same order with the game's own test. A level class that streams its blocks differently keeps its own stream. In the profile this was twice the cost of the suffocation check above.
+**Fire check of moving entities without a stream.** At the end of every movement, every moving entity checks whether it touches fire or lava through a Java stream over the blocks in its box (a spliterator, a pipeline, a map stage and the match operation's objects). The check now asks the same chunk-loaded question first and reads the same blocks in the same order with the game's own test. A level class that streams its blocks differently keeps its own stream. In the profile this was twice the cost of the suffocation check above. Since 1.0.34 the check steps aside while Radium applies its experimental fire and lava cache (Radium's mixin.experimental switched on in its own lithium.properties): Radium changes the same check, and its version runs, with one log line. Before, the two together skipped the "not touching fire" step, so burning entities got no fire grace time back and no extinguish sound.
 
 **Measured:** 555 -> 301 ns and 680 -> 440 B per moving entity per tick on real classes; 840,000 checks identical (with the suffocation check above).
 
@@ -558,6 +564,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Measured:** offline on the real classes (with Radium's entity data tracker, as installed), seven Incendium-style scans over 1,800 entities 1.64x faster with half of them in the tag and 2.39x with a modded-like mix (up to 7x per scan), no extra allocation; 82,480 selector runs and 2.7 million selected entities identical to vanilla, 6,000 entity adds/removals with the index in step. In-game JFR before: these scans were 3.7-4.9% of the integrated server thread (Bons and Furious 1.0.26).
 
+**Since 1.0.34.** A mod's entity class whose methods name classes that exist only on the client now takes the original code path. Up to 1.0.33 such a class stopped a dedicated server: this control looks at the methods of those classes, and on a server Java cannot load the client classes they name. In our test pack, a Small Ships Drakkar was enough while a command searched entities by type, which some data packs do every few seconds.
+
 ---
 
 ### vanilla_sun_burn_deferred_wet_check
@@ -580,7 +588,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Mixins:** [`ConnectionFlushBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/ConnectionFlushBatchMixin.java), [`TickChunksBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/TickChunksBatchMixin.java)
 
-**Packet bursts are flushed once instead of once per packet.** Every packet the server sends is handed to the network thread as its own task, which wakes that thread up and then writes and flushes the packet on its own, one socket write per packet. The entity tracker and the block/light change broadcast send hundreds of small packets per tick in one burst, and a player's own tick (chunks, inventory) another. Inside those bursts the same tasks are queued in the same order without waking the network thread, each writes its packet without flushing, and every connection is flushed once when the burst ends, still within the tick. The packets, their order and every byte on the wire stay the same (compression and encryption see the same sequence). Packets with a send listener (disconnects), keep-alives, protocol switches and packets from other threads take Minecraft's usual path.
+**Packet bursts are flushed once instead of once per packet.** Every packet the server sends is handed to the network thread as its own task, which wakes that thread up and then writes and flushes the packet on its own, one socket write per packet. The entity tracker and the block/light change broadcast send hundreds of small packets per tick in one burst, and a player's own tick (chunks, inventory) another. Inside those bursts the same tasks are queued in the same order without waking the network thread, each writes its packet without flushing, and every connection is flushed once when the burst ends, still within the tick. The packets, their order and every byte on the wire stay the same (compression and encryption see the same sequence). Packets with a send listener, keep-alives, protocol switches and packets from other threads take Minecraft's usual path. A connection that is closed during a burst is flushed first, so a message sent just before the close still arrives (1.0.34; in 1.0.30-1.0.33 a player refused at login for a ban, the whitelist, a full server or a slow login saw a generic disconnect without the reason).
 
 **Idea:** Krypton (flush consolidation), VMP (avoid network wakeups) and Paper's connection patch title, idea text only
 
@@ -594,7 +602,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Mixins:** [`SavedDataWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/SavedDataWriteMixin.java), [`PlayerDataStorageWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/PlayerDataStorageWriteMixin.java), [`PlayerAdvancementsWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/PlayerAdvancementsWriteMixin.java), [`ServerStatsCounterWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/ServerStatsCounterWriteMixin.java), [`DimensionDataStorageWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/DimensionDataStorageWaitMixin.java), [`NbtIoReadWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/NbtIoReadWaitMixin.java), [`SaveFlushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/SaveFlushMixin.java), [`LevelSaveFlushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/LevelSaveFlushMixin.java), [`WorldAccessWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/WorldAccessWaitMixin.java)
 
-**Saved data and player files are written by a background writer.** An autosave makes the server thread gzip and write every changed saved-data file (data/*.dat of every dimension) and every player's .dat, advancements and stats file before the tick can go on. The server thread still builds each file's content at the same moment as before (the same NBT and text); one background writer then compresses and writes it with the same streams, the same temporary file and the same replace, strictly in order, so the files end up byte for byte the same. Bytes reach disk a moment later; a hard crash in that window loses the newest copy that vanilla would have written. Every read of these files, /save-all flush, world close, server stop and world backups wait for the writer first. Mods whose saved data writes its own file format (Mekanism, Create, Refined Storage, Structure Gel here) stay synchronous, and so do player .dat files while any mod listens to Forge's player-save event (none in this pack).
+**Saved data and player files are written by a background writer.** An autosave makes the server thread gzip and write every changed saved-data file (data/*.dat of every dimension) and every player's .dat, advancements and stats file before the tick can go on. The server thread still builds each file's content at the same moment as before (the same NBT and text); one background writer then compresses and writes it with the same streams, the same temporary file and the same replace, strictly in order, so the files end up byte for byte the same. Bytes reach disk a moment later; a hard crash in that window loses the newest copy that vanilla would have written. Reads of these files through Minecraft's loaders and file readers, /save-all flush, world close, server stop and world backups wait for the writer first; a mod that opens such a file with its own stream can still see the previous copy in that moment. With /save-all flush, Forge's level-save event runs after the files are written (1.0.34); after an ordinary autosave it can run while they are still being written. Mods whose saved data writes its own file format (Mekanism, Create, Refined Storage, Structure Gel here) stay synchronous, so does saved data with its own text form (its own toString or hashCode, none here; until 1.0.33 that text was built on every save), and so do player .dat files while any mod listens to Forge's player-save event (none in this pack).
 
 **Idea:** BetterAutoSave, Fast Async World Save and Paper's incremental saving, idea text only
 
@@ -643,6 +651,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Idea:** Leaf ("Cache block state tags"), idea text only; our design at the holder level covers every registry.
 
 **Measured:** offline on the real classes, 3,000 holders: 41-55 -> 17-21 ns per test warm (2.1-2.6x), 106-185 -> 66-107 ns with the caches emptied (1.5-1.7x), no allocation; 561,200 tests identical over 29,900 tag rebinds, mutable and polluted sets and racing readers (577,000 checks). In-game JFR before: the tag set test was 2.5-2.9% of the integrated server thread (Bons and Furious 1.0.26), 90% of it in the key's equals.
+
+**Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
 
 ---
 
@@ -713,6 +723,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Idea:** Lithium (item entity merging grouped by item), idea text only
 
 **Measured:** public value; not visible in this pack (item merging was 0-0.06% of the integrated server thread in Bons and Furious 1.0.26). Offline on the real classes: a 500-entity pile of 50 item types 33.9 -> 17.8 us and 4,161 -> 566 B per merge attempt (1.9x), one item type over half full 1.8x, a 500-entity mob-farm pile with 60% full stacks 1.3x; with Tactical Fishing's merge check (as in this pack) 15.5 kB -> 0.6 kB per attempt. 400 random piles (56,384 merge attempts, 4,215 merges, capability stacks, stacks above 64, items with their own stack size) identical to vanilla.
+
+**Since 1.0.34.** A mod's item class whose methods name classes that exist only on the client now takes the original code path. Up to 1.0.33 such a class stopped a dedicated server: this control looks at the methods of those classes, and on a server Java cannot load the client classes they name. In our test pack, Create's potato cannon dropped next to another item stack was enough.
 
 ---
 

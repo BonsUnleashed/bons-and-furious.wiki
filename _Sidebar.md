@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.33**
+**Minecraft 1.20.1 / Forge 1.0.34**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -50,7 +50,7 @@
 - [[Cryptic Foes]] (2)
 - [[Cucumber]] (1)
 - [[Curios API]] (6)
-- [[Distant Horizons]] (16)
+- [[Distant Horizons]] (17)
 - [[Dungeons Delight]] (1)
 - [[Dynamic Trees]] (2)
 - [[Embeddium]] (13)

@@ -115,6 +115,8 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 **Context.** A full-pack chunk has about ten non-empty sections, so each loaded chunk costs roughly 0.3 ms less to convert. In the last live profile this conversion was VS's largest own cost.
 
+**Since 1.0.34.** `toWorldCoordinates` with a destination vector behaves as in Valkyrien Skies again: it returns a new vector and leaves the caller's vector untouched. The row for that method in the table above describes the earlier releases.
+
 ---
 
 ### valkyrien_entity_handlers

@@ -23,3 +23,5 @@ One control for **Structure Gel API 1.20.1-2.16.2** (mod id `structure_gel`), a 
 **What stays the same.** Every lake-protection check and its result; non-region contexts take the original path.
 
 **Measured.** Fixes a server freeze; it was the second of the two independent lake guards in the 2026-09-09 freeze (12 Structure Gel workers were blocked once Ice and Fire's guard was fixed). With both fixed: 3,700 ticks in 185.001 s (20 TPS), zero live-chunk waits.
+
+**Since 1.0.34.** A lake placed off the centre chunk of its generation region (a jigsaw lake with an offset, such as Strayed Fates: Forsaken's) asks the live level as before. Looked up inside the region, such a lake could reach a structure start 9 chunks from the centre, outside the region, and stop world generation. Lakes in the centre chunk, and every lake in Distant Horizons' regions, keep the region lookup.

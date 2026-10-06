@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Which other mods does Bons and Furious 1.0.33 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 5 October 2026.
+Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026.
 
 Two rules apply to every entry:
 
@@ -16,13 +16,13 @@ Two rules apply to every entry:
 | Bons Valkyrien Fixes, also shown as Bons to Be Afloat (any version) | **Redundant. Remove it.** | No. Both would patch the same classes. | Earlier Bons mod, folded in at 1.0.15 |
 | Bons Worldgen Compatibility 1.0.0 | **Redundant. Remove it.** | No. Both would patch the same classes. | Earlier Bons mod, folded in at 1.0.11 |
 | `bons_pure_optimizations-<version>.jar` | **Redundant. Remove it.** | No. Forge refuses to start with both. | This mod under its old name (1.0.15 and earlier) |
-| [Bye Pregen](#bye-pregen) 1.1.2.4 | Mostly redundant | Yes. Run together with 1.0.33. | Works on the same parts of world generation |
-| [Fast Async World Save](#fast-async-world-save) 2.6 | Mostly redundant | Yes. Run together with 1.0.33. | Does the same job as two controls |
-| [VMD Animation Cache](#more-mods-that-were-compared) 1.0.0 | Mostly redundant | Yes. Run together with 1.0.33. | Does the same job as one control |
-| [Just Enough Freezes](#just-enough-freezes-fastjei) (FastJEI) 2.0 | Partly redundant | Yes. Run together with 1.0.33. | Works on the same parts of JEI |
+| [Bye Pregen](#bye-pregen) 1.1.2.4 | Mostly redundant | Yes. Run together with 1.0.34. | Works on the same parts of world generation |
+| [Fast Async World Save](#fast-async-world-save) 2.6 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as two controls |
+| [VMD Animation Cache](#more-mods-that-were-compared) 1.0.0 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as one control |
+| [Just Enough Freezes](#just-enough-freezes-fastjei) (FastJEI) 2.0 | Partly redundant | Yes. Run together with 1.0.34. | Works on the same parts of JEI |
 | [Collections Of Optimizations](#collections-of-optimizations) 4.4 | Partly redundant | Yes, since 1.0.27. | 24 of its changes are the same |
-| [FastChunkGen](#fastchunkgen) 0.3 | Not redundant | Yes. Run together with 1.0.33. | A player asked |
-| [LighterCitadel](#lightercitadel) 1.0 | Not redundant | Yes. Run together with 1.0.33. | A player asked |
+| [FastChunkGen](#fastchunkgen) 0.3 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
+| [LighterCitadel](#lightercitadel) 1.0 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [Accelerated Rendering](#accelerated-rendering) 1.0.14 | Not redundant | Yes, since 1.0.30. | A player reported a crash |
 | [TaCZ Tweaks](#tacz-tweaks) | Not redundant | Yes, since 1.0.30. | A player reported a crash |
 | [Embeddium, ModernFix, FerriteCore, Radium, C2ME and the rest of your optimization mods](#your-optimization-mods) | Not redundant. Keep them. | Yes. The test pack runs them all. | The usual optimization stack |
@@ -65,7 +65,7 @@ On Minecraft 1.21.1, Bye Pregen 1.1.3.0 stopped the game at start with the port 
 
 What this rests on: its public description and changelog were read, its patches were compared with ours, and the two were run together on 5 October 2026 (Fast Async World Save 2.6 with Cupboard 2.7, on a dedicated server).
 
-| Written in the background | Fast Async World Save 2.6 | Bons and Furious 1.0.33 |
+| Written in the background | Fast Async World Save 2.6 | Bons and Furious 1.0.34 |
 |---|---|---|
 | Saved data (the `data` folders of a world) | yes | [`vanilla_background_saves`](Minecraft#vanilla_background_saves) |
 | Player files | yes | `vanilla_background_saves`, with advancements and statistics |
@@ -81,7 +81,7 @@ Not the same, or not known: Bons and Furious leaves saved data on the server thr
 
 What this rests on: the source of Just Enough Freezes 2.0 was read next to Bons and Furious 1.0.30 on 4 October 2026, and the two were run together on a client with JEI 15.59.0.212 on 5 October 2026. The game started and joined a world without errors.
 
-| Part of JEI | Just Enough Freezes 2.0 | Bons and Furious 1.0.33 |
+| Part of JEI | Just Enough Freezes 2.0 | Bons and Furious 1.0.34 |
 |---|---|---|
 | Item stacks of listed ingredients | keeps each stack for as long as its entry lives | [`jei_typed_stack_cache`](JEI#jei_typed_stack_cache) keeps each stack under JEI's own one-second rule |
 | Search index | builds whole prefix indexes on several threads and can read tooltips on them | [`jei_baked_index_background_grams`](JEI#jei_baked_index_background_grams) moves one inner step to the background; calls into other mods stay on the game's own thread; since 1.0.33 [`jei_tooltip_words`](JEI#jei_tooltip_words) reads the search words of tooltips with less work |
@@ -102,13 +102,13 @@ What this rests on: both mods' code was compared and the two were run together (
 - Each mod has many patches the other lacks: the other 224 controls here, and several hundred patches there.
 - With 1.0.26 and earlier, the two crashed together with Alex's Caves on the first magnetism tick.
 
-The two were run together again on 5 October 2026: 1.0.33 on a dedicated server and on a client, with Alex's Caves, GeckoLib and Architectury. No error came from either mod, and the terrain was the same with and without Bons and Furious. The log lines are described on [[Known conflicts and workarounds]].
+The two were run together again on 6 October 2026: 1.0.34 on a dedicated server and on a client, with Alex's Caves, GeckoLib and Architectury. No error came from either mod, and the terrain was the same with and without Bons and Furious. The log lines are described on [[Known conflicts and workarounds]].
 
 ## FastChunkGen
 
 **Verdict: not redundant.** FastChunkGen (by Misanthropy) describes itself as a Forge 1.20.1 port of C2ME: chunk generation on several threads and chunk loading and saving off the main thread. Bons and Furious has nothing like that. If you want threaded chunk generation, you need a mod such as FastChunkGen or C2ME.
 
-A player asked whether the two work together. They do. What this rests on: both were run together on 5 October 2026 (FastChunkGen 0.3 and Bons and Furious 1.0.33 on a Forge 47.4.16 dedicated server, with and without ModernFix 5.27.77). The server started, generated its spawn area and test chunks, answered height and biome queries in the Overworld, the Nether and the End, saved and stopped cleanly. No error came from either mod, and the terrain was the same with and without Bons and Furious.
+A player asked whether the two work together. They do. What this rests on: both were run together on 6 October 2026 (FastChunkGen 0.3 and Bons and Furious 1.0.34 on a Forge 47.4.16 dedicated server, with and without ModernFix 5.27.77). The server started, generated its spawn area and test chunks, answered height and biome queries in the Overworld, the Nether and the End, saved and stopped cleanly. No error came from either mod, and the terrain was the same with and without Bons and Furious.
 
 FastChunkGen brings its own version of two things Bons and Furious also does. In both cases only one of the two does the work:
 
@@ -141,7 +141,7 @@ Keep them. Bons and Furious is not a replacement for Embeddium, ImmediatelyFast,
 
 ## More mods that were compared
 
-On 5 October 2026 the Forge 1.20.1 mods below were compared with Bons and Furious 1.0.33. For each one its public description was read, its patches were compared with ours, and the two were run together in a small test game. [[Compatibility]] says what such a run covers. The tables say what each mod does according to its own description, what Bons and Furious has in common with it, and whether the two ran together.
+On 6 October 2026 the Forge 1.20.1 mods below were compared with Bons and Furious 1.0.34. For each one its public description was read, its patches were compared with ours, and the two were run together in a small test game. [[Compatibility]] says what such a run covers. The tables say what each mod does according to its own description, what Bons and Furious has in common with it, and whether the two ran together.
 
 "In common" means that both mods work on the same cost. It never means that the other mod's code was used.
 
@@ -200,8 +200,8 @@ On 5 October 2026 the Forge 1.20.1 mods below were compared with Bons and Furiou
 | Curios Performance Fix 1.0.2 | Fewer repeated Curios queries on the client and no drawing of empty or hidden Curios slots. | The area. The six Curios controls and two Relics controls here work on other lookups. | Not redundant | Yes. Client run. `curios_slotless_tick_skip` is skipped. It changes a Curios method that this control checks, so the control leaves Curios alone there; the other Curios controls apply. |
 | VMD Animation Cache 1.0.0 | One change for SlashBlade: Resharped: a model pose that was already computed in this frame is not computed again. | The same job as [`slashblade_motion_update_memo`](SlashBlade-Resharped#slashblade_motion_update_memo). Ours runs the original code in three cases that it also remembers (face motions, look-at mode, models with listeners). | Mostly redundant | Yes. Client run. |
 | SlashBlade: A Belated Gift 1.0.2 | A rework of SlashBlade drawing: cached models, simpler shadows, less work per swing. | Only the pose update, which it makes cheaper and [`slashblade_motion_update_memo`](SlashBlade-Resharped#slashblade_motion_update_memo) runs once per frame. | Not redundant | Yes. Client run. |
-| Lite FPS 1.0.0 | Changes the frame limiter so that the frame rate reaches the limit you set. | Both change the frame limiter. [`frame_pacing`](Minecraft#frame_pacing) only moves the wait before the display update and does not raise the frame rate. | Not redundant | Yes. Client run. Under a limit of 60 frames per second the game drew 1,164 frames in twenty seconds without Bons and Furious and 1,161 with it. |
-| FramePacer 1.2 | Replaces the waiting method of the frame limiter with a more exact one. | Both change the frame limiter, in different places. | Not redundant | Yes. Client run. Under a limit of 60 frames per second the game drew 1,160 frames in twenty seconds without Bons and Furious and 1,160 with it. |
+| Lite FPS 1.0.0 | Changes the frame limiter so that the frame rate reaches the limit you set. | Both change the frame limiter. [`frame_pacing`](Minecraft#frame_pacing) only moves the wait before the display update and does not raise the frame rate. | Not redundant | Yes. Client run. Under a limit of 60 frames per second the game drew 1,164 frames in twenty seconds without Bons and Furious and 1,159 with it. |
+| FramePacer 1.2 | Replaces the waiting method of the frame limiter with a more exact one. | Both change the frame limiter, in different places. | Not redundant | Yes. Client run. Under a limit of 60 frames per second the game drew 1,160 frames in twenty seconds without Bons and Furious and 1,159 with it. |
 | Alloyium 1.0.0 | Culling on the graphics card and indirect draw calls for Embeddium. | Nothing. It hooks the same Embeddium draw code as [`embeddium_draw_batch_cache`](Embeddium#embeddium_draw_batch_cache) and [`embeddium_merged_draws`](Embeddium#embeddium_merged_draws). | Not redundant | Yes. Client run. |
 | Flerovium 1.2.19 | Faster drawing of items, particles and entities, with culling and level of detail. | Nothing. | Not redundant | Yes. Client run. |
 | Kerria 1.3.2 | Caches animated texture frames and uploads textures faster. | Nothing. | Not redundant | Yes. Client run. |
@@ -212,14 +212,14 @@ On 5 October 2026 the Forge 1.20.1 mods below were compared with Bons and Furiou
 
 | Mod | What it does | In common | Verdict | Do they work together? |
 |---|---|---|---|---|
-| Pipez Optimizer 1.0.7 | A rewrite of how Pipez moves items and fluids, with new upgrades and settings. | Two of its internal changes: no repeated sorting of connections ([`pipez_sorted_connections_memo`](Pipez#pipez_sorted_connections_memo)) and cheaper item filtering ([`pipez_empty_filter_fast_path`](Pipez#pipez_empty_filter_fast_path)). | Partly redundant | Yes when Mekanism is installed. Server run. Without Mekanism, 1.0.33 as it comes stops the game while it loads the mods; `pipez_empty_filter_fast_path=false` avoids that. See [[Known conflicts and workarounds]]. |
+| Pipez Optimizer 1.0.7 | A rewrite of how Pipez moves items and fluids, with new upgrades and settings. | Two of its internal changes: no repeated sorting of connections ([`pipez_sorted_connections_memo`](Pipez#pipez_sorted_connections_memo)) and cheaper item filtering ([`pipez_empty_filter_fast_path`](Pipez#pipez_empty_filter_fast_path)). | Partly redundant | Yes, since 1.0.34. Server run. Same terrain. Without Mekanism, 1.0.30 and 1.0.33 stopped the game while it loaded the mods. |
 | Ice and Fire Memory Fix 1.0.0 | Makes the extra data Ice and Fire attaches to every entity smaller. | A small part: [`iceandfire_lazy_reference_lists`](Ice-and-Fire#iceandfire_lazy_reference_lists) creates two of those lists only when they are used. | Not redundant | Yes. Server run. Same terrain. |
 | Alex's Mobs: Tweaks 1.3.3 | Cheaper nearest-target searches in Alex's Mobs and path searches on worker threads. | The nearest-target search of three fish, through [`alexsmobs_partner_min_scan`](Alexs-Mobs#alexsmobs_partner_min_scan). The path search work is not in Bons and Furious. | Partly redundant | Yes. Server run. Same terrain. |
 | Create Repair 1.3.0 | Brings about 75 fixes from newer Create versions to Create for 1.20.1. | One of them, the faster funnel extraction and contraption storage ([`create_single_pass_extraction`](Create#create_single_pass_extraction), [`create_mounted_slot_index`](Create#create_mounted_slot_index), [`create_item_helper_empty_slots`](Create#create_item_helper_empty_slots)). | Not redundant | Yes. Server and client run. Same terrain. |
 | Create Optimized Trains 1.3.2 | Fourteen changes for Create trains, most of them simplify distant trains. | One of them, the collision box gathering ([`create_collision_single_pass`](Create#create_collision_single_pass)). | Not redundant | Yes. Client run. |
 | Immersive Fixes 1.7.0 | About twenty fixes for Immersive Engineering. | One of them, the machine sounds that pile up ([`ie_multiblock_sound_replaced`](Immersive-Engineering#ie_multiblock_sound_replaced)). | Not redundant | Yes. Server and client run. Same terrain. |
 
-No method in common was found with these optimization mods, which run in the test pack or were run together with 1.0.33: FerriteCore, BadOptimizations, Fast Noise, Krypton Reno, Noisium, Saturn, Starlight, Alternate Current, Smooth Boot (Reloaded), Memory Leak Fix, Clumps and AI Improvements.
+No method in common was found with these optimization mods, which run in the test pack or were run together with 1.0.34: FerriteCore, BadOptimizations, Fast Noise, Krypton Reno, Noisium, Saturn, Starlight, Alternate Current, Smooth Boot (Reloaded), Memory Leak Fix, Clumps and AI Improvements.
 
 
 ## Single features that are already built in

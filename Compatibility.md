@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.33 and was last checked on 5 October 2026.
+Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.34 and was last checked on 6 October 2026.
 
 | Page | What is on it |
 |---|---|
@@ -28,7 +28,7 @@ Every control is one switch, and it looks before it changes anything.
 
 1. **The target mod is missing.** Nothing is patched and nothing is logged.
 2. **The target is at another build.** A control compares the code it would change with the build it was tested on. If the code differs, the whole control is skipped with `skipped for` lines in the log, and everything else keeps working. See [[How the patches are applied]].
-3. **Another mod makes the same change.** A control can step aside so that only one copy runs. The log then says `steps aside` and names the other mod. In 1.0.33, 24 controls do this for Collections Of Optimizations, two for GeckolibBetterFPS and one each for Generator Accelerator, ServerCore and Valkyrien Skies. Since 1.0.33, three terrain controls (`terrain_density_memo`, `terrain_final_density_reuse` and `vanilla_noise_wrap_presize`) also step aside when another mod changes the same call in a chunk's terrain set-up. This was seen with FastChunkGen and the `c2meforge` port of C2ME. Bye Pregen 1.1.2.4 changes one of these calls too. Its change was checked for that version, so `terrain_final_density_reuse` keeps working next to it and says so in the log.
+3. **Another mod makes the same change.** A control can step aside so that only one copy runs. The log then says `steps aside` and names the other mod. In 1.0.34, 24 controls do this for Collections Of Optimizations, two for GeckolibBetterFPS and one each for Generator Accelerator, ServerCore and Valkyrien Skies. Since 1.0.33, three terrain controls (`terrain_density_memo`, `terrain_final_density_reuse` and `vanilla_noise_wrap_presize`) also step aside when another mod changes the same call in a chunk's terrain set-up. This was seen with FastChunkGen and the `c2meforge` port of C2ME. Bye Pregen 1.1.2.4 changes one of these calls too. Its change was checked for that version, so `terrain_final_density_reuse` keeps working next to it and says so in the log.
 4. **Another mod changed the same code in its own way.** Some controls look at the finished class while the game runs. If they find code from a mod they were not checked with, they stand down with one `stands down` line and the original code runs. The world-generation controls for aquifers and for terrain around structures work this way.
 5. **You decide.** Every control can be switched off by hand: set its key to `false` in `config/bons_and_furious.properties`, or start the game with `-Dbons_and_furious.disabled.<key>=true`.
 
@@ -59,9 +59,9 @@ Keep your optimization mods. Bons and Furious does not replace Embeddium, Immedi
 | Vivecraft | 1.3.15 | Works together. |
 | Memory Leak Fix, FastSuite, FastFurnace, FastWorkbench, Clumps, Async Locator, AI Improvements: Performance Tuning, Cull Leaves, Recipe Essentials, Packet Fixer, Better Fps - Render Distance, AttributeFix, EnlightenedBlockEntities | see [[Tested mod list]] | Work together. |
 
-### Run together with 1.0.33
+### Run together with 1.0.34
 
-All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" say which kind of run was made. "Same terrain" means the generated terrain was identical without and with Bons and Furious.
+All of these were run on 6 October 2026 on Forge 47.4.16. "Server" and "client" say which kind of run was made. "Same terrain" means the generated terrain was identical without and with Bons and Furious.
 
 | Mod | Build | Run | Result |
 |---|---|---|---|
@@ -98,7 +98,7 @@ All of these were run on 5 October 2026 on Forge 47.4.16. "Server" and "client" 
 | Flerovium | 1.2.19 | Client | Works together. |
 | Kerria | 1.3.2 | Client | Works together. |
 | Jasione | 1.0.9 | Client | Works together. |
-| Pipez Optimizer | 1.0.7 | Server | Works together when Mekanism is installed. Without Mekanism, 1.0.33 as it comes stops the game while it loads the mods; `pipez_empty_filter_fast_path=false` avoids that. See [[Known conflicts and workarounds]]. |
+| Pipez Optimizer | 1.0.7 | Server | Works together since 1.0.34; same terrain. Without Mekanism, 1.0.30 and 1.0.33 stopped the game while it loaded the mods. |
 | Alex's Mobs: Tweaks | 1.3.3 | Server | Works together; same terrain. |
 | Create Repair | 1.3.0 | Server and client | Works together; same terrain. |
 | Immersive Fixes | 1.7.0 | Server and client | Works together; same terrain. |
@@ -109,7 +109,7 @@ These optimization mods were not run. Their patches were compared with ours and 
 
 ## Mods players asked about
 
-| Asked about | Does it work with Bons and Furious 1.0.33? |
+| Asked about | Does it work with Bons and Furious 1.0.34? |
 |---|---|
 | FastChunkGen 0.3 | Yes. Run together on a dedicated server; the terrain was the same with and without Bons and Furious. Details on [[Redundant mods]]. |
 | LighterCitadel 1.0 | Yes. Run together on a dedicated server and on a client. The two change no method in common. |
@@ -121,9 +121,9 @@ These optimization mods were not run. Their patches were compared with ours and 
 
 ## Shaders, resource packs and VR
 
-The test pack runs Complementary Unbound r5.7.1 with Euphoria Patches 1.8.6 through Oculus, Fresh Animations 1.10.4 through Entity Model Features and Entity Texture Features, connected textures through Fusion, and Vivecraft. The Oculus, Embeddium and entity controls were developed and measured with these on. On 5 October 2026, Embeddium 0.3.31 was also run alone, with Oculus and Complementary Unbound, and with Accelerated Rendering on top. Other shader packs and resource packs are not tested one by one. A control that depends on a specific shader file says so on its page.
+The test pack runs Complementary Unbound r5.7.1 with Euphoria Patches 1.8.6 through Oculus, Fresh Animations 1.10.4 through Entity Model Features and Entity Texture Features, connected textures through Fusion, and Vivecraft. The Oculus, Embeddium and entity controls were developed and measured with these on. On 6 October 2026, Embeddium 0.3.31 was also run alone, with Oculus and Complementary Unbound, and with Accelerated Rendering on top. Other shader packs and resource packs are not tested one by one. A control that depends on a specific shader file says so on its page.
 
-Without Oculus, Embeddium replaces one model lookup itself. `vanilla_model_bone_lookup` then steps aside with one log line. Without Fusion, `embeddium_visible_faces_first` is skipped with three `skipped for` lines, because it needs both mods.
+Without Oculus, Embeddium replaces one model lookup itself. `vanilla_model_bone_lookup` then steps aside with one log line. Without Fusion, `embeddium_visible_faces_first` is not applied, because it needs both mods. Since 1.0.34 this shows only in the debug log; older releases logged three `skipped for` lines.
 
 ## Not supported
 

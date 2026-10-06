@@ -70,11 +70,13 @@ Radium and ModernFix decide their mixins from live option objects while Mixin pr
 
 **Since:** 1.0.25 · **Target:** Radium Re-Reforged 0.14.3 · **Side:** BOTH · **Kind:** opt
 
-**Mixins:** [`RadiumExperimentalOptionTrigger`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/c2me_compat/RadiumExperimentalOptionTrigger.java)
+**Mixins:** [`RadiumExperimentalOptionTrigger`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/c2me_compat/RadiumExperimentalOptionTrigger.java), [`RadiumExpiringTicketNullGuardMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/c2me_compat/RadiumExpiringTicketNullGuardMixin.java)
 
 Radium's mixin.experimental.chunk_tickets (ticket expiry looks only at chunks with expiring tickets) and mixin.experimental.spawning (the mob cap count walks the entity sections in chunk order) are both on by default in later Lithium versions. lithium.properties cannot switch on just these two: Radium copies a user-set parent's value onto every child option, so mixin.experimental=true also switches on the experimental entity block caching, whatever the child lines say, and its block_touching part skips Valkyrien Skies', Bumblezone's and Dimensional Doors' block-contact hooks. This switch sets Radium's live options after that copy: the experimental group on, its entity part off. Nothing changes when lithium.properties or another mod sets any of these options. No mod in this pack removes the timed tickets that make chunk_tickets throw (Lithium #535/#571).
 
 **Measured:** in the client and server rigs Radium applied its chunk_tickets and spawning mixins and none of its entity block caching. The code they replace was 0.9-1.7% (ticket expiry) and 0.4-0.8% (mob cap count) of the integrated server thread in the 2026-10-01 client recordings, 0.24% and 0.35% of busy time in a dedicated-server profile.
+
+**Since 1.0.34.** Radium's experimental chunk ticket code is protected against the missing ticket set that makes it crash in some packs (a known Radium issue). The protection applies only while Radium's experimental option is on.
 
 ---
 

@@ -29,6 +29,8 @@ Six controls for **Ice and Fire 2.1.13-1.20.1-beta-5** (mod id `iceandfire`). Tw
 
 **Measured.** Fixes a server freeze (Spark `tcY7ssqYNr`: 93.9 % of 411.6 sampled seconds in blocking chunk requests; the reproduction froze for 98 s with 11 Ice and Fire workers and then 12 Structure Gel workers blocked). With this and `structure_gel_lake_guard_region` applied: 3,700 ticks in 185.001 s (20 TPS), zero live-chunk waits in 60 Distant Horizons worker observations.
 
+**Since 1.0.34.** A lake placed off the centre chunk of its generation region (a jigsaw lake with an offset) asks the live level as before. Looked up inside the region, such a lake could reach a structure start 9 chunks from the centre, outside the region, and stop world generation. Lakes in the centre chunk, and every lake in Distant Horizons' regions, keep the region lookup. `structure_gel_lake_guard_region` follows the same rule.
+
 ---
 
 ### iceandfire_pixie_village_difficulty

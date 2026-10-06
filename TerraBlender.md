@@ -21,6 +21,8 @@ Two controls for **TerraBlender 3.0.1.10** (mod id `terrablender`), both world-g
 
 **Measured:** 38.9 -> 13.4 ns per stone block on real classes (5.8 -> 2.0 ms per 768-high chunk); 2,783,033 checks identical.
 
+**Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
+
 ---
 
 ### terrablender_lazy_namespace_rules

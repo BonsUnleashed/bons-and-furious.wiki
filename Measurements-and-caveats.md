@@ -128,3 +128,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26
 SHA-256 `dbb479dd0151538c904bec668413b3e71ccc989d9caf33522243ecf3eb2a4683`. The five controls added since 1.0.30 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.33. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.34 artifact
+
+SHA-256 `39caa1e5ad4753bde60807318617c2905c3334c1008e63ea948791155f3c4b66`. The control added in 1.0.34 is documented on [[Distant Horizons]] with the same kind of evidence as before: it was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game. The changed code of every fix was compared the same way on the real classes, and the release was run on client and dedicated-server copies of the reference pack with the switches on and off.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.34. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

@@ -60,6 +60,8 @@ Six controls for **Curios API 5.14.1+1.20.1** (mod id `curios`): slot lookups wi
 
 **Measured.** The slot-map lookup no longer runs for foreign queries; it was 0.25 % of the server thread and 0.09 % of the client render thread in profiles.
 
+**Since 1.0.34.** Only for an entity that has a world. On a living entity built without one, Curios' slot lookup fails for every capability, and that failure is kept as it was.
+
 ---
 
 ### curios_slotless_tick_skip

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Sixteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, and one fix that empties its biome caches when a world is left. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seventeen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -10,8 +10,9 @@ Sixteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They
 | [`distanthorizons_biome_blend_memo`](#distanthorizons_biome_blend_memo) | Distant Horizons 3.3.2 | CLIENT | 1.0.28 | opt |
 | [`distanthorizons_c2me_direct_reads`](#distanthorizons_c2me_direct_reads) | Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.25 | opt |
 | [`distanthorizons_cloud_pass_invariants`](#distanthorizons_cloud_pass_invariants) | Distant Horizons 3.3.2 | CLIENT | 1.0.23 | opt |
-| [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | BOTH | 1.0.4 | opt |
+| [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | CLIENT | 1.0.4 | opt |
 | [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
+| [`distanthorizons_join_config_resend`](#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_lod_biome_memo`](#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
@@ -232,8 +233,20 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 
 **Since:** 1.0.30 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** fix
 
-**Mixin:** [`SharedApiWorldChangeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/SharedApiWorldChangeMixin.java)
+**Mixins:** [`SharedApiWorldChangeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/SharedApiWorldChangeMixin.java), [`BiomeWrapperCachesReadyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/BiomeWrapperCachesReadyMixin.java), [`BlockBiomePairCachesReadyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/BlockBiomePairCachesReadyMixin.java), [`TintCachesReadyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/TintCachesReadyMixin.java)
 
-**Distant Horizons: biome caches are emptied when a world is left, so the next world's distant terrain uses its own biomes.** Distant Horizons keeps five static biome caches (biome wrappers by biome and by name, block/biome pairs, and the client's biome-by-name and tint-colour tables) that it never clears. After leaving a world or a server, the next world's distant terrain was tinted with the previous world's biomes (grass, foliage and water colours and coldness come out wrong whenever the next world or server defines a biome differently), and the previous world's whole biome registry stayed in memory until the game was closed. The caches are now emptied where Distant Horizons already resets its other world state: right after it clears its block textures when a world is unloaded, and again just before a new world's worker threads start. They refill on demand from the current world, exactly as after a fresh start; within one world nothing changes.
+**Distant Horizons: biome caches are emptied when a world is left, so the next world's distant terrain uses its own biomes.** Distant Horizons keeps five static biome caches (biome wrappers by biome and by name, block/biome pairs, and the client's biome-by-name and tint-colour tables) that it never clears. After leaving a world or a server, the next world's distant terrain was tinted with the previous world's biomes (grass, foliage and water colours and coldness come out wrong whenever the next world or server defines a biome differently), and the previous world's whole biome registry stayed in memory until the game was closed. The caches are now emptied where Distant Horizons already resets its other world state: right after it clears its block textures when a world is unloaded, and again just before a new world's worker threads start. They refill on demand from the current world, exactly as after a fresh start; within one world nothing changes. Since 1.0.34 the reset never loads a Distant Horizons class (on the first world of a session it did, just as the server's first Distant Horizons message arrived, and that message was lost: no distant terrain from the server), and the caches keyed by name are emptied only before the next world starts.
 
 **Measured:** offline on Distant Horizons' own classes through its real world change: before the fix all five caches kept the old world's entries, the next world's plains resolved to the old world's biome and that biome was never freed; with the fix every cache was empty after the unload, the next world got its own entries and the old biome was garbage collected.
+
+---
+
+### distanthorizons_join_config_resend
+
+**Since:** 1.0.34 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`SharedApiJoinConfigResendMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_c2/SharedApiJoinConfigResendMixin.java)
+
+**Distant Horizons: a server reply lost while joining is asked for again, so distant terrain streams in from the server.** When joining a server, Distant Horizons sends its settings to the server while it creates its client world, and only afterwards starts the threads that handle the server's messages. A reply that arrives in between is dropped (a bare "warn" line in the log). That reply is the only one that tells Distant Horizons the server can send distant terrain, so without it only the chunks along the player's own path get distant terrain. Once those threads exist, the settings are sent again if no reply was handled yet; the server answers every time, and that answer is handled. When the first reply was only late, the same settings simply arrive twice. Singleplayer is not affected.
+
+**Measured:** a dedicated server with a large pack, three joins per case with Distant Horizons 3.3.2. With the client held 3 s at login, so that the server registers it first (the order that loses the reply): switch off, the reply was lost in 2 of 3 joins, and in both Distant Horizons asked the server for no distant terrain; switch on, it was lost in 3 of 3 joins and all 3 handled the answer to the second sending 8-9 ms after Distant Horizons started. Without the hold the first reply came 0.7-1.6 s after the start, so the settings were sent and answered twice in all 3 joins, and all 3 got full support from the server.
