@@ -1,6 +1,6 @@
 # Goblins Tyranny
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Goblins Tyranny 1.2.3-forge-1.20.1** (mod id `goblins_tyranny`): its animation dispatcher returns early for entities that are not its own, and the disguise check keeps its tag key instead of building one on every call. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

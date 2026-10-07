@@ -1,6 +1,6 @@
 # Ryoamic Lights
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Ryoamic Lights 0.2.3+mc1.20.1** (mod id `ryoamiclights`), both client-side: the chunk rebuild loops run without boxing, and block-entity light checks skip the lock while no block entity is a light source. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

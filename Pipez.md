@@ -1,6 +1,6 @@
 # Pipez
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Pipez 1.20.1-1.2.26** (mod id `pipez`): pipes stop re-sorting an unchanged pipe network on every transfer, and pipes without filters stop building filter lists for every slot they try. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

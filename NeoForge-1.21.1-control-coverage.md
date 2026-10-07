@@ -1,6 +1,6 @@
 # Minecraft 1.21.1 port coverage
 
-All 253 controls of Bons and Furious 1.0.33 are accounted for. The port ships 169 controls; 42 are retired because their 1.21.1 target changed or already does the work; 42 depend on target mods with no Minecraft 1.21.1 NeoForge build. Of the 5 controls added in 1.0.31 to 1.0.33, 4 are ported and 1 retired.
+All 254 controls of Bons and Furious 1.0.34 are accounted for in the Minecraft 1.21.1 port 1.0.34+mc1.21.1. The port ships 170 controls; 42 are retired because their 1.21.1 target changed or already does the work; 42 depend on target mods with no Minecraft 1.21.1 NeoForge build. The 1 control added in 1.0.34 is ported.
 
 | Control | Added | Status | Explanation |
 | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ All 253 controls of Bons and Furious 1.0.33 are accounted for. The port ships 16
 | `distanthorizons_cloud_pass_invariants` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `distanthorizons_cloud_scalars` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `distanthorizons_ignored_dimension_match` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
+| `distanthorizons_join_config_resend` | 1.0.34 | ported | [FIX] Distant Horizons 3.3.3 has the same join race as 3.3.2: DhClientWorld's constructor sends the session config before SharedApi.setDhWorld creates the network handler pool (setupThreadPools), and ClientApi.pluginMessageReceived drops a message while that pool is missing (a bare "warn"); ClientNetworkState.isReady and sendConfigMessage() / (Z) are unchanged. |
 | `distanthorizons_lod_biome_memo` | 1.0.28 | ported | Distant Horizons 3.3.3 LodDataBuilder identical; ChunkWrapper getBiome differs only by Mojang names. |
 | `distanthorizons_pooled_string_index` | 1.0.29 | ported | Distant Horizons 3.3.3: FullDataPointIdMap/StringPool byte-identical to 3.3.2. |
 | `distanthorizons_quad_sort_keys` | 1.0.29 | ported | Distant Horizons 3.3.3 LodQuadBuilder/BufferQuad byte-identical to 3.3.2. |
@@ -57,7 +58,7 @@ All 253 controls of Bons and Furious 1.0.33 are accounted for. The port ships 16
 | `distanthorizons_sql_script_lookup_index` | 1.0.30 | ported | Distant Horizons 3.3.3 DatabaseUpdater.getAutoUpdateScripts is byte-identical to 3.3.2; the lookup index was re-derived for NeoForge 21.1's securejarhandler 3.0.8 / modlauncher 11.0.5 and checks those versions at runtime. |
 | `distanthorizons_unlocked_byte_stream` | 1.0.29 | ported | Distant Horizons 3.3.3 DhDataInputStream byte-identical to 3.3.2. |
 | `distanthorizons_update_queue_wait` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
-| `distanthorizons_world_change_biome_reset` | 1.0.30 | ported | [FIX] Distant Horizons 3.3.3 setDhWorld has the same branches and anchors; the five maps keep their names. |
+| `distanthorizons_world_change_biome_reset` | 1.0.30 | ported | [FIX] Distant Horizons 3.3.3 setDhWorld has the same branches and anchors; the five maps keep their names. 1.0.34: the reset loads no Distant Horizons class; BiomeWrapper_neoforge, BlockBiomeWrapperPair and AbstractDhTintGetter_neoforge report from the end of their static initializers (all three have one in 3.3.3). |
 | `distanthorizons_wrapper_air_flag` | 1.0.29 | ported | Distant Horizons 3.3.3 wrapper isAir unchanged; NeoForge 21.1 BlockStateBase.isAir is the same final-field read as Forge 47. |
 | `dungeonsdelight_yam_single_add` | 1.0.30 | ported | [FIX] Dungeon's Delight 1.5.1 still adds each summoned zombie twice on Hard; NeoForge 21.1 still posts EntityJoinLevelEvent before the duplicate-UUID refusal. |
 | `dynamictrees_rot_cycle_guard` | 1.0.30 | ported | [FIX] Dynamic Trees 1.7.2 (package com.dtteam.dynamictrees) keeps the rot code of 1.4.11 and 1.21.1's WorldGenRegion still refuses far writes, so the endless rapid-rot loop is still reachable. |

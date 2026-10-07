@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 169-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.34+mc1.21.1, 2026-10-07 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.34: 170 of its 254 controls (42 retired on 1.21.1, 42 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. Fixes joining a world with Dragon Mounts Remastered and a data-pack dragon breed, which stayed at 0 % with the earlier 1.21.1 builds. One new control: the client asks a server again for the Distant Horizons reply it can lose while joining, so distant terrain comes in from the server. Dedicated-server, Iris with shaders, Embeddium, Accelerated Rendering, Generator Accelerator, Bye Pregen and Dragon Mounts Remastered checks passed. No speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.34%2Bmc1.21.1).
 
 ## 1.0.33+mc1.21.1, 2026-10-06 (Minecraft 1.21.1 / NeoForge)
 
