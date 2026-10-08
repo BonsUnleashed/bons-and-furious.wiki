@@ -1,6 +1,6 @@
 # Historical benchmark — Bons and Furious 1.0.21
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Measured 30 September 2026. Current release results: [[Whole-modpack benchmark]].
 

@@ -1,6 +1,6 @@
 # FD Bosses
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **FD Bosses 3.1.0.3 (Minecraft 1.20.1)** (mod id `fdbosses`): arena-protection, drop, sky and kinetic-field searches are skipped while the level has none to find, and a fix limits the Phase Sphere's client-side effect to your own player. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

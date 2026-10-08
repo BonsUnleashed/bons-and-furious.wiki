@@ -1,6 +1,6 @@
 # Known conflicts and workarounds
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 These are all the cases known on 6 October 2026 in which release 1.0.34 and another mod do not get along, or get along in a way worth knowing. The page is part of [[Compatibility]].
 

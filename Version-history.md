@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.35+mc1.21.1, 2026-10-09 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.35: 171 of its 255 controls (42 retired on 1.21.1, 42 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. One new control: once a world or server has started, a background thread prepares the code of every kind of mob, so the first spawns, which pile up when night falls, no longer load that code on the server thread. Everything else is unchanged from the previous port. Dedicated-server, Iris with shaders, Embeddium, Accelerated Rendering, Generator Accelerator and Bye Pregen checks passed. No speed benchmark on 1.21.1. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.35%2Bmc1.21.1).
 
 ## 1.0.34+mc1.21.1, 2026-10-07 (Minecraft 1.21.1 / NeoForge)
 

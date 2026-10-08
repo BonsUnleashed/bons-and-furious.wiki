@@ -1,6 +1,6 @@
 # Radium Re-Reforged
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Eight controls for **Radium Re-Reforged 0.14.3** (mod id `radium`). Radium disables some of its options when C2ME is installed, even where the C2ME module that overlaps is off. Two controls give such an option back while respecting explicit user settings, and one switches two of Radium's experimental options on. One memo speeds up start-up. Four are fixes: chunks leaving a player's view are dropped through vanilla's `updateChunkTracking` so other mods' hooks see them, solid body parts of multipart mobs can be bumped into again, block entities keep following world border changes, and copied chunk sections take new blocks correctly. C2ME itself is inspected, not patched. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
