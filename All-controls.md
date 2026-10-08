@@ -2,13 +2,13 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.34, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.35, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
 | Mod | Controls | Tested build |
 |---|---:|---|
-| [[Minecraft]] | 51 | 1.20.1 |
+| [[Minecraft]] | 52 | 1.20.1 |
 | [[Forge]] | 6 | 47.4.16 |
 | [[Ad Astra]] | 1 | 1.15.20 |
 | [Alex's Caves](Alexs-Caves) | 4 | 2.0.2 |
@@ -128,6 +128,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_item_merge_candidates`](Minecraft#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_layer_bake_streamless`](Minecraft#vanilla_layer_bake_streamless) | Minecraft 1.20.1 | CLIENT | 1.0.30 | opt |
 | [`vanilla_long_jump_weighted_pick`](Minecraft#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_mob_class_warmup`](Minecraft#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.35 | opt |
 | [`vanilla_model_bone_lookup`](Minecraft#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
 | [`vanilla_noise_column_cache`](Minecraft#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_noise_wrap_presize`](Minecraft#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |

@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.34**
+**Minecraft 1.20.1 / Forge 1.0.35**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,7 +26,7 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (51)
+- [[Minecraft]] (52)
 - [[Forge]] (6)
 - [[Ad Astra]] (1)
 - [Alex's Caves](Alexs-Caves) (4)

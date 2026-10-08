@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 170-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifty-one controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
+Fifty-two controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (16) · [Client](#client) (6) · [Server, entities and general](#server-entities-and-general) (29)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (16) · [Client](#client) (6) · [Server, entities and general](#server-entities-and-general) (30)
 
 ---
 
@@ -423,6 +423,7 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_goal_flags_none_disabled`](#vanilla_goal_flags_none_disabled) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_item_merge_candidates`](#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_long_jump_weighted_pick`](#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_mob_class_warmup`](#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.35 | opt |
 | [`vanilla_poi_chunk_sections`](#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 | [`vanilla_raycast_fluid_none`](#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_repellent_search_sections`](#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
@@ -831,3 +832,19 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Vanilla: the cell walker of block collision checks counts instead of dividing.** Collision checks (for example the check for the block an entity stands on, which runs for moving entities every tick) walk the blocks of a small box with a cursor that worked out the x, y and z of every cell from a running number with two integer divisions. For every box it is used with (all three sizes positive, fewer than 2.1 billion cells) the cursor now steps x and carries into y and z: the same cells in the same order with the same values. Any other cursor runs the original code.
 
 **Measured:** offline on the transformed class against the original, 9,000 cursors (including zero, negative, huge and overflowing sizes) gave identical cells, 69.7 million checks. Per cell 4.7 -> 2.8 ns (two runs: 5.7 -> 4.3 ns), no allocation; a collision check of an entity at ground level 907 -> 826 ns.
+
+---
+
+### vanilla_mob_class_warmup
+
+**Since:** 1.0.35 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts in the JVM that runs a server, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`ServerStartedWarmupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_mob_warmup/ServerStartedWarmupMixin.java)
+
+**Vanilla: mob classes are prepared on a background thread before their first spawn.** The first time each kind of mob spawns in a session, the server thread loads and verifies that mob's classes and its AI classes (goals, brain tasks, navigation) through Forge's class loader, which passes every class through the mod transformers. When night falls, many kinds of monsters spawn for the first time within seconds, and those first spawns arrive as lag spikes. Once a server has started, a background thread now loads and verifies the same classes: the entity classes the registered entity types construct, mod classes that extend the vanilla AI types, and the vanilla entity and path finding classes. Nothing is constructed and no static initializer runs, so the game later does exactly the same work, minus the loading. Mixin classes and classes built on client-only classes are left alone, and a class whose constructor names a client-only class is loaded but not verified. One log line reports how many classes and how long.
+
+**Idea:** our own (found while measuring night-time spawn lag with Mobtimizations installed, 2026-10-08)
+
+**Measured:** a 480-mod pack with a survival player at midnight and natural spawning, the first 400 ticks of the first night, three runs each way: time spent in ticks over 50 ms 337 -> 252 ms (Core Ultra 9 285K) and 562 -> 410 ms (Ryzen 9 3900X), worst tick 279 -> 241 ms and 395 -> 352 ms. About 7,100 classes in 1.3-1.4 s on the background thread; no added log lines.
+
+**Note.** The 1.3-1.4 s above were measured on the build before the released one. The released jar also reads each class's constructor first and takes 2 to 3 seconds (1.9 to 3.2 s in our runs). Apart from its one count line, it adds no log lines. The next release corrects the description. The warm-up costs about 7 MB of class memory, and joining a single-player world takes about half a second longer while it runs.

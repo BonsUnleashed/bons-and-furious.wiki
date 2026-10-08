@@ -134,3 +134,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26
 SHA-256 `39caa1e5ad4753bde60807318617c2905c3334c1008e63ea948791155f3c4b66`. The control added in 1.0.34 is documented on [[Distant Horizons]] with the same kind of evidence as before: it was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game. The changed code of every fix was compared the same way on the real classes, and the release was run on client and dedicated-server copies of the reference pack with the switches on and off.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.34. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.35 artifact
+
+SHA-256 `a424ab941346ac4709b1664f781739621d3ca83bc2d817aa92a2b6f8860f847d`. The control added in 1.0.35 is documented on [[Minecraft]]. It was measured in the running game: a server of the reference pack with a survival player at midnight, the first 400 ticks after monsters start spawning, the control on and off, on two machines, with and without a profiler attached. The release was also run on client and dedicated-server copies of the reference pack with the switches on and off. Every other control is unchanged from 1.0.34, class for class.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.35. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
