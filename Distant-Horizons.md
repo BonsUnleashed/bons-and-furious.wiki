@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seventeen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Nineteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -19,7 +19,9 @@ Seventeen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). Th
 | [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
 | [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_sql_script_lookup_index`](#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
+| [`distanthorizons_tint_neighbour_index`](#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
 | [`distanthorizons_unlocked_byte_stream`](#distanthorizons_unlocked_byte_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
+| [`distanthorizons_unlocked_output_stream`](#distanthorizons_unlocked_output_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.36 | opt |
 | [`distanthorizons_update_queue_wait`](#distanthorizons_update_queue_wait) | Distant Horizons 3.3.2 | BOTH | 1.0.26 | opt |
 | [`distanthorizons_world_change_biome_reset`](#distanthorizons_world_change_biome_reset) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | fix |
 | [`distanthorizons_wrapper_air_flag`](#distanthorizons_wrapper_air_flag) | Distant Horizons 3.3.2 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
@@ -250,3 +252,31 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 **Distant Horizons: a server reply lost while joining is asked for again, so distant terrain streams in from the server.** When joining a server, Distant Horizons sends its settings to the server while it creates its client world, and only afterwards starts the threads that handle the server's messages. A reply that arrives in between is dropped (a bare "warn" line in the log). That reply is the only one that tells Distant Horizons the server can send distant terrain, so without it only the chunks along the player's own path get distant terrain. Once those threads exist, the settings are sent again if no reply was handled yet; the server answers every time, and that answer is handled. When the first reply was only late, the same settings simply arrive twice. Singleplayer is not affected.
 
 **Measured:** a dedicated server with a large pack, three joins per case with Distant Horizons 3.3.2. With the client held 3 s at login, so that the server registers it first (the order that loses the reply): switch off, the reply was lost in 2 of 3 joins, and in both Distant Horizons asked the server for no distant terrain; switch on, it was lost in 3 of 3 joins and all 3 handled the answer to the second sending 8-9 ms after Distant Horizons started. Without the hold the first reply came 0.7-1.6 s after the start, so the settings were sent and answered twice in all 3 joins, and all 3 got full support from the server.
+
+---
+
+### distanthorizons_unlocked_output_stream
+
+**Since:** 1.0.36 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`UnlockedOutputStreamMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_streams/UnlockedOutputStreamMixin.java)
+
+**Distant Horizons LOD saving without a lock per byte.** Every LOD blob Distant Horizons saves (column data, edges, generation steps, id map) is written into a plain java.io.ByteArrayOutputStream, mostly one varint byte at a time, and every single write takes that stream's monitor. The stream DH creates is now a ByteArrayOutputStream subclass with the same buffer, growth and bounds rules but no monitor. DH writes and closes it on one thread inside one method and nothing else touches it, so the saved bytes are the same bytes. The saving-side partner of distanthorizons_unlocked_byte_stream.
+
+**Idea:** ours
+
+**Measured:** DH's own DTO building on 840 real LOD sections of a pack world, 11 interleaved rounds (Core Ultra 9 285K): 1240 -> 919 us per section with Z_STD_BLOCK (-26%; a second run on a busier worker 2502 -> 2186 us), 1050 -> 750 us uncompressed (-29%); every blob byte identical in all four compression modes (2.24 million checks, 0 differences)
+
+---
+
+### distanthorizons_tint_neighbour_index
+
+**Since:** 1.0.36 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`TintColumnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_tint/TintColumnsMixin.java)
+
+**Distant Horizons tint blending without re-deriving positions.** For the nearest LODs Distant Horizons blends each tinted point's biome colour over its 49 neighbouring columns, and every one of those lookups rebuilds the same position maths (packed section positions, four corner checks, a new block position object, the relative column). The lookup now does the data-source part once per tinted point with DH's own methods and the per-block part with DH's exact integer arithmetic, then reads and scans the column exactly as DH does, so every answer is DH's answer; unusual detail levels go to DH's own method.
+
+**Idea:** ours
+
+**Measured:** 1.66 million lookups at every detail level and coordinate edge plus 28,800 tinted points, 0 differences; 105 -> 77 ns per lookup (-27%) and DH's tryGetBlockTint 5.2 -> 4.3 us per tinted point (-18%) (Core Ultra 9 285K)

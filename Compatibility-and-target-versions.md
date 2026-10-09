@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.35 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **79 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.36 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -10,10 +10,10 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 52 | — |
-| [Forge](Forge) (`forge`) | 47.4.16 | BOTH / CLIENT | 6 | LGPL-2.1 |
+| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 69 | — |
+| [Forge](Forge) (`forge`) | 47.4.16 | BOTH / CLIENT | 7 | LGPL-2.1 |
 | [Ad Astra](Ad-Astra) (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
-| [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / SERVER | 4 | LGPL |
+| [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / CLIENT / SERVER | 5 | LGPL |
 | [AmbientSounds](AmbientSounds) (`ambientsounds`) | 6.3.8 | CLIENT | 3 | LGPL-3.0-only |
 | [Architectury API](Architectury-API) (`architectury`) | 9.2.14 | BOTH | 1 | LGPL-3.0 |
 | [Ars Nouveau](Ars-Nouveau) (`ars_nouveau`) | 4.12.7 | BOTH | 2 | GPL |
@@ -22,11 +22,11 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | C2ME (`c2me`), read only | 0.2.0+alpha.12 (`c2meF`) | BOTH | companion of the Radium and ModernFix restores; nothing of C2ME is patched | MIT |
 | [ChunkSending](ChunkSending) (`chunksending`) | 3.7 | BOTH | 1 | All Rights Reserved |
 | [Colorwheel](Colorwheel) (`colorwheel`) | 1.3.0+mc1.20.1 | CLIENT | 1 | LGPL-3.0 |
-| [Cryptic Foes](Cryptic-Foes) (`crypticfoes`) | 1.0.4 | BOTH | 2 | All Rights Reserved |
+| [Cryptic Foes](Cryptic-Foes) (`crypticfoes`) | 1.0.4 | BOTH / CLIENT | 2 | All Rights Reserved |
 | [Curios API](Curios-API) (`curios`) | 5.14.1+1.20.1 | BOTH | 6 | LGPL-3.0-or-later |
-| [Distant Horizons](Distant-Horizons) (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 17 | LGPL |
-| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 13 | LGPL-3.0-only |
-| [Entity Model Features](Entity-Model-Features) (`entity_model_features`) | 3.2.4 | CLIENT | 4 | LGPL-3.0 |
+| [Distant Horizons](Distant-Horizons) (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 19 | LGPL |
+| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 14 | LGPL-3.0-only |
+| [Entity Model Features](Entity-Model-Features) (`entity_model_features`) | 3.2.4 | CLIENT | 7 | LGPL-3.0 |
 | [Entity Texture Features](Entity-Texture-Features) (`entity_texture_features`) | 7.1 | CLIENT | 1 | LGPL-3.0 |
 | [EntityCulling](EntityCulling) (`entityculling`) | 1.10.5 | CLIENT | 1 | tr7zw Protective License; the patched classes are the bundled OcclusionCulling library (MIT) |
 | [Fowl Play](Fowl-Play) (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
@@ -38,7 +38,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [ModernFix](ModernFix) (`modernfix`) | 5.27.77 | BOTH / CLIENT | 4 | LGPL-3.0 |
 | [Nether Depths Upgrade](Nether-Depths-Upgrade) (`netherdepthsupgrade`) | 3.1.5-1.20 | BOTH | 1 | MIT |
 | [Occult](Occult) (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
-| [Oculus](Oculus) (`oculus`) | 1.8.0 | CLIENT | 12 | LGPL-3.0-only |
+| [Oculus](Oculus) (`oculus`) | 1.8.0 | CLIENT | 14 | LGPL-3.0-only |
 | [Presence Footsteps](Presence-Footsteps) (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
 | [Radium Re-Reforged](Radium-Re-Reforged) (`radium`) | 0.14.3 | BOTH | 8 | LGPL-3.0-only |
 | [Ryoamic Lights](Ryoamic-Lights) (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 2 | MIT |
@@ -48,7 +48,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Spawn](Spawn) (`spawn`) | 4.0.7-1.20.1 | BOTH | 4 | All Rights Reserved |
 | [Structure Gel API](Structure-Gel-API) (`structure_gel`) | 1.20.1-2.16.2 | BOTH | 1 | GPL-3.0 |
 | [Structurify](Structurify) (`structurify`) | 2.0.34+mc1.20.1 | BOTH | 3 | CC BY-NC-ND 4.0 |
-| [Timeless and Classics Zero](TaCZ) (`tacz`) | 1.20.1-1.1.5 | BOTH | 2 | GPL-3.0 / CC BY-NC-ND 4.0 |
+| [Timeless and Classics Zero](TaCZ) (`tacz`) | 1.20.1-1.1.5 | BOTH / CLIENT | 3 | GPL-3.0 / CC BY-NC-ND 4.0 |
 | [Terramity](Terramity) (`terramity`) | 0.9.8-forge-1.20.1 | BOTH | 1 | All Rights Reserved |
 | [Trackwork](Trackwork-model-repair) (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
 | [Under the Moon](Under-the-Moon) (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
@@ -57,12 +57,12 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
 | [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 7 | MIT |
 | [Relics](Relics) (`relics`) | 0.8.0.13 | BOTH | 2 | All Rights Reserved; our own early-return injection only |
-| [Alex's Mobs](Alexs-Mobs) (`alexsmobs`) | 1.22.9 | BOTH | 2 | LGPL |
+| [Alex's Mobs](Alexs-Mobs) (`alexsmobs`) | 1.22.9 | BOTH / CLIENT | 3 | LGPL |
 | [Almost Unified](Almost-Unified) (`almostunified`) | 0.11.0 | BOTH | 1 | LGPL-3.0 |
 | [Artifacts](Artifacts) (`artifacts`) | 9.5.16 | BOTH | 1 | MIT |
 | [Bosses of Mass Destruction](Bosses-of-Mass-Destruction) (`bosses_of_mass_destruction`) | 1.1.2 | BOTH | 1 | LGPL |
 | [CIT Reforged](CIT-Reforged) (`citreforged`) | 1.0.2 | BOTH | 1 | MIT |
-| [Citadel](Citadel) (`citadel`) | 2.6.1 | CLIENT | 1 | LGPL |
+| [Citadel](Citadel) (`citadel`) | 2.6.1 | CLIENT | 2 | LGPL |
 | [CoFH Core](CoFH-Core) (`cofh_core`) | 11.0.2 | CLIENT | 1 | CoFH "Don't Be A Jerk" license |
 | [Cooking for Blockheads](Cooking-for-Blockheads) (`cookingforblockheads`) | 16.0.15 (Minecraft 1.20.1) | BOTH | 1 | All Rights Reserved |
 | [Create](Create) (`create`) | 6.0.8 | BOTH | 4 | MIT |
@@ -73,11 +73,11 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [FancyMenu](FancyMenu) (`fancymenu`) | 3.9.14 | CLIENT | 1 | DSMSL v3.1 |
 | [FD Bosses](FD-Bosses) (`fdbosses`) | 3.1.0.3 (Minecraft 1.20.1) | BOTH / CLIENT | 2 | All Rights Reserved |
 | [Immersive Engineering](Immersive-Engineering) (`immersiveengineering`) | 10.2.0-183 | CLIENT | 1 | Blu's License of Common Sense |
-| [Jaden's Nether Expansion](Jadens-Nether-Expansion) (`netherexp`) | 2.3.5 | BOTH | 1 | CC BY-NC-SA 4.0 |
+| [Jaden's Nether Expansion](Jadens-Nether-Expansion) (`netherexp`) | 2.3.5 | BOTH / CLIENT | 2 | CC BY-NC-SA 4.0 |
 | [Kiwi](Kiwi) (`kiwi`) | 11.8.28 | BOTH | 1 | MIT |
 | [L2 Library](L2-Library) (`l2library`) | 2.5.1-slim (inside Ars Delight 1.2.2); 2.5.1 (inside Ars Delight 1.2.2) | BOTH / CLIENT | 2 | LGPL-2.1 |
 | [Legendary Monsters](Legendary-Monsters) (`legendary_monsters`) | 2.2.2 | CLIENT | 1 | All Rights Reserved |
-| [Lionfish API](Lionfish-API) (`lionfishapi`) | 2.8 (3.0 has the same check); 3.0 (L_Ender's Cataclysm) | BOTH / CLIENT | 2 | LGPL |
+| [Lionfish API](Lionfish-API) (`lionfishapi`) | 2.8 (3.0 has the same check); 3.0 (L_Ender's Cataclysm) | BOTH / CLIENT | 4 | LGPL |
 | [Mowzie's Mobs](Mowzies-Mobs) (`mowziesmobs`) | 1.7.3 | BOTH | 1 | custom terms |
 | [Mutant Monsters](Mutant-Monsters) (`mutantmonsters`) | 8.0.7 | BOTH | 1 | AGPL-3.0-or-later |
 | [Oh The Biomes We've Gone](Oh-The-Biomes-Weve-Gone) (`biomeswevegone`) | 1.8.0 | SERVER | 1 | All Rights Reserved |
@@ -92,6 +92,12 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Slice & Dice](Slice-and-Dice) (`sliceanddice`) | 3.6.0 | BOTH | 1 | see the project's LICENSE.txt |
 | [Storage Drawers](Storage-Drawers) (`storagedrawers`) | 12.15.1; 1.20.1-12.15.1 | BOTH / CLIENT | 2 | MIT |
 | [TerraBlender](TerraBlender) (`terrablender`) | 3.0.1.10 | SERVER | 2 | LGPL-3.0 |
+| [Aquaculture](Aquaculture) (`aquaculture`) | 2.5.5 | CLIENT | 1 | All Rights Reserved |
+| [ElysiumAPI](ElysiumAPI) (`elysium_api`) | 1.1.3 | BOTH | 1 | LGPL |
+| [L_Ender's Cataclysm](L-Enders-Cataclysm) (`cataclysm`) | 3.16 | BOTH / CLIENT / SERVER | 12 | CC BY-NC-ND 4.0 |
+| [Mekanism](Mekanism) (`mekanism`) | 1.20.1-10.4.13.69 | BOTH | 2 | MIT |
+| [Rats](Rats) (`rats`) | 1.20.1-8.1.3 | CLIENT | 1 | LGPL |
+| [XercaPaint](XercaPaint) (`xercapaint`) | 1.20.1-1.0.1 | CLIENT | 1 | GPL-3.0 |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 
@@ -128,7 +134,7 @@ The reference pack that every measurement comes from runs Embeddium, Immediately
 - **ModernFix (C2ME)**: `mixin.perf.cache_strongholds` is given back with exactly C2ME 0.2.0+alpha.12; `release_protochunks`, `paper_chunk_patches` and `chunk_deadlock` stay off because C2ME modules that are on here really overlap them.
 - **C2ME**: not patched. The restores read C2ME's own module entry points to see whether a module is on; the pack's C2ME profile itself is unchanged.
 - **Better Combat, Vivecraft**: their equipment hooks are in the Hell Strider fixture; custom player subclasses keep the original double read.
-- **Collections Of Optimizations** (tested 4.4): 24 controls make the same change as one of its options (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.34 on 6 October 2026: generated terrain was identical with and without Bons and Furious.
+- **Collections Of Optimizations** (tested 4.4; 4.6 checked since 1.0.36): 52 controls make the same change as one of its options (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30; twenty-eight more since 1.0.36 for its version 4.6, fourteen of them new controls). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.34 on 6 October 2026: generated terrain was identical with and without Bons and Furious. The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied, not yet in a running game; with 1.0.35, fourteen older controls and COO 4.6 both ran their copy.
 - **Accelerated Rendering** (tested 1.0.14 with Oculus 1.8.0): works together since 1.0.30; see [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse). With 1.0.27 the two crashed the game when entities were drawn with shaders on.
 - **TaCZ Tweaks**: works together since 1.0.30; `tacz_sync_scope` steps aside while it is installed (see [TaCZ](TaCZ#tacz_sync_scope)). With 1.0.27 the game stopped at start.
 - **FastChunkGen** (tested 0.3) and **LighterCitadel** (tested 1.0): run together with 1.0.34 on 6 October 2026 without errors; details on [[Redundant mods]].

@@ -140,3 +140,11 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26
 SHA-256 `a424ab941346ac4709b1664f781739621d3ca83bc2d817aa92a2b6f8860f847d`. The control added in 1.0.35 is documented on [[Minecraft]]. It was measured in the running game: a server of the reference pack with a survival player at midnight, the first 400 ticks after monsters start spawning, the control on and off, on two machines, with and without a profiler attached. The release was also run on client and dedicated-server copies of the reference pack with the switches on and off. Every other control is unchanged from 1.0.34, class for class.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.35. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.36 artifact
+
+SHA-256 `96ec1b62d1c109cf6e24326ca4f1f50d4ee77d4ed715751bcad204ee17adf88c`. The controls added in 1.0.36 are documented on their mod pages with the same kind of evidence as before: each was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game, many of them in a mode that runs the new and the original code side by side and counts differences (about 1.6 billion comparisons on a client and a dedicated server, none different). The release was run on client and dedicated-server copies of the reference pack with the switches on and off.
+
+One whole-server measurement was made for the new world-generation controls: on a dedicated server of the reference pack, pregenerating two areas of 256 chunks took 12.6 and 12.1 s with them and 23.7 and 20.7 s without them (one run each, Core Ultra 9 285K).
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.36. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

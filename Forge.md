@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Six controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Four are pure equivalences on both sides; the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Seven controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Six controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod
 | [`forge_object_holder_pass_index`](#forge_object_holder_pass_index) | `GameData, ObjectHolderRegistry` | BOTH | 1.0.29 | about 150 → 2.5 ns per holder at start-up |
 | [`forge_status_ping_memo`](#forge_status_ping_memo) | `ServerStatusPing` | BOTH | 1.0.29 | 4.5 → 0.15 ms per status update with 440 mods |
 | [`forge_custom_payload_heap_copy`](#forge_custom_payload_heap_copy) | `ClientboundCustomPayloadPacket` | BOTH | 1.0.32 | fix: mod packets no longer leave direct memory behind on a connected client |
+| [`forge_registry_snapshot_reuse`](#forge_registry_snapshot_reuse) | `ForgeHooks, RegistryManager` | BOTH | 1.0.36 | registry part of a level.dat save 95 → 17 ms (480-mod world) |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -98,3 +99,17 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **Idea:** Forge issue 10861 and the Forge 47.4.24 change log, idea text only
 
 **Measured:** on the transformed packet class, 20,000 packets (decoded from pooled direct network buffers and built from heap data, empty to 40 KB) gave the same bytes, positions, capacity and maximum capacity as the original copy. 5,000 copies of 2 KB packets kept the way Forge's event keeps them: pooled direct memory +8 MiB with the original copy, +0 with the switch.
+
+---
+
+### forge_registry_snapshot_reuse
+
+**Since:** 1.0.36 · **Target:** Forge 47.4.16 · **Side:** BOTH (every world save of a server, incl. the integrated one) · **Kind:** opt
+
+**Mixins:** [`ForgeHooksSnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_registry_snapshot/ForgeHooksSnapshotMixin.java), [`ForgeRegistrySnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_registry_snapshot/ForgeRegistrySnapshotMixin.java)
+
+**Forge: level.dat saves reuse unchanged registry snapshots.** Every world save writes Forge's registry id table into level.dat, and Forge first rebuilds a sorted snapshot of every saved registry (about 65,000 entries in a 480-mod pack) although it almost never changes between saves. Each registry now compares everything that snapshot is made from (every id with its name, in order, the aliases, the blocked ids and the overrides) with the last save; when all of it is equal, the snapshot built then is used again, and Forge's own code still writes it into level.dat. Any change to a registry rebuilds its snapshot on that save, so the file comes out exactly the same. Snapshots sent to joining players are always built fresh.
+
+**Idea:** Shinoyuki-BetterAutoSave (cacheRegistrySnapshot), idea text only; unlike it, every input is compared on every save, so there is no window in which a changed registry could be written from an old snapshot
+
+**Measured:** the registry part of a level.dat save 95 -> 17 ms (Core Ultra 9 285K, the registries of a 480-mod world); 400 save pairs with random registry changes (added, removed, swapped and moved ids, renames, aliases, blocked ids, overrides) gave byte-identical level.dat data, and every changed registry was rebuilt.

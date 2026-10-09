@@ -2,13 +2,16 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seven controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`emf_anger_map_prune`](#emf_anger_map_prune) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | fix |
+| [`emf_arm_walk_gate`](#emf_arm_walk_gate) | Entity Model Features 3.2.4 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | opt |
 | [`emf_block_entity_type_string`](#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
 | [`emf_cube_vertex_vector`](#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_variable_default_unboxed`](#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 
 ---
@@ -61,3 +64,45 @@ EMF compiles every animated entity model variant into bytecode at each resource 
 **EMF model cubes transform their vertices in one reused vector.** Entity Model Features draws its custom model cubes (Fresh Animations and other EMF models) by creating a new vector for every vertex of every cube on every frame, and in play the JVM does not optimise it away: with many mobs on screen it was the largest single source of the render thread's garbage. On the render thread each vertex now goes through one reused vector holding the same four numbers, transformed by EMF's own call, so every vertex gets the same position. Other threads still create their own vector.
 
 **Measured:** offline on the transformed class 1,083,028 vertex calls (60,000 cube renders, nested renders and another thread included) identical to the bit; 32 -> 0 bytes and 13.3 -> 11.5 ns per vertex with the client's ZGC when the JVM keeps the vector (as it does in play), no change when it removes it. EMF allocated 710 MB of these vectors in 38 s, 14.9% of the render thread's allocation, in the 1.0.26 client recording's crowded-mobs window.
+
+---
+
+### emf_arm_walk_gate
+
+**Since:** 1.0.36 · **Target:** Entity Model Features 3.2.4 (+ Embeddium 0.3.31) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`EmfArmWalkGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfArmWalkGateMixin.java), [`EmfPartAttachmentsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfPartAttachmentsAccessor.java), [`EmfModelPartChildrenAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfModelPartChildrenAccessor.java), [`EmfPoseCacheAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfPoseCacheAccessor.java)
+
+**Entity Model Features: custom model parts skip the hand-attachment walk when nothing below them has an attachment.** Before it draws, every custom model part (Fresh Animations and other EMF packs) walks its whole subtree looking for hand-item attachments: a pose push, a move and turn, the same walk for each child with a new lambda, a pose pop. Each part below repeats this for its own subtree, in every pass that draws the mob (main, shadow, emissive). When no part below has an attachment, the walk changes nothing but pushing and popping poses in pairs, so the switch skips it. It checks that per call (a plain PoseStack with Embeddium's pose cache off, plain EMF parts without attachments all the way down) and walks as before in every other case.
+
+**Idea:** ours
+
+**Measured:** all 128 Fresh Animations 1.10.4 models, 20 passes each per round, 31 rounds: 1,785 ns and 7,508 bytes per model pass before, 424 ns and 32 bytes after; 20,279 walks compared with the real walk, 0 differences (Core Ultra 9 285K).
+
+---
+
+### emf_variable_default_unboxed
+
+**Since:** 1.0.36 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EmfVariableDefaultMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfVariableDefaultMixin.java)
+
+**Entity Model Features: animation variables are read without a new Float for the default value.** EMF reads an entity's animation variable with getOrDefault(name, default), which wraps the default value in a new Float on every read, whether the variable is stored or not, and animation packs read these many times per mob per frame. The switch looks the name up with one shared marker object as the default and returns the stored number, or the default when the marker comes back. Every result is the same, including a stored null (the same exception), and maps other than EMF's HashMap keep the original call.
+
+**Idea:** AzureLib changelog, idea text only
+
+**Measured:** 2,000,000 reads per round, 31 rounds: 8.7 -> 4.8 ns and 16 -> 0 bytes per read for stored variables, 8.1 -> 4.2 ns and 16 -> 0 bytes for missing ones; 48,000 reads compared over four map kinds, 0 differences (Core Ultra 9 285K).
+
+---
+
+### emf_anger_map_prune
+
+**Since:** 1.0.36 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`EmfAngerMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfAngerMapMixin.java)
+
+**Entity Model Features: the anger-time table forgets mobs whose anger ended [FIX].** EMF remembers the highest anger time it has seen for each mob (by UUID) in a table that lives until the game closes, so anger animations can count down. When a mob is calm it stores 0 for that mob instead of removing it, so every neutral mob ever drawn with a model that uses anger (wolves, bees, piglins, endermen, many modded mobs) keeps an entry forever. The switch removes the entry instead; every read of the table treats a missing mob as 0, so every animation value stays the same and only the memory goes.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+**Measured:** 10,000 calm neutral mobs drawn once leave 10,000 entries before and 0 after; 200 random sequences gave 80,000 identical anger-time results (Core Ultra 9 285K).

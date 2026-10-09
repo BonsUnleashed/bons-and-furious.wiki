@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Thirteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Fourteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. One fix, added in 1.0.36, makes chunk mesh buffers grow by what they need instead of jumping to 105 MB or more of native memory. These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Thirteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all cl
 | [`embeddium_entity_sort_radix`](#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
 | [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_merged_draws`](#embeddium_merged_draws) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
+| [`embeddium_mesh_buffer_growth_fix`](#embeddium_mesh_buffer_growth_fix) | Embeddium 0.3.31 | CLIENT | 1.0.36 | fix |
 | [`embeddium_pending_upload_sum`](#embeddium_pending_upload_sum) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_search_replay`](#embeddium_search_replay) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_section_cache_prefix_cleanup`](#embeddium_section_cache_prefix_cleanup) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.26 | opt |
@@ -202,6 +203,20 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 **Idea:** Sodium 0.7.0's faster vertex sorting (radix sort), idea text only
 
 **Measured:** 218,751 checks + 2 x 265,634 (both packed-sort paths), 0 mismatches; 1.5-1.7x at 96 quads, 2-2.8x at 256, 3-3.9x at 1,024, 3.5-5.8x at 16,384 (sort incl. distances, ParallelGC and ZGC), a third less allocation; below 64 quads unchanged (one length test); 0.25% of the render thread in an entity-heavy scene before, near 0 elsewhere
+
+---
+
+### embeddium_mesh_buffer_growth_fix
+
+**Since:** 1.0.36 · **Target:** Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`ChunkMeshGrowthMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_mesh_growth/ChunkMeshGrowthMixin.java)
+
+**Embeddium: chunk mesh buffers grow by the amount they need instead of the vertex size squared [FIX].** When one chunk section produces more than 131,072 vertices of one kind (dense foliage, big modded blocks), Embeddium's mesh builder grows its buffer, but the requested size is multiplied by the vertex size twice: the buffer jumps from 2.6 MB to 105 MB (vanilla vertex layout) or from 3.7 MB to 206 MB (Oculus layout) of native memory in one step, per meshing thread (Sodium fixed this in 0.5.12 after an out-of-memory report). The switch passes the size in vertices, so the buffer doubles as intended; the mesh bytes are identical.
+
+**Idea:** Sodium 0.5.12 changelog, idea text only
+
+**Measured:** 640,000 vertices pushed into one builder: identical mesh bytes; one growth to 104,857,600 bytes before, three doublings to 20,971,520 bytes after (vanilla layout); 205,520,896 -> 29,360,128 bytes with the Oculus layout (Core Ultra 9 285K).
 
 ---
 

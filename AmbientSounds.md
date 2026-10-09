@@ -28,6 +28,8 @@ Three controls for **AmbientSounds 6.3.8** (mod id `ambientsounds`), all client-
 
 **History.** The first version (1.0.2) used a fixed 128-pattern cache and thrashed once a pack had 131–141 live patterns; the weak-key memo shipped in 1.0.5 fixed that. If you saw no benefit from 1.0.2–1.0.4, that is why.
 
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `ambientsounds.memoBiomeMatch` remembers the same matches. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
 ---
 
 ### ambientsounds_terrain_scan_bound

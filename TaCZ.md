@@ -2,10 +2,11 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two controls for **Timeless and Classics Zero (TaCZ) 1.20.1-1.1.5** (mod id `tacz`): the synced-data holder is resolved once per tick, and the sync collections are filled with plain loops instead of stream collectors. Since 1.0.30 the first one applies to TaCZ 1.1.5 to 1.1.7, is skipped on 1.1.8 and steps aside while TaCZ Tweaks is installed; its section has the details. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Three controls for **Timeless and Classics Zero (TaCZ) 1.20.1-1.1.5** (mod id `tacz`): the synced-data holder is resolved once per tick, and the sync collections are filled with plain loops instead of stream collectors, and since 1.0.36 ammo, attachments and the gun smith table reuse one item renderer each on the client (guns keep theirs, which hold animation state). Since 1.0.30 the first one applies to TaCZ 1.1.5 to 1.1.7, is skipped on 1.1.8 and steps aside while TaCZ Tweaks is installed; its section has the details. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
+| [`tacz_item_renderer_reuse`](#tacz_item_renderer_reuse) | TACZ 1.1.5 | CLIENT | 1.0.36 | opt | 319-392 → 37-40 ns and 1,400 → 16 B per draw |
 | [`tacz_sync_collections`](#tacz_sync_collections) | TaCZ 1.1.5 | BOTH | 1.0.1 | opt | 77–81 % less allocation |
 | [`tacz_sync_scope`](#tacz_sync_scope) | TaCZ 1.1.5 | BOTH | 1.0.0 | opt | 128 → 16 B per tick |
 
@@ -42,3 +43,17 @@ Two controls for **Timeless and Classics Zero (TaCZ) 1.20.1-1.1.5** (mod id `tac
 **What stays the same.** Entry identity, collection order, mutable-list behaviour, dirty-state transitions, self/tracking membership and byte-for-byte packet serialisation; equal across 2,000 randomised sequences in the native server fixture.
 
 **Measured.** Dirty collection **432 → 80 B** per call and routing 688 → 160 B per call (77–81 % less allocation).
+
+---
+
+### tacz_item_renderer_reuse
+
+**Since:** 1.0.36 · **Target:** TACZ 1.1.5 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`TaczRendererMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/item_renderers/TaczRendererMixin.java)
+
+**TACZ ammo, attachment and gun smith table renderer reuse.** TACZ ammo, attachments and the gun smith table built a new item renderer (with seven dummy block entities) on every draw. These renderers keep nothing between draws, so one per item is now kept and reused on the render thread and dropped at every resource reload. Guns are left as they are: their renderer keeps animation state. Same draw calls and pixels.
+
+**Idea:** Collections Of Optimizations (cataclysm.shareItemRenderer), idea text only, widened to other mods
+
+**Measured:** per draw 319-392 ns and 1,400 B -> 37-40 ns and 16 B before capability listeners; 0 state differences (Core Ultra 9 285K).

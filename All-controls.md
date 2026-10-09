@@ -2,19 +2,20 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.35, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.36, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
 | Mod | Controls | Tested build |
 |---|---:|---|
-| [[Minecraft]] | 52 | 1.20.1 |
-| [[Forge]] | 6 | 47.4.16 |
+| [[Minecraft]] | 69 | 1.20.1 |
+| [[Forge]] | 7 | 47.4.16 |
 | [[Ad Astra]] | 1 | 1.15.20 |
-| [Alex's Caves](Alexs-Caves) | 4 | 2.0.2 |
-| [Alex's Mobs](Alexs-Mobs) | 2 | 1.22.9 |
+| [Alex's Caves](Alexs-Caves) | 5 | 2.0.2 |
+| [Alex's Mobs](Alexs-Mobs) | 3 | 1.22.9 |
 | [[Almost Unified]] | 1 | 0.11.0 |
 | [[AmbientSounds]] | 3 | 6.3.8 |
+| [[Aquaculture]] | 1 | 2.5.5 |
 | [[Architectury API]] | 1 | 9.2.14 |
 | [[Ars Nouveau]] | 2 | 4.12.7 |
 | [[Artifacts]] | 1 | 9.5.16 |
@@ -23,7 +24,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Butterflies]] | 1 | 7.10.9 |
 | [[ChunkSending]] | 1 | 3.7 |
 | [[CIT Reforged]] | 1 | 1.0.2 |
-| [[Citadel]] | 1 | 2.6.1 |
+| [[Citadel]] | 2 | 2.6.1 |
 | [[CoFH Core]] | 1 | 11.0.2 |
 | [[Colorwheel]] | 1 | 1.3.0+mc1.20.1 |
 | [[Cooking for Blockheads]] | 1 | 16.0.15 (Minecraft 1.20.1) |
@@ -32,11 +33,12 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Cryptic Foes]] | 2 | 1.0.4 |
 | [[Cucumber]] | 1 | 7.0.16 |
 | [[Curios API]] | 6 | 5.14.1+1.20.1 |
-| [[Distant Horizons]] | 17 | 3.3.2 |
+| [[Distant Horizons]] | 19 | 3.3.2 |
 | [[Dungeons Delight]] | 1 | 1.2.10 |
 | [[Dynamic Trees]] | 2 | 1.20.1-1.4.11 |
-| [[Embeddium]] | 13 | 0.3.31+mc1.20.1 |
-| [[Entity Model Features]] | 4 | 3.2.4 |
+| [[ElysiumAPI]] | 1 | 1.1.3 |
+| [[Embeddium]] | 14 | 0.3.31+mc1.20.1 |
+| [[Entity Model Features]] | 7 | 3.2.4 |
 | [[Entity Texture Features]] | 1 | 7.1 |
 | [[EntityCulling]] | 1 | 1.10.5 |
 | [[FancyMenu]] | 1 | 3.9.14 |
@@ -50,18 +52,20 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Ice and Fire]] | 6 | 2.1.13-1.20.1-beta-5 |
 | [[ImmediatelyFast]] | 3 | 1.5.5 (Forge, `+1.20.4` build) |
 | [[Immersive Engineering]] | 1 | 10.2.0-183 |
-| [Jaden's Nether Expansion](Jadens-Nether-Expansion) | 1 | 2.3.5 |
+| [Jaden's Nether Expansion](Jadens-Nether-Expansion) | 2 | 2.3.5 |
 | [[JEI]] | 7 | 15.59.0.212 |
 | [[Kiwi]] | 1 | 11.8.28 |
 | [[L2 Library]] | 2 | 2.5.1-slim (inside Ars Delight 1.2.2); 2.5.1 (inside Ars Delight 1.2.2) |
+| [L_Ender's Cataclysm](L-Enders-Cataclysm) | 12 | 3.16 |
 | [[Legendary Monsters]] | 1 | 2.2.2 |
-| [[Lionfish API]] | 2 | 2.8 (3.0 has the same check); 3.0 (L_Ender's Cataclysm) |
+| [[Lionfish API]] | 4 | 2.8 (3.0 has the same check); 3.0 (L_Ender's Cataclysm) |
+| [[Mekanism]] | 2 | 1.20.1-10.4.13.69 |
 | [[ModernFix]] | 4 | 5.27.77 |
 | [Mowzie's Mobs](Mowzies-Mobs) | 1 | 1.7.3 |
 | [[Mutant Monsters]] | 1 | 8.0.7 |
 | [[Nether Depths Upgrade]] | 1 | 3.1.5-1.20 |
 | [[Occult]] | 1 | 1.0.0 Alpha 5 |
-| [[Oculus]] | 12 | 1.8.0 |
+| [[Oculus]] | 14 | 1.8.0 |
 | [Oh The Biomes We've Gone](Oh-The-Biomes-Weve-Gone) | 1 | 1.8.0 |
 | [[Particular]] | 1 | 1.2.7 |
 | [[Pehkui]] | 1 | 3.8.2 |
@@ -69,6 +73,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Placebo]] | 1 | 8.6.3 |
 | [[Presence Footsteps]] | 1 | 1.20.1-1.9.1-beta.1 |
 | [[Radium Re-Reforged]] | 8 | 0.14.3 |
+| [[Rats]] | 1 | 1.20.1-8.1.3 |
 | [[Regions Unexplored]] | 1 | 0.5.6+1.20.1 |
 | [[Relics]] | 2 | 0.8.0.13 |
 | [[Ribbits]] | 1 | 3.0.2 |
@@ -83,17 +88,20 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Storage Drawers]] | 2 | 12.15.1; 1.20.1-12.15.1 |
 | [[Structure Gel API]] | 1 | 1.20.1-2.16.2 |
 | [[Structurify]] | 3 | 2.0.34+mc1.20.1 |
-| [Timeless and Classics Zero (TaCZ)](TaCZ) | 2 | 1.20.1-1.1.5 |
+| [Timeless and Classics Zero (TaCZ)](TaCZ) | 3 | 1.20.1-1.1.5 |
 | [[TerraBlender]] | 2 | 3.0.1.10 |
 | [[Terramity]] | 1 | 0.9.8-forge-1.20.1 |
 | [[Under the Moon]] | 1 | 1.0.5 |
 | [[Valkyrien Skies]] | 15 | 2.4.11 (`valkyrienskies-120-2.4.11`) |
+| [[XercaPaint]] | 1 | 1.20.1-1.0.1 |
 
 ## Minecraft
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
+| [`basalt_guards_vanilla_first`](Minecraft#basalt_guards_vanilla_first) | Minecraft 1.20.1 (Forge 47.4.16) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion | BOTH | 1.0.36 | opt |
 | [`frame_pacing`](Minecraft#frame_pacing) | Minecraft 1.20.1 client | CLIENT | 1.0.5 | change |
+| [`item_renderer_reload_tracker`](Minecraft#item_renderer_reload_tracker) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
 | [`terrain_density_memo`](Minecraft#terrain_density_memo) | Minecraft 1.20.1 world generation | BOTH | 1.0.2 | opt |
 | [`terrain_final_density_reuse`](Minecraft#terrain_final_density_reuse) | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt |
 | [`terrain_surface_estimate_share`](Minecraft#terrain_surface_estimate_share) | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt |
@@ -108,7 +116,10 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_block_state_air_flag`](Minecraft#vanilla_block_state_air_flag) | Minecraft 1.20.1 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
 | [`vanilla_block_ticking_range_memo`](Minecraft#vanilla_block_ticking_range_memo) | Minecraft 1.20.1 | BOTH | 1.0.23 | opt |
 | [`vanilla_camera_fluid_memo`](Minecraft#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
+| [`vanilla_chunk_biome_codec_memo`](Minecraft#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_chunk_palette_direct_nbt`](Minecraft#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_status_name_memo`](Minecraft#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
+| [`vanilla_climate_last_result_weak`](Minecraft#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
 | [`vanilla_climate_rtree_flat_bounds`](Minecraft#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](Minecraft#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_xz_parts`](Minecraft#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
@@ -119,30 +130,42 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_cursor_counters`](Minecraft#vanilla_cursor_counters) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_data_merge_unchanged`](Minecraft#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
 | [`vanilla_entity_class_count_layer`](Minecraft#vanilla_entity_class_count_layer) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
+| [`vanilla_entity_outline_composite_skip`](Minecraft#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
 | [`vanilla_entity_section_x_overflow`](Minecraft#vanilla_entity_section_x_overflow) | Minecraft 1.20.1 | BOTH | 1.0.30 | fix |
 | [`vanilla_fire_scan_loop`](Minecraft#vanilla_fire_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
 | [`vanilla_fog_color_sample_memo`](Minecraft#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_framed_map_holder_scan`](Minecraft#vanilla_framed_map_holder_scan) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_game_event_registry_lookup`](Minecraft#vanilla_game_event_registry_lookup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_goal_flags_none_disabled`](Minecraft#vanilla_goal_flags_none_disabled) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_inventory_trigger_index`](Minecraft#vanilla_inventory_trigger_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_item_merge_candidates`](Minecraft#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_layer_bake_streamless`](Minecraft#vanilla_layer_bake_streamless) | Minecraft 1.20.1 | CLIENT | 1.0.30 | opt |
 | [`vanilla_long_jump_weighted_pick`](Minecraft#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_mob_class_warmup`](Minecraft#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.35 | opt |
 | [`vanilla_model_bone_lookup`](Minecraft#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
 | [`vanilla_noise_column_cache`](Minecraft#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_noise_column_cell_fill`](Minecraft#vanilla_noise_column_cell_fill) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_noise_column_summary`](Minecraft#vanilla_noise_column_summary) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_noise_corner_share`](Minecraft#vanilla_noise_corner_share) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_noise_wrap_presize`](Minecraft#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
 | [`vanilla_poi_chunk_sections`](Minecraft#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 | [`vanilla_raycast_fluid_none`](Minecraft#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_repellent_search_sections`](Minecraft#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_selector_find_loop`](Minecraft#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_single_type`](Minecraft#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_tag_index`](Minecraft#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](Minecraft#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.29 | opt |
 | [`vanilla_spawn_gate_visibility_memo`](Minecraft#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_state_codec_dispatch_memo`](Minecraft#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_strip_formatting_fast_path`](Minecraft#vanilla_strip_formatting_fast_path) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
+| [`vanilla_structure_ring_search`](Minecraft#vanilla_structure_ring_search) | Minecraft 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_structure_template_hits`](Minecraft#vanilla_structure_template_hits) | Minecraft 1.20.1 (Forge 47.4.16), with or without ModernFix 5.27.77 | BOTH | 1.0.36 | opt |
 | [`vanilla_suffocation_scan_loop`](Minecraft#vanilla_suffocation_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
 | [`vanilla_sun_burn_deferred_wet_check`](Minecraft#vanilla_sun_burn_deferred_wet_check) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_tag_membership_ids`](Minecraft#vanilla_tag_membership_ids) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_ticker_range_memo`](Minecraft#vanilla_ticker_range_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_ticking_chunk_memo`](Minecraft#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.16; with or without ModernFix) | BOTH | 1.0.29 | opt |
+| [`vanilla_ticking_tracker_prune`](Minecraft#vanilla_ticking_tracker_prune) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | fix |
 | [`vanilla_turtle_egg_search_sections`](Minecraft#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`worldgen_empty_beardifier_marker`](Minecraft#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | BOTH | 1.0.28 | opt |
 
@@ -153,6 +176,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`forge_custom_payload_heap_copy`](Forge#forge_custom_payload_heap_copy) | Forge 47.4.16 (Minecraft 1.20.1) | BOTH | 1.0.32 | fix |
 | [`forge_object_holder_pass_index`](Forge#forge_object_holder_pass_index) | Forge 47.4.16 | BOTH | 1.0.29 | opt |
 | [`forge_plain_translation_format`](Forge#forge_plain_translation_format) | Forge 47.4.16 | BOTH | 1.0.23 | opt |
+| [`forge_registry_snapshot_reuse`](Forge#forge_registry_snapshot_reuse) | Forge 47.4.16 | BOTH | 1.0.36 | opt |
 | [`forge_render_layer_memo`](Forge#forge_render_layer_memo) | Forge 47.4.16 with Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
 | [`forge_status_ping_channel_groups`](Forge#forge_status_ping_channel_groups) | Forge 47.4.16 | BOTH | 1.0.23 | opt |
 | [`forge_status_ping_memo`](Forge#forge_status_ping_memo) | Forge 47.4.16 | BOTH | 1.0.29 | opt |
@@ -168,6 +192,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`alexscaves_equipment_enumeration`](Alexs-Caves#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 | BOTH | 1.0.8 | opt |
+| [`alexscaves_item_renderer_reuse`](Alexs-Caves#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt |
 | [`alexscaves_magnet_query`](Alexs-Caves#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt |
 | [`alexscaves_rare_biome_column_memo`](Alexs-Caves#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt |
 | [`alexscaves_teletor_generation_context`](Alexs-Caves#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
@@ -177,6 +202,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`alexsmobs_crow_scan_palette_check`](Alexs-Mobs#alexsmobs_crow_scan_palette_check) | Alex's Mobs 1.22.9 | BOTH | 1.0.30 | opt |
+| [`alexsmobs_item_renderer_reuse`](Alexs-Mobs#alexsmobs_item_renderer_reuse) | Alex's Mobs 1.22.9 | CLIENT | 1.0.36 | opt |
 | [`alexsmobs_partner_min_scan`](Alexs-Mobs#alexsmobs_partner_min_scan) | Alex's Mobs 1.22.9 | BOTH | 1.0.30 | opt |
 
 ## Almost Unified
@@ -192,6 +218,12 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`ambientsounds_biome_match_cache`](AmbientSounds#ambientsounds_biome_match_cache) | AmbientSounds 6.3.8 | CLIENT | 1.0.2 | opt |
 | [`ambientsounds_dimension_patterns`](AmbientSounds#ambientsounds_dimension_patterns) | AmbientSounds 6.3.8 | CLIENT | 1.0.23 | opt |
 | [`ambientsounds_terrain_scan_bound`](AmbientSounds#ambientsounds_terrain_scan_bound) | AmbientSounds 6.3.8 | CLIENT | 1.0.7 | opt |
+
+## Aquaculture
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`aquaculture_item_renderer_reuse`](Aquaculture#aquaculture_item_renderer_reuse) | Aquaculture 2.5.5 | CLIENT | 1.0.36 | opt |
 
 ## Architectury API
 
@@ -247,6 +279,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`citadel_model_vertices`](Citadel#citadel_model_vertices) | Citadel 2.6.1 | CLIENT | 1.0.28 | opt |
+| [`citadel_pose_hand_events`](Citadel#citadel_pose_hand_events) | Citadel 2.6.1 with Alex's Caves 2.0.2 and Alex's Mobs 1.22.9 | CLIENT | 1.0.36 | opt |
 
 ## CoFH Core
 
@@ -285,7 +318,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
-| [`crypticfoes_howler_bone_cache`](Cryptic-Foes#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 | BOTH | 1.0.2 | opt |
+| [`crypticfoes_howler_bone_cache`](Cryptic-Foes#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 | CLIENT | 1.0.2 | opt |
 | [`crypticfoes_sound_listener_invariant`](Cryptic-Foes#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 | BOTH | 1.0.21 | opt |
 
 ## Cucumber
@@ -322,7 +355,9 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`distanthorizons_render_param_inverse_reuse`](Distant-Horizons#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
 | [`distanthorizons_rough_surface_xz_cache`](Distant-Horizons#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_sql_script_lookup_index`](Distant-Horizons#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
+| [`distanthorizons_tint_neighbour_index`](Distant-Horizons#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
 | [`distanthorizons_unlocked_byte_stream`](Distant-Horizons#distanthorizons_unlocked_byte_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
+| [`distanthorizons_unlocked_output_stream`](Distant-Horizons#distanthorizons_unlocked_output_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.36 | opt |
 | [`distanthorizons_update_queue_wait`](Distant-Horizons#distanthorizons_update_queue_wait) | Distant Horizons 3.3.2 | BOTH | 1.0.26 | opt |
 | [`distanthorizons_world_change_biome_reset`](Distant-Horizons#distanthorizons_world_change_biome_reset) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | fix |
 | [`distanthorizons_wrapper_air_flag`](Distant-Horizons#distanthorizons_wrapper_air_flag) | Distant Horizons 3.3.2 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
@@ -340,6 +375,12 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`dynamictrees_rot_cycle_guard`](Dynamic-Trees#dynamictrees_rot_cycle_guard) | Dynamic Trees 1.20.1-1.4.11 | BOTH | 1.0.30 | fix |
 | [`dynamictrees_thick_shape_memo`](Dynamic-Trees#dynamictrees_thick_shape_memo) | Dynamic Trees 1.20.1-1.4.11 | BOTH | 1.0.30 | opt |
 
+## ElysiumAPI
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`elysium_lean_replacer`](ElysiumAPI#elysium_lean_replacer) | ElysiumAPI 1.1.3 | BOTH | 1.0.36 | opt |
+
 ## Embeddium
 
 | Key | Target (tested version) | Side | Since | Kind |
@@ -349,6 +390,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`embeddium_entity_sort_radix`](Embeddium#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
 | [`embeddium_lazy_completed_jobs`](Embeddium#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_merged_draws`](Embeddium#embeddium_merged_draws) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
+| [`embeddium_mesh_buffer_growth_fix`](Embeddium#embeddium_mesh_buffer_growth_fix) | Embeddium 0.3.31 | CLIENT | 1.0.36 | fix |
 | [`embeddium_pending_upload_sum`](Embeddium#embeddium_pending_upload_sum) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_search_replay`](Embeddium#embeddium_search_replay) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_section_cache_prefix_cleanup`](Embeddium#embeddium_section_cache_prefix_cleanup) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.26 | opt |
@@ -362,9 +404,12 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
+| [`emf_anger_map_prune`](Entity-Model-Features#emf_anger_map_prune) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | fix |
+| [`emf_arm_walk_gate`](Entity-Model-Features#emf_arm_walk_gate) | Entity Model Features 3.2.4 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | opt |
 | [`emf_block_entity_type_string`](Entity-Model-Features#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
 | [`emf_cube_vertex_vector`](Entity-Model-Features#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](Entity-Model-Features#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_variable_default_unboxed`](Entity-Model-Features#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](Entity-Model-Features#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 
 ## Entity Texture Features
@@ -467,6 +512,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`netherexp_antidote_effect_guard`](Jadens-Nether-Expansion#netherexp_antidote_effect_guard) | Jaden's Nether Expansion 2.3.5 | BOTH | 1.0.30 | fix |
+| [`netherexp_item_renderer_reuse`](Jadens-Nether-Expansion#netherexp_item_renderer_reuse) | Jaden's Nether Expansion 2.3.5 | CLIENT | 1.0.36 | opt |
 
 ## JEI
 
@@ -493,6 +539,23 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`l2library_effect_icon_fast_path`](L2-Library#l2library_effect_icon_fast_path) | L2 Library 2.5.1-slim (inside Ars Delight 1.2.2) | CLIENT | 1.0.30 | opt |
 | [`l2library_stop_tracking_noop`](L2-Library#l2library_stop_tracking_noop) | L2 Library 2.5.1 (inside Ars Delight 1.2.2) | BOTH | 1.0.30 | fix |
 
+## L_Ender's Cataclysm
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`cataclysm_area_attack_scans`](L-Enders-Cataclysm#cataclysm_area_attack_scans) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
+| [`cataclysm_beam_client_scans`](L-Enders-Cataclysm#cataclysm_beam_client_scans) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_boss_block_breaking`](L-Enders-Cataclysm#cataclysm_boss_block_breaking) | L_Ender's Cataclysm 3.16 | SERVER | 1.0.36 | opt |
+| [`cataclysm_capability_handles`](L-Enders-Cataclysm#cataclysm_capability_handles) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
+| [`cataclysm_client_leaks`](L-Enders-Cataclysm#cataclysm_client_leaks) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | fix |
+| [`cataclysm_coral_swim_checks`](L-Enders-Cataclysm#cataclysm_coral_swim_checks) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
+| [`cataclysm_helm_scan`](L-Enders-Cataclysm#cataclysm_helm_scan) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
+| [`cataclysm_idle_animate_skip`](L-Enders-Cataclysm#cataclysm_idle_animate_skip) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_item_renderer_reuse`](L-Enders-Cataclysm#cataclysm_item_renderer_reuse) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_pose_hand_events`](L-Enders-Cataclysm#cataclysm_pose_hand_events) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_server_leg_solver`](L-Enders-Cataclysm#cataclysm_server_leg_solver) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | SERVER | 1.0.36 | opt |
+| [`cataclysm_shield_layer_pose`](L-Enders-Cataclysm#cataclysm_shield_layer_pose) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | CLIENT | 1.0.36 | opt |
+
 ## Legendary Monsters
 
 | Key | Target (tested version) | Side | Since | Kind |
@@ -503,8 +566,17 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
+| [`lionfish_model_animator`](Lionfish-API#lionfish_model_animator) | Lionfish API 2.8 | CLIENT | 1.0.36 | opt |
+| [`lionfish_model_parts`](Lionfish-API#lionfish_model_parts) | Lionfish API 2.8 (L_Ender's Cataclysm 3.16 models) | CLIENT | 1.0.36 | opt |
 | [`lionfishapi_fluid_walk_scan`](Lionfish-API#lionfishapi_fluid_walk_scan) | Lionfish API 2.8 (3.0 has the same check) | BOTH | 1.0.30 | opt |
 | [`lionfishapi_model_vertices`](Lionfish-API#lionfishapi_model_vertices) | LionfishAPI 2.8 (L_Ender's Cataclysm) | CLIENT | 1.0.28 | opt |
+
+## Mekanism
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`mekanism_radiation_source_range`](Mekanism#mekanism_radiation_source_range) | Mekanism 1.20.1-10.4.13.69 | BOTH | 1.0.36 | opt |
+| [`mekanism_transporter_path_index`](Mekanism#mekanism_transporter_path_index) | Mekanism 1.20.1-10.4.13.69 | BOTH | 1.0.36 | opt |
 
 ## ModernFix
 
@@ -546,7 +618,9 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`oculus_dh_instance_lookup`](Oculus#oculus_dh_instance_lookup) | Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
 | [`oculus_empty_sampler_fast_return`](Oculus#oculus_empty_sampler_fast_return) | Oculus 1.8.0 | CLIENT | 1.0.8 | opt |
 | [`oculus_empty_transparency_graphs`](Oculus#oculus_empty_transparency_graphs) | Oculus 1.8.0 | CLIENT | 1.0.12 | opt |
+| [`oculus_entity_vertex_direct`](Oculus#oculus_entity_vertex_direct) | Oculus 1.8.0 + Embeddium 0.3.31 | CLIENT | 1.0.36 | opt |
 | [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse) | Oculus 1.8.0 | CLIENT | 1.0.4 | opt |
+| [`oculus_glyph_extended_vertex_fix`](Oculus#oculus_glyph_extended_vertex_fix) | Oculus 1.8.0 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | fix |
 | [`oculus_phase_labels`](Oculus#oculus_phase_labels) | Oculus 1.8.0 | CLIENT | 1.0.21 | opt |
 | [`oculus_primitive_buffer_affinities`](Oculus#oculus_primitive_buffer_affinities) | Oculus 1.8.0 | CLIENT | 1.0.14 | opt |
 | [`oculus_primitive_uniform_locations`](Oculus#oculus_primitive_uniform_locations) | Oculus 1.8.0 | CLIENT | 1.0.12 | opt |
@@ -600,11 +674,17 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`radium_c2me_chunk_access`](Radium-Re-Reforged#radium_c2me_chunk_access) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
 | [`radium_c2me_player_chunk_tick`](Radium-Re-Reforged#radium_c2me_player_chunk_tick) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
 | [`radium_entity_touchable_memo`](Radium-Re-Reforged#radium_entity_touchable_memo) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.29 | opt |
-| [`radium_experimental_tickets_spawning`](Radium-Re-Reforged#radium_experimental_tickets_spawning) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.25 | opt |
+| [`radium_experimental_tickets_spawning`](Radium-Re-Reforged#radium_experimental_tickets_spawning) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.25 | change |
 | [`radium_hash_palette_copy`](Radium-Re-Reforged#radium_hash_palette_copy) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.30 | fix |
 | [`radium_part_entity_collisions`](Radium-Re-Reforged#radium_part_entity_collisions) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.30 | fix |
 | [`radium_untrack_chunk_hooks`](Radium-Re-Reforged#radium_untrack_chunk_hooks) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.22 | fix |
 | [`radium_world_border_keep_listeners`](Radium-Re-Reforged#radium_world_border_keep_listeners) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.30 | fix |
+
+## Rats
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`rats_item_renderer_reuse`](Rats#rats_item_renderer_reuse) | Rats 1.20.1-8.1.3 | CLIENT | 1.0.36 | opt |
 
 ## Regions Unexplored
 
@@ -702,6 +782,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
+| [`tacz_item_renderer_reuse`](TaCZ#tacz_item_renderer_reuse) | TACZ 1.1.5 | CLIENT | 1.0.36 | opt |
 | [`tacz_sync_collections`](TaCZ#tacz_sync_collections) | TaCZ 1.1.5 | BOTH | 1.0.1 | opt |
 | [`tacz_sync_scope`](TaCZ#tacz_sync_scope) | TaCZ 1.1.5 | BOTH | 1.0.0 | opt |
 
@@ -743,3 +824,9 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`valkyrien_standing_probe`](Valkyrien-Skies#valkyrien_standing_probe) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
 | [`valkyrien_terrain_snapshot_order`](Valkyrien-Skies#valkyrien_terrain_snapshot_order) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix |
 | [`valkyrien_weather_occlusion`](Valkyrien-Skies#valkyrien_weather_occlusion) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix |
+
+## XercaPaint
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`xercapaint_item_renderer_reuse`](XercaPaint#xercapaint_item_renderer_reuse) | XercaPaint 1.20.1-1.0.1 | CLIENT | 1.0.36 | opt |

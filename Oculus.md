@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twelve client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. None of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons.
+Fourteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -18,6 +18,8 @@ Twelve client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They 
 | [`oculus_dh_instance_lookup`](#oculus_dh_instance_lookup) | `LodRendererEvents.getInstance` | 1.0.23 | no `Optional` chain per DH render event |
 | [`oculus_shadow_search_replay`](#oculus_shadow_search_replay) | `MixinAdvancedShadowCullingFrustum, MixinBoxCullingFrustum` | 1.0.30 | shadow pass 60-68 % less time per still-view search |
 | [`oculus_shadow_outline_discard`](#oculus_shadow_outline_discard) | `ShadowRenderer, MixinRenderBuffers` | 1.0.30 | outline buffer stays at its first-pass size (2 MB → 4 MB after 60 passes before) |
+| [`oculus_entity_vertex_direct`](#oculus_entity_vertex_direct) | `BufferBuilder, VertexConsumer` | 1.0.36 | 61.5 → 56.8 ns per entity vertex with a shader pack |
+| [`oculus_glyph_extended_vertex_fix`](#oculus_glyph_extended_vertex_fix) | `GlyphExtVertexSerializer, QuadViewEntity` | 1.0.36 | fix: text vertices get the normal, tangent and mid-texture data of their own quad |
 
 All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
@@ -205,3 +207,31 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every swi
 **Idea:** ImmediatelyFast 1.6.9 / 1.8.5 (shadow pass outline buffer clearing), idea text only
 
 **Measured:** reproduced offline (600 outline quads per pass: 144,000 vertices and 2 MB -> 4 MB after 60 passes, on both the vanilla and the ImmediatelyFast buffer source); with the switch the buffer stays at its first-pass size and the next pass writes the same bytes as a fresh buffer (925 checks, 0 failures)
+
+---
+
+### oculus_entity_vertex_direct
+
+**Since:** 1.0.36 · **Target:** Oculus 1.8.0 + Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EntityVertexDirectMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_entity_vertex/EntityVertexDirectMixin.java)
+
+**Oculus: entity, item and block-entity vertices in Oculus's shader vertex layout are written in one step.** With a shader pack on, Oculus extends Minecraft's entity vertex layout to 56 bytes, so Minecraft's fast vertex write no longer applies: every entity, item and block-entity vertex drawn through a BufferBuilder goes element by element (position, colour, texture, overlay, light, normal), each step a call through interfaces that has many implementations in a big pack. For exactly that layout, at the start of a vertex, the switch writes the same values at the same offsets directly, with the same element steps, and then finishes the vertex as before, so Oculus's normal, tangent and id data and every other mod's end-of-vertex hook still run and the buffer bytes are identical; any other layout or state keeps the old path.
+
+**Idea:** ours
+
+**Measured:** one arm per JVM with the call sites already shared as in game, 8 JVM pairs: 61.5 -> 56.8 ns per vertex (faster in 8 of 8), 0 bytes either way; both arms interleaved in one JVM: 105.7 -> 63.8 ns and 48 -> 0 bytes per vertex (Ryzen 9 3900X). 400 random buffer sessions, 603,781 operations compared byte for byte with the old path: 0 differences (Core Ultra 9 285K and Ryzen 9 3900X).
+
+---
+
+### oculus_glyph_extended_vertex_fix
+
+**Since:** 1.0.36 · **Target:** Oculus 1.8.0 (+ Embeddium 0.3.31) · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`GlyphExtSerializerFixMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_glyph_fix/GlyphExtSerializerFixMixin.java)
+
+**Oculus: text drawn through Embeddium under a shader pack gets the normal, tangent and mid-texture data of its own vertices [FIX].** With a shader pack on, Oculus adds a normal, a tangent and the glyph's mid-texture coordinate to every text vertex (name tags, signs, map labels). On Embeddium's fast text path Oculus computes them from the bytes after the glyph quad and writes them into vertices 2-4 and into the slot after the quad, while vertex 1 keeps whatever was in the buffer (Embeddium reserves that slot, so nothing outside the buffer is written). The switch hands Oculus the quad's own last vertex for reading and writing, so all four vertices get exactly the bytes Oculus's own BufferBuilder path writes for the same glyph; positions, colours, texture coordinates, light and ids are untouched.
+
+**Idea:** Oculus PR #760 (merged, unreleased), idea text only
+
+**Measured:** 20,000 random glyph quads: all 20,000 differed from Oculus's own path before (25.9 bytes per quad, and every quad wrote into the next vertex slot), 0 after (Core Ultra 9 285K).

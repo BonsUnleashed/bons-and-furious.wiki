@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.35**
+**Minecraft 1.20.1 / Forge 1.0.36**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,13 +26,14 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (52)
-- [[Forge]] (6)
+- [[Minecraft]] (69)
+- [[Forge]] (7)
 - [[Ad Astra]] (1)
-- [Alex's Caves](Alexs-Caves) (4)
-- [Alex's Mobs](Alexs-Mobs) (2)
+- [Alex's Caves](Alexs-Caves) (5)
+- [Alex's Mobs](Alexs-Mobs) (3)
 - [[Almost Unified]] (1)
 - [[AmbientSounds]] (3)
+- [[Aquaculture]] (1)
 - [[Architectury API]] (1)
 - [[Ars Nouveau]] (2)
 - [[Artifacts]] (1)
@@ -41,7 +42,7 @@
 - [[Butterflies]] (1)
 - [[ChunkSending]] (1)
 - [[CIT Reforged]] (1)
-- [[Citadel]] (1)
+- [[Citadel]] (2)
 - [[CoFH Core]] (1)
 - [[Colorwheel]] (1)
 - [[Cooking for Blockheads]] (1)
@@ -50,11 +51,12 @@
 - [[Cryptic Foes]] (2)
 - [[Cucumber]] (1)
 - [[Curios API]] (6)
-- [[Distant Horizons]] (17)
+- [[Distant Horizons]] (19)
 - [[Dungeons Delight]] (1)
 - [[Dynamic Trees]] (2)
-- [[Embeddium]] (13)
-- [[Entity Model Features]] (4)
+- [[ElysiumAPI]] (1)
+- [[Embeddium]] (14)
+- [[Entity Model Features]] (7)
 - [[Entity Texture Features]] (1)
 - [[EntityCulling]] (1)
 - [[FancyMenu]] (1)
@@ -68,18 +70,20 @@
 - [[Ice and Fire]] (6)
 - [[ImmediatelyFast]] (3)
 - [[Immersive Engineering]] (1)
-- [Jaden's Nether Expansion](Jadens-Nether-Expansion) (1)
+- [Jaden's Nether Expansion](Jadens-Nether-Expansion) (2)
 - [[JEI]] (7)
 - [[Kiwi]] (1)
 - [[L2 Library]] (2)
+- [L_Ender's Cataclysm](L-Enders-Cataclysm) (12)
 - [[Legendary Monsters]] (1)
-- [[Lionfish API]] (2)
+- [[Lionfish API]] (4)
+- [[Mekanism]] (2)
 - [[ModernFix]] (4)
 - [Mowzie's Mobs](Mowzies-Mobs) (1)
 - [[Mutant Monsters]] (1)
 - [[Nether Depths Upgrade]] (1)
 - [[Occult]] (1)
-- [[Oculus]] (12)
+- [[Oculus]] (14)
 - [Oh The Biomes We've Gone](Oh-The-Biomes-Weve-Gone) (1)
 - [[Particular]] (1)
 - [[Pehkui]] (1)
@@ -87,6 +91,7 @@
 - [[Placebo]] (1)
 - [[Presence Footsteps]] (1)
 - [[Radium Re-Reforged]] (8)
+- [[Rats]] (1)
 - [[Regions Unexplored]] (1)
 - [[Relics]] (2)
 - [[Ribbits]] (1)
@@ -101,11 +106,12 @@
 - [[Storage Drawers]] (2)
 - [[Structure Gel API]] (1)
 - [[Structurify]] (3)
-- [[TaCZ]] (2)
+- [[TaCZ]] (3)
 - [[TerraBlender]] (2)
 - [[Terramity]] (1)
 - [[Under the Moon]] (1)
 - [[Valkyrien Skies]] (15)
+- [[XercaPaint]] (1)
 - [[Trackwork model repair]]
 - [[Living Engineering]] (moved out in 1.0.20)
 

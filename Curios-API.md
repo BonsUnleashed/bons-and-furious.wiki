@@ -45,6 +45,8 @@ Six controls for **Curios API 5.14.1+1.20.1** (mod id `curios`): slot lookups wi
 
 **Measured.** No cached modifiers **64.88 → 20.52 ns and 392 → 0 B**; cached modifiers with empty items 219.05 → 178.37 ns and 392 → 0 B; actual slot-modifier removal 7,820.68 → 7,288.03 ns and 24,904 → 24,040 B.
 
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `curios.reconcileCachedSlotModifiers` replaces the same method's work. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
 ---
 
 ### curios_foreign_capability_fast_path

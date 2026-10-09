@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifty-two controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
+Sixty-nine controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (16) · [Client](#client) (6) · [Server, entities and general](#server-entities-and-general) (30)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (23) · [Client](#client) (8) · [Server, entities and general](#server-entities-and-general) (38)
 
 ---
 
@@ -14,6 +14,7 @@ The three terrain controls compose: the memo removes repeated transformation of 
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`basalt_guards_vanilla_first`](#basalt_guards_vanilla_first) | Minecraft 1.20.1 (Forge 47.4.16) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion | BOTH | 1.0.36 | opt |
 | [`terrain_density_memo`](#terrain_density_memo) | Minecraft 1.20.1 world generation | BOTH | 1.0.2 | opt |
 | [`terrain_final_density_reuse`](#terrain_final_density_reuse) | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt |
 | [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt |
@@ -21,6 +22,7 @@ The three terrain controls compose: the memo removes repeated transformation of 
 | [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.16; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
 | [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_climate_last_result_weak`](#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_xz_parts`](#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
@@ -28,7 +30,12 @@ The three terrain controls compose: the memo removes repeated transformation of 
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_noise_column_cell_fill`](#vanilla_noise_column_cell_fill) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_noise_column_summary`](#vanilla_noise_column_summary) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_noise_corner_share`](#vanilla_noise_corner_share) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_noise_wrap_presize`](#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
+| [`vanilla_structure_ring_search`](#vanilla_structure_ring_search) | Minecraft 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_structure_template_hits`](#vanilla_structure_template_hits) | Minecraft 1.20.1 (Forge 47.4.16), with or without ModernFix 5.27.77 | BOTH | 1.0.36 | opt |
 | [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | BOTH | 1.0.28 | opt |
 
 ---
@@ -49,6 +56,8 @@ The three terrain controls compose: the memo removes repeated transformation of 
 **Switching it off.** Also honours the legacy property `-Dac.terrain.enabled=false`, which the loader sets when the key is `false`.
 
 **Since 1.0.33.** When another mod also changes the call inside the `NoiseChunk` constructor that this control prepares, the control steps aside with one log line that names that mod's mixin, and the constructor runs as with the switch off. With 1.0.30 the game crashed while a world was being created next to the c2meforge port of C2ME (tested 0.2.0-forge.9.8). Where no other mod touches that call, nothing changes.
+
+**Since 1.0.36.** Collections Of Optimizations 4.6 memoizes the same holder mapping in its density-graph reuse and has no option of its own for it, so while COO 4.6 is installed this switch steps aside. One log line says so.
 
 ---
 
@@ -78,6 +87,8 @@ In a generation-worker recording of the reference pack, pass 2 was 22.7 % of wor
 
 **Since 1.0.33.** When another mod also changes the call inside the `NoiseChunk` constructor that this control prepares, the control steps aside with one log line that names that mod's mixin, and the constructor runs as with the switch off. With 1.0.30 the game crashed while a world was being created next to the c2meforge port of C2ME (tested 0.2.0-forge.9.8). Where no other mod touches that call, nothing changes. Next to Bye Pregen 1.1.2.4 it keeps working: that mod changes the same call but hands this control's part on, and one log line says so.
 
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `vanilla.reuseNoiseChunkDensityGraph` reuses the same density graph. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
 ---
 
 ### terrain_surface_estimate_share
@@ -104,6 +115,8 @@ Other sessions' test servers shared the machine during every run, so single wall
 **Switching it off.** `terrain_surface_estimate_share=false`, or `-Dbons_and_furious.surfaceEstimateShare=false`. `-Dbons_and_furious.surfaceEstimateShare.metrics=true` logs hit, miss and bypass counters (fixture use).
 
 **Since 1.0.34.** The check of a world generator also looks inside a `weird_scaled_sampler`'s input for function types of other mods, and refuses a terrain with a beardifier (each chunk's own structure terrain adaptation). Either keeps the original code for that world generator.
+
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `vanilla.shareSurfaceEstimates` shares the same estimates. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 ---
 
@@ -295,15 +308,115 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ---
 
+### vanilla_noise_column_cell_fill
+
+**Since:** 1.0.36 · **Target:** Minecraft (world generation) 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ColumnCellFillMarkMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_cellfill/ColumnCellFillMarkMixin.java), [`NoiseChunkColumnFillMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_cellfill/NoiseChunkColumnFillMixin.java)
+
+**Vanilla terrain: ground-height queries fill only the column they ask about.** A ground-height query (structure placement, spawn and flatness checks) builds a NoiseChunk for one column and walks it cell by cell from the top. For every cell the walk first fills the cell's terrain density cache for all 4 x 4 columns of the cell (64 positions per cell on this pack's Tectonic overworld, 128 on vanilla), then reads only the queried column's 4 or 8. The cache is now filled for that column only, with the same calls in the same order; the walk never reads the rest. Each world generator's density graph is checked once first: a density function that remembers the previous position it was asked for, a Cache2D that reads the height or interpolation state, a second cell cache, a density type the check does not know, or BetterEnd's slice filler keeps the original code. The first 256 queries of every world, then one in 4096, fill the whole cell as before and compare the column bit for bit (a difference switches the generator back to the original code).
+
+**Idea:** ours
+
+**Measured** (Core Ultra 9 285K, 10 interleaved rounds): the cell fill 5.3 -> 0.5 us and 2.6 KB -> 0.2 KB per cell on the pack's Tectonic overworld (vanilla 3.3 -> 0.4 us); whole Tectonic height queries -4.5% to -13% and about 0.37 MB less each (with the other world-generation switches on; -62% on grid queries together with vanilla_noise_corner_share). 23,772 comparisons on 8 rebuilt world generators (Tectonic, graveyard, Ad Astra Mars, Nether, Afterdark, vanilla), every heightmap type, whole columns, and 41,364 with the other switches on and off: 0 differences.
+
+---
+
+### vanilla_noise_corner_share
+
+**Since:** 1.0.36 · **Target:** Minecraft (world generation) 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`NoiseChunkCornerShareMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_corner_table/NoiseChunkCornerShareMixin.java), [`NoiseInterpolatorSlicesAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_corner_table/NoiseInterpolatorSlicesAccessor.java)
+
+**Vanilla terrain: neighbouring ground-height queries share their corner columns.** A ground-height query first computes the terrain's interpolated densities at the 4 corner columns around it over the full world height. Queries come in groups (structure checks ask two or more heightmap types at one spot, flatness checks ask every 4 blocks of a square), so the same corner columns are computed again and again. Each world generator now keeps a bounded table of corner columns (4,096 entries; about 6 KB each on Tectonic, 25 MB when full): a later query of the same corner copies the costly interpolated functions' columns and computes only the cheap ones. The values depend only on the world generator, the corner and the height, which is checked once per world generator: a nested interpolation, a Cache2D that reads the height or interpolation state, or a density function that remembers the previous position in the cell part keeps the original code. The first 256 reuses of every world, then one in 4096, are recomputed and compared bit for bit (a difference switches the table off).
+
+**Idea:** ours
+
+**Measured** (Core Ultra 9 285K, 10 interleaved rounds, the pack's Tectonic overworld, other world-generation switches on): height queries on 7 x 7 squares every 4 blocks 3.6 -> 1.8 ms (-49%), two heightmap types at one spot -16%, scattered single queries unchanged (+0.7%); together with vanilla_noise_column_cell_fill -62%, -23%, -6%. 32,164 comparisons on 8 rebuilt world generators and 3 refused ones, and 41,364 with the other switches on and off: 0 differences.
+
+---
+
+### vanilla_noise_column_summary
+
+**Since:** 1.0.36 · **Target:** Minecraft (world generation) 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ColumnSummaryMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrain/ColumnSummaryMixin.java)
+
+**Vanilla terrain: ground-height queries reuse what an earlier walk of the same column saw.** A ground-height query walks the column's terrain from the top down to the first block its heightmap type counts (any block for WORLD_SURFACE, a solid one for OCEAN_FLOOR, ...). Structure checks ask the same spot for two types, and vanilla_noise_column_cache's shared table reuses an answer only for the same type, so the column was walked again over blocks the first walk had already produced. Each walk now notes where every heightmap type's rule first matched among the blocks it went through (a whole-column read notes all of them), and a later query of the same column with another type is answered from that note when its first match lies in the part already seen; otherwise it walks as before. A column's blocks are the same on every walk (what that table already relies on, with its checks) and each type's own rule decides, so the answer is the one the walk would give. Needs vanilla_noise_column_cache. The first 256 answers of every world, then one in 4096, are recomputed and compared (a difference switches only this off for that world).
+
+**Idea:** Lithium (documentation) and C2ME (issue #553), idea text only
+
+**Measured** (Ryzen 9 3900X, 10 interleaved rounds): two types at one spot -27.5% per query on the pack's Tectonic overworld (6.9 -> 5.0 ms), -44% on vanilla; surface type first -14% / -23%; a lone query +0.3% (the note-taking). 17,652 comparisons on 6 world generators (Tectonic, Nether, the End's empty columns ...): 0 differences. Replaying the queries of a real generation run: 1,519 more queries answered, about 4.5% of ground-height query time.
+
+---
+
+### vanilla_structure_ring_search
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`StructureRingSearchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_structure_ring/StructureRingSearchMixin.java)
+
+**Vanilla: nearest-structure searches walk only each ring's border.** /locate, explorer and treasure maps, dolphins, eyes of ender and mods' structure searches look for the nearest structure ring by ring. For each ring vanilla loops over the whole square inside it and skips every cell that is not on the border, so ring 100 walks 40,401 cells to test 800. The border cells are now visited directly, in the same order, with the same calls for each; the first structure found is returned as before.
+
+**Idea:** Paper (nearest-structure search), idea text only
+
+**Measured** (Core Ultra 9 285K): 6,000 searches with 1,026,567 candidate chunks identical and in the same order; a search out to ring 32 -39% (367 -> 225 us), to ring 100 -30% (3.1 -> 2.2 ms) with no structure found.
+
+---
+
+### vanilla_climate_last_result_weak
+
+**Since:** 1.0.36 · **Target:** Minecraft (biome lookups and world generation) 1.20.1 · **Side:** BOTH · **Kind:** fix
+
+**Mixin:** [`ClimateLastResultMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_last_result/ClimateLastResultMixin.java)
+
+**Climate search trees let a closed world go.** Every biome lookup searches a climate tree (Climate.RTree), and each tree remembers, per thread, the last leaf it found. The thread keeps that leaf strongly, and through its biome the leaf reaches the world's whole world-generation registry set. The game's worker threads (Worker-Main, the common pool, C2ME's and Distant Horizons' pools) outlive the world, so after a singleplayer world was closed they kept its registries in memory until each happened to search again. Each tree's slot now keeps the leaf through a weak reference. A tree holds all of its leaves, so while it can be searched the reference is never cleared and every search starts from exactly the leaf vanilla's slot holds: the same biomes, ties included. Once the tree is gone nothing can search it, and the leaf, its biome and the registries can be freed.
+
+**Idea:** TickMender ("stoppedServerBiomeSearchCache"), idea text only
+
+**Measured** (Core Ultra 9 285K): 3 worlds opened and closed with lookups on 8 long-lived threads plus the common pool: 0 of 3 still in memory after full GCs (vanilla 2 of 3, 1.0.35 3 of 3); 1,680,014 checks, 0 differences against vanilla's slot under constant GC (7 point sets incl. exact ties; shadow 1,679,958 checks, 0 mismatches); lookups in chunk-section order: +1.9 bytes and -3% to +9% (median +3%) time per tree search; random targets: time within noise, +29.7 bytes.
+
+---
+
+### basalt_guards_vanilla_first
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion · **Side:** BOTH (acts on the server) · **Kind:** opt
+
+**Mixin:** [`BasaltColumnsFeatureVanillaFirstMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/basalt_guards/BasaltColumnsFeatureVanillaFirstMixin.java)
+
+**Basalt columns: vanilla's placement test runs before the structure guards.** In basalt deltas the column search asks "can basalt go here?" at every step down. Seven mods each check first whether the spot is inside one of their structures (chunk, registry and structure lookups), although vanilla's own two-block test already rejects most spots. The guards can only ever say no, so vanilla's test now runs first and, when it says no, the answer is no without the guards; when it says yes, everything runs as before. Same basalt everywhere. The switch checks once that every guard in the game is one it knows and steps aside otherwise.
+
+**Idea:** Collections Of Optimizations (cataclysm.basaltPrecheck), idea text only, widened to all seven guards
+
+**Measured:** 200,000 calls identical (incl. 13,147 where vanilla says yes and a guard says no), shadow 177,544 / 0. Per call 50.5 ns and 93.5 B -> 42.6 ns and 59.8 B as a lower bound (outside a world-generation region the guards leave early; in real generation each one also does its lookups) (Core Ultra 9 285K).
+
+---
+
+### vanilla_structure_template_hits
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16), with or without ModernFix 5.27.77 · **Side:** BOTH (the server's world generation, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`StructureTemplateManagerHitsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_structure_templates/StructureTemplateManagerHitsMixin.java)
+
+**Vanilla: loaded structure templates are looked up without the cache lock.** Every structure piece placed during world generation asks the structure template manager for its template. With ModernFix's memory-saving template cache (on by default), each of those lookups takes one of four cache locks, even when the template is long loaded, and while one thread loads a new template from disk, lookups of other templates behind the same lock wait for it. A template that is already loaded is now returned directly; anything not loaded (or released by the memory-saving cache) is loaded exactly as before, once, under the same lock. Applies only to the two cache kinds whose behaviour is known (vanilla's and ModernFix's); a mod that installs another one keeps the original lookup.
+
+**Idea:** TickMender (structureTemplateCacheHit), idea text only
+
+**Measured:** eight world-generation threads, already loaded templates: 28.6 -> 3.2 ms per 160,000 lookups, time spent waiting for the lock 164 -> 0 ms; with 2% of lookups loading a template: 758 -> 309 ms, waiting 4.9 -> 1.4 s (Core Ultra 9 285K). A pack server's generation threads waited 3.3 s per 19 s of warm-up on this lock.
+
+---
+
 ## Client
 
-These six only load on a client. `frame_pacing` is the one deliberate change among the Minecraft controls; its section explains the tradeoff.
+These eight only load on a client. `frame_pacing` is the one deliberate change among the Minecraft controls; its section explains the tradeoff.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`frame_pacing`](#frame_pacing) | Minecraft 1.20.1 client | CLIENT | 1.0.5 | change |
+| [`item_renderer_reload_tracker`](#item_renderer_reload_tracker) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
 | [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_camera_fluid_memo`](#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
+| [`vanilla_entity_outline_composite_skip`](#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
 | [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_layer_bake_streamless`](#vanilla_layer_bake_streamless) | Minecraft 1.20.1 | CLIENT | 1.0.30 | opt |
 | [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
@@ -374,6 +487,8 @@ These six only load on a client. `frame_pacing` is the one deliberate change amo
 
 **Measured.** The sample was 1.2 % of the render thread.
 
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `vanilla.memoBiomeFogColour` reuses the same fog sample on the client. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
 ---
 
 ### vanilla_camera_fluid_memo
@@ -400,6 +515,34 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 ---
 
+### vanilla_entity_outline_composite_skip
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`LevelRendererOutlineMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/LevelRendererOutlineMixin.java), [`GlStateOutlineTripwireMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/GlStateOutlineTripwireMixin.java), [`BufferUploaderOutlineMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/BufferUploaderOutlineMixin.java)
+
+**Vanilla: the full-screen entity-outline overlay is left out of frames in which nothing was outlined.** Every frame Minecraft blends its entity-outline image (glowing mobs, spectral arrows, mods' outline effects) over the whole screen with one full-screen draw, also when nothing glows: the image was cleared to fully transparent earlier in the frame, and blending a fully transparent image changes no pixel. The switch watches the image after that clear: any bind of its framebuffer or its texture marks it as used. When the overlay comes and the image was not used, the overlay runs as before (shader, blend state, vertex upload) except for its one draw call, so the GL state and every pixel on screen are what they would have been.
+
+**Idea:** Sodium (PR #2679 description), idea text only
+
+**Measured:** offline, 269,211 overlays over 5,000 random frame sequences were skipped exactly where the image was untouched (67,510) and drawn everywhere else, 0 differences; the blend leaves all 65,536 colour/alpha pairs unchanged when the image is transparent. In game at 3840 x 2066 on an RTX 3080: 58 -> 4 us of GPU time per frame (what is left is the timer itself); 11,984 frames checked in game, 0 differences.
+
+---
+
+### item_renderer_reload_tracker
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ReloadTrackerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/item_renderers/ReloadTrackerMixin.java)
+
+**Item renderer reuse: reload tracking.** Support for the `*_item_renderer_reuse` switches on the pages of Aquaculture, Alex's Caves, Alex's Mobs, L_Ender's Cataclysm, Jaden's Nether Expansion, Rats, TaCZ and XercaPaint: notes when a client resource reload starts (start-up, F3+T, resource pack changes) and when it has finished. While a reload runs, items are drawn exactly as before; when it ends, every reused item renderer is dropped so the next one is built from the reloaded models. Turning this off turns the item renderer switches off.
+
+**Idea:** ours
+
+**Measured:** no cost of its own (one call per reload).
+
+---
+
 ## Server, entities and general
 
 Block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, commands, saving and packet sending. In singleplayer the same code runs on the integrated server. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms).
@@ -411,6 +554,8 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.16 | BOTH | 1.0.25 | opt |
 | [`vanilla_block_state_air_flag`](#vanilla_block_state_air_flag) | Minecraft 1.20.1 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
 | [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | Minecraft 1.20.1 | BOTH | 1.0.23 | opt |
+| [`vanilla_chunk_biome_codec_memo`](#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_chunk_palette_direct_nbt`](#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_status_name_memo`](#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
 | [`vanilla_connection_flush_batching`](#vanilla_connection_flush_batching) | Minecraft 1.20.1 (Forge 47.4.16, Netty 4.1.82) | BOTH | 1.0.30 | opt |
 | [`vanilla_cursor_counters`](#vanilla_cursor_counters) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
@@ -421,20 +566,26 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_framed_map_holder_scan`](#vanilla_framed_map_holder_scan) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_game_event_registry_lookup`](#vanilla_game_event_registry_lookup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_goal_flags_none_disabled`](#vanilla_goal_flags_none_disabled) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_inventory_trigger_index`](#vanilla_inventory_trigger_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_item_merge_candidates`](#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_long_jump_weighted_pick`](#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_mob_class_warmup`](#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.35 | opt |
 | [`vanilla_poi_chunk_sections`](#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 | [`vanilla_raycast_fluid_none`](#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_repellent_search_sections`](#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_selector_find_loop`](#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_single_type`](#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_tag_index`](#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.29 | opt |
 | [`vanilla_spawn_gate_visibility_memo`](#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_state_codec_dispatch_memo`](#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_strip_formatting_fast_path`](#vanilla_strip_formatting_fast_path) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_suffocation_scan_loop`](#vanilla_suffocation_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
 | [`vanilla_sun_burn_deferred_wet_check`](#vanilla_sun_burn_deferred_wet_check) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_tag_membership_ids`](#vanilla_tag_membership_ids) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_ticker_range_memo`](#vanilla_ticker_range_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_ticking_chunk_memo`](#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.16; with or without ModernFix) | BOTH | 1.0.29 | opt |
+| [`vanilla_ticking_tracker_prune`](#vanilla_ticking_tracker_prune) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | fix |
 | [`vanilla_turtle_egg_search_sections`](#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 
 ---
@@ -589,11 +740,11 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Mixins:** [`ConnectionFlushBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/ConnectionFlushBatchMixin.java), [`TickChunksBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/TickChunksBatchMixin.java)
 
-**Packet bursts are flushed once instead of once per packet.** Every packet the server sends is handed to the network thread as its own task, which wakes that thread up and then writes and flushes the packet on its own, one socket write per packet. The entity tracker and the block/light change broadcast send hundreds of small packets per tick in one burst, and a player's own tick (chunks, inventory) another. Inside those bursts the same tasks are queued in the same order without waking the network thread, each writes its packet without flushing, and every connection is flushed once when the burst ends, still within the tick. The packets, their order and every byte on the wire stay the same (compression and encryption see the same sequence). Packets with a send listener, keep-alives, protocol switches and packets from other threads take Minecraft's usual path. A connection that is closed during a burst is flushed first, so a message sent just before the close still arrives (1.0.34; in 1.0.30-1.0.33 a player refused at login for a ban, the whitelist, a full server or a slow login saw a generic disconnect without the reason).
+**Packet bursts are flushed once instead of once per packet.** Every packet the server sends is handed to the network thread as its own task, which wakes that thread up and then writes and flushes the packet on its own, one socket write per packet. The entity tracker and the block/light change broadcast send hundreds of small packets per tick in one burst, and a player's own tick (chunks, inventory) another. Inside those bursts the same tasks are queued in the same order without waking the network thread, each writes its packet without flushing, and every connection is flushed once when the burst ends, still within the tick. The packets, their order and every byte on the wire stay the same (compression and encryption see the same sequence). Packets with a send listener, keep-alives, protocol switches and packets from other threads take Minecraft's usual path. A connection that is closed during a burst is flushed first, so a message sent just before the close still arrives (1.0.34; in 1.0.30-1.0.33 a player refused at login for a ban, the whitelist, a full server or a slow login saw a generic disconnect without the reason). Fix (1.0.36): a connection's own burst is now always flushed by this switch. Up to 1.0.35 it counted on Minecraft's flush at the end of that connection's tick, which HariPlayer 2.0 (a VMP port) removes; with both mods every login stalled at the loading screen until "Took too long to log in" (with Connectivity's longer login timeout: an endless 100% screen). Next to a mod that moves connections between network threads (HariPlayer's eventloops), where a burst's flush could run before writes still queued on the old thread, the switch now stands down (one log line) and every packet takes Minecraft's path.
 
 **Idea:** Krypton (flush consolidation), VMP (avoid network wakeups) and Paper's connection patch title, idea text only
 
-**Measured:** 40 randomized runs over a real encrypted socket and 4 over the integrated server's local channel: identical byte streams and send-listener order. 300-packet bursts: 300 socket flushes -> 1, network thread CPU 8.7 -> 2.6 us per packet, server thread 235 -> 161 ns per send when other work runs between sends.
+**Measured:** 40 randomized runs over a real encrypted socket and 4 over the integrated server's local channel: identical byte streams and send-listener order. 300-packet bursts: 300 socket flushes -> 1, network thread CPU 8.7 -> 2.6 us per packet, server thread 235 -> 161 ns per send when other work runs between sends. 1.0.36: 182 game and login ticks through Connection.tick, with and without a mod that removes the tick's flush: identical bytes, and every tick's packets leave before the tick ends (1.0.35 next to that mod: 17 of 20 ticks stalled).
 
 ---
 
@@ -845,6 +996,118 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Idea:** our own (found while measuring night-time spawn lag with Mobtimizations installed, 2026-10-08)
 
-**Measured:** a 480-mod pack with a survival player at midnight and natural spawning, the first 400 ticks of the first night, three runs each way: time spent in ticks over 50 ms 337 -> 252 ms (Core Ultra 9 285K) and 562 -> 410 ms (Ryzen 9 3900X), worst tick 279 -> 241 ms and 395 -> 352 ms. About 7,100 classes in 1.3-1.4 s on the background thread; no added log lines.
+**Measured:** a 480-mod pack with a survival player at midnight and natural spawning, the first 400 ticks of the first night, three runs each way: time spent in ticks over 50 ms 337 -> 252 ms (Core Ultra 9 285K) and 562 -> 410 ms (Ryzen 9 3900X), worst tick 279 -> 241 ms and 395 -> 352 ms. About 7,100 classes in 1.9-3.2 s on the background thread; no added log lines.
 
-**Note.** The 1.3-1.4 s above were measured on the build before the released one. The released jar also reads each class's constructor first and takes 2 to 3 seconds (1.9 to 3.2 s in our runs). Apart from its one count line, it adds no log lines. The next release corrects the description. The warm-up costs about 7 MB of class memory, and joining a single-player world takes about half a second longer while it runs.
+**Note.** 1.0.35's description said 1.3-1.4 s, a figure from the build before the released one; the released jar also reads each class's constructor first, and the description says so since 1.0.36. Apart from its one count line, it adds no log lines. The warm-up costs about 7 MB of class memory, and joining a single-player world takes about half a second longer while it runs.
+
+---
+
+### vanilla_state_codec_dispatch_memo
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`StateHolderDispatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/StateHolderDispatchMixin.java)
+
+**Vanilla: chunk saving and loading reuse each block's state codec.** Every block state written to or read from a chunk section's palette goes through BlockState.CODEC, which builds a new small codec for that block each time (about ten objects, four of them with their own maps). The codec it builds depends only on the block's default state, so the one built first is now kept for each block and handed back while the block's default state is the same object. Saved chunks, loaded states and error messages stay exactly the same.
+
+**Idea:** C2ME, Gale, Leaves and Bellows (faster chunk serialization), idea text only
+
+**Measured:** 10,000 real chunks of a 480-mod pack (2.0 million palette entries) and 600 damaged palettes encoded and decoded both ways: identical NBT bytes, states and errors. 11-13% less memory allocated per block state encoded or decoded (276-317 bytes); time unchanged within noise (Core Ultra 9 285K).
+
+---
+
+### vanilla_chunk_biome_codec_memo
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ChunkSerializerBiomeCodecMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/ChunkSerializerBiomeCodecMixin.java)
+
+**Vanilla: chunk saving and loading build the biome codec once.** Every chunk written or read first builds the complete codec for its biome sections (dozens of objects). That codec only refers to the biome registry, which stays the same while the world is open, so it is now built once and reused while the same registry is asked again and its plains biome entry is the same object.
+
+**Idea:** C2ME, Gale and Leaves (faster chunk serialization), idea text only
+
+**Measured:** about 1.2 us and 6.4 KB less per chunk written or read (Core Ultra 9 285K); 10,000 real chunks and 200 damaged biome palettes gave identical NBT bytes, biomes and errors.
+
+---
+
+### vanilla_chunk_palette_direct_nbt
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ChunkSerializerPaletteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/ChunkSerializerPaletteMixin.java)
+
+**Vanilla: chunk palettes are written directly.** When a chunk is saved, each section's block palette and biome palette are converted to NBT through Minecraft's generic codec system, which creates many short-lived helper objects per palette entry. The same NBT is now built directly. Each block state and biome is first checked once against the regular codec's real output (same tags, same key order, same values); anything that does not match exactly, and any entry the codec reports an error for, keeps going through the regular codec. The biome part works together with [`vanilla_chunk_biome_codec_memo`](#vanilla_chunk_biome_codec_memo).
+
+**Idea:** C2ME ("reduced allocation chunk serializer"), Gale and Leaves ("Faster chunk serialization"), Bellows, idea text only
+
+**Measured:** block section 930 -> 325 ns and 4.7 -> 1.4 KB for everything after the palette packing, biome section 430 -> 250 ns and 2.2 -> 1.2 KB: about 37 us and 210 KB less per saved chunk of 48 sections (Core Ultra 9 285K). 10,000 real chunks (960,000 section palettes, 99.9% written directly) and 900 synthetic palettes of every kind gave identical NBT bytes, also after the same later edits.
+
+---
+
+### vanilla_ticking_tracker_prune
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (every server level, incl. the integrated server) · **Kind:** fix
+
+**Mixin:** [`TickingTrackerPruneMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_ticking_prune/TickingTrackerPruneMixin.java)
+
+**Vanilla: chunks that stop ticking are forgotten by the simulation-distance tracker [FIX].** Each dimension remembers how close every chunk is to a player's simulation distance. When a chunk leaves that distance, Minecraft writes the "not ticking" level for it instead of forgetting it, so every chunk any player ever came near stays in that table for as long as the dimension is loaded, and the table only grows. Such a chunk is now removed; the table answers "not ticking" for chunks it does not hold, so every answer stays the same and only the memory goes. Bons' own block and entity ticking-range memos, which watch the same table, work as before.
+
+**Idea:** Saturn ("Ticking Tracker memory leak fix"), idea text only
+
+**Measured:** after a 4,000-chunk walk at simulation distance 8 the table holds 361 instead of 55,917 chunks (about 5 KB instead of 1.2 MB per walked player and dimension, growing with every new chunk visited); 3,000 random ticket changes gave identical answers for every chunk and identical memo counters.
+
+---
+
+### vanilla_inventory_trigger_index
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (the server, incl. the integrated server) · **Kind:** opt
+
+**Mixins:** [`InventoryChangeTriggerContextMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/InventoryChangeTriggerContextMixin.java), [`ItemPredicateFieldsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/ItemPredicateFieldsAccessor.java), [`SimpleCriterionTriggerIndexMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/SimpleCriterionTriggerIndexMixin.java), [`TriggerInstancePredicatesAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/TriggerInstancePredicatesAccessor.java)
+
+**Vanilla: inventory changes test only the advancement conditions that can match.** Every time a slot of a player's inventory changes (picking up items, every slot a container moves), Minecraft tests every unfinished "has item" advancement condition of that player one by one; this pack has about 21,700 of them (recipe advancements included). Each player now keeps an index: conditions that only ask for one of a fixed list of items are filed under those items, so only the conditions filed under the changed item, and all other conditions, are tested, in exactly the order Minecraft uses. For the conditions left out Minecraft's test can only answer "no" without doing anything else, so grants, their order and everything else stay the same. The index is rebuilt whenever the player's conditions change. It steps aside if another mod changes these classes (BCLib's shears rule and Tinkers' Jewelry's enchantment hook are handled).
+
+**Idea:** InventoryAdvancementAccelerator, idea text only (exact form: no sampling, no periodic full checks)
+
+**Measured:** one inventory change with all 21,600 conditions 930 -> 135 us, with 2,300 (a player's typical count here) 49 -> 14 us; a 36-slot container opening 33.6 -> 5.0 ms and 1.7 -> 0.5 ms (Core Ultra 9 285K). 20,000 replayed inventory changes over the pack's own conditions gave the same 1.94 million grants in the same order.
+
+---
+
+### vanilla_selector_single_type
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`EntitySelectorSingleTypeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorSingleTypeMixin.java)
+
+**Vanilla: data pack selectors with one entity type look only at that type's entities.** Speed: a selector such as @e[type=armor_stand,tag=...] without a distance or box makes Minecraft check every loaded entity of every dimension, one by one, to find the few of that type. The selector now visits only the entities of that type (through the same per-type list vanilla_selector_type_index keeps), in the same order, and runs the same checks on each, so the selected entities, their order and the limit are unchanged. Needs vanilla_selector_type_index for the speed-up (without it the selector runs exactly as vanilla).
+
+**Idea:** Bellows ("entities are cached based on their type"), idea text only
+
+**Measured:** with 1,800 loaded entities one such scan took 16-22 microseconds before and 1-4 after (5 to 16 times faster), with 4,800 entities 50-66 before and 2.5-10 after; this pack runs about five of them every tick (Forgotten Ruins, Blossom, Dungeons and Taverns, Reworked Phantoms) and Scorched runs ten more in its tick clock.
+
+---
+
+### vanilla_selector_find_loop
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`EntitySelectorFindMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorFindMixin.java)
+
+**Vanilla: entity selector results are filtered without building a stream stage.** Memory: every command that takes entities (execute as @e[...], kill, tp, data, ...) passes the selector's result through a stream filter that drops entities of disabled experimental features. The same check now runs in a plain loop over the same list, and the result is the same unmodifiable list with the same entities in the same order.
+
+**Idea:** Paper ("Remove streams from hot code"), title only
+
+**Measured:** about 160 to 180 bytes less garbage per selector use (4 to 8 KB less for results of 600 to 1,600 entities); the time is unchanged within measurement noise.
+
+---
+
+### vanilla_selector_tag_index
+
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+
+**Mixins:** [`EntityTagsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntityTagsMixin.java), [`EntitySelectorParserTagMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorParserTagMixin.java), [`EntitySelectorTagOptionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorTagOptionMixin.java), [`EntitySelectorTagScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorTagScanMixin.java)
+
+**Vanilla: data pack selectors with a tag= look only at the entities holding that tag.** Speed: a selector such as @e[tag=ancient_golem] without a distance or box makes Minecraft check every loaded entity of every dimension for the tag. Each dimension now keeps, for the tags such selectors ask for, the list of entities holding the tag, kept up to date by the entities' own tag sets, and the selector visits only those (plus the entities of classes that change how they are checked), in the same order and with the same checks, so the selected entities, their order and the limit are unchanged. When the selector also names a type and that type's list is shorter, the type list is used instead. Needs vanilla_selector_type_index (without it the selector runs exactly as vanilla).
+
+**Idea:** Bellows ("entities are cached based on their type"), idea text only
+
+**Measured:** with 1,800 loaded entities a scan for a rare tag took about 100 microseconds before and 8-10 after (11 to 13 times faster; for a tag a quarter of all entities hold, 3 times), with 4,800 entities about 600 before and 24-28 after; this pack runs about 20 such scans every tick (Forgotten Ruins, Moonlit Monoliths, Blossom). Adding or removing a tag costs about 25 nanoseconds more while a list for that tag exists.

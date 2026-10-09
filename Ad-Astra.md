@@ -23,3 +23,5 @@ One control for **Ad Astra 1.15.20** (mod id `ad_astra`): the gravity of the cur
 **What stays the same.** Lookup frequency and every other gravity overload, event and override.
 
 **Measured.** Warmed timings are neutral to slightly slower within noise (client, planet present 5.75 → 5.83 ns, missing 3.81 → 4.09 ns); cold 105.38 → 47.70 ns (missing planet) and 113.41 → 62.52 ns (present) with 16–32 → 0 B. **This is a cold-path and allocation change with no warmed speedup; switch it off if you prefer stock code.**
+
+**Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `adastra.memoPlanetDefaults` answers the same call first. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.

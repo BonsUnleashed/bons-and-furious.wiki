@@ -2,11 +2,12 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Five controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`alexscaves_equipment_enumeration`](#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 | BOTH | 1.0.8 | opt | 64 → 0 B per call |
+| [`alexscaves_item_renderer_reuse`](#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt | 248 → 39 ns and 1,400 → 16 B per draw |
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt | one POI query instead of two |
 | [`alexscaves_rare_biome_column_memo`](#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt | 112 → 20 ns and 422 → 5 B per lookup |
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix | fixes a crash with C2ME |
@@ -72,3 +73,17 @@ Four controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its m
 **Alex's Caves rare-biome lookup once per column.** Alex's Caves asks, before every overworld noise-biome lookup, whether a rare cave biome sits at that spot: a Voronoi cell search with two noise samples and its own allocations. The answer does not depend on height, yet a chunk's biome fill asks it for every quart of every section: 3,072 times per 768-high chunk for the same 16 columns. Each world generation thread now keeps the answers for the columns it is filling, keyed by the seed, the column, Alex's Caves' width-randomness setting and its configuration generation, and hands back the object Alex's Caves returned for that key. Every other lookup runs Alex's Caves' own code.
 
 **Measured:** 112 -> 20 ns and 422 -> 5 B per lookup on real classes (0.34 -> 0.06 ms per 768-high chunk); 907,201 checks identical.
+
+---
+
+### alexscaves_item_renderer_reuse
+
+**Since:** 1.0.36 · **Target:** Alex's Caves 2.0.2 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`AlexsCavesRendererMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/item_renderers/AlexsCavesRendererMixin.java), [`AlexsCavesStackRendererMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/item_renderers/AlexsCavesStackRendererMixin.java)
+
+**Alex's Caves item renderer reuse.** Every draw of an Alex's Caves item with a 3D model (raygun, gauntlets, spears, dread bow, ...) built a new item renderer with seven dummy block entities. One renderer per item is now kept and reused on the render thread and dropped at every resource reload; the dread bow's dummy arrow, which a new renderer starts without, is cleared before each reuse, so the bow still makes its arrow per draw as before. Same draw calls and pixels.
+
+**Idea:** Collections Of Optimizations (cataclysm.shareItemRenderer), idea text only, widened to other mods
+
+**Measured:** per draw 248 ns and 1,400 B -> 39 ns and 16 B before capability listeners; 0 state differences (Core Ultra 9 285K).

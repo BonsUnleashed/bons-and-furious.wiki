@@ -6,7 +6,7 @@ Two controls for **Cryptic Foes 1.0.4** (mod id `crypticfoes`): the Howler model
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
-| [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 | BOTH | 1.0.2 | opt | animation bones looked up once instead of a part-tree walk per bone per frame |
+| [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 | CLIENT | 1.0.2 | opt | animation bones looked up once instead of a part-tree walk per bone per frame |
 | [`crypticfoes_sound_listener_invariant`](#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 | BOTH | 1.0.21 | opt | 1,185 → 20 ns per non-bell sound with 3,000 entities |
 
 ---
