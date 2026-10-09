@@ -20,7 +20,7 @@ Two rules apply to every entry:
 | [Fast Async World Save](#fast-async-world-save) 2.6 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as two controls |
 | [VMD Animation Cache](#more-mods-that-were-compared) 1.0.0 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as one control |
 | [Just Enough Freezes](#just-enough-freezes-fastjei) (FastJEI) 2.0 | Partly redundant | Yes. Run together with 1.0.34. | Works on the same parts of JEI |
-| [Collections Of Optimizations](#collections-of-optimizations) 4.4 and 4.6 | Partly redundant | Yes, since 1.0.27 (4.6: since 1.0.36). | 52 controls make the same change as one of its options |
+| [Collections Of Optimizations](#collections-of-optimizations) 4.4 and 4.6 | Partly redundant | Yes, since 1.0.27 (4.6: since 1.0.36; with ElysiumAPI: since 1.0.38). | 52 controls make the same change as one of its options |
 | [FastChunkGen](#fastchunkgen) 0.3 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [LighterCitadel](#lightercitadel) 1.0 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [Accelerated Rendering](#accelerated-rendering) 1.0.14 | Not redundant | Yes, since 1.0.30. | A player reported a crash |
@@ -95,7 +95,7 @@ Since 1.0.33 the brewing and menu work is covered here too. What only Just Enoug
 
 **Verdict: partly redundant.** Both mods are collections of many separate patches for many mods. Neither replaces the other.
 
-What this rests on: both mods' code was compared and the two were run together (Collections Of Optimizations 4.4, 2 October 2026). The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied, not yet in a running game.
+What this rests on: both mods' code was compared and the two were run together (Collections Of Optimizations 4.4, 2 October 2026). The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied; 1.0.38 also ran them in a game with ElysiumAPI, on a client and a dedicated server.
 
 - 52 controls make the same change as one of its options. Four did so in 1.0.27: the frame-rate limiter before the display update ([`frame_pacing`](Minecraft#frame_pacing)), Architectury's event dispatch ([`architectury_event_dispatch`](Architectury-API#architectury_event_dispatch)), GeckoLib's easing ([`geckolib_primitive_easing`](GeckoLib#geckolib_primitive_easing)) and the magnet query of Alex's Caves ([`alexscaves_magnet_query`](Alexs-Caves#alexscaves_magnet_query)). Twenty more came with 1.0.30, for Minecraft itself and for Alex's Caves, Artifacts, Citadel, CoFH Core, Cucumber, Curios, Distant Horizons, FancyMenu, GeckoLib, ImmediatelyFast, Mowzie's Mobs, Oh The Biomes We've Gone, Pehkui, Placebo, Storage Drawers and TerraBlender. Twenty-eight more came with 1.0.36 for its version 4.6: fourteen older controls whose code it now also changes, and fourteen new ones for L_Ender's Cataclysm, Lionfish API and basalt columns.
 - Exactly one copy of each runs. While the other mod's option for it is on, the Bons control steps aside. While it is off, the Bons control applies and the other copy is left out. One log line per control says which.

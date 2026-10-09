@@ -8,7 +8,7 @@ This wiki describes **every one of the 306 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current Forge release | **1.0.36** (2026-10-09): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.36) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). Fifty-one new controls (world generation, chunk saving, data pack selectors, item renderers, L_Ender's Cataclysm and more) and a fix for logins next to HariPlayer; see [[Version history]]. |
+| Current Forge release | **1.0.38** (2026-10-09): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.38) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls: a fix for a start-up crash with one combination of other mods; see [[Known conflicts and workarounds]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.16). No mandatory mod dependencies. |
 | Contents | 306 controls: 264 optimizations, 37 fixes and 5 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 85 optional mods; see [[Compatibility and target versions]] |

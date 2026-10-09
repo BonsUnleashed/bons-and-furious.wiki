@@ -21,3 +21,5 @@ One control for **ElysiumAPI 1.1.3** (mod id `elysium_api`), a world-generation 
 **Idea:** ours
 
 **Measured** (Core Ultra 9 285K, 15 interleaved rounds): 860 -> 300 bytes per biome lookup with replacers (848 -> 352 without), time -2% (-8% where the climate sample is cheap); 120,000 lookups and 2,000,000 random numbers identical.
+
+**Since 1.0.38.** Collections Of Optimizations 4.6 removes the ElysiumAPI mixin this switch works inside. The switch now steps aside when another mod does that, with one log line that names it. With 1.0.36 that combination stopped the game at start; set `elysium_lean_replacer=false` there.

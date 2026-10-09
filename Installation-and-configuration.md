@@ -53,7 +53,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.36: 305 of 306 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: vanilla_background_level_dat
+Bons and Furious 1.0.38: 305 of 306 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: vanilla_background_level_dat
 ```
 
 ## JVM overrides

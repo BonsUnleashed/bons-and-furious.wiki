@@ -148,3 +148,9 @@ SHA-256 `96ec1b62d1c109cf6e24326ca4f1f50d4ee77d4ed715751bcad204ee17adf88c`. The 
 One whole-server measurement was made for the new world-generation controls: on a dedicated server of the reference pack, pregenerating two areas of 256 chunks took 12.6 and 12.1 s with them and 23.7 and 20.7 s without them (one run each, Core Ultra 9 285K).
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.36. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.38 artifact
+
+SHA-256 `4e78bd0684f99cdbda8cf060e52e00f1196eba07057610f44e677748d5c0cba6`. 1.0.38 adds no controls and changes no measurement. It fixes a start-up crash next to Collections Of Optimizations 4.6 with ElysiumAPI (see [[Known conflicts and workarounds]]). It was run against the published 1.0.36 on client and dedicated-server copies of the reference pack: every control made the same decision, and the dedicated server generated the same terrain.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.38. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
