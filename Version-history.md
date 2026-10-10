@@ -2,6 +2,10 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
+## 1.0.39+mc1.21.1, 2026-10-10 (Minecraft 1.21.1 / NeoForge)
+
+Hotfix of the 1.21.1 port: 205 of the 306 controls of 1.0.39, the same as before. Java 21 and NeoForge 21.1.252 or newer. Fixed, as in Forge 1.0.39: with Bye Pregen, chunks that were still being generated were not saved when Bye Pregen's own chunk saver was off (another mod listening for chunk saves turns it off); `vanilla_chunk_palette_direct_nbt` now leaves Bye Pregen's block storage to the regular writer. Dedicated-server checks with Bye Pregen and the Embeddium client check passed. No speed benchmark on 1.21.1. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.39%2Bmc1.21.1).
+
 ## 1.0.38+mc1.21.1, 2026-10-10 (Minecraft 1.21.1 / NeoForge)
 
 Port of 1.0.38: 205 of its 306 controls (55 retired on 1.21.1, 46 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. Adds 34 of the 51 controls of 1.0.36: L_Ender's Cataclysm, Lionfish API models, item renderers, Distant Horizons, Entity Model Features, and Minecraft's chunk saving, entity selectors, terrain noise and structure search. Fixed: with Sable (Create Aeronautics) and Storage Drawers the game no longer stops while a world starts. From 1.0.38: a control steps aside when a third mod removes the patch it changes. Dedicated-server, Iris with shaders, Embeddium, Accelerated Rendering, Generator Accelerator, Bye Pregen and Sable checks passed. No speed benchmark on 1.21.1. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.38%2Bmc1.21.1).

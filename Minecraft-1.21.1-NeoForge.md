@@ -1,14 +1,14 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.38. It uses mod ID `bons_and_furious`, version
-`1.0.38+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.0.39. It uses mod ID `bons_and_furious`, version
+`1.0.39+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.38+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.38+mc1.21.1). This is a separate build from Forge 1.20.1.
+[Download 1.0.39+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.39+mc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.38+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.0.39+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
@@ -19,7 +19,7 @@ dedicated servers, where client-only target mods should not be installed.
 ## Coverage and compatibility
 
 The port ships **205 controls**: 201 switches guarded by 1,726 method or class-shape checks, three
-legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.38 has 306 controls in all; 55 are
+legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.39 has 306 controls in all; 55 are
 retired because the 1.21.1 target changed or already does the work, and 46 depend on target mods with no 1.21.1
 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every one of them.
 
@@ -38,12 +38,17 @@ C2ME's replacement chunk IO is active.
 With Sable 2.0.6 (Create Aeronautics) and Storage Drawers, `storagedrawers_count_sync_holders` leaves Sable's
 `PlayerList.broadcast` alone and says so in one log line; ports before 1.0.38+mc1.21.1 stopped at start with this pair.
 
+With Bye Pregen 1.1.3.1, `vanilla_chunk_palette_direct_nbt` leaves the chunk sections that Bye Pregen keeps in its
+own block storage to the regular writer and says so in one log line. With 1.0.38+mc1.21.1, chunks that were still
+being generated were not saved whenever Bye Pregen's own chunk saver was off, which happens when another mod listens
+for chunk saves; 1.0.39+mc1.21.1 fixes it.
+
 The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata, including side lists and
 `requiredMods`. Its Collections Of Optimizations rules are retained for matching declared mixins; no 1.21.1 NeoForge
 build of that mod exists to test them against. Missing, changed or unknown targets stay unpatched.
 
 Exact dependency versions, authors, licenses and hashes are in
-[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.38+mc1.21.1/source/upstream-credits.json). They describe development targets, including targets
+[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.39+mc1.21.1/source/upstream-credits.json). They describe development targets, including targets
 inspected and then retired, not required installation lists.
 
 ## Validation
@@ -55,7 +60,7 @@ long-session test. No 1.20.1 performance claim is reused for this port.
 
 ## Build
 
-Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.38+mc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
+Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.39+mc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
 JDK:
 
 ```text
@@ -76,5 +81,5 @@ entries). No wildcard hashes are accepted.
 The output is in `build/libs/`. `src/probe` is a separate qualification mod; `gradlew.bat probeJar` builds it
 separately. It is excluded from the release JAR. The archive order, timestamps and compression are deterministic.
 
-License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.38+mc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.38+mc1.21.1/source/NOTICE.md). Optional target
+License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.39+mc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.39+mc1.21.1/source/NOTICE.md). Optional target
 JARs, Minecraft, shader packs, game worlds and local account data are not included in the source archive.

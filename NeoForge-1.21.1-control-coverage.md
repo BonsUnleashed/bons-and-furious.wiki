@@ -1,6 +1,6 @@
 # Minecraft 1.21.1 port coverage
 
-All 306 controls of Bons and Furious 1.0.38 are accounted for in the Minecraft 1.21.1 port 1.0.38+mc1.21.1. The port ships 205 controls; 55 are retired because their 1.21.1 target changed or already does the work; 46 depend on target mods with no Minecraft 1.21.1 NeoForge build. Of the 51 controls added in 1.0.36, 34 are ported, 13 retired and 4 without a 1.21.1 target; 1.0.37 and 1.0.38 added none.
+All 306 controls of Bons and Furious 1.0.39 are accounted for in the Minecraft 1.21.1 port 1.0.39+mc1.21.1. The port ships 205 controls; 55 are retired because their 1.21.1 target changed or already does the work; 46 depend on target mods with no Minecraft 1.21.1 NeoForge build. Of the 51 controls added in 1.0.36, 34 are ported, 13 retired and 4 without a 1.21.1 target; 1.0.37 and 1.0.38 added none.
 
 | Control | Added | Status | Explanation |
 | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ All 306 controls of Bons and Furious 1.0.38 are accounted for in the Minecraft 1
 | `vanilla_block_ticking_range_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_camera_fluid_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_chunk_biome_codec_memo` | 1.0.36 | ported | makeBiomeCodec is the same code; holderByNameCodec now hands off to the private Registry.referenceHolderWithLifecycle, which is guarded too. |
-| `vanilla_chunk_palette_direct_nbt` | 1.0.36 | ported | ChunkSerializer.write makes the same four encodeStart calls; DFU 8 still writes Properties before Name and the last property first; every entry is still checked against the real codec at run time. |
+| `vanilla_chunk_palette_direct_nbt` | 1.0.36 | ported | ChunkSerializer.write makes the same four encodeStart calls; DFU 8 still writes Properties before Name and the last property first; every entry is still checked against the real codec at run time. Since 1.0.39+mc1.21.1 a section held in another mod's own block storage (Bye Pregen) always goes through the codec. |
 | `vanilla_chunk_status_name_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_climate_last_result_weak` | 1.0.36 | ported | Climate$RTree is unchanged, but Biolith 3.0.10 adds two ThreadLocal fields to it, so the hook now replaces exactly the lastResult field at the constructor's RETURN instead of wrapping every new ThreadLocal; every search still uses the weak slot. |
 | `vanilla_climate_rtree_flat_bounds` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |

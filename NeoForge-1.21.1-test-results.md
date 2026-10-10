@@ -1,5 +1,27 @@
 # Test results (2026-10-10)
 
+## 1.0.39+mc1.21.1
+
+**PASS** for `bons_and_furious-neoforge-1.0.39+mc1.21.1.jar`.
+
+SHA-256: `0fdf2fb35e7791e1216fbb26605b12e0be0ccf1f9858f2950044189fbb1958ea`
+
+One change, the same as Forge 1.0.39: `vanilla_chunk_palette_direct_nbt` leaves chunk sections that another mod keeps in
+its own block storage to the regular writer. Tested with Minecraft 1.21.1, NeoForge 21.1.252, Temurin Java 21.0.12.1 and
+Bye Pregen 1.1.3.1. Details are in the [hotfix summary](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.39+mc1.21.1/evidence/hotfix-1.0.39/summary.json).
+
+| Check | Result |
+| --- | --- |
+| Build | The unchanged 1.0.38+mc1.21.1 source rebuilds to the published JAR byte for byte; this JAR differs from it only in the switch's class, its nested record and the version text |
+| 1.0.38+mc1.21.1 with Bye Pregen and a mod that listens for chunk saves | 3,214 chunks failed to save; only 113 of 1,741 reached the disk |
+| 1.0.38+mc1.21.1 with Bye Pregen alone | No failed save: Bye Pregen's own chunk saver stays on |
+| 1.0.39+mc1.21.1 with Bye Pregen and the listener | No failed save, all 1,741 chunks saved, one log line for Bye Pregen's storage; terrain of every dimension equal to 1.0.38+mc1.21.1 |
+| 1.0.39+mc1.21.1 without Bye Pregen | Terrain and every switch decision identical to 1.0.38+mc1.21.1 |
+| Mixin crash-class check over 488 mod jars, overwrite access audit over 489 | Same result as 1.0.38+mc1.21.1, no crash class |
+| Embeddium client without Iris or Sodium, 76 mods, shadow | World rendered; 919,326,310 shadow comparisons, 0 mismatches |
+
+## 1.0.38+mc1.21.1
+
 **PASS** for `bons_and_furious-neoforge-1.0.38+mc1.21.1.jar`.
 
 SHA-256: `e5b600a0008c1abadb81e99182873072d8fd0afddca403e4e44e8adcb3edaec9`
@@ -43,7 +65,7 @@ helpers, with 0 mismatches. Helpers whose code no scripted scene reached are lis
 The terrain probe uses seed `708193841`, generates a two-chunk decoration margin, then compares the interior 4×4 chunks
 at full vertical height in each dimension. Block states use registry names and sorted property names.
 
-## New in this version
+## New in 1.0.38+mc1.21.1
 
 - 34 of the 51 switches Bons and Furious 1.0.36 added (on by default): L_Ender's Cataclysm, Lionfish API
   models, item renderers for Aquaculture and Jaden's Nether Expansion, Distant Horizons, Entity Model Features, and
