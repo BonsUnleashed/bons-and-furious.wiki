@@ -17,40 +17,24 @@ This wiki describes **every one of the 306 controls plus the separate Trackwork 
 
 ## Measured on top of an already optimized modpack
 
-**5.6× faster world generation. 4.8× faster spawn preparation. Previously measured: +10% average FPS with 64 animated mobs and +29% 1% lows in a GPU-bound scene.**
+Both sides kept **ModernFix, FerriteCore, Radium and C2ME**. The client also kept **Embeddium, ImmediatelyFast and EntityCulling**, plus Oculus, Distant Horizons, Complementary shaders and Fresh Animations. These gains come from adding Bons and Furious to that stack.
 
-**These gains are ON TOP of the major performance mods already running in the test pack.** Both sides of the comparison keep **ModernFix, FerriteCore, Radium and C2ME**; the client also keeps **Embeddium, ImmediatelyFast and EntityCulling**, along with **Oculus, Distant Horizons, Complementary shaders and Fresh Animations**. The comparison adds or removes Bons and Furious from that existing setup. The figures below separate the latest 1.0.26 benchmark from the earlier clean FPS test.
+**5 October 2026 · Forge 1.20.1 · Bons and Furious 1.0.31 · four measured runs per arm.** Each comparison used the same machine and matched settings, with and without Bons. The server and client results below came from different machines.
 
-### Latest whole-pack results — 1.0.26, 2 October 2026
-
-Four matched runs per arm, ABBA-ABBA order, same PC and seed; the reference pack had 471 server / 510 client mod JARs at the snapshot. C2ME was enabled on both sides, with `reduceLockRadius=false` throughout this test.
-
-| Workload | With Bons and Furious 1.0.26 | Same stack without Bons | Result |
+| Workload | Without Bons | With Bons 1.0.31 | Result |
 | --- | ---: | ---: | --- |
-| Dedicated server, 512 new chunks | 102 s | 567 s | **5.6× throughput** |
-| First 4 chunks of a new world | 23.5 s | 238 s | **90% less time** |
-| New singleplayer world, spawn preparation | 58 s | 277 s | **4.8× faster** |
-| Game launch to standing in a new world | 242 s | 482 s | **50% less time** |
-| CPU time per generated chunk | 0.56 s | 2.91 s | **81% less CPU** |
-| Memory allocated per generated chunk | 308 MB | 2,460 MB | **87% less allocation** |
-| Distant Horizons LOD records, same 4-minute session | 8,259 | 1,960 | **4.2× as many records built** |
+| Generate 512 chunks, dedicated server | 436 s | 48 s | **9.2× throughput** |
+| Launch the game and enter a new world | 588 s | 257 s | **56% less waiting** |
+| 64 animated mobs, average FPS | 54.6 | 64.0 | **17% higher** |
+| Same mob scene, 1% low FPS | 31.4 | 42.1 | **34% higher** |
 
-Client start-up before loading a world was 128 vs 136 s (6% faster). Server start-up was unchanged; live heap after server start-up was **70 MB higher** (2.30 vs 2.23 GB). Allocation saved while generating is separate from memory retained. These are whole-modpack results for this PC, pack and seed, not promises for every setup.
+Server: Core Ultra 9 285K. Client: Ryzen 9 3900X / RTX 3080, 1080p with shaders. C2ME's `reduceLockRadius` was enabled. The FPS test used the same saved world, with Distant Horizons generation off and JEI's background work finished.
 
-### Measured FPS gains — earlier 1.0.21 benchmark, 30 September 2026
+Generation also used **83% less CPU time** and approximately **90% less memory allocation per chunk**. That is less temporary garbage, not 90% less RAM: live server heap after startup was about 30 MiB higher with Bons.
 
-The same saved scenes were drawn with the client optimization stack above enabled in both arms, shaders and resource packs on, Distant Horizons generation off, four runs each. These are **measured 1.0.21 results**, retained as historical evidence; they are not a new 1.0.26 FPS measurement.
+Results depend on the pack, settings and hardware. CPU savings may give little extra FPS when the GPU is the limit. This test does not establish how much faster 1.0.31 is than 1.0.26: the machines and settings changed. The same-run 1.0.30 comparison showed similar generation and steady mob-scene FPS.
 
-| Same-scene rendering workload | With Bons 1.0.21 | Same stack without Bons | Result |
-| --- | ---: | ---: | --- |
-| 64 animated mobs, average FPS | 72.6 | 66.1 | **+10%** |
-| 64 animated mobs, 1% low FPS | 40 | 35 | **+16%** (from unrounded data) |
-| GPU-bound overlook, 1% low FPS | 89 | 69 | **+29%** |
-| GPU-bound overlook, average FPS | 172 | 171 | No significant change |
-
-The 1.0.26 saved-world baseline froze its integrated server in all four runs, while the Bons runs kept 20 TPS. That is documented as a stability result, not used to inflate the FPS comparison. New-world sessions also draw more terrain with Bons, so their frame rates are not a like-for-like comparison.
-
-Every run, the retained earlier results, the baseline mod versions and the method: [Whole-modpack benchmark](https://github.com/BonsUnleashed/bons-and-furious/wiki/Whole-modpack-benchmark).
+[Full results, test method and earlier benchmarks](https://github.com/BonsUnleashed/bons-and-furious/wiki/Whole-modpack-benchmark).
 
 ## Start here
 

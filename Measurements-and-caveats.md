@@ -111,35 +111,35 @@ As for the earlier releases, these are correctness and regression checks, separa
 The public repository contains the complete source (every patch a mixin from 1.0.20) and `build.py`, which reproduces the JAR from your own Forge 1.20.1 SRG development classpath and the dependency builds listed in `upstream-credits.json`. The measurement harnesses, disposable fixture worlds and profiles were part of the author's private workspace and are not in the repository; the figures are quoted from the dated reports produced there.
 
 
-## Published 1.0.26 artifact and latest benchmark
+## Published 1.0.26 artifact and 2 October benchmark
 
 SHA-256 `197c939fe6d9d1fa67c05980db327d21eafd371735236ac2b060b57728f78efa`. The exact JAR passed the final client/server confirmations and the 30-run benchmark on 2 October. The 20 controls added since 1.0.23 are documented on their control pages, including in-game differential checks, byte-identical section meshes and recipe-content comparisons. Full-pack world comparisons were assessed against same-version repeats: biomes identical; block variation remained inside the pack's own baseline. The guard builder now replays Forge's field-to-method coremod before fingerprinting.
 
-[[Whole-modpack benchmark]] separates the latest generation/start-up results from the retained 1.0.21 FPS results. All prominent baseline performance mods remain enabled in both arms. No FPS gain is extrapolated from method timings.
+[[Whole-modpack benchmark]] retains the 1.0.26 generation/start-up results and the earlier 1.0.21 FPS results alongside the newer 5 October comparison. All prominent baseline performance mods remain enabled in both arms. No FPS gain is extrapolated from method timings.
 
 ## Published 1.0.30 artifact
 
 SHA-256 `3b32a46648a917e085f7fa8b21c749c869a409444008ddfbe790a10dd02d1a50`. The 121 controls added since 1.0.27 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off. Figures marked "public value" come from the offline comparison only, because that code hardly runs in the reference pack.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.30. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The 5 October comparison on [[Whole-modpack benchmark]] measured 1.0.30, qualified private build 1.0.31 and the same pack without Bons. Generation and steady mob-scene FPS were similar between the two Bons builds. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.33 artifact
 
 SHA-256 `dbb479dd0151538c904bec668413b3e71ccc989d9caf33522243ecf3eb2a4683`. The five controls added since 1.0.30 are documented on their control pages with the same kind of evidence as before: each one was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game on client and dedicated-server copies of the reference pack, with the switches on and off.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.33. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.33. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.34 artifact
 
 SHA-256 `39caa1e5ad4753bde60807318617c2905c3334c1008e63ea948791155f3c4b66`. The control added in 1.0.34 is documented on [[Distant Horizons]] with the same kind of evidence as before: it was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game. The changed code of every fix was compared the same way on the real classes, and the release was run on client and dedicated-server copies of the reference pack with the switches on and off.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.34. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.34. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.35 artifact
 
 SHA-256 `a424ab941346ac4709b1664f781739621d3ca83bc2d817aa92a2b6f8860f847d`. The control added in 1.0.35 is documented on [[Minecraft]]. It was measured in the running game: a server of the reference pack with a survival player at midnight, the first 400 ticks after monsters start spawning, the control on and off, on two machines, with and without a profiler attached. The release was also run on client and dedicated-server copies of the reference pack with the switches on and off. Every other control is unchanged from 1.0.34, class for class.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.35. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.35. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.36 artifact
 
@@ -147,16 +147,20 @@ SHA-256 `96ec1b62d1c109cf6e24326ca4f1f50d4ee77d4ed715751bcad204ee17adf88c`. The 
 
 One whole-server measurement was made for the new world-generation controls: on a dedicated server of the reference pack, pregenerating two areas of 256 chunks took 12.6 and 12.1 s with them and 23.7 and 20.7 s without them (one run each, Core Ultra 9 285K).
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.36. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.36. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.38 artifact
 
 SHA-256 `4e78bd0684f99cdbda8cf060e52e00f1196eba07057610f44e677748d5c0cba6`. 1.0.38 adds no controls and changes no measurement. It fixes a start-up crash next to Collections Of Optimizations 4.6 with ElysiumAPI (see [[Known conflicts and workarounds]]). It was run against the published 1.0.36 on client and dedicated-server copies of the reference pack: every control made the same decision, and the dedicated server generated the same terrain.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.38. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.38. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
 
 ## Published 1.0.39 artifact
 
 SHA-256 `7a103877d0e4666af75ad6da4508458c2264beb059c4c1b1c53bf78880128008`. 1.0.39 adds no controls and changes no measurement. It fixes chunk saving next to Bye Pregen (see [[Known conflicts and workarounds]]). It was run against the published 1.0.38 on client and dedicated-server copies of the reference pack: every control made the same decision, and the dedicated server generated the same terrain.
 
-The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.39. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with the qualified private 1.0.31 build on 5 October and has not been repeated for 1.0.39. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## 5 October whole-pack comparison
+
+Four measured runs per arm compared qualified private build 1.0.31, public 1.0.30 and no Bons. The 1.0.31 results include 9.2x world-generation throughput, 56% less launch-to-world time and 17% higher average FPS in the matched 64-mob scene. These are Forge 1.20.1 results, not measurements of the current 1.0.39 or NeoForge releases. [[Whole-modpack benchmark]] records the hardware, matched inputs, three server retries, JEI settling limit and historical results.

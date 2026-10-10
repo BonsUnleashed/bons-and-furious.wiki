@@ -1,14 +1,146 @@
 # Whole-modpack benchmark
 
+Minecraft 1.20.1 / Forge. The newest completed and reviewed full-pack comparison below is the 5 October 2026 run with Bons and Furious 1.0.31. It is not a measurement of the current release or the NeoForge port. Earlier runs follow in their own sections with their original hardware and settings.
+
+## 5 October 2026: Bons and Furious 1.0.31
+
+About 9x world-generation throughput, 56% less launch-to-world time and 17% higher average FPS in the matched 64-mob scene, on top of the test pack's existing performance mods. Four measured runs per arm. Server: Core Ultra 9 285K. Client: Ryzen 9 3900X / RTX 3080.
+
+## Results at a glance
+
+| What | Machine | 1.0.31 | 1.0.30 | No Bons | Bons effect |
+|---|---|---:|---:|---:|---|
+| World generation, 512 chunks (dedicated server) | 285K | 47.6 s | 48.4 s | 435.8 s | **9.2x faster** |
+| First 4 chunks outside spawn | 285K | 18.4 s | 18.6 s | 195.6 s | 10.6x faster |
+| Server start, launch to "Done" | 285K | 124.6 s | 123.3 s | 141.9 s | -12% |
+| Game start-up, launch to world start | 3900X | 153.6 s | 152.5 s | 172.5 s | -11% (19 s) |
+| New world, launch to in game | 3900X | 257.1 s | 256.1 s | 588.1 s | **2.3x faster** (5.5 min saved) |
+| New world, spawn loading | 3900X | 41.6 s | 41.9 s | 329.4 s | 7.9x faster |
+| Flying through new terrain: chunks loaded around you | 3900X | 504 of 529 | 505 | 354 | +42% |
+| Same scene, 64 animated mobs: average FPS | 3900X / 3080 | 64.0 | 63.6 | 54.6 | **+17%** |
+| Same scene, 64 mobs: 1% low FPS | 3900X / 3080 | 42.1 | 41.1 | 31.4 | +34% |
+| Same scene, first minute after joining: average FPS | 3900X / 3080 | 157.0 | 137.0 | 100.4 | +56% (JEI settling, see below) |
+| Live server heap after boot | 285K | +30 MiB | +39 MiB | baseline | +1.3% (half is DH buffer noise) |
+
+Every Bons-vs-no-Bons row: 4 runs per arm, all ranges separate, exact permutation p = 0.029 (the smallest possible
+with 4 + 4). **1.0.31 vs 1.0.30: no difference in world generation, server start, memory or steady FPS.** 1.0.31's JEI
+controls make the game settle 17 s sooner after joining (below), new worlds saved about 5% more Distant Horizons LOD
+data, and client start-up was 1-3 s slower (+0.7% in the played cohort, not significant; +1.8%, p 0.029, in the
+same-scene cohort), in line with GitHub issue #3. The start-up fix in 1.0.32 is not measured here.
+
+## Design
+
+- **anarchomedia** (Core Ultra 9 285K, 64 GB): dedicated-server cohort, 16 runs = 1.0.31 / 1.0.30 / 1.0.31 with its
+  three new controls off / no Bons, 4 each, order ABCD DCBA x2; then single attribution runs (all switches off, no
+  terrain switches, no "given back" switches). Fresh world, fixed seed, warm-up of 4 chunks, then 2 x 256 chunks.
+- **downstairs** (Ryzen 9 3900X, 32 GB, RTX 3080): singleplayer, 3 arms x 4, order ABC CBA x2. "Played": a fresh world
+  with shaders and Distant Horizons, arrival + 90 s flight. "Fixed": one frozen saved world, DH generation off, a static
+  overlook (30-60 s after joining) and a scene with 64 animated mobs (68-98 s). 1920x1080, Complementary + Euphoria
+  Patches + ACLight, 19 resource packs, 14 GiB heaps, spark at defaults.
+- Inherited from benchmark v3: dispenser start-up guard in every client arm, original lake jars, tick-liveness gate,
+  identical frozen inputs per worker (both re-hashed after the runs: 39,271 files, 0 changed).
+- Numbers compare only within one machine. Nothing here compares with the published 5900X figures.
+
+## Dedicated server (285K)
+
+| Metric | 1.0.31 | 1.0.30 | 1.0.31 new off | No Bons | 1.0.31 vs none |
+|---|---:|---:|---:|---:|---:|
+| 512 chunks, wall (s) | 47.6 [44.9-48.9] | 48.4 [47.4-48.4] | 47.1 [45.3-48.4] | 435.8 [433.5-438.6] | -89.1% |
+| Chunks per second | 10.8 | 10.6 | 10.9 | 1.18 | 9.2x |
+| JVM CPU-seconds per chunk | 0.43 | 0.44 | 0.44 | 2.52 | -83% |
+| Allocation per chunk (MiB, GC-derived) | 198 | 195 | 205 | 2,026 | -90% |
+| First 4 chunks outside spawn (s) | 18.4 | 18.6 | 18.4 | 195.6 | -91% |
+| Launch to "Done" (s) | 124.6 | 123.3 | 123.3 | 141.9 | -12% |
+| Server "Done (Xs)" world start (s) | 28.2 | 28.0 | 27.9 | 41.2 | -32% |
+| Live heap after boot (MiB) | 2,274 | 2,283 | 2,253 | 2,245 | +1.3% |
+| Heap without int[] (MiB) | 2,143 | 2,142 | 2,142 | 2,128 | +0.7% |
+| Idle CPU, cores | 0.58 | 0.54 | 0.55 | 0.64 | no difference (p 0.6) |
+
+Medians [min-max], n = 4. 1.0.31 vs 1.0.30 and 1.0.31 vs "new off": every difference within run-to-run noise (all
+p >= 0.2), as expected for client-only controls; the "new off" arm doubles as a null check of the method.
+
+- **Attribution** (single runs): all switches off 433.0 s, no terrain switches 417.8 s, no "given back" switches 48.9 s.
+  The whole generation gain comes from the terrain switches, as in v2 and v3.
+- **Heap**: +30 MiB median with Bons, of which int[] +17 MiB (Distant Horizons light-buffer noise, KNOWLEDGE
+  2026-10-03). Bons' own caches are about 3 MiB (`TagIds$IdSet` 1.7, `ClimateBoundsShare$Entry` 1.4).
+- **World identity** (8 same-arm and 8 cross-arm pairs, decoded block/biome palettes, 552 shared full chunks):
+  biomes 100% equal in every pair; equal block sections 92.1-93.9% in same-arm pairs and 92.2-93.9% across arms.
+  Cross-arm differences sit inside the run-to-run spread, so there is no sign that Bons changes what is generated.
+  (The run-to-run spread itself is the C2ME generation-order race also seen in the 1.0.32 qualification.)
+
+## New world, as played (3900X / 3080)
+
+| Metric | 1.0.31 | 1.0.30 | No Bons | 1.0.31 vs none |
+|---|---:|---:|---:|---:|
+| Launch to world start (start-up, s) | 153.6 [152.1-154.2] | 152.5 [150.5-153.8] | 172.5 [171.9-173.8] | -11% |
+| Launch to in game (s) | 257.1 [255.0-259.1] | 256.1 [255.4-256.7] | 588.1 [585.6-596.3] | -56% |
+| Spawn loading, game timer (s) | 41.6 | 41.9 | 329.4 | -87% |
+| World start to in game (s) | 103.3 | 103.5 | 415.9 | -75% |
+| Seconds until 476 of 529 chunks are loaded on arrival | 2.1 | 2.4 | 3.7 | -42% |
+| Flight: mean chunks around the player (of 529) | 504 | 505 | 354 | +42% |
+| Flight: share of time with >= 476 chunks loaded | 100% | 100% | 18% | |
+| Distant Horizons LOD rows saved | 8,234 | 7,847 | 596 | 13.8x |
+| Server tick during arrival / flight (ms) | 12.9 / 11.3 | 13.4 / 11.2 | 19.6 / 15.3 | -34% / -26% |
+
+No FPS is compared here: the arms draw different amounts of terrain. Reproducibility check: benchmark v3 measured the
+same machine and pack on 2026-10-04 at 258.1 s (1.0.30) and 595.5 s (no Bons) launch to in game; today 256.1 s and
+588.1 s, within about 1%.
+
+## Same scene, FPS (3900X / 3080)
+
+| Metric | 1.0.31 | 1.0.30 | No Bons | 1.0.31 vs none | 1.0.31 vs 1.0.30 |
+|---|---:|---:|---:|---:|---:|
+| 64 mobs: average FPS | 64.0 [63.0-64.4] | 63.6 [61.6-64.5] | 54.6 [54.1-54.9] | +17% | +0.7% (p 0.54) |
+| 64 mobs: 1% low FPS | 42.1 | 41.1 | 31.4 | +34% | +2% (p 0.23) |
+| 64 mobs: 99th percentile frame time (ms) | 21.5 | 21.6 | 29.4 | -27% | -0.5% |
+| 64 mobs: GPU use | 39% | 39% | 38% | CPU-bound in all arms | |
+| 64 mobs: server tick (ms) | 7.3 | 7.4 | 12.3 | -41% | |
+| Overlook, first minute: average FPS | 157.0 [156.6-157.4] | 137.0 [136.2-137.7] | 100.4 [99.0-101.9] | +56% | +15% (p 0.029) |
+| Overlook, first minute: 1% low FPS | 85.2 | 70.3 | 32.2 | +165% | +21% |
+| Overlook, first minute: GPU use | 98% | 84% | 60% | | |
+| Overlook after JEI finished: average FPS | 157.0 [156.6-157.4] | 156.7 [156.6-157.3] | 148 (3-4 s window) / 152 (58-60 s) | about +3-6% | 0% |
+
+**Why the overlook numbers need care.** The pack's Bons JEI Deferral mod builds JEI's 124,833 anvil and grindstone
+recipes in 2 ms slices per frame after the join. The static overlook (30-60 s after joining) overlaps that work
+differently per arm:
+
+| Arm | Deferral finished after join | Its render-thread work | JEI start |
+|---|---:|---:|---:|
+| 1.0.31 | 27.6 s [26.9-28.9], before the overlook | 4.9 s | 20.2 s |
+| 1.0.30 | 44.5 s [43.9-45.5], half the overlook | 9.4 s | 20.1 s |
+| No Bons | 56.2 s [55.0-57.6], almost all of it | 10.8 s | 31.6 s |
+
+So the first-minute gaps are real (1.0.31's JEI controls halve that work in game and the game settles 17 s sooner;
+Bons as a whole starts JEI 11 s faster), but they are not steady-state FPS. Once the deferral is over, 1.0.31 and
+1.0.30 both run the overlook at 157 FPS with the 3080 at 98%: that view is GPU-bound with shaders, so CPU savings cannot
+show there. The mob scene (no JEI overlap in any arm, CPU-bound) is the clean FPS comparison: +17% average, +34% 1% lows.
+
+All 12 same-scene runs drew the same frozen world (one tree hash, unchanged after the runs), 64/64 mobs, DH generation
+disabled natively, window active 100%, longest server tick gap 0.07 s. Screenshots of every arm match.
+
+## Reliability and limits
+
+All 24 client runs completed without failures. The server cohort required three retries after JVM-internal crashes; failed attempts were retained. The server numbers therefore come from completed runs on a machine with an unresolved stability issue. The optional RTX 4090 client cohort was not used.
+
+The client comparison had the same dispenser-registration startup guard in every arm. No-Bons runs used a test copy of Kismet without its Bons dependency. Other frozen inputs were matched within each machine and checked unchanged after the runs.
+
+C2ME reduceLockRadius was enabled; Distant Horizons used eight generation threads in the new-world tests. These settings and machines differ from the 2 October test, so the two speedup ratios are not a version-to-version improvement measurement. The same-scene FPS test disabled Distant Horizons generation. Only the mob scene was clear of JEI startup work in all arms; the early overlook is not a steady-state FPS result.
+
+No whole-pack measurements of 1.0.33 through 1.0.39 or the NeoForge build are included here. The 1.0.31 build was a qualified private build; 1.0.30 was the public comparison build. This run does not show a significant generation or steady mob-scene FPS gain between those two builds.
+
+
+## Historical benchmarks: 2 October and 30 September 2026
+
+
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 ## Measured on top of an already optimized modpack
 
 **5.6× faster world generation. 4.8× faster spawn preparation. Previously measured: +10% average FPS with 64 animated mobs and +29% 1% lows in a GPU-bound scene.**
 
-**These gains are ON TOP of the major performance mods already running in the test pack.** Both sides of the comparison keep **ModernFix, FerriteCore, Radium and C2ME**; the client also keeps **Embeddium, ImmediatelyFast and EntityCulling**, along with **Oculus, Distant Horizons, Complementary shaders and Fresh Animations**. The comparison adds or removes Bons and Furious from that existing setup. The figures below separate the latest 1.0.26 benchmark from the earlier clean FPS test.
+**These gains are ON TOP of the major performance mods already running in the test pack.** Both sides of the comparison keep **ModernFix, FerriteCore, Radium and C2ME**; the client also keeps **Embeddium, ImmediatelyFast and EntityCulling**, along with **Oculus, Distant Horizons, Complementary shaders and Fresh Animations**. The comparison adds or removes Bons and Furious from that existing setup. The figures below separate the 1.0.26 benchmark from the earlier clean FPS test.
 
-### Latest whole-pack results — 1.0.26, 2 October 2026
+### Earlier whole-pack results — 1.0.26, 2 October 2026
 
 Four matched runs per arm, ABBA-ABBA order, same PC and seed; the reference pack had 471 server / 510 client mod JARs at the snapshot. C2ME was enabled on both sides, with `reduceLockRadius=false` throughout this test.
 
