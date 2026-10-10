@@ -1,6 +1,6 @@
 # ModernFix
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **ModernFix 5.27.77** (mod id `modernfix`): the stronghold position cache is given back while C2ME is installed, the model-location set is walked in order, each cube definition remembers the cube ModernFix shares for it, and JEI's creative tabs are counted with a hash index. How an option is given back is explained on [Radium Re-Reforged](Radium-Re-Reforged#how-an-option-is-given-back). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

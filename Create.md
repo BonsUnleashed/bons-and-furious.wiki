@@ -1,6 +1,6 @@
 # Create
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Create 6.0.8** (mod id `create`), all added in 1.0.30: contraption collision boxes are built in one pass, and three changes make funnel extraction and contraption storage cheaper. Create itself shipped these ideas only for Minecraft 1.21.1; each section names its source. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

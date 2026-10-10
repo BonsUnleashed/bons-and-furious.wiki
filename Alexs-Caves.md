@@ -1,6 +1,6 @@
 # Alex's Caves
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

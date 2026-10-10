@@ -1,6 +1,6 @@
 # Oculus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Fourteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices.
 

@@ -1,6 +1,6 @@
 # Spawn
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Spawn 4.0.7-1.20.1** (mod id `spawn`): sea-life decorations tick without a new `Random` per tick and remember whether their block state is waterlogged, the fly check skips entities without flies, and a fix stops the zombified-flower ground search at the bottom of the world (inside a Distant Horizons generation region it never ended). Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

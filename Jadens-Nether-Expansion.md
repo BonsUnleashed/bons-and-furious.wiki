@@ -1,6 +1,6 @@
 # Jaden's Nether Expansion
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Jaden's Nether Expansion 2.3.5** (mod id `netherexp`). One is a fix: an antidote whose stored effect is malformed or no longer exists no longer throws. Since 1.0.36 the Jackhammer Fist, the Pump-Charge Shotgun and the Shotgun Fist reuse one item renderer each on the client. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

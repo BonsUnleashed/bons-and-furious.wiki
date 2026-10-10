@@ -1,6 +1,6 @@
 # L_Ender's Cataclysm
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 171-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Twelve controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), all added in 1.0.36. On both sides: capabilities are kept on the entity, area attacks and the Monstrous Helm look for targets only when they can act, and Coral Golems read their swim flag first. On the server: the leg probes of Clawdians and Ancient Remnants are skipped (only the client reads the leg heights), and the Leviathan's rift and the Netherite Monstrosities break blocks with less work. On the client: beams look for entities only on the server, the arm-pose event is built only when a listener can act, idle bosses skip their keyframe pass, shield layers reuse the pose just computed, item renderers are reused, and a fix lets the lightning and sound caches release old worlds. Its models are drawn with [[Lionfish API]], which has two more controls for them. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
