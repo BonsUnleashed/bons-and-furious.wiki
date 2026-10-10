@@ -1042,6 +1042,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Measured:** block section 930 -> 325 ns and 4.7 -> 1.4 KB for everything after the palette packing, biome section 430 -> 250 ns and 2.2 -> 1.2 KB: about 37 us and 210 KB less per saved chunk of 48 sections (Core Ultra 9 285K). 10,000 real chunks (960,000 section palettes, 99.9% written directly) and 900 synthetic palettes of every kind gave identical NBT bytes, also after the same later edits.
 
+**Since 1.0.39.** Chunk sections that another mod keeps in its own block storage are left to the regular writer. Bye Pregen 1.1.2.4 keeps chunks that are still being generated that way, and with 1.0.36 to 1.0.38 those chunks were not saved (the log shows `Failed to save chunk` with `UnsupportedOperationException`). On those versions, set `vanilla_chunk_palette_direct_nbt=false` next to Bye Pregen.
+
 ---
 
 ### vanilla_ticking_tracker_prune

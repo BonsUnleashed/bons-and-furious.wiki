@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.38 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.39 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -138,7 +138,7 @@ The reference pack that every measurement comes from runs Embeddium, Immediately
 - **Accelerated Rendering** (tested 1.0.14 with Oculus 1.8.0): works together since 1.0.30; see [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse). With 1.0.27 the two crashed the game when entities were drawn with shaders on.
 - **TaCZ Tweaks**: works together since 1.0.30; `tacz_sync_scope` steps aside while it is installed (see [TaCZ](TaCZ#tacz_sync_scope)). With 1.0.27 the game stopped at start.
 - **FastChunkGen** (tested 0.3) and **LighterCitadel** (tested 1.0): run together with 1.0.34 on 6 October 2026 without errors; details on [[Redundant mods]].
-- **Bye Pregen** (tested 1.1.2.4 for Forge 1.20.1): run together with 1.0.34 on 6 October 2026; details on [[Redundant mods]].
+- **Bye Pregen** (tested 1.1.2.4 for Forge 1.20.1): run together with 1.0.34 on 6 October 2026 and with 1.0.39 on 10 October 2026 (saving chunks, also next to FastChunkGen 0.31); details on [[Redundant mods]].
 - **Mobtimizations** (tested 1.0.1 for Forge 1.20.1, with CoroUtil 1.3.7): run together with 1.0.34 and 1.0.35 in a large pack on 8 October 2026. It changes how monsters pick targets, wander and find paths, and Bons and Furious changes none of those methods; tick times at night were about the same with and without it.
 - **More mods run together with 1.0.34** on 6 October 2026, among them Canary, ServerCore, Krypton Reforged, Noisium and Rubidium: the results are on [[Compatibility]], the cases worth knowing on [[Known conflicts and workarounds]].
 

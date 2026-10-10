@@ -154,3 +154,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26
 SHA-256 `4e78bd0684f99cdbda8cf060e52e00f1196eba07057610f44e677748d5c0cba6`. 1.0.38 adds no controls and changes no measurement. It fixes a start-up crash next to Collections Of Optimizations 4.6 with ElysiumAPI (see [[Known conflicts and workarounds]]). It was run against the published 1.0.36 on client and dedicated-server copies of the reference pack: every control made the same decision, and the dedicated server generated the same terrain.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.38. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.39 artifact
+
+SHA-256 `7a103877d0e4666af75ad6da4508458c2264beb059c4c1b1c53bf78880128008`. 1.0.39 adds no controls and changes no measurement. It fixes chunk saving next to Bye Pregen (see [[Known conflicts and workarounds]]). It was run against the published 1.0.38 on client and dedicated-server copies of the reference pack: every control made the same decision, and the dedicated server generated the same terrain.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.39. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

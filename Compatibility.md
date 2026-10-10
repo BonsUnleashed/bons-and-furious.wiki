@@ -79,7 +79,7 @@ All of these were run on 6 October 2026 on Forge 47.4.16. "Server" and "client" 
 | Just Enough Freezes (FastJEI) | 2.0 | Client | Works together. Run with JEI 15.59.0.212; the game joined a world with both. |
 | FastChunkGen | 0.3 | Server | Works together; same terrain, with and without ModernFix. Some world-generation controls stand down or step aside for its versions; see [[Known conflicts and workarounds]]. |
 | LighterCitadel | 1.0 | Server and client | Works together. Run with Citadel 2.6.1. No method in common. |
-| Bye Pregen | 1.1.2.4 | Server | Works together; same terrain, with and without ModernFix. Three world-generation controls stand down for its versions; see [[Known conflicts and workarounds]]. |
+| Bye Pregen | 1.1.2.4 | Server | Works together; same terrain, with and without ModernFix. Three world-generation controls stand down for its versions; see [[Known conflicts and workarounds]]. With 1.0.36 to 1.0.38, chunks that were still being generated were not saved; fixed in 1.0.39. |
 | Collections Of Optimizations | 4.4 | Server and client | Works together since 1.0.27; same terrain. Run with Alex's Caves, GeckoLib and Architectury. For every change both mods make, exactly one copy runs; see [[Known conflicts and workarounds]]. Since 1.0.36 the same rule covers its version 4.6 (checked on the game's classes, and run in a game with ElysiumAPI since 1.0.38). With ElysiumAPI installed too, 1.0.36 stopped at start; use 1.0.38. |
 | C2ME, the `c2meforge` port | 0.2.0-forge.9.8 | Server | Works together since 1.0.33; same terrain. Three terrain controls step aside for it and three more stand down; see [[Known conflicts and workarounds]]. With 1.0.30 the world did not load. |
 | Biolith | 1.0.1-beta.1 | Server | Works together since 1.0.33; same terrain. With 1.0.30 the world did not load; see [[Known conflicts and workarounds]]. |
@@ -115,7 +115,7 @@ These optimization mods were not run. Their patches were compared with ours and 
 | LighterCitadel 1.0 | Yes. Run together on a dedicated server and on a client. The two change no method in common. |
 | Accelerated Rendering 1.0.14 | Yes, since 1.0.30. Run together with Oculus and a shader pack switched on. With 1.0.27 the two crashed. |
 | TaCZ Tweaks | Yes, since 1.0.30. `tacz_sync_scope` steps aside with one log line while TaCZ Tweaks is installed. Run together on a dedicated server (TaCZ 1.1.5 with TaCZ Tweaks 2.5.0, and TaCZ 1.1.8 with TaCZ Tweaks 2.14.2). With 1.0.27 the game stopped at start. |
-| Bye Pregen 1.1.2.4 | Yes. Run together on a dedicated server; same terrain. On Minecraft 1.21.1 a start-up crash with it is fixed since 1.0.30+mc1.21.1. |
+| Bye Pregen 1.1.2.4 | Yes, with 1.0.39 or newer. Run together on a dedicated server; same terrain. With 1.0.36 to 1.0.38, chunks that were still being generated were not saved. On Minecraft 1.21.1 a start-up crash with it is fixed since 1.0.30+mc1.21.1. |
 | Biolith (on Minecraft 1.21.1 it is inside Quark) | Yes, since 1.0.33, and since 1.0.30.1+mc1.21.1 on Minecraft 1.21.1. Older releases need `vanilla_climate_rtree_flat_bounds=false`. |
 | Collections Of Optimizations 4.4 | Yes, since 1.0.27. Version 4.6: since 1.0.36 only one copy of each shared change runs. With ElysiumAPI installed too, use 1.0.38: 1.0.36 stopped at start. |
 | HariPlayer 2.0 | Yes, since 1.0.36. With 1.0.30 to 1.0.35 every login stalled; set `vanilla_connection_flush_batching=false` there. In four test logins with HariPlayer and 1.0.36 every one went through. |

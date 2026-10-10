@@ -482,7 +482,7 @@ These mods were put into a small test game together with Bons and Furious 1.0.34
 | Alex's Mobs: Tweaks | 1.3.3 | Server | Works together; same terrain. |
 | Alloyium | 1.0.0 | Client | Works together. |
 | Biolith | 1.0.1-beta.1 | Server | Works together since 1.0.33; same terrain. With 1.0.30 the world did not load; see [[Known conflicts and workarounds]]. |
-| Bye Pregen | 1.1.2.4 | Server | Works together; same terrain, with and without ModernFix. Three world-generation controls stand down for its versions; see [[Known conflicts and workarounds]]. |
+| Bye Pregen | 1.1.2.4 | Server | Works together; same terrain, with and without ModernFix. Three world-generation controls stand down for its versions; see [[Known conflicts and workarounds]]. With 1.0.36 to 1.0.38, chunks that were still being generated were not saved; fixed in 1.0.39. |
 | C2ME, the `c2meforge` port | 0.2.0-forge.9.8 | Server | Works together since 1.0.33; same terrain. Three terrain controls step aside for it and three more stand down; see [[Known conflicts and workarounds]]. With 1.0.30 the world did not load. |
 | Canary | 0.3.3 | Server | Works together; same terrain. Two warning lines in the log; see [[Known conflicts and workarounds]]. |
 | Chloride | 1.8.1 | Client | Works together. Run with Embeddium 0.3.31. |
