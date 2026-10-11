@@ -440,6 +440,8 @@ These eight only load on a client. `frame_pacing` is the one deliberate change a
 
 **Switching it off.** Set `frame_pacing=false`, or use the legacy `-Dbons_and_furious.framePacing=false` (1.0.15 and earlier: `-Dbons.pure.framePacing=false`, which newer builds still accept). Because this is a behaviour change, it has always had its own switch, even before every other patch got one.
 
+**Since 1.0.41.** The limiter call is queued for the display update, which runs it just before the buffer swap, instead of being made from the mixin's own method. The game handles clicks and key presses while the limiter waits, so up to 1.0.40 a crash in almost any menu had that method on its stack, and Forge listed Bons and Furious as the suspected mod even when a data pack or another mod caused it. The timing is the same: one limiter call per frame, before the swap.
+
 ---
 
 ### vanilla_model_bone_lookup

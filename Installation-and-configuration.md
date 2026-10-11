@@ -44,7 +44,7 @@ architectury_event_dispatch=true
 
 Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java)):
 
-- **`true` applies the patch; `false` leaves that target's code exactly as shipped.** Every key ships `true` except `vanilla_background_level_dat` (see its section). Values are case-insensitive; anything else logs a warning and counts as `true`.
+- **`true` applies the patch; `false` leaves that target's code exactly as shipped.** Every key ships `true` except `radium_experimental_tickets_spawning`, `vanilla_background_level_dat` (see their sections). Values are case-insensitive; anything else logs a warning and counts as `true`.
 - **Changes need a restart.** Every patch is applied while its target class is being loaded, so a running game cannot pick up an edit.
 - **Missing keys are appended** with their default and comment block on the next start, so the file stays complete after an update. **Unknown keys are ignored** with one warning line, so a key from a newer or older build does no harm.
 - **The file is read before any game class is transformed.** A Mixin config plugin loads it, which Forge initialises before the game's main class is loaded.
@@ -53,7 +53,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.39: 305 of 306 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: vanilla_background_level_dat
+Bons and Furious 1.0.41: 305 of 307 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat
 ```
 
 ## JVM overrides

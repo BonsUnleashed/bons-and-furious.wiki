@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.39**
+**Minecraft 1.20.1 / Forge 1.0.41**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -110,7 +110,7 @@
 - [[TerraBlender]] (2)
 - [[Terramity]] (1)
 - [[Under the Moon]] (1)
-- [[Valkyrien Skies]] (15)
+- [[Valkyrien Skies]] (16)
 - [[XercaPaint]] (1)
 - [[Trackwork model repair]]
 - [[Living Engineering]] (moved out in 1.0.20)

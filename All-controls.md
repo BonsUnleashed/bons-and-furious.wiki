@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.39, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.41, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
@@ -92,7 +92,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[TerraBlender]] | 2 | 3.0.1.10 |
 | [[Terramity]] | 1 | 0.9.8-forge-1.20.1 |
 | [[Under the Moon]] | 1 | 1.0.5 |
-| [[Valkyrien Skies]] | 15 | 2.4.11 (`valkyrienskies-120-2.4.11`) |
+| [[Valkyrien Skies]] | 16 | 2.4.11 (`valkyrienskies-120-2.4.11`) |
 | [[XercaPaint]] | 1 | 1.20.1-1.0.1 |
 
 ## Minecraft
@@ -817,6 +817,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`valkyrien_entity_handlers`](Valkyrien-Skies#valkyrien_entity_handlers) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
 | [`valkyrien_entity_ship_collision`](Valkyrien-Skies#valkyrien_entity_ship_collision) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
 | [`valkyrien_entity_unloads`](Valkyrien-Skies#valkyrien_entity_unloads) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
+| [`valkyrien_packets_server_thread`](Valkyrien-Skies#valkyrien_packets_server_thread) | Valkyrien Skies 2.4.11 | BOTH | 1.0.40 | fix |
 | [`valkyrien_render_interpolation`](Valkyrien-Skies#valkyrien_render_interpolation) | Valkyrien Skies 2.4.11 | CLIENT | 1.0.15 | opt |
 | [`valkyrien_sculk_vibrations`](Valkyrien-Skies#valkyrien_sculk_vibrations) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix |
 | [`valkyrien_ship_lookups`](Valkyrien-Skies#valkyrien_ship_lookups) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |

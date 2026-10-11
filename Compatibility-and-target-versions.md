@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.39 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.41 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -52,7 +52,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Terramity](Terramity) (`terramity`) | 0.9.8-forge-1.20.1 | BOTH | 1 | All Rights Reserved |
 | [Trackwork](Trackwork-model-repair) (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
 | [Under the Moon](Under-the-Moon) (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
-| [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 15 | Apache-2.0 |
+| [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 16 | Apache-2.0 |
 | [Farmer's Delight](Farmers-Delight) (`farmersdelight`) | 1.20.1-1.3.4 | BOTH / CLIENT | 2 | MIT |
 | [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
 | [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 7 | MIT |

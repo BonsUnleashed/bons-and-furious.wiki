@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and four fixes. They are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it.
+Sixteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and five fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40.
 
 | Key | Patched class | Kind | Since sweep |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Fifteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizat
 | [`valkyrien_spawn_distance`](#valkyrien_spawn_distance) | `MixinChunkMap` | optimization | 5 |
 | [`valkyrien_chunk_bookkeeping`](#valkyrien_chunk_bookkeeping) | `MixinServerLevel` | optimization | 5 |
 | [`valkyrien_sculk_vibrations`](#valkyrien_sculk_vibrations) | `MixinVibrationSystemTicker` + vanilla `VibrationSystem$Ticker` | **fix** | 1 |
+| [`valkyrien_packets_server_thread`](#valkyrien_packets_server_thread) | `VSForgeNetworking` | **fix** | 1.0.40 |
 
 Up to 1.0.19 the scripts were `resources/coremods/furious15-valkyrien-*.js`; from 1.0.20 the mixins are under `src/bons/furious/mixin/valkyrienskies_core/` and `src/bons/furious/mixin/valkyrienskies_mod/`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
 
@@ -257,6 +258,18 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 **What the patch does.** Retires the rejected Mixin's three handlers and applies the same three redirections directly to the vanilla ticker at the intended call sites, supplying world-space event coordinates and calling the ticker's actual private receive method. Empty and non-ship position sources retain their identity.
 
 **Scope.** This restores the receiver/ticker transformations VS intended. It is not a claim that every moving-sculk particle or sensor interaction has been solved.
+
+---
+
+### valkyrien_packets_server_thread
+
+**Since:** 1.0.40 · **Target:** Valkyrien Skies 2.4.11 · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** fix
+
+**Mixin:** [`VSForgeNetworkingServerThreadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrienskies_mod/VSForgeNetworkingServerThreadMixin.java)
+
+**Valkyrien Skies' player packets run on the server thread.** Valkyrien Skies 2.4.x handles every packet a player's client sends it on the network thread, and its standing-on-a-ship packet moves that player there. That races the server thread's entity bookkeeping: rare server crashes ("Exception ticking world" while counting mobs) and kicks ("Ticking player"), always with a player on or beside a ship. The switch copies those packets and runs Valkyrien Skies' own handler on the server thread, in order with the player's other packets; a packet from a player who has left, or one that arrives while the server stops, is dropped like Minecraft's own. Packets to clients are unchanged. A player walking on a moving deck is shown about 0.1 block further behind by others (one tick, like vanilla move packets). One log line at the first packet.
+
+**Measured:** a two-player ship session on a dedicated server: 1,356 player moves on the network thread with 1.0.39, none with 1.0.40 (1,359 packets queued, none dropped or failed).
 
 ---
 

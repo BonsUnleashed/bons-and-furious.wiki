@@ -164,3 +164,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was last measured with t
 ## 5 October whole-pack comparison
 
 Four measured runs per arm compared qualified private build 1.0.31, public 1.0.30 and no Bons. The 1.0.31 results include 9.2x world-generation throughput, 56% less launch-to-world time and 17% higher average FPS in the matched 64-mob scene. These are Forge 1.20.1 results, not measurements of the current 1.0.39 or NeoForge releases. [[Whole-modpack benchmark]] records the hardware, matched inputs, three server retries, JEI settling limit and historical results.
+
+## Published 1.0.41 artifact
+
+SHA-256 `6106736007d8ac7811d54e21f7182f7da846ec186c2b136e1504c8e989c42c46`. 1.0.41 includes 1.0.40, which was not published separately. The control 1.0.40 added is documented on [[Valkyrien Skies]]: on a dedicated server with two players on a sailing ship, Valkyrien Skies moved players on the network thread 1,356 times with 1.0.39 and never with 1.0.40. The `frame_pacing` change of 1.0.41 was checked on the title screen of a test client: a key press handled during the limiter's wait was attributed to Bons and Furious by Forge's crash analysis every time with 1.0.40 and never with 1.0.41. Frame times stayed the same, with one limiter call per frame, there and in a world of the reference pack at a 120 FPS cap. Every other control's code is the same as in 1.0.39.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.41. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

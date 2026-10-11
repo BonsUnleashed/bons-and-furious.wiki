@@ -10,7 +10,7 @@ A workaround is one line. Open `config/bons_and_furious.properties`, set the nam
 
 ## Crashes and failed starts
 
-None is known with 1.0.39. The cases fixed so far are listed under [Fixed](#fixed).
+None is known with 1.0.41. The cases fixed so far are listed under [Fixed](#fixed).
 
 ## Works, with something worth knowing
 
@@ -37,6 +37,7 @@ In these cases nothing breaks. One of the two mods does the work and the other s
 
 | Other mod | What happened | Fixed in |
 |---|---|---|
+| Valkyrien Skies 2.4.11 | Rare server crashes "Exception ticking world" while counting mobs (`this.wrapped` is null, with Radium's experimental spawning switched on by `radium_experimental_tickets_spawning`) and "Ticking player" kicks, always with a player on or beside a ship: Valkyrien Skies moved players standing on a ship from the network thread. `valkyrien_packets_server_thread` runs those packets on the server thread, and `radium_experimental_tickets_spawning` ships switched off. | 1.0.40 (published in 1.0.41) |
 | Bye Pregen 1.1.2.4 | With 1.0.36 to 1.0.38, chunks that were still being generated were not saved: the log shows `Failed to save chunk` with `UnsupportedOperationException`, next to FastChunkGen also from its save worker. Bye Pregen keeps those chunks in its own block storage, and `vanilla_chunk_palette_direct_nbt` could not write it. Chunks that were not saved are generated again when the game needs them. The control now leaves that storage to the regular writer. On the older versions, `vanilla_chunk_palette_direct_nbt=false` avoids it. | 1.0.39 |
 | Bye Pregen 1.1.3.1 on Minecraft 1.21.1 | With 1.0.38+mc1.21.1, chunks that were still being generated were not saved whenever Bye Pregen's own chunk saver was off, which happens when another mod listens for chunk saves: the log shows `Failed to save chunk` with `UnsupportedOperationException`, and NeoForge writes a report for each chunk. With Bye Pregen's saver on it was not affected. On that build, `vanilla_chunk_palette_direct_nbt=false` avoids it. | 1.0.39+mc1.21.1 |
 | Collections Of Optimizations 4.6 with ElysiumAPI | With 1.0.36 the game stopped while it started: the log shows `Critical injection failure` and names `bons$elLean`. Collections Of Optimizations 4.6 removes ElysiumAPI's biome mixin, and `elysium_lean_replacer` works inside that mixin. The control now steps aside when another mod removes it, with one log line that names the mod. On 1.0.36, `elysium_lean_replacer=false` avoids it. | 1.0.38 |
