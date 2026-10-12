@@ -1,4 +1,27 @@
-# Test results (2026-10-10)
+# Test results (2026-10-12)
+
+## 1.0.41+mc1.21.1
+
+**PASS** for `bons_and_furious-neoforge-1.0.41+mc1.21.1.jar`.
+
+SHA-256: `5e271402cca9eae0fa640e1a5a79fa6b8954da2f37e70ef072af787d23181a5f`
+
+What Forge 1.0.40 and 1.0.41 changed, ported: `frame_pacing` queues its FPS limiter call for the display update, and
+`radium_experimental_tickets_spawning` ships off. Tested with Minecraft 1.21.1, NeoForge 21.1.252, Temurin Java 21.0.12.1
+and Radium 0.13.1. Details are in the [port summary](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.41+mc1.21.1/evidence/port-1.0.41/summary.json).
+
+| Check | Result |
+| --- | --- |
+| Build | The unchanged 1.0.39+mc1.21.1 source rebuilds to the published JAR byte for byte; this JAR differs from it only in the two frame pacing classes, the default properties and the version text |
+| Mixin crash-class check over 488 mod jars, overwrite access audit over 489 | Same result as 1.0.39+mc1.21.1, no crash class |
+| Dedicated server, base game | Terrain of every dimension and every switch decision equal to 1.0.39+mc1.21.1, apart from the Radium switch, now off |
+| Dedicated server with Radium 0.13.1 | 1.0.39+mc1.21.1 switches Radium's experimental spawning on; 1.0.41+mc1.21.1 leaves it off and says so in one log line, and with the key set to `true` switches it on as before; the terrain is equal |
+| Key presses handled while the FPS limiter waits, title screen | 39 with 1.0.41+mc1.21.1, none with a method of this mod on its stack; 40 of 40 with 1.0.39+mc1.21.1 had one |
+| A key handler that fails during that wait | With 1.0.39+mc1.21.1 the crash report's stack trace runs through a method of this mod; with 1.0.41+mc1.21.1 it has none (the mod appears only in the list of installed mods) |
+| Frame timing on the title screen (menu cap 60) | 59.7 to 59.8 FPS with 1.0.39+mc1.21.1, 59.6 with 1.0.41+mc1.21.1; p99 frame time 17.6 to 17.7 and 17.6 to 17.7 ms; one limiter call per frame |
+| Frame timing in a world, 120 FPS cap | 118.0 to 118.1 FPS with 1.0.39+mc1.21.1, 117.8 to 118.2 with 1.0.41+mc1.21.1; p99 frame time 9.5 to 9.7 and 9.6 to 9.8 ms; one limiter call per frame |
+| Embeddium client without Iris or Sodium, 76 mods, shadow | World rendered; 1,704,070,326 shadow comparisons, 0 mismatches |
+| Iris and Sodium client with Complementary shaders, 78 mods, shadow | World rendered; 1,518,042,481 shadow comparisons, 0 mismatches |
 
 ## 1.0.39+mc1.21.1
 

@@ -2,6 +2,10 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
+## 1.0.41+mc1.21.1, 2026-10-12 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.41 to Minecraft 1.21.1: 205 of the 307 controls, the same as before. Java 21 and NeoForge 21.1.252 or newer. Changed, as in Forge 1.0.41: `frame_pacing` lets Minecraft make its frame-rate limiter call just before the frame is shown, so a crash in a menu click or key press no longer has a Bons and Furious method on its stack. Changed default, as in Forge 1.0.40: `radium_experimental_tickets_spawning` ships off. Not ported: `valkyrien_packets_server_thread` (Valkyrien Skies has no 1.21.1 build). Dedicated-server checks with and without Radium and the Embeddium and Iris client checks passed. No speed benchmark on 1.21.1. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.41%2Bmc1.21.1).
+
 ## 1.0.39+mc1.21.1, 2026-10-10 (Minecraft 1.21.1 / NeoForge)
 
 Hotfix of the 1.21.1 port: 205 of the 306 controls of 1.0.39, the same as before. Java 21 and NeoForge 21.1.252 or newer. Fixed, as in Forge 1.0.39: with Bye Pregen, chunks that were still being generated were not saved when Bye Pregen's own chunk saver was off (another mod listening for chunk saves turns it off); `vanilla_chunk_palette_direct_nbt` now leaves Bye Pregen's block storage to the regular writer. Dedicated-server checks with Bye Pregen and the Embeddium client check passed. No speed benchmark on 1.21.1. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.39%2Bmc1.21.1).
