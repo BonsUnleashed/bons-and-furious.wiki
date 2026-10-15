@@ -1,6 +1,6 @@
 # Tested mod list
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 This page is part of [[Compatibility]]. It lists the mods Bons and Furious is known to run next to, and says for each list what kind of check stands behind it.
 

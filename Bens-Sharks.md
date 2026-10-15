@@ -1,6 +1,6 @@
 # Ben's Sharks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Ben's Sharks 1.3.0** (mod id `benssharks`): unrelated entity callbacks and idle work are skipped, and repeated prey searches share their results. These are the performance features formerly in Bons Sharks Fix. Despawn and loot changes remain in that separate mod. Each switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

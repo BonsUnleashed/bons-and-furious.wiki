@@ -1,6 +1,6 @@
 # Minecraft
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seventy controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 

@@ -1,6 +1,6 @@
 # JEI
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Eight controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Since 1.0.42, optional recipe deferral moves anvil-book and grindstone work until after joining; it ships off because those recipes appear later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

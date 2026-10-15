@@ -1,14 +1,14 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.41. It uses mod ID `bons_and_furious`, version
-`1.0.41+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.0.42. It uses mod ID `bons_and_furious`, version
+`1.0.42+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.41+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.41+mc1.21.1). This is a separate build from Forge 1.20.1.
+[Download 1.0.42+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.42%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.41+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.0.42+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
@@ -16,10 +16,18 @@ The first launch creates `config/bons_and_furious.properties`. Set a switch to `
 Existing JVM disable flags remain supported. Client rendering patches only run on clients. The same JAR works on
 dedicated servers, where client-only target mods should not be installed.
 
+## Added in 1.0.42
+
+`jei_join_recipe_deferral` spreads JEI anvil-book and grindstone recipe work across frames after joining. It ships off; enable it if you accept those recipes appearing later. Tested against JEI 19.51.0.418, including a disconnect and rejoin and recipes added by a later plugin.
+
+`vanilla_spawn_area_preload` prepares spawn terrain before the first login and ships on. It does not add ticking entities or change the forced-chunk set.
+
+Four Ben's Sharks controls reduce empty-queue work, unrelated tick listeners and item-animation checks, and share compatible prey searches. Tested against the author's NeoForge 1.2.6 beta, not Forge 1.3.0. The beta's upstream potion-effect limitations still apply.
+
 ## Coverage and compatibility
 
-The port ships **205 controls**: 201 switches guarded by 1,726 method or class-shape checks, three
-legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.41 has 307 controls in all; 55 are
+The port ships **211 controls**: 207 switches guarded by 1,959 method or class-shape checks, three
+legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.42 has 313 controls in all; 55 are
 retired because the 1.21.1 target changed or already does the work, and 47 depend on target mods with no 1.21.1
 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every one of them.
 

@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.42+mc1.21.1, 2026-10-15 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.42 to Minecraft 1.21.1: 211 of 313 controls, six added. Java 21 and NeoForge 21.1.252 or newer. Added optional JEI recipe deferral (off by default), spawn preparation (on by default) and four Ben's Sharks controls for its NeoForge 1.2.6 beta. Corrected duplicate initial prey-search rolls and JEI cancellation state in the port. Dedicated-server, JEI reconnect, Sharks and Embeddium/Iris checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.42%2Bmc1.21.1).
 
 ## 1.0.41+mc1.21.1, 2026-10-12 (Minecraft 1.21.1 / NeoForge)
 

@@ -1,9 +1,17 @@
 # Minecraft 1.21.1 port coverage
 
-All 307 controls of Bons and Furious 1.0.41 are accounted for in the Minecraft 1.21.1 port 1.0.41+mc1.21.1. The port ships 205 controls; 55 are retired because their 1.21.1 target changed or already does the work; 47 depend on target mods with no Minecraft 1.21.1 NeoForge build. Of the 51 controls added in 1.0.36, 34 are ported, 13 retired and 4 without a 1.21.1 target; the one added in 1.0.40 has no 1.21.1 target; 1.0.37 to 1.0.39 and 1.0.41 added none.
+Version `1.0.42+mc1.21.1`.
+
+All 313 controls of Bons and Furious 1.0.42 are accounted for: 211 ported, 55 retired because the 1.21.1 target changed or was fixed upstream, 47 target mods unavailable in the recorded Minecraft 1.21.1 / NeoForge survey.
 
 | Control | Added | Status | Explanation |
 | --- | --- | --- | --- |
+| `benssharks_tick_listeners` | 1.0.42 | ported | Guarded no-op domain filters for Ben's Sharks 1.2.6 EntityTickEvent.Pre handlers; original event ordering retained. |
+| `benssharks_work_queue_idle` | 1.0.42 | ported | Skip empty queue allocation; delayed and nested work timing compared on/off. |
+| `benssharks_item_animation_idle` | 1.0.42 | ported | Skip non-Spetum hands; main/offhand server data and client animation transitions checked. |
+| `benssharks_prey_search_merge` | 1.0.42 | ported | Preserve selection/random rolls and priority preemption; first post-start duplicate rolls corrected in qualification. |
+| `jei_join_recipe_deferral` | 1.0.42 | ported | JEI 19.51 anvil/grindstone order/content, late additions and actual reconnect checked; default false. |
+| `vanilla_spawn_area_preload` | 1.0.42 | ported | NeoForge server-start preload, repeated preparation/restart, residency and non-ticking sentinel checked; default true. |
 | `adastra_gravity_primitive` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `alexscaves_equipment_enumeration` | 1.0.27 or earlier | target unavailable | No author-published Minecraft 1.21.1 NeoForge build found in the recorded Modrinth/CurseForge query; original patch retained in the 1.20.1 source. |
 | `alexscaves_item_renderer_reuse` | 1.0.36 | target unavailable | No author-published Minecraft 1.21.1 NeoForge build of Alex's Caves (Modrinth/CurseForge query 2026-10-09, evidence/new-target-discovery-1036.json). |
@@ -259,7 +267,7 @@ All 307 controls of Bons and Furious 1.0.41 are accounted for in the Minecraft 1
 | `vanilla_block_ticking_range_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_camera_fluid_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_chunk_biome_codec_memo` | 1.0.36 | ported | makeBiomeCodec is the same code; holderByNameCodec now hands off to the private Registry.referenceHolderWithLifecycle, which is guarded too. |
-| `vanilla_chunk_palette_direct_nbt` | 1.0.36 | ported | ChunkSerializer.write makes the same four encodeStart calls; DFU 8 still writes Properties before Name and the last property first; every entry is still checked against the real codec at run time. Since 1.0.39+mc1.21.1 a section held in another mod's own block storage (Bye Pregen) always goes through the codec. |
+| `vanilla_chunk_palette_direct_nbt` | 1.0.36 | ported | ChunkSerializer.write makes the same four encodeStart calls; DFU 8 still writes Properties before Name and the last property first; every entry is still checked against the real codec at run time. |
 | `vanilla_chunk_status_name_memo` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
 | `vanilla_climate_last_result_weak` | 1.0.36 | ported | Climate$RTree is unchanged, but Biolith 3.0.10 adds two ThreadLocal fields to it, so the hook now replaces exactly the lastResult field at the constructor's RETURN instead of wrapping every new ThreadLocal; every search still uses the weak slot. |
 | `vanilla_climate_rtree_flat_bounds` | 1.0.27 or earlier | ported | Ported; see runtime qualification and conditional compatibility notes. |
