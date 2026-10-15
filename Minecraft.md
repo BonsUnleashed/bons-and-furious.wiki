@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Sixty-nine controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
+Seventy controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (23) · [Client](#client) (8) · [Server, entities and general](#server-entities-and-general) (38)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (23) · [Client](#client) (8) · [Server, entities and general](#server-entities-and-general) (39)
 
 ---
 
@@ -579,6 +579,7 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_selector_single_type`](#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_tag_index`](#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.29 | opt |
+| [`vanilla_spawn_area_preload`](#vanilla_spawn_area_preload) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.42 | opt |
 | [`vanilla_spawn_gate_visibility_memo`](#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_state_codec_dispatch_memo`](#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_strip_formatting_fast_path`](#vanilla_strip_formatting_fast_path) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
@@ -1115,3 +1116,17 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Idea:** Bellows ("entities are cached based on their type"), idea text only
 
 **Measured:** with 1,800 loaded entities a scan for a rare tag took about 100 microseconds before and 8-10 after (11 to 13 times faster; for a tag a quarter of all entities hold, 3 times), with 4,800 entities about 600 before and 24-28 after; this pack runs about 20 such scans every tick (Forgotten Ruins, Moonlit Monoliths, Blossom). Adding or removing a tag costs about 25 nanoseconds more while a list for that tag exists.
+
+---
+
+### vanilla_spawn_area_preload
+
+**Since:** 1.0.42 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+
+**Mixin:** [`ServerStartingPreloadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_spawn_preload/ServerStartingPreloadMixin.java)
+
+**Spawn area generated while the server starts and kept loaded without ticking.** Vanilla keeps the chunks around spawn loaded, so a new player's spawn spot is always ready. Mods that remove the spawn chunks to save memory and tick time (ModernFix's mixin.perf.remove_spawn_chunks) leave that area to be generated when someone logs in, and the first login after a start, or into a fresh world, can wait long enough to time out. With this switch the server generates the area a first login can need (vanilla's spawn search radius, at most 64 blocks, plus a two-chunk margin) while it starts, before logins open, and keeps it loaded without block or entity ticking. The tickets live in memory only and end with the server. With vanilla's spawn chunks in place that area is already loaded and the switch changes nothing; where they were removed, startup takes longer on a fresh world and the area (about 36 chunks) stays in memory without ticking.
+
+**Idea:** ours
+
+**Measured:** a fresh player's join that hung for about 34 s (past the 30 s login timeout) reached gameplay in 1.2, 0.2 and 0.2 s over three logins. Preparing the 36 chunks took 39 s on a fresh world and about 1 s on an explored one.

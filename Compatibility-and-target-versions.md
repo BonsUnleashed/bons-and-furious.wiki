@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.41 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **85 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.42 targets vanilla Minecraft 1.20.1, Forge 47.4.16 itself, and the **86 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -10,7 +10,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 69 | — |
+| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 70 | — |
 | [Forge](Forge) (`forge`) | 47.4.16 | BOTH / CLIENT | 7 | LGPL-2.1 |
 | [Ad Astra](Ad-Astra) (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
 | [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / CLIENT / SERVER | 5 | LGPL |
@@ -55,7 +55,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH | 16 | Apache-2.0 |
 | [Farmer's Delight](Farmers-Delight) (`farmersdelight`) | 1.20.1-1.3.4 | BOTH / CLIENT | 2 | MIT |
 | [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
-| [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 7 | MIT |
+| [JEI](JEI) (`jei`) | 15.59.0.212 | CLIENT | 8 | MIT |
 | [Relics](Relics) (`relics`) | 0.8.0.13 | BOTH | 2 | All Rights Reserved; our own early-return injection only |
 | [Alex's Mobs](Alexs-Mobs) (`alexsmobs`) | 1.22.9 | BOTH / CLIENT | 3 | LGPL |
 | [Almost Unified](Almost-Unified) (`almostunified`) | 0.11.0 | BOTH | 1 | LGPL-3.0 |
@@ -98,6 +98,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Mekanism](Mekanism) (`mekanism`) | 1.20.1-10.4.13.69 | BOTH | 2 | MIT |
 | [Rats](Rats) (`rats`) | 1.20.1-8.1.3 | CLIENT | 1 | LGPL |
 | [XercaPaint](XercaPaint) (`xercapaint`) | 1.20.1-1.0.1 | CLIENT | 1 | GPL-3.0 |
+| [Ben's Sharks](Bens-Sharks) (`benssharks`) | 1.3.0 | BOTH | 4 | LGPL-3.0 |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 

@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.41**
+**Minecraft 1.20.1 / Forge 1.0.42**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,7 +26,7 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (69)
+- [[Minecraft]] (70)
 - [[Forge]] (7)
 - [[Ad Astra]] (1)
 - [Alex's Caves](Alexs-Caves) (5)
@@ -37,6 +37,7 @@
 - [[Architectury API]] (1)
 - [[Ars Nouveau]] (2)
 - [[Artifacts]] (1)
+- [Ben's Sharks](Bens-Sharks) (4)
 - [[Better Combat]] (1)
 - [[Bosses of Mass Destruction]] (1)
 - [[Butterflies]] (1)
@@ -71,7 +72,7 @@
 - [[ImmediatelyFast]] (3)
 - [[Immersive Engineering]] (1)
 - [Jaden's Nether Expansion](Jadens-Nether-Expansion) (2)
-- [[JEI]] (7)
+- [[JEI]] (8)
 - [[Kiwi]] (1)
 - [[L2 Library]] (2)
 - [L_Ender's Cataclysm](L-Enders-Cataclysm) (12)

@@ -10,7 +10,7 @@ A workaround is one line. Open `config/bons_and_furious.properties`, set the nam
 
 ## Crashes and failed starts
 
-None is known with 1.0.41. The cases fixed so far are listed under [Fixed](#fixed).
+None is known with 1.0.42. The cases fixed so far are listed under [Fixed](#fixed).
 
 ## Works, with something worth knowing
 

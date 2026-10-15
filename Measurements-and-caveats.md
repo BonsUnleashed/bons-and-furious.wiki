@@ -170,3 +170,9 @@ Four measured runs per arm compared qualified private build 1.0.31, public 1.0.3
 SHA-256 `6106736007d8ac7811d54e21f7182f7da846ec186c2b136e1504c8e989c42c46`. 1.0.41 includes 1.0.40, which was not published separately. The control 1.0.40 added is documented on [[Valkyrien Skies]]: on a dedicated server with two players on a sailing ship, Valkyrien Skies moved players on the network thread 1,356 times with 1.0.39 and never with 1.0.40. The `frame_pacing` change of 1.0.41 was checked on the title screen of a test client: a key press handled during the limiter's wait was attributed to Bons and Furious by Forge's crash analysis every time with 1.0.40 and never with 1.0.41. Frame times stayed the same, with one limiter call per frame, there and in a world of the reference pack at a 120 FPS cap. Every other control's code is the same as in 1.0.39.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26 and has not been repeated for 1.0.41. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.42 artifact
+
+SHA-256 `7bf6f24dbfc7813bfadc7b41120270322a66271c5a036bd0d167b6357c9056a6`.
+
+The folded JEI code produced the same 90,260 grindstone recipes in the same order and the same 38,127 anvil recipes; anvil ordering differences were also present between control runs. Ben's Sharks behaviour checks matched stock in all four runs, and 3,900 prey-search checks had no mismatches. The full-pack server comparison matched all 15 terrain digests. These are focused checks, not a new whole-pack benchmark.

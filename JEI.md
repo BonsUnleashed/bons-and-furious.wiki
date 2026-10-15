@@ -2,13 +2,14 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Eight controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Since 1.0.42, optional recipe deferral moves anvil-book and grindstone work until after joining; it ships off because those recipes appear later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`jei_baked_index_background_grams`](#jei_baked_index_background_grams) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_brewing_lookup`](#jei_brewing_lookup) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
 | [`jei_hidden_menu_sync`](#jei_hidden_menu_sync) | JEI 15.59.0.212 / Minecraft 1.20.1 | CLIENT | 1.0.31 | opt |
+| [`jei_join_recipe_deferral`](#jei_join_recipe_deferral) | JEI 15.59.0.212 | CLIENT | 1.0.42 | opt |
 | [`jei_server_item_registry`](#jei_server_item_registry) | JEI 15.59.0.212 + Forge 47.4.16 | CLIENT | 1.0.26 | opt |
 | [`jei_sort_index_keys`](#jei_sort_index_keys) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_tooltip_words`](#jei_tooltip_words) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
@@ -99,3 +100,19 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 **Mixins:** [`AnvilSimulationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/AnvilSimulationMixin.java), [`GrindstoneSimulationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/GrindstoneSimulationMixin.java), [`HiddenMenuSyncMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_startup/HiddenMenuSyncMixin.java)
 
 **JEI: skip synchronization scans on its unobserved anvil and grindstone simulation menus.** Only JEI's own fake menus qualify, and only while they have no listeners or network synchronizer. Every recipe calculation and slot change still runs, with the anvil and grindstone events. What is skipped is the menu's change scan, which keeps a copy of every slot to notice changes. That scan was also where Forge first set up the item capabilities of JEI's input stacks (AttachCapabilitiesEvent); with the switch this happens when a stack is first used instead, as for any item. If an addon attaches an observer, the scan catches up first, so the observer starts from the current state. Without the switch it would also be told about changes left from anvil steps that end without a result, which vanilla does not scan. No mod in this pack observes these menus. Real player menus are unchanged; generated repair and enchantment recipes stay in JEI. Verified in the full-pack fixture with full-NBT recipe comparisons and a listener attached after a hidden update.
+
+---
+
+### jei_join_recipe_deferral
+
+**Since:** 1.0.42 · **Target:** JEI 15.59.0.212 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`VanillaPluginDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/VanillaPluginDeferralMixin.java), [`AnvilRecipeMakerDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/AnvilRecipeMakerDeferralMixin.java), [`GrindstoneRecipeMakerDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/GrindstoneRecipeMakerDeferralMixin.java), [`RecipeManagerInternalDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/RecipeManagerInternalDeferralMixin.java)
+
+**JEI: anvil book and grindstone recipes are built after joining, a little each frame.** JEI 15.59 builds its anvil enchanted-book recipes and its grindstone repair and disenchanting recipes by simulating an anvil or a grindstone for every enchantable item at every level, all while you join a world. In a large pack that holds the join for 10 to 20 seconds and can run past a server's login timeout. With this switch JEI starts as usual with everything else, including its anvil repair recipes, and the anvil book and grindstone recipes are built afterwards in a 2 ms slice of each frame, with JEI's own code and in JEI's own order. Recipes other mods add to those two types are held and added right after them, so the final lists are the same. Off by default because those recipes show up in JEI a minute or two after joining instead of at once. Steps aside when JEI is started off the render thread (Just Enough Threads does that) and when FastJEI is installed (it leaves the disenchanting recipes out on purpose).
+
+**Idea:** ours
+
+**Measured:** full-pack client: JEI's vanilla recipe step during the join 16 -> 8 s; "Starting JEI took" 52 -> 30 s under load. The 124,817 deferred recipes then took about a minute, 12 s of render-thread work in all. Full-NBT recipe dumps: grindstone recipes identical in order, anvil recipes the same set (their order already varies between unpatched runs).
+
+**Ships switched off.** Set the key to `true` to use it.

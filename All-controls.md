@@ -2,13 +2,13 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 205-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.41, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.42, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
 | Mod | Controls | Tested build |
 |---|---:|---|
-| [[Minecraft]] | 69 | 1.20.1 |
+| [[Minecraft]] | 70 | 1.20.1 |
 | [[Forge]] | 7 | 47.4.16 |
 | [[Ad Astra]] | 1 | 1.15.20 |
 | [Alex's Caves](Alexs-Caves) | 5 | 2.0.2 |
@@ -19,6 +19,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Architectury API]] | 1 | 9.2.14 |
 | [[Ars Nouveau]] | 2 | 4.12.7 |
 | [[Artifacts]] | 1 | 9.5.16 |
+| [Ben's Sharks](Bens-Sharks) | 4 | 1.3.0 |
 | [[Better Combat]] | 1 | 1.8.6+1.20.1 (Forge) |
 | [[Bosses of Mass Destruction]] | 1 | 1.1.2 |
 | [[Butterflies]] | 1 | 7.10.9 |
@@ -53,7 +54,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[ImmediatelyFast]] | 3 | 1.5.5 (Forge, `+1.20.4` build) |
 | [[Immersive Engineering]] | 1 | 10.2.0-183 |
 | [Jaden's Nether Expansion](Jadens-Nether-Expansion) | 2 | 2.3.5 |
-| [[JEI]] | 7 | 15.59.0.212 |
+| [[JEI]] | 8 | 15.59.0.212 |
 | [[Kiwi]] | 1 | 11.8.28 |
 | [[L2 Library]] | 2 | 2.5.1-slim (inside Ars Delight 1.2.2); 2.5.1 (inside Ars Delight 1.2.2) |
 | [L_Ender's Cataclysm](L-Enders-Cataclysm) | 12 | 3.16 |
@@ -155,6 +156,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`vanilla_selector_single_type`](Minecraft#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_tag_index`](Minecraft#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](Minecraft#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.29 | opt |
+| [`vanilla_spawn_area_preload`](Minecraft#vanilla_spawn_area_preload) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.42 | opt |
 | [`vanilla_spawn_gate_visibility_memo`](Minecraft#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_state_codec_dispatch_memo`](Minecraft#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
 | [`vanilla_strip_formatting_fast_path`](Minecraft#vanilla_strip_formatting_fast_path) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
@@ -243,6 +245,15 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | Key | Target (tested version) | Side | Since | Kind |
 |---|---|---|---|---|
 | [`artifacts_living_tick_order`](Artifacts#artifacts_living_tick_order) | Artifacts 9.5.16 | BOTH | 1.0.28 | opt |
+
+## Ben's Sharks
+
+| Key | Target (tested version) | Side | Since | Kind |
+|---|---|---|---|---|
+| [`benssharks_item_animation_idle`](Bens-Sharks#benssharks_item_animation_idle) | Ben's Sharks 1.3.0 | BOTH | 1.0.42 | opt |
+| [`benssharks_prey_search_merge`](Bens-Sharks#benssharks_prey_search_merge) | Ben's Sharks 1.3.0 (Minecraft 1.20.1) | BOTH | 1.0.42 | opt |
+| [`benssharks_tick_listeners`](Bens-Sharks#benssharks_tick_listeners) | Ben's Sharks 1.3.0 | BOTH | 1.0.42 | opt |
+| [`benssharks_work_queue_idle`](Bens-Sharks#benssharks_work_queue_idle) | Ben's Sharks 1.3.0 | BOTH | 1.0.42 | opt |
 
 ## Better Combat
 
@@ -521,6 +532,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`jei_baked_index_background_grams`](JEI#jei_baked_index_background_grams) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_brewing_lookup`](JEI#jei_brewing_lookup) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
 | [`jei_hidden_menu_sync`](JEI#jei_hidden_menu_sync) | JEI 15.59.0.212 / Minecraft 1.20.1 | CLIENT | 1.0.31 | opt |
+| [`jei_join_recipe_deferral`](JEI#jei_join_recipe_deferral) | JEI 15.59.0.212 | CLIENT | 1.0.42 | opt |
 | [`jei_server_item_registry`](JEI#jei_server_item_registry) | JEI 15.59.0.212 + Forge 47.4.16 | CLIENT | 1.0.26 | opt |
 | [`jei_sort_index_keys`](JEI#jei_sort_index_keys) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_tooltip_words`](JEI#jei_tooltip_words) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
