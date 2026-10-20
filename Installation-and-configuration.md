@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Minecraft | Java Edition **1.20.1** only (`mods.toml` pins `[1.20.1]`). |
-| Loader | **Forge 47.3.22 or newer** within the 47.x line. 47.3.22 is the declared floor (`mods.toml`); tested with **47.4.16**. NeoForge and Fabric are not supported. |
+| Loader | **Forge 47.3.22 or newer** within the 47.x line. 47.3.22 is the declared floor (`mods.toml`); tested with **47.4.28** and **47.4.16**. NeoForge and Fabric are not supported. |
 | Java | Whatever your Forge 1.20.1 install uses (Java 17 or 21). The helper classes are compiled with `--release 17`. |
 | Dependencies | **None are mandatory.** Every target mod is declared optional with an open version range, so the mod loads in any 1.20.1 Forge pack. |
 | Sides | Install the **same JAR on both client and server**. Client-only entries (rendering, shaders, ambience) never load their classes on a dedicated server; server-side entries do nothing on a client that is not hosting a world. |
@@ -53,7 +53,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.42: 310 of 313 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: jei_join_recipe_deferral, radium_experimental_tickets_spawning, vanilla_background_level_dat
+Bons and Furious 1.0.46: 380 of 383 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral
 ```
 
 ## JVM overrides

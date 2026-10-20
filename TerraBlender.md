@@ -2,12 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two controls for **TerraBlender 3.0.1.10** (mod id `terrablender`), both world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Five controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; three of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
+| [`terrablender_climate_search_distance_reuse`](#terrablender_climate_search_distance_reuse) | TerraBlender 3.0.1.10 with Minecraft 1.20.1 | BOTH | 1.0.46 | opt |
+| [`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.28 | opt |
 | [`terrablender_namespace_rule_memo`](#terrablender_namespace_rule_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
+| [`terrablender_stacked_layer_dedupe`](#terrablender_stacked_layer_dedupe) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | opt |
+| [`terrablender_stacked_layer_save`](#terrablender_stacked_layer_save) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | fix |
 
 ---
 
@@ -27,10 +30,54 @@ Two controls for **TerraBlender 3.0.1.10** (mod id `terrablender`), both world-g
 
 ### terrablender_lazy_namespace_rules
 
-**Since:** 1.0.28 · **Target:** TerraBlender 3.0.1.10 · **Side:** SERVER · **Kind:** opt
+**Since:** 1.0.28 · **Target:** TerraBlender 3.0.1.10 and 3.0.1.11 · **Side:** SERVER · **Kind:** opt
 
 **Mixin:** [`NamespacedSourceDeferMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender/NamespacedSourceDeferMixin.java)
 
-**TerraBlender builds only the surface rules a chunk uses.** For every chunk's surface pass TerraBlender builds the full surface rule tree of every namespace it knows (Minecraft plus every mod that registered surface rules), hundreds of objects each, although a chunk normally reaches one or two of them (review-8 profile: 4.5-25% of all world generation worker allocation sits there). A namespace made only of vanilla rule sources is now built at its first use in the chunk, with the very same call; one that contains any other mod's rule source is built up front as before.
+**TerraBlender builds only the surface rules a chunk uses.** For every chunk's surface pass TerraBlender builds the full surface rule tree of every namespace it knows (Minecraft plus every mod that registered surface rules), hundreds of objects each, although a chunk normally reaches one or two of them. A namespace made only of rule sources this switch has verified is now built at its first use in the chunk, with the very same call; one with anything else is built up front as before. Since 1.0.45 the verified set includes C2ME's surface-rule changes (before, the switch stood down wherever C2ME was installed, this pack included), Oh The Biomes We've Gone's three rule types, and TerraBlender 3.0.1.11 beside 3.0.1.10.
 
-**Measured:** 16,478,967 in-game per-block comparisons with every namespace built up front, all identical (shadow mode, dedicated server without C2ME, 516 new chunks); not benchmarked on its own (review-8 profile: 4.5-25% of all world generation worker allocation sat in this method). With C2ME installed it stands down by itself: C2ME changes a vanilla rule source this switch relies on.
+**Measured:** this pack's live surface rule on real chunks 214.2 -> 33.7 us and 605.1 -> 58.9 KB per chunk (Core Ultra 9 285K, 15 interleaved rounds); 12,683,179 in-game per-block comparisons with C2ME and Oh The Biomes We've Gone, all identical (shadow mode, 512 new chunks); offline 120,756,010 block positions and 22,692,994 rule answers identical.
+
+---
+
+### terrablender_stacked_layer_dedupe
+
+**Since:** 1.0.45 · **Target:** TerraBlender 3.0.1.10 and 3.0.1.11 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`NamespacedSourceLayersMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender_layers/NamespacedSourceLayersMixin.java)
+
+**TerraBlender skips stacked copies of its surface rules.** When level.dat keeps TerraBlender's wrapped overworld or nether surface rule (old MCreator biome mods such as Terramity or Under the Moon, Lithostitched surface rule modifiers, inline presets, with no data pack replacing the saved dimension), TerraBlender wraps it again at every world open, so each chunk builds and walks one more full copy of every namespace's rules per open. A namespace entry equal to one in an outer copy is now skipped: it is asked only after the outer copy answered nothing, and would answer nothing again. Only rules this mod has proven pure are compared. Generated blocks and level.dat stay exactly as before.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+**Measured:** surface pass at 10 stacked copies 8,875 -> 3,201 us and 1,350 -> 364 KB per chunk (Core Ultra 9 285K); 62,914,560 block positions and 31,360,681 rule answers identical offline; 2,083,890 in-game rule answers identical on a world stacked four times.
+
+---
+
+### terrablender_stacked_layer_save
+
+**Since:** 1.0.45 · **Target:** TerraBlender 3.0.1.10 and 3.0.1.11 · **Side:** SERVER · **Kind:** fix
+
+**Mixin:** [`SurfaceRuleManagerLayersMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender_layers/SurfaceRuleManagerLayersMixin.java)
+
+**level.dat stops growing at every world open (TerraBlender).** In the worlds described above, level.dat grows by a full copy of every namespace's surface rules each time the world is opened, and world generation gets one copy slower each time (TerraBlender, Terramity and Biomes O' Plenty: 48 KB more per open). Copies equal to the current rules are now dropped before TerraBlender caches its rule, so the world generates from one copy and saves one copy; a world already stacked is repaired at its next save. Generated blocks are identical. With the switch off, stacking resumes from wherever the world is.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1): its option terrablender.dedupeStackedLayers flattens the same repeated layers in getNamespacedRules. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** dedicated server, 3 starts: 1/2/3 copies in level.dat -> 1/1/1, chunk digests identical at every start; a world stacked 3 times kept 1 copy at its next save, chunks identical to the stacked run (Core Ultra 9 285K).
+
+---
+
+### terrablender_climate_search_distance_reuse
+
+**Since:** 1.0.46 · **Target:** TerraBlender 3.0.1.10 with Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ClimateDistanceTerraBlenderSiteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_climate_distance/ClimateDistanceTerraBlenderSiteMixin.java)
+
+**TerraBlender's biome searches reuse known distances too.** TerraBlender searches its regions' climate trees from its own code, with the game's own distance function. This switch lets vanilla_climate_search_distance_reuse recognise those searches: it notes the function where TerraBlender creates it and changes nothing else, so the faster search above covers them too (97% of all biome searches in this pack). It does nothing while vanilla_climate_search_distance_reuse is off.
+
+**Idea:** Moonrise, idea text only
+
+**Measured:** In a pack pregen (Core Ultra 9 285K) 12,928,269 of 13,358,836 biome searches came from TerraBlender's two call sites; with both switches on, TerraBlender's merged lookup gives vanilla's biome in 40,000 offline lookups, and its searches take the timing of the switch above.

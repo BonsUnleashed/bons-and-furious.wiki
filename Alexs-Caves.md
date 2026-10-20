@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Five controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Six controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. One, added in 1.0.45, answers the screen-shake search without walking the entity sections while no shaking mob exists. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@ Five controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its m
 | [`alexscaves_item_renderer_reuse`](#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt | 248 → 39 ns and 1,400 → 16 B per draw |
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt | one POI query instead of two |
 | [`alexscaves_rare_biome_column_memo`](#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt | 112 → 20 ns and 422 → 5 B per lookup |
+| [`alexscaves_shake_scan_presence_gate`](#alexscaves_shake_scan_presence_gate) | Alex's Caves 2.0.2 | CLIENT | 1.0.45 | opt | 5,523 → 14 ns and 5,040 → 72 B per frame with 300 mobs around |
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix | fixes a crash with C2ME |
 
 ---
@@ -87,3 +88,19 @@ Five controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its m
 **Idea:** Collections Of Optimizations (cataclysm.shareItemRenderer), idea text only, widened to other mods
 
 **Measured:** per draw 248 ns and 1,400 B -> 39 ns and 16 B before capability listeners; 0 state differences (Core Ultra 9 285K).
+
+---
+
+### alexscaves_shake_scan_presence_gate
+
+**Since:** 1.0.45 · **Target:** Alex's Caves 2.0.2 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`AlexsCavesShakeGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/client_shake_gate/AlexsCavesShakeGateMixin.java)
+
+**Alex's Caves: the screen-shake search walks no entity sections while no shaking mob exists.** Every frame Alex's Caves checks every mob within 64 blocks of the camera for screen-shaking creatures (tremorsaurus, tremorzilla, sauropods, forsaken, gum worms). vanilla_entity_class_count_layer now counts those creatures; while the level holds none, the search is answered without walking the entity sections (see vanilla_entity_walk_skip). The camera and its random tremor offsets are exactly as before.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option alexscaves.cacheShakeScan changes the same search. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 5,523 ns and 5,040 bytes per frame with 300 mobs around, 14 ns and 72 bytes with the switch (Core Ultra 9 285K).

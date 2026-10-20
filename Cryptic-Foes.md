@@ -2,11 +2,12 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two controls for **Cryptic Foes 1.0.4** (mod id `crypticfoes`): the Howler model remembers its animation bones instead of walking the part tree for every bone on every frame, and the sound listeners test a sound once instead of once per entity. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Three controls for **Cryptic Foes 1.0.4** (mod id `crypticfoes`): the Howler model remembers its animation bones instead of walking the part tree for every bone on every frame, the sound listeners test a sound once instead of once per entity, and since 1.0.45 the camera-shake search walks no entity sections while nothing shakes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`crypticfoes_howler_bone_cache`](#crypticfoes_howler_bone_cache) | Cryptic Foes 1.0.4 | CLIENT | 1.0.2 | opt | animation bones looked up once instead of a part-tree walk per bone per frame |
+| [`crypticfoes_shake_scan_presence_gate`](#crypticfoes_shake_scan_presence_gate) | Cryptic Foes 1.0.4 | CLIENT | 1.0.45 | opt | 3,634 → 14 ns and 7,272 → 72 B per frame with 300 mobs around |
 | [`crypticfoes_sound_listener_invariant`](#crypticfoes_sound_listener_invariant) | Cryptic Foes 1.0.4 | BOTH | 1.0.21 | opt | 1,185 → 20 ns per non-bell sound with 3,000 entities |
 
 ---
@@ -39,3 +40,17 @@ Two controls for **Cryptic Foes 1.0.4** (mod id `crypticfoes`): the Howler model
 **What stays the same.** Which Howlers wake and every exception: 3,000 randomized cases (empty levels, null sounds, sleeping Howlers in and out of range) agreed with the original, and the 1.0.21 client run played a bell and a stone sound through both listeners.
 
 **Measured.** 1,185 → 20 ns for a non-bell sound with 3,000 entities in the model. The listener was 0.21 % of the server thread in a profile.
+
+---
+
+### crypticfoes_shake_scan_presence_gate
+
+**Since:** 1.0.45 · **Target:** Cryptic Foes 1.0.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`CrypticFoesShakeGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/client_shake_gate/CrypticFoesShakeGateMixin.java)
+
+**Cryptic Foes: the camera-shake search walks no entity sections while nothing shakes.** Every frame Cryptic Foes looks for its camera-shake entities within 100 blocks of the player (about 13 x 13 chunks). vanilla_entity_class_count_layer now counts them; while the level holds none, the search is answered without walking the entity sections (see vanilla_entity_walk_skip). The camera is moved exactly as before.
+
+**Idea:** ours (Collections Of Optimizations has no option for this mod)
+
+**Measured:** 3,634 ns and 7,272 bytes per frame with 300 mobs around, 14 ns and 72 bytes with the switch (Core Ultra 9 285K).

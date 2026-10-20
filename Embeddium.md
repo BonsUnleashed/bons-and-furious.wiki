@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fourteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. One fix, added in 1.0.36, makes chunk mesh buffers grow by what they need instead of jumping to 105 MB or more of native memory. These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Fifteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. One fix, added in 1.0.36, makes chunk mesh buffers grow by what they need instead of jumping to 105 MB or more of native memory. Since 1.0.45, without a shader pack, each chunk shader source is read once. These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Fourteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all cl
 | [`embeddium_search_replay`](#embeddium_search_replay) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_section_cache_prefix_cleanup`](#embeddium_section_cache_prefix_cleanup) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.26 | opt |
 | [`embeddium_serializer_lookup_snapshot`](#embeddium_serializer_lookup_snapshot) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.21 | opt |
+| [`embeddium_shader_source_memo`](#embeddium_shader_source_memo) | Embeddium 0.3.31 | CLIENT | 1.0.45 | opt |
 | [`embeddium_sprite_tick_frame_times`](#embeddium_sprite_tick_frame_times) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.29 | opt |
 | [`embeddium_upload_classification`](#embeddium_upload_classification) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_visible_faces_first`](#embeddium_visible_faces_first) | Embeddium 0.3.31 with Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
@@ -217,6 +218,22 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 **Idea:** Sodium 0.5.12 changelog, idea text only
 
 **Measured:** 640,000 vertices pushed into one builder: identical mesh bytes; one growth to 104,857,600 bytes before, three doublings to 20,971,520 bytes after (vanilla layout); 205,520,896 -> 29,360,128 bytes with the Oculus layout (Core Ultra 9 285K).
+
+---
+
+### embeddium_shader_source_memo
+
+**Since:** 1.0.45 · **Target:** Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ShaderLoaderSourceMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_shader_sources/ShaderLoaderSourceMemoMixin.java)
+
+**Embeddium reads each chunk shader source once.** Without a shader pack, Embeddium reads its chunk shader sources again on every renderer reload (world join, dimension change, F3+A, video settings), and Forge's module class loader looks for each file in every mod jar (672 here). The text of a shader read successfully is now kept and returned on later reads; a missing or unreadable shader still throws every time. Jar contents cannot change while the game runs, so the text is the same. Idle with a shader pack (Oculus).
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option embeddium.cacheShaderSources remembers the same shader sources. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured** (Core Ultra 9 285K, 672 modules): one renderer reload's 7 reads 3.96 ms -> 0.025 ms, 9.3 MB -> 0.2 KB allocated
 
 ---
 

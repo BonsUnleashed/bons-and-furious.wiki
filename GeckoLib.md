@@ -2,15 +2,17 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Five controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seven controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 80 → 0 B keyframe hash |
 | [`geckolib_bone_queue_reuse`](#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | opt | 855 → 552 ns and 6,920 → 40 B per 20-bone controller per frame |
+| [`geckolib_constant_resource_reuse`](#geckolib_constant_resource_reuse) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 24-33 → 15-16 ns and 24 → 0 B per call |
 | [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 120 → 88 B per call |
 | [`geckolib_primitive_easing`](#geckolib_primitive_easing) | GeckoLib 4.8.4 | BOTH | 1.0.6 | opt | −49.6 % mixed easing |
 | [`geckolib_quad_vectors`](#geckolib_quad_vectors) | GeckoLib 4.8.4 | CLIENT | 1.0.28 | opt | 128 → 0 B per quad |
+| [`molang_number_precheck`](#molang_number_precheck) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 9,901 → 7,665 ns per text keyframe value |
 
 ---
 
@@ -85,3 +87,33 @@ Five controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with p
 **GeckoLib quads without a new vector per vertex.** Every GeckoLib entity, block, item and armour renderer transformed each vertex through a new vector. In play the JIT does not remove it (review-8 profile: 69 MB in 38 seconds, 0.9% of the render thread's time). On the render thread the vertex is now transformed in one reused vector with the same matrix call, so the same floats reach the vertex call. Other threads, and renderers that override the method, keep GeckoLib's code.
 
 **Measured:** 128 -> 0 B per quad on real classes; 5,275,383 checks identical (with the queue switch above).
+
+---
+
+### geckolib_constant_resource_reuse
+
+**Since:** 1.0.45 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeoModelConstantResourceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_constant_resources/GeoModelConstantResourceMixin.java)
+
+**GeckoLib: a model's constant model, texture and animation file location is built once.** GeckoLib asks every mob's model for its model and texture file every frame (again for glowing layers and the shader shadow pass) and for its animation file when an animation is looked up. Most models of this pack (MCreator's template and others) answer with a new resource location made of two fixed strings, so every frame built, checked and interned the same location again. For such a getter, proven once per model class from its own bytecode (607 model, 202 texture and 618 animation getters here), the location from the first call is handed out again; every other getter (a texture that follows the mob's variant, for example) runs as before, and a call with an animatable of the wrong type still fails as it did. The location is equal, with the same strings, so every texture, render type and cache lookup answers the same; there is just one location object per model and getter instead of a new one per call.
+
+**Idea:** Collections Of Optimizations, idea text only (it does this by hand for Born in Chaos and Iron's Spellbooks models)
+
+**Measured:** offline (Core Ultra 9 285K) on all 878 loadable GeckoLib model classes of the pack, every getter with three kinds of argument answered exactly as before (15,420 checks). Per call 24-33 ns and 24 bytes before, 15-16 ns and none with the switch (without AllTheLeaks' interning hook, which the game also runs for every new location).
+
+---
+
+### molang_number_precheck
+
+**Since:** 1.0.45 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeckoMolangPrecheckMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/number_prechecks/GeckoMolangPrecheckMixin.java)
+
+**GeckoLib Molang numbers without exceptions.** GeckoLib reads every text keyframe value by trying the number parser first and catching its exception when the value is a formula (12,812 exceptions with full stack traces per parse pass in this pack). A value that cannot be a number now goes into GeckoLib's own catch block without a stack trace; it parses the formula exactly as before.
+
+**Idea:** Collections Of Optimizations (geckolib.parseMolangNumbersWithoutExceptions), idea text only; grammar test ours
+
+With Collections Of Optimizations (tested 5.1, client): its option geckolib.parseMolangNumbersWithoutExceptions changes the same number parse. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 9,901 -> 7,665 ns per text keyframe value (80 extra frames: 10,895 -> 7,307 ns); 149,143 values identical (Core Ultra 9 285K, JDK 25)

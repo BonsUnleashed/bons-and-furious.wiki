@@ -176,3 +176,13 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.26
 SHA-256 `7bf6f24dbfc7813bfadc7b41120270322a66271c5a036bd0d167b6357c9056a6`.
 
 The folded JEI code produced the same 90,260 grindstone recipes in the same order and the same 38,127 anvil recipes; anvil ordering differences were also present between control runs. Ben's Sharks behaviour checks matched stock in all four runs, and 3,900 prey-search checks had no mismatches. The full-pack server comparison matched all 15 terrain digests. These are focused checks, not a new whole-pack benchmark.
+
+## Published 1.0.46 artifact
+
+SHA-256 `8cc718734254b268af8ae4b4a4a96b8760a07aacea5996bb0f0ff37eed84c4a9`. 1.0.46 includes 1.0.44 and 1.0.45. The controls added since 1.0.42 are documented on their mod pages with the same kind of evidence as before: each was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and then checked in the running game. In a mode that runs the new and the original code side by side, a client of the reference pack made about 4.4 billion such comparisons, none different.
+
+The release ran on client and dedicated-server copies of the reference pack twice: once with Forge 47.4.28, JEI 15.71 and ModernFix 5.27.89, and once with Forge 47.4.16, JEI 15.59 and ModernFix 5.27.77, the builds earlier releases were tested on.
+
+The memory fixes were checked by counting the old worlds each fixed holder keeps after six dimension changes and three reconnects: none with the fixes. In the reference pack, Distant Horizons and Valkyrien Skies keep old worlds through three more holders that this release does not fix yet.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.46. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

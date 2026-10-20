@@ -2,12 +2,13 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two controls for **Ars Nouveau 4.12.7** (mod id `ars_nouveau`): mana discounts are added up in a plain local number, and perk snapshots are written straight into the final list. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Three controls for **Ars Nouveau 4.12.7** (mod id `ars_nouveau`): mana discounts are added up in a plain local number, and perk snapshots are written straight into the final list. Since 1.0.44 a full rewind history is compacted with one array move. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`ars_direct_perk_snapshots`](#ars_direct_perk_snapshots) | Ars Nouveau 4.12.7 | BOTH | 1.0.12 | opt | **−33.6 %** |
 | [`ars_primitive_mana_discounts`](#ars_primitive_mana_discounts) | Ars Nouveau 4.12.7 | BOTH | 1.0.12 | opt | −18.7 % |
+| [`ars_rewind_stack_compaction`](#ars_rewind_stack_compaction) | Ars Nouveau 4.12.7 | BOTH | 1.0.44 | opt | 64.9 → 29.5 ns per push onto a full rewind history |
 
 ---
 
@@ -40,3 +41,15 @@ Two controls for **Ars Nouveau 4.12.7** (mod id `ars_nouveau`): mana discounts a
 **What stays the same.** Fresh snapshots, equipment order, duplicates and nulls, and custom holder collection `toArray()` behaviour; no cross-call cache.
 
 **Measured.** perks-four-armor **592.51 → 393.16 ns (−33.6 %), 1,768 → 1,224 B**.
+
+---
+
+### ars_rewind_stack_compaction
+
+**Since:** 1.0.44 · **Target:** Ars Nouveau 4.12.7 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`FixedStackMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ars_rewind/FixedStackMixin.java)
+
+**Ars Nouveau rewind history compaction.** One array move for full histories; retains capacity, ordering, iterators and subclass callbacks.
+
+**Measured** (1.0.44, the real Ars Nouveau 4.12.7 class in four separate launches of the reference pack, Core Ultra 9 285K): 64.9 → 29.5 ns per push onto a full rewind history, 54 % less, with the same stack contents in every check.

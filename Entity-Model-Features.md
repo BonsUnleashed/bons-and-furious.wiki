@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Eight controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. Since 1.0.45 animation tokens that cannot be numbers no longer throw an exception first. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Seven controls for **Entity Model Features 3.2.4** (mod id `entity_model_feature
 | [`emf_block_entity_type_string`](#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
 | [`emf_cube_vertex_vector`](#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_token_number_precheck`](#emf_token_number_precheck) | Entity Model Features 3.2.4 | CLIENT | 1.0.45 | opt |
 | [`emf_variable_default_unboxed`](#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 
@@ -106,3 +107,19 @@ EMF compiles every animated entity model variant into bytecode at each resource 
 **Idea:** Collections Of Optimizations, idea text only
 
 **Measured:** 10,000 calm neutral mobs drawn once leave 10,000 entries before and 0 after; 200 random sequences gave 80,000 identical anger-time results (Core Ultra 9 285K).
+
+---
+
+### emf_token_number_precheck
+
+**Since:** 1.0.45 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EmfTokenPrecheckMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/number_prechecks/EmfTokenPrecheckMixin.java)
+
+**EMF animation tokens without exceptions.** EMF hands every token of every animation expression to the float parser and learns from the thrown exception that a token is a variable: 59,524 exceptions with full stack traces per model load pass in this pack (Fresh Animations alone 46,108). A token that cannot be a number (checked against the float grammar of JDK 21 and 25) now goes into EMF's own catch block without a stack trace; every other token is parsed as before. The catch block never reads the exception, so the same variables and constants come out.
+
+**Idea:** Collections Of Optimizations (emf.parseTokensWithoutExceptions), idea text only; second grammar test ours
+
+With Collections Of Optimizations (tested 5.1, client): its option emf.parseTokensWithoutExceptions changes the same number parse. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** one model load pass 239.2 -> 147.8 ms (80 extra stack frames: 349.7 -> 186.2 ms), 57-146 MB less allocation per pass; 1,024,315 strings x 2 JDKs and 93,662 real-class calls identical (Core Ultra 9 285K, JDK 25)

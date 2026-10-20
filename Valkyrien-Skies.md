@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Sixteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and five fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40.
+Eighteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and seven fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again.
 
 | Key | Patched class | Kind | Since sweep |
 |---|---|---|---|
@@ -22,6 +22,8 @@ Sixteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizat
 | [`valkyrien_chunk_bookkeeping`](#valkyrien_chunk_bookkeeping) | `MixinServerLevel` | optimization | 5 |
 | [`valkyrien_sculk_vibrations`](#valkyrien_sculk_vibrations) | `MixinVibrationSystemTicker` + vanilla `VibrationSystem$Ticker` | **fix** | 1 |
 | [`valkyrien_packets_server_thread`](#valkyrien_packets_server_thread) | `VSForgeNetworking` | **fix** | 1.0.40 |
+| [`valkyrien_client_ship_chunk_unload`](#valkyrien_client_ship_chunk_unload) | `MixinClientChunkCache, MixinLevelChunk` | **fix** | 1.0.46 |
+| [`valkyrien_client_chunk_drop`](#valkyrien_client_chunk_drop) | `MixinClientChunkCache, VSGameUtilsKt` | **fix** | 1.0.46 |
 
 Up to 1.0.19 the scripts were `resources/coremods/furious15-valkyrien-*.js`; from 1.0.20 the mixins are under `src/bons/furious/mixin/valkyrienskies_core/` and `src/bons/furious/mixin/valkyrienskies_mod/`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
 
@@ -270,6 +272,34 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 **Valkyrien Skies' player packets run on the server thread.** Valkyrien Skies 2.4.x handles every packet a player's client sends it on the network thread, and its standing-on-a-ship packet moves that player there. That races the server thread's entity bookkeeping: rare server crashes ("Exception ticking world" while counting mobs) and kicks ("Ticking player"), always with a player on or beside a ship. The switch copies those packets and runs Valkyrien Skies' own handler on the server thread, in order with the player's other packets; a packet from a player who has left, or one that arrives while the server stops, is dropped like Minecraft's own. Packets to clients are unchanged. A player walking on a moving deck is shown about 0.1 block further behind by others (one tick, like vanilla move packets). One log line at the first packet.
 
 **Measured:** a two-player ship session on a dedicated server: 1,356 player moves on the network thread with 1.0.39, none with 1.0.40 (1,359 packets queued, none dropped or failed).
+
+---
+
+### valkyrien_client_ship_chunk_unload
+
+**Since:** 1.0.46 · **Target:** Valkyrien Skies 2.4.11 · **Side:** CLIENT · **Kind:** fix
+
+**Mixins:** [`ClientShipChunkUnloadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_client_chunks/ClientShipChunkUnloadMixin.java), [`LevelTickerListsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_client_chunks/LevelTickerListsAccessor.java)
+
+**Unload the block entities of ship chunks the client drops (Valkyrien Skies).** Valkyrien Skies keeps ship chunks in its own table on the client and, when the server tells the client to forget one (the player moved away) or a ship is unloaded, it takes the chunk out of that table without unloading its block entities, as Minecraft does for every other chunk. Their tickers stay in the level and keep ticking every client tick, and they keep the old chunk in memory. When the ship comes back, its chunks arrive again as new chunks with new block entities: after the ship has left and returned N times, every ticking block entity on it (chests, beacons, Create machines, Mekanism machines...) ticks N + 1 times per tick on the client. Now the chunk Valkyrien Skies has just taken out of its table gets Minecraft's own clearAllBlockEntities, the block-entity part of a normal chunk unload (Valkyrien Skies' own version of that method is what runs). Nothing else about ship chunks changes.
+
+**Idea:** Valkyrien Skies PR #1407 / issue #1403 (1.20.1/main, unreleased), idea text only
+
+**Measured:** client rig with a player-built ship, 4 leave/return cycles: without the switch every block entity on the ship ticked 5 times per client tick after the 4th return (845 tickers for the ship's 169) and the old chunks stayed in memory; with it 1 time (169 tickers), none while the ship is away, the old chunks collected
+
+---
+
+### valkyrien_client_chunk_drop
+
+**Since:** 1.0.46 · **Target:** Valkyrien Skies 2.4.11 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`ClientChunkDropMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_client_chunks/ClientChunkDropMixin.java)
+
+**Let the client unload the world chunks the server forgets (Valkyrien Skies).** Valkyrien Skies cancels the client's chunk unload for every chunk, not only for its ship chunks. A world chunk the server stops sending (the player moved on) therefore stays loaded on the client: mods that track chunks get no client ChunkEvent.Unload, its block entities keep ticking every client tick, and the chunk stays in memory until a later chunk happens to take its place. Now Valkyrien Skies' cancel is made only for ship chunks (its own isChunkInShipyard test); every other chunk is unloaded by Minecraft's own code, exactly as without Valkyrien Skies. Ship chunks keep Valkyrien Skies' handling (and valkyrien_client_ship_chunk_unload).
+
+**Idea:** ours (found while measuring valkyrien_client_ship_chunk_unload)
+
+**Measured:** client rig, 12 one-chunk steps away from a player-built ship and back: without the switch the client kept the chunks the server forgot on the way (153 more held after the walk, 114 more live block-entity tickers, 0 client chunk unload events); with it they were unloaded (433 chunk unload events, none held), the area reloaded on the way back and the ship loaded and rendered as before
 
 ---
 

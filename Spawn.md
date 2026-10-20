@@ -2,10 +2,11 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four controls for **Spawn 4.0.7-1.20.1** (mod id `spawn`): sea-life decorations tick without a new `Random` per tick and remember whether their block state is waterlogged, the fly check skips entities without flies, and a fix stops the zombified-flower ground search at the bottom of the world (inside a Distant Horizons generation region it never ended). Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Five controls for **Spawn 4.0.7-1.20.1** (mod id `spawn`): sea-life decorations tick without a new `Random` per tick and remember whether their block state is waterlogged, the fly check skips entities without flies (since 1.0.46 its capability is kept on the entity), and a fix stops the zombified-flower ground search at the bottom of the world (inside a Distant Horizons generation region it never ended). Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
+| [`spawn_capability_handles`](#spawn_capability_handles) | Spawn 4.0.7 | BOTH | 1.0.46 | opt | 36.7 → 10.3 ns and 48 → 0 B per lookup (with the two other capability controls) |
 | [`spawn_flyless_particle_check`](#spawn_flyless_particle_check) | Spawn 4.0.7 | BOTH | 1.0.29 | opt | 44.1 → 21.6 ns and 22.4 → 7.5 B per call |
 | [`spawn_sealife_tick`](#spawn_sealife_tick) | Spawn 4.0.7-1.20.1 | BOTH | 1.0.3 | opt | 89.8 → 66.2 ns sea bunny |
 | [`spawn_sealife_waterlogged_memo`](#spawn_sealife_waterlogged_memo) | Spawn 4.0.7 | BOTH | 1.0.30 | opt | 9.6 → 4.7 ns per check |
@@ -68,3 +69,17 @@ Four controls for **Spawn 4.0.7-1.20.1** (mod id `spawn`): sea-life decorations 
 **What stays the same.** Every placement outside an empty column: six seeded placements of `spawn:patch_zombified_flower` on a grass platform produced the identical 18 flower blocks with the switch on and off (same block-state hash).
 
 **Measured.** Native full-pack server fixture, 2026-09-28: over the End's empty void, where the original walk never ends, the patched feature reached the floor and returned in 476 ms including generating that chunk (823 ms in the 1.0.19 requalification run of 2026-09-29). Like the other six fixes this is a repair, not a throughput figure.
+
+---
+
+### spawn_capability_handles
+
+**Since:** 1.0.46 · **Target:** Spawn 4.0.7 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`SpawnFlyHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/SpawnFlyHandlesMixin.java)
+
+**Spawn: the fly capability asked every tick is kept on the entity.** Spawn asks every living entity for its flies capability every tick, each time walking the entity's capability providers. The first answer is now kept on the entity (forge_capability_handle_layer) with the provider set it came from, and handed out while the entity's capabilities are valid, the provider set is the same object and the answer has not been invalidated: the very object the walk returns. An entity that has no flies capability (anything but mobs and players) is remembered as such. Mod entities with their own getCapability ask the entity as before. Requires forge_capability_handle_layer. -Dbons_and_furious.spawnCapabilityHandles.shadow=true checks every answer against a real lookup (for testing).
+
+**Idea:** ours
+
+**Measured:** together with the two switches below, on real classes with ModernFix's dispatcher and 25 providers per mob: 36.7 -> 10.3 ns and 48 -> 0 bytes per lookup, with cold caches 258 -> 100 ns; 281,165 checks identical, shadow 53,409 checks, 0 mismatches (Ryzen 9 5900X).

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls patch **Forge 47.4.16** itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Ten controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
@@ -13,6 +13,9 @@ Seven controls patch **Forge 47.4.16** itself (the loader's own classes, not a m
 | [`forge_status_ping_memo`](#forge_status_ping_memo) | `ServerStatusPing` | BOTH | 1.0.29 | 4.5 → 0.15 ms per status update with 440 mods |
 | [`forge_custom_payload_heap_copy`](#forge_custom_payload_heap_copy) | `ClientboundCustomPayloadPacket` | BOTH | 1.0.32 | fix: mod packets no longer leave direct memory behind on a connected client |
 | [`forge_registry_snapshot_reuse`](#forge_registry_snapshot_reuse) | `ForgeHooks, RegistryManager` | BOTH | 1.0.36 | registry part of a level.dat save 95 → 17 ms (480-mod world) |
+| [`forge_mod_resources_namespace_index`](#forge_mod_resources_namespace_index) | `DelegatingPackResources, PathPackResources` | CLIENT | 1.0.45 | client: 186.1 → 26.9 ms for 8,820 asset listings |
+| [`forge_capability_handle_layer`](#forge_capability_handle_layer) | `CapabilityProvider` | BOTH | 1.0.46 | needed by three capability controls; no cost by itself |
+| [`forge_registry_wrapper_growth`](#forge_registry_wrapper_growth) | `NamespacedWrapper, NamespacedDefaultedWrapper` | BOTH | 1.0.46 | 421 → 12 ms per pass over 41 registries |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -46,6 +49,8 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Measured.** 4.2-5.8 → 0.14-0.20 ms per ping offline (440 mods, 900 channels).
 
+**Since 1.0.46.** Forge 47.4.26 and newer group the channels by mod the same way (Forge pull request 10893), so on those builds this control stands down with one `INFO` line (`fixed upstream in forge 47.4.26, stands down`). On older builds it works as before.
+
 ---
 
 ### forge_plain_translation_format
@@ -61,6 +66,8 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Measured.** The formatter was 2.3 % of integrated-server allocation in review 8.
 
+**Since 1.0.46.** Forge 47.4.25 and newer return a plain translation template the same way (Forge pull request 10894), so on those builds this control stands down with one `INFO` line (`fixed upstream in forge 47.4.25, stands down`). On older builds it works as before.
+
 ---
 
 ### forge_object_holder_pass_index
@@ -69,7 +76,7 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Mixins:** [`HolderPassGameDataMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/HolderPassGameDataMixin.java), [`HolderPassRegistryMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/HolderPassRegistryMixin.java), [`RegistryObjectAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/RegistryObjectAccessor.java), [`RegistryObjectHandlerAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_holders/RegistryObjectHandlerAccessor.java)
 
-**Forge: after each registry is registered at startup, only that registry's object holders are updated.** At startup Forge registers about 300 registries one after another, and after each one it walks every object holder of every mod (about 100,000 in this pack, one per registered block, item, sound and so on) to update the few that belong to that registry. Each holder remembers which registry it belongs to, so the walk now keeps one list of the holders in Forge's own order and, for each registry, calls just the holders of that registry (plus any holder of an unknown kind, and each holder once more until its first registry check has run). The same holders are updated in the same order with the same errors; the list is rebuilt whenever a holder is added or removed.
+**Forge: after each registry is registered at startup, only that registry's object holders are updated.** At startup Forge registers about 300 registries one after another, and after each one it walks every object holder of every mod (about 100,000 in this pack, one per registered block, item, sound and so on) to update the few that belong to that registry. Each holder remembers which registry it belongs to, so the walk now keeps one list of the holders in Forge's own order and, for each registry, calls just the holders of that registry (plus any holder of an unknown kind, and each holder once more until its first registry check has run). The same holders are updated in the same order with the same errors; the list is rebuilt whenever a holder is added or removed. Forge 47.4.27 and newer keep object holders per registry themselves (Forge PR 10899); there this switch stands down.
 
 **Measured:** offline on Forge's own classes, 178 registry passes compared with the switch off and on from the same state (holders updated, errors and their order, a holder added mid-pass) were identical on both sides; 300 passes over 103,000 holders took 4.2-4.6 s -> 76 ms (about 150 -> 2.5 ns per holder). In this pack's profiles the walk was 7% of the dedicated server's startup thread (about 1.1 s) and 2.7% of the client's (about 1.5 s).
 
@@ -78,13 +85,13 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 ### forge_status_ping_memo
 
-**Since:** 1.0.29 · **Target:** Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.29 · **Target:** Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`ServerStatusPingMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_status/ServerStatusPingMemoMixin.java)
 
 **Forge: the mod and channel part of the server-list status is reused while it is unchanged.** The server-list status carries every mod and network channel in a packed string. Forge rebuilt that string from scratch on every status update (comparing every mod with every channel), every 5 seconds normally and every tick while Chunk Pregenerator shows its progress in the server list. The mod list cannot change in a running game, so the last result is reused when the mods and channels, in the same order, are the same as last time; anything else is rebuilt.
 
-**Measured:** offline on Forge's own class, the status text came out identical for pack-sized, truncated, reordered, changed and empty mod lists; 4.5 ms -> 0.15 ms per status update with 440 mods. During a pregeneration it was 16.6% of the dedicated server thread.
+**Measured:** offline on Forge's own class, the status text came out identical for pack-sized, truncated, reordered, changed and empty mod lists; 4.5 ms -> 0.15 ms per status update with 440 mods. During a pregeneration it was 16.6% of the dedicated server thread. On Forge 47.4.28 (556 mods, which already groups the channels) 0.36 -> 0.14 ms per status update.
 
 ---
 
@@ -100,11 +107,13 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Measured:** on the transformed packet class, 20,000 packets (decoded from pooled direct network buffers and built from heap data, empty to 40 KB) gave the same bytes, positions, capacity and maximum capacity as the original copy. 5,000 copies of 2 KB packets kept the way Forge's event keeps them: pooled direct memory +8 MiB with the original copy, +0 with the switch.
 
+**Since 1.0.46.** Forge 47.4.24 and newer make their own heap copy of a packet payload, so on those builds this control stands down with one `INFO` line (`fixed upstream in forge 47.4.24, stands down`). On older builds it works as before.
+
 ---
 
 ### forge_registry_snapshot_reuse
 
-**Since:** 1.0.36 · **Target:** Forge 47.4.16 · **Side:** BOTH (every world save of a server, incl. the integrated one) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Forge 47.4.28 (47.4.16 has the same code) · **Side:** BOTH (every world save of a server, incl. the integrated one) · **Kind:** opt
 
 **Mixins:** [`ForgeHooksSnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_registry_snapshot/ForgeHooksSnapshotMixin.java), [`ForgeRegistrySnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_registry_snapshot/ForgeRegistrySnapshotMixin.java)
 
@@ -113,3 +122,45 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **Idea:** Shinoyuki-BetterAutoSave (cacheRegistrySnapshot), idea text only; unlike it, every input is compared on every save, so there is no window in which a changed registry could be written from an old snapshot
 
 **Measured:** the registry part of a level.dat save 95 -> 17 ms (Core Ultra 9 285K, the registries of a 480-mod world); 400 save pairs with random registry changes (added, removed, swapped and moved ids, renames, aliases, blocked ids, overrides) gave byte-identical level.dat data, and every changed registry was rebuilt.
+
+---
+
+### forge_mod_resources_namespace_index
+
+**Since:** 1.0.45 · **Target:** Forge 47.4.28 (47.4.16 too) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`DelegatingPackResourcesIndexMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_mod_resources_index/DelegatingPackResourcesIndexMixin.java)
+
+**mod_resources lists a namespace only in the mod files that have it.** The client's "mod_resources" resource pack (all mod jars' assets) asks every mod file to list each namespace and folder of a resource reload, although Forge already keeps the list of mod files that declare each namespace: 619 mod files x 441 asset namespaces = 272,979 calls per folder here, 537 of them useful. It now asks only those mod files (Forge's own list: same order, same arguments, same output). A mod file cannot list anything outside the namespaces it declares, so the result is identical. Invalid paths, undeclared namespaces, packs with other kinds of delegates and untested mixins of other mods on these classes keep Forge's loop. Client only: servers give every mod its own data pack and have no mod_resources pack.
+
+**Idea:** Collections Of Optimizations (skip absent pack namespaces), idea text only; doing it in mod_resources: ours
+
+**Measured** (Core Ultra 9 285K, client mods with ModernFix): one sweep of 8,820 asset listings 186.1 ms -> 26.9 ms (about 60x without ModernFix); 57,672 listings over the client mods identical with and without ModernFix (0 mismatches)
+
+---
+
+### forge_capability_handle_layer
+
+**Since:** 1.0.46 · **Target:** Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`CapabilityProviderCallerStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/CapabilityProviderCallerStateAccessor.java), [`LivingEntityCallerHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/LivingEntityCallerHandlesMixin.java)
+
+**Forge: a table on every living entity where kept capability answers are stored.** Needed by spawn_capability_handles, botania_capability_handles and clanginghowl_capability_handles; it does nothing by itself. Every living entity gets one empty reference field, filled the first time one of those switches keeps an answer for it. With this switch off the three switches change nothing.
+
+**Idea:** ours
+
+**Measured:** no cost by itself (one null reference per living entity).
+
+---
+
+### forge_registry_wrapper_growth
+
+**Since:** 1.0.46 · **Target:** Forge 47.4.28 (47.4.16 has the same code) · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`WrapperGrowthMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_registry_wrapper/WrapperGrowthMixin.java)
+
+**Forge registry holder lists grow in powers of two.** Every registration Forge hands to its registry wrapper (NamespacedWrapper.onAdded) resized the wrapper's holder list to exactly one more slot, which copies the whole list: about n*n/2 copies for a registry of n entries (32,810 items and 22,997 blocks here; 8 % of the boot allocation on both sides). Just before that resize the list's room is now raised to the next power of two; Forge's resize call itself is unchanged, so the list has the same size and the same holders after every registration. Only the length of its private backing array differs, which nothing reads.
+
+**Idea:** NeoForge PR #279 (the same fix for vanilla's registry only), idea text only
+
+**Measured:** one pass over the pack's 41 saved registries 421 ms -> 12 ms; item registry 7,307 ns and 65,882 B -> 231 ns and 184 B per registration (this PC, 5900X, workers busy; Forge 47.4.28 with ModernFix 5.27.89 and Aquamirae mixins applied)

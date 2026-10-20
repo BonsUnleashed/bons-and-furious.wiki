@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Nineteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Twenty-one controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -13,18 +13,20 @@ Nineteen controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). The
 | [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | CLIENT | 1.0.4 | opt |
 | [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
 | [`distanthorizons_join_config_resend`](#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
+| [`distanthorizons_keyed_level_pins`](#distanthorizons_keyed_level_pins) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_lod_biome_memo`](#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
 | [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
 | [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
+| [`distanthorizons_save_folder_weak_keys`](#distanthorizons_save_folder_weak_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_sql_script_lookup_index`](#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
 | [`distanthorizons_tint_neighbour_index`](#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
 | [`distanthorizons_unlocked_byte_stream`](#distanthorizons_unlocked_byte_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_unlocked_output_stream`](#distanthorizons_unlocked_output_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.36 | opt |
 | [`distanthorizons_update_queue_wait`](#distanthorizons_update_queue_wait) | Distant Horizons 3.3.2 | BOTH | 1.0.26 | opt |
 | [`distanthorizons_world_change_biome_reset`](#distanthorizons_world_change_biome_reset) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | fix |
-| [`distanthorizons_wrapper_air_flag`](#distanthorizons_wrapper_air_flag) | Distant Horizons 3.3.2 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
+| [`distanthorizons_wrapper_air_flag`](#distanthorizons_wrapper_air_flag) | Distant Horizons 3.3.2 with Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.29 | opt |
 
 ---
 
@@ -169,7 +171,7 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 
 ### distanthorizons_wrapper_air_flag
 
-**Since:** 1.0.29 · **Target:** Distant Horizons 3.3.2 with Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.29 · **Target:** Distant Horizons 3.3.2 with Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`WrapperAirFlagMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/dh_loader/WrapperAirFlagMixin.java)
 
@@ -280,3 +282,31 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 **Idea:** ours
 
 **Measured:** 1.66 million lookups at every detail level and coordinate edge plus 28,800 tinted points, 0 differences; 105 -> 77 ns per lookup (-27%) and DH's tryGetBlockTint 5.2 -> 4.3 us per tinted point (-18%) (Core Ultra 9 285K)
+
+---
+
+### distanthorizons_save_folder_weak_keys
+
+**Since:** 1.0.46 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`SaveStructureWeakKeysMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_level_wrappers/SaveStructureWeakKeysMixin.java)
+
+**Free old worlds from Distant Horizons' save folder map.** On a server, Distant Horizons remembers the save folder of every level it loads in a map that is emptied only when you leave the server. Each entry keeps the level's wrapper, and the wrapper keeps the whole old world (its ClientLevel with the player, chunks and entities), so every dimension change left one more world in memory. The map now holds the wrappers weakly and the folders as before: while Distant Horizons still uses a level it gets the very same folder object, computed once, and an old level it no longer uses can be freed. No entry is removed, so the "Started DHLevel ... with saves at" log line reads exactly the same.
+
+**Idea:** ours
+
+**Measured:** offline on Distant Horizons 3.3.2's own classes (Core Ultra 9 285K), 6 dimension changes overworld/nether: old worlds still in memory 6 of 6 as shipped, 1 of 6 with this switch alone, 0 of 6 together with distanthorizons_keyed_level_pins; every folder, folder object, failure and log text the same as shipped; a folder lookup takes 5.8 ns as shipped and 6.9-7.5 ns now (Distant Horizons makes two per level load).
+
+---
+
+### distanthorizons_keyed_level_pins
+
+**Since:** 1.0.46 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** fix
+
+**Mixins:** [`ClientLevelKeyedPinsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_level_wrappers/ClientLevelKeyedPinsMixin.java), [`KeyedLevelCacheMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_level_wrappers/KeyedLevelCacheMixin.java)
+
+**Free old worlds from Distant Horizons' keyed level cache.** On a server with Distant Horizons, every client level gets a server-keyed wrapper, cached per level in a weak map. The wrapper holds its level, so the weak entry never clears: the last world of every other dimension stayed in memory until you went back there (with space travel, one per planet visited). The wrapper is now attached to its level instead of being held by the cache: the cache answers with the same wrapper for as long as the level is in use, and level and wrapper are freed together once nothing else uses them.
+
+**Idea:** ours
+
+**Measured:** offline on Distant Horizons 3.3.2's own classes (Core Ultra 9 285K): after 6 dimension changes 1 old world was still held by this cache as shipped, 0 with the switch; every lookup returns the same wrapper as shipped; 15.8-16.0 ns per lookup as shipped, 16.0-16.4 ns now, 0 bytes either way.

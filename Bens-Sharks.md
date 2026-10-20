@@ -66,3 +66,5 @@ Four controls for **Ben's Sharks 1.3.0** (mod id `benssharks`): unrelated entity
 **Idea:** ours
 
 **Measured:** 7,800 target choices compared with the separate goals' logic: 0 differences. In a scene of 40 hunting sharks and 120 prey most of the tick goes to swimming and path finding (5.59 -> 5.51 ms per tick with all Ben's Sharks switches).
+
+**Fixed in 1.0.44.** In 1.0.42 a merged goal made its random rolls twice on its first tick, so a shark's first choice could differ from the separate goals'. Since 1.0.44 it follows them exactly from the start, and it builds its prey lists only when a prey type matches.

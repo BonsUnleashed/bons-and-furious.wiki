@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seventy controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
+Eighty controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (23) · [Client](#client) (8) · [Server, entities and general](#server-entities-and-general) (39)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (25) · [Client](#client) (12) · [Server, entities and general](#server-entities-and-general) (43)
 
 ---
 
@@ -14,18 +14,19 @@ The three terrain controls compose: the memo removes repeated transformation of 
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`basalt_guards_vanilla_first`](#basalt_guards_vanilla_first) | Minecraft 1.20.1 (Forge 47.4.16) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion | BOTH | 1.0.36 | opt |
+| [`basalt_guards_vanilla_first`](#basalt_guards_vanilla_first) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion | BOTH | 1.0.36 | opt |
 | [`terrain_density_memo`](#terrain_density_memo) | Minecraft 1.20.1 world generation | BOTH | 1.0.2 | opt |
 | [`terrain_final_density_reuse`](#terrain_final_density_reuse) | Minecraft 1.20.1 world generation | BOTH | 1.0.16 | opt |
 | [`terrain_surface_estimate_share`](#terrain_surface_estimate_share) | Minecraft 1.20.1 world generation | BOTH | 1.0.18 | opt |
-| [`vanilla_aquifer_candidate_cache`](#vanilla_aquifer_candidate_cache) | Minecraft 1.20.1 (Forge 47.4.16; with YUNG's Cave Biomes 2.0.5) | BOTH | 1.0.30 | opt |
-| [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.16; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
-| [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_aquifer_candidate_cache`](#vanilla_aquifer_candidate_cache) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with YUNG's Cave Biomes 2.0.5) | BOTH | 1.0.30 | opt |
+| [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
+| [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_climate_last_result_weak`](#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_xz_parts`](#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
+| [`vanilla_climate_search_distance_reuse`](#vanilla_climate_search_distance_reuse) | Minecraft 1.20.1 | BOTH | 1.0.46 | opt |
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
@@ -33,10 +34,11 @@ The three terrain controls compose: the memo removes repeated transformation of 
 | [`vanilla_noise_column_cell_fill`](#vanilla_noise_column_cell_fill) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_noise_column_summary`](#vanilla_noise_column_summary) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_noise_corner_share`](#vanilla_noise_corner_share) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
+| [`vanilla_noise_gradient_table`](#vanilla_noise_gradient_table) | Minecraft 1.20.1 without C2ME | BOTH | 1.0.44 | opt |
 | [`vanilla_noise_wrap_presize`](#vanilla_noise_wrap_presize) | Minecraft 1.20.1 (with or without ModernFix) | BOTH | 1.0.26 | opt |
 | [`vanilla_structure_ring_search`](#vanilla_structure_ring_search) | Minecraft 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_structure_template_hits`](#vanilla_structure_template_hits) | Minecraft 1.20.1 (Forge 47.4.16), with or without ModernFix 5.27.77 | BOTH | 1.0.36 | opt |
-| [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.16) | BOTH | 1.0.28 | opt |
+| [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.28 | opt |
 
 ---
 
@@ -202,7 +204,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### worldgen_empty_beardifier_marker
 
-**Since:** 1.0.28 · **Target:** Minecraft 1.20.1 world generation (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.28 · **Target:** Minecraft 1.20.1 world generation (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixins:** [`BeardifierEmptyFillMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/BeardifierEmptyFillMixin.java), [`NoiseChunkFillStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/NoiseChunkFillStateAccessor.java), [`CreateNoiseChunkMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/beardifier/CreateNoiseChunkMixin.java)
 
@@ -238,7 +240,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### vanilla_aquifer_candidate_cache
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16; with YUNG's Cave Biomes 2.0.5) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with YUNG's Cave Biomes 2.0.5) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
 
 **Mixin:** [`AquiferCandidateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/AquiferCandidateMixin.java)
 
@@ -252,7 +254,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### vanilla_aquifer_high_air
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (world generation: dedicated and integrated server) · **Kind:** opt
 
 **Mixins:** [`AquiferHighAirMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/AquiferHighAirMixin.java), [`FluidStatusLevelAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_aquifer/FluidStatusLevelAccessor.java)
 
@@ -266,7 +268,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### vanilla_beardifier_influence_bounds
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) · **Side:** BOTH (world generation) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) · **Side:** BOTH (world generation) · **Kind:** opt
 
 **Mixin:** [`BeardifierBoundsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_beardifier_bounds/BeardifierBoundsMixin.java)
 
@@ -282,7 +284,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### vanilla_biome_fiddle_mask
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`BiomeFiddleMaskMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/worldgen_biome_fiddle/BiomeFiddleMaskMixin.java)
 
@@ -380,7 +382,7 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 ### basalt_guards_vanilla_first
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion · **Side:** BOTH (acts on the server) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) with Cataclysm, Repurposed Structures, YUNG's Better Dungeons, YUNG's Better Nether Fortresses, Bygone Nether, Moog's Structure Lib, Nether Expansion · **Side:** BOTH (acts on the server) · **Kind:** opt
 
 **Mixin:** [`BasaltColumnsFeatureVanillaFirstMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/basalt_guards/BasaltColumnsFeatureVanillaFirstMixin.java)
 
@@ -404,22 +406,54 @@ Every NoiseChunk (one per generated chunk and one per terrain-height query) wrap
 
 **Measured:** eight world-generation threads, already loaded templates: 28.6 -> 3.2 ms per 160,000 lookups, time spent waiting for the lock 164 -> 0 ms; with 2% of lookups loading a template: 758 -> 309 ms, waiting 4.9 -> 1.4 s (Core Ultra 9 285K). A pack server's generation threads waited 3.3 s per 19 s of warm-up on this lock.
 
+**Since 1.0.46.** ModernFix 5.27.89 and newer serve loaded templates without the cache lock themselves, so on those builds this control stands down with one `INFO` line (`fixed upstream in modernfix 5.27.89, stands down`). On older builds it works as before.
+
+---
+
+### vanilla_noise_gradient_table
+
+**Since:** 1.0.44 · **Target:** Minecraft 1.20.1 without C2ME · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ImprovedNoiseGradientMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/noise/ImprovedNoiseGradientMixin.java), [`SimplexGradientAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/noise/SimplexGradientAccessor.java), [`ImprovedNoiseInvoker`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/noise/ImprovedNoiseInvoker.java)
+
+**Exact lazy ImprovedNoise gradient tables.** Avoid repeated permutation and gradient conversions. Retains the original arithmetic. Allocates 8 KiB only for each sampled noise; unknown transformed samplers keep their code. With C2ME installed the entire mixin group steps aside: no hooks, fields or tables.
+
+**Measured** (1.0.44): 20.7 → 19.3 ns per noise call, about 6 % less, in separate launches of a small Forge pack without C2ME; a modest gain with some spread between launches. 524,288 samples were bit for bit the same as vanilla's. With C2ME installed, as in the reference pack, the whole control steps aside and adds nothing.
+
+---
+
+### vanilla_climate_search_distance_reuse
+
+**Since:** 1.0.46 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ClimateDistanceRootMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_climate_distance/ClimateDistanceRootMixin.java), [`ClimateDistanceVanillaSiteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_climate_distance/ClimateDistanceVanillaSiteMixin.java)
+
+**Biome searches reuse the distances they already know.** Each biome lookup searches a climate tree, and vanilla's search recomputes the distance of the best leaf it was handed and of every leaf a branch returns, although the caller already knows both. The search now walks the same branches in the same order with the same comparisons and passes those distances along, so it finds the same biome with the same ties. It only acts for the game's own distance function, recognised where vanilla creates it (and TerraBlender, with the next switch); any other search is left as it is. In this pack 23% of the distance calls were such repeats.
+
+**Idea:** Moonrise, idea text only
+
+**Measured:** 4,075 -> 3,543 ns per biome search (13.0% less) on 600,000 searches recorded in a pack pregen, 548 -> 439 ns (19.8% less) on vanilla's overworld tree, against the build without the switch (separate JVMs, medians of 9 rounds; 12.8% and 17.3% interleaved in one JVM), allocation unchanged, Core Ultra 9 285K. Same biome as vanilla in 916,864 offline searches and 660,000 shadow checks; in the pregen probe 23.45% of 1,075,635,886 distance calls were repeats.
+
 ---
 
 ## Client
 
-These eight only load on a client. `frame_pacing` is the one deliberate change among the Minecraft controls; its section explains the tradeoff.
+These twelve only load on a client. `frame_pacing` is the one deliberate change among the Minecraft controls; its section explains the tradeoff.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`frame_pacing`](#frame_pacing) | Minecraft 1.20.1 client | CLIENT | 1.0.5 | change |
-| [`item_renderer_reload_tracker`](#item_renderer_reload_tracker) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
+| [`item_renderer_reload_tracker`](#item_renderer_reload_tracker) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | CLIENT | 1.0.36 | opt |
 | [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_camera_fluid_memo`](#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
-| [`vanilla_entity_outline_composite_skip`](#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.16) | CLIENT | 1.0.36 | opt |
+| [`vanilla_entity_outline_composite_skip`](#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | CLIENT | 1.0.36 | opt |
+| [`vanilla_entity_walk_skip`](#vanilla_entity_walk_skip) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_layer_bake_streamless`](#vanilla_layer_bake_streamless) | Minecraft 1.20.1 | CLIENT | 1.0.30 | opt |
 | [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
+| [`vanilla_outline_edge_memo`](#vanilla_outline_edge_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
+| [`vanilla_outline_style_memo`](#vanilla_outline_style_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
+| [`vanilla_rl_path_char_fast`](#vanilla_rl_path_char_fast) | Minecraft 1.20.1 with Oculus 1.8.0 | CLIENT | 1.0.45 | opt |
 
 ---
 
@@ -503,6 +537,8 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 **Measured:** 1.2 million offline calls through the camera with all six hooks applied, every reused answer equal to the original; 405 -> 22 ns and 1.5 KB -> 16 bytes per call. 2.9% of the render thread and 9.6 MB/s of its allocation before.
 
+**Fixed in 1.0.46.** This control also checks other mods' hooks on the camera's fluid check (Vivecraft, Valkyrien Skies, Clockwork, Alex's Caves, Blast from the Past and Snow! Real Magic). Up to 1.0.42 it applied only when all of them were installed. Since 1.0.46 a checked mod that is not installed counts as checked; one that is installed must still be the tested build.
+
 ---
 
 ### vanilla_layer_bake_streamless
@@ -519,7 +555,7 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 ### vanilla_entity_outline_composite_skip
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** CLIENT · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** CLIENT · **Kind:** opt
 
 **Mixins:** [`LevelRendererOutlineMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/LevelRendererOutlineMixin.java), [`GlStateOutlineTripwireMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/GlStateOutlineTripwireMixin.java), [`BufferUploaderOutlineMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_skip/BufferUploaderOutlineMixin.java)
 
@@ -533,7 +569,7 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 ### item_renderer_reload_tracker
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** CLIENT · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** CLIENT · **Kind:** opt
 
 **Mixin:** [`ReloadTrackerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/item_renderers/ReloadTrackerMixin.java)
 
@@ -545,51 +581,115 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 ---
 
+### vanilla_rl_path_char_fast
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 with Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ResourceLocationPathCharMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_rl_path/ResourceLocationPathCharMixin.java)
+
+**Vanilla with Oculus: resource location paths checked without the per-character hook.** Every resource location the game builds (models, textures, sounds, item and enchantment ids, on any thread) checks its path one character at a time, and Oculus hooks that per-character check so that capital letters pass: each character made a callback object and a hook call. For the characters vanilla accepts (a-z, 0-9, _ - / .) the answer is true with or without the hook, so they are now answered directly; capital letters and every other character still take the original check with Oculus's hook, and the rest of the path check (Oculus's DUMMY rule, the broken-path options of CIT Resewn and Entity Texture Features) runs as before. Without Oculus there is nothing to save and the switch stays off; it also stays off if another mod hooks into the path check itself, or adds a hook to resource locations that this pack was not checked for and that could run during that check (other changes, such as C2ME's cached toString, do not count).
+
+**Idea:** Collections Of Optimizations, idea text only
+
+**Measured:** offline on the transformed class (Core Ultra 9 285K): all 65,536 characters, 3,000,000 random paths and the 388,639 asset/data paths of the 556 client mods answered exactly as before (4.65 million checks, 0 differences), with Oculus alone and with Oculus plus C2ME 0.2.0+alpha.12. A 42-character path: 197-216 ns and 1,010 bytes of garbage per path check before, 87-124 ns and none with the switch (three runs); building a resource location 208-215 ns before, 129-138 ns with the switch.
+
+---
+
+### vanilla_entity_walk_skip
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`LevelWalkSkipMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/client_shake_gate/LevelWalkSkipMixin.java)
+
+**Vanilla: an entity search a camera-shake gate has proven empty leaves out its walk over the entity sections.** Needed by the five camera-shake gates below; it does nothing by itself. A search such a gate marks still runs as before (Valkyrien Skies' box handling, the profiler count, Forge's part-entity pass, every other mod's hook on it); only its walk over the level's entity sections is left out, and only while vanilla_entity_class_count_layer says no section of the level holds a match, so the walk could not find anything. Every other entity search walks exactly as before.
+
+**Idea:** ours
+
+**Measured:** offline (Core Ultra 9 285K) 4,320 searches on the game's own level and entity classes, 1,452 of them with the walk left out: the same entities in the same order and the same profiler counts every time; another thread, another entity type, an entity added in between and an exception never reach a left-out walk. An unmarked search costs the same with and without the hook (201 vs 206 ns, no extra memory).
+
+---
+
+### vanilla_outline_edge_memo
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`LevelRendererOutlineEdgeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_memos/LevelRendererOutlineEdgeMixin.java)
+
+**Vanilla: the outline of the block you look at is drawn from the shape's edges, walked once.** Every frame the game draws the outline of the block the player looks at by walking that block's shape for its edges, a walk over the shape's whole voxel grid: about 2 us for a full block, 90 us for a fence, a few hundred microseconds for a block made of many boxes, every frame. The edges of the last shape drawn are now kept and replayed in the same order; a new shape is walked once. Only shapes of the immutable vanilla and Radium shape classes are kept, and the switch stays off if another mod hooks those classes; the outline looks exactly the same.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option armor.cacheOutlineEdges changes the same call. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline (Core Ultra 9 285K) 15,956 outline draws of 73 shapes (vanilla, Radium, face slices) with the memo off and on: the same 2,976,792 vertex calls. Per frame: full block 2,097 -> 127 ns, stairs 3,853 -> 193 ns, fence 90,122 -> 598 ns, a block of 20 boxes 297,842 -> 1,838 ns.
+
+---
+
+### vanilla_outline_style_memo
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`FontOutlineStyleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_outline_memos/FontOutlineStyleMixin.java)
+
+**Vanilla: outlined text reuses the recoloured style of a glyph instead of building one per glyph and pass.** Outlined text (glowing signs, and the outlined labels of Jade, Create, gravestones and other mods) is drawn eight times for the outline and once more for the text; for every glyph of every outline pass the game built a new colour and a new text style (80 bytes of garbage per glyph and pass; the renderer is too large for the JIT to remove them). The recoloured style of the last glyph style is now kept and handed out again for the same style and colour; text looks the same.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option vanilla.memoOutlineStyle changes the same call. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline (Core Ultra 9 285K) 20,000 random texts drawn with the memo off and on: the same 221 million vertex calls. One 15-character sign line: 3,371-3,776 ns and 23,216 bytes before, 3,119-3,633 ns and 13,616 bytes with the switch.
+
+---
+
 ## Server, entities and general
 
 Block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, commands, saving and packet sending. In singleplayer the same code runs on the integrated server. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
-| [`vanilla_background_level_dat`](#vanilla_background_level_dat) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_background_saves`](#vanilla_background_saves) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.16 | BOTH | 1.0.25 | opt |
-| [`vanilla_block_state_air_flag`](#vanilla_block_state_air_flag) | Minecraft 1.20.1 with Forge 47.4.16 | BOTH | 1.0.29 | opt |
+| [`vanilla_background_level_dat`](#vanilla_background_level_dat) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_background_saves`](#vanilla_background_saves) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.25 | opt |
+| [`vanilla_block_state_air_flag`](#vanilla_block_state_air_flag) | Minecraft 1.20.1 with Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.29 | opt |
 | [`vanilla_block_ticking_range_memo`](#vanilla_block_ticking_range_memo) | Minecraft 1.20.1 | BOTH | 1.0.23 | opt |
-| [`vanilla_chunk_biome_codec_memo`](#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
-| [`vanilla_chunk_palette_direct_nbt`](#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_chunk_biome_codec_memo`](#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_chunk_palette_direct_nbt`](#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_status_name_memo`](#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
-| [`vanilla_connection_flush_batching`](#vanilla_connection_flush_batching) | Minecraft 1.20.1 (Forge 47.4.16, Netty 4.1.82) | BOTH | 1.0.30 | opt |
+| [`vanilla_connection_flush_batching`](#vanilla_connection_flush_batching) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too, Netty 4.1.82) | BOTH | 1.0.30 | opt |
 | [`vanilla_cursor_counters`](#vanilla_cursor_counters) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_data_merge_unchanged`](#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
 | [`vanilla_entity_class_count_layer`](#vanilla_entity_class_count_layer) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_entity_section_x_overflow`](#vanilla_entity_section_x_overflow) | Minecraft 1.20.1 | BOTH | 1.0.30 | fix |
+| [`vanilla_fire_scan_idle_skip`](#vanilla_fire_scan_idle_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`vanilla_fire_scan_loop`](#vanilla_fire_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
-| [`vanilla_framed_map_holder_scan`](#vanilla_framed_map_holder_scan) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_game_event_registry_lookup`](#vanilla_game_event_registry_lookup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_goal_flags_none_disabled`](#vanilla_goal_flags_none_disabled) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_inventory_trigger_index`](#vanilla_inventory_trigger_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
-| [`vanilla_item_merge_candidates`](#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_long_jump_weighted_pick`](#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_mob_class_warmup`](#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.35 | opt |
+| [`vanilla_framed_map_holder_scan`](#vanilla_framed_map_holder_scan) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_game_event_registry_lookup`](#vanilla_game_event_registry_lookup) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_goal_flags_none_disabled`](#vanilla_goal_flags_none_disabled) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_inventory_trigger_index`](#vanilla_inventory_trigger_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_item_merge_candidates`](#vanilla_item_merge_candidates) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_leveldat_encode_reuse`](#vanilla_leveldat_encode_reuse) | Minecraft 1.20.1 | SERVER | 1.0.45 | opt |
+| [`vanilla_long_jump_weighted_pick`](#vanilla_long_jump_weighted_pick) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_mob_class_warmup`](#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.35 | opt |
+| [`vanilla_owner_name_empty_skip`](#vanilla_owner_name_empty_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`vanilla_poi_chunk_sections`](#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 | [`vanilla_raycast_fluid_none`](#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_repellent_search_sections`](#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_selector_find_loop`](#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
-| [`vanilla_selector_single_type`](#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
-| [`vanilla_selector_tag_index`](#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
-| [`vanilla_selector_type_index`](#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.29 | opt |
-| [`vanilla_spawn_area_preload`](#vanilla_spawn_area_preload) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.42 | opt |
-| [`vanilla_spawn_gate_visibility_memo`](#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_state_codec_dispatch_memo`](#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | opt |
+| [`vanilla_repellent_search_sections`](#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_selector_find_loop`](#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_single_type`](#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_tag_index`](#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_type_index`](#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.29 | opt |
+| [`vanilla_spawn_area_preload`](#vanilla_spawn_area_preload) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.42 | opt |
+| [`vanilla_spawn_gate_visibility_memo`](#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_state_codec_dispatch_memo`](#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_strip_formatting_fast_path`](#vanilla_strip_formatting_fast_path) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_suffocation_scan_loop`](#vanilla_suffocation_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
-| [`vanilla_sun_burn_deferred_wet_check`](#vanilla_sun_burn_deferred_wet_check) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_tag_membership_ids`](#vanilla_tag_membership_ids) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_ticker_range_memo`](#vanilla_ticker_range_memo) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
-| [`vanilla_ticking_chunk_memo`](#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.16; with or without ModernFix) | BOTH | 1.0.29 | opt |
-| [`vanilla_ticking_tracker_prune`](#vanilla_ticking_tracker_prune) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.36 | fix |
-| [`vanilla_turtle_egg_search_sections`](#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
+| [`vanilla_sun_burn_deferred_wet_check`](#vanilla_sun_burn_deferred_wet_check) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_tag_membership_ids`](#vanilla_tag_membership_ids) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_ticker_range_memo`](#vanilla_ticker_range_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_ticking_chunk_memo`](#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with or without ModernFix) | BOTH | 1.0.29 | opt |
+| [`vanilla_ticking_tracker_prune`](#vanilla_ticking_tracker_prune) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | fix |
+| [`vanilla_turtle_egg_search_sections`](#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_zip_pack_listing_index`](#vanilla_zip_pack_listing_index) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 
 ---
 
@@ -627,7 +727,7 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 
 ### vanilla_block_entity_tick_state
 
-**Since:** 1.0.25 · **Target:** Minecraft 1.20.1 / Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.25 · **Target:** Minecraft 1.20.1 / Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixins:** [`BlockEntityTickStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/BlockEntityTickStateMixin.java), [`BlockEntityStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/BlockEntityStateAccessor.java), [`LevelChunkBlockEntityStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/radium_compat/LevelChunkBlockEntityStateMixin.java)
 
@@ -663,7 +763,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_block_state_air_flag
 
-**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 with Forge 47.4.16 · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 with Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixins:** [`BlockBehaviourAirInvoker`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mesh_air/BlockBehaviourAirInvoker.java), [`BlockStateAirFlagMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mesh_air/BlockStateAirFlagMixin.java)
 
@@ -699,7 +799,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_ticking_chunk_memo
 
-**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 (Forge 47.4.16; with or without ModernFix) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with or without ModernFix) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`ChunkHolderTickingMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/chunk_tick/ChunkHolderTickingMemoMixin.java)
 
@@ -711,7 +811,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_selector_type_index
 
-**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.29 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`EntityLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntityLookupMixin.java), [`EntitySelectorMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorMixin.java), [`EntitySelectorParserMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorParserMixin.java), [`EntitySelectorTypeOptionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorTypeOptionMixin.java)
 
@@ -725,7 +825,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_sun_burn_deferred_wet_check
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`MobSunBurnOrderMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mob_sunburn/MobSunBurnOrderMixin.java)
 
@@ -739,7 +839,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_connection_flush_batching
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16, Netty 4.1.82) · **Side:** BOTH (acts on the server thread) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too, Netty 4.1.82) · **Side:** BOTH (acts on the server thread) · **Kind:** opt
 
 **Mixins:** [`ConnectionFlushBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/ConnectionFlushBatchMixin.java), [`TickChunksBatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/network_flush/TickChunksBatchMixin.java)
 
@@ -753,7 +853,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_background_saves
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server thread of a running server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server thread of a running server) · **Kind:** opt
 
 **Mixins:** [`SavedDataWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/SavedDataWriteMixin.java), [`PlayerDataStorageWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/PlayerDataStorageWriteMixin.java), [`PlayerAdvancementsWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/PlayerAdvancementsWriteMixin.java), [`ServerStatsCounterWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/ServerStatsCounterWriteMixin.java), [`DimensionDataStorageWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/DimensionDataStorageWaitMixin.java), [`NbtIoReadWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/NbtIoReadWaitMixin.java), [`SaveFlushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/SaveFlushMixin.java), [`LevelSaveFlushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/LevelSaveFlushMixin.java), [`WorldAccessWaitMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/WorldAccessWaitMixin.java)
 
@@ -767,7 +867,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_background_level_dat
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server thread of a running server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server thread of a running server) · **Kind:** opt
 
 **Mixins:** [`LevelDatWriteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/LevelDatWriteMixin.java), [`LevelDatFlushMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/save_writer/LevelDatFlushMixin.java)
 
@@ -783,7 +883,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_spawn_gate_visibility_memo
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`ServerLevelEntityManagerAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_gate/ServerLevelEntityManagerAccessor.java), [`EntityManagerEpochsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_gate/EntityManagerEpochsMixin.java), [`ServerLevelSaveEpochsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_gate/ServerLevelSaveEpochsMixin.java), [`LevelChunkVisibilityMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_gate/LevelChunkVisibilityMixin.java), [`ServerChunkCacheSpawnGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/spawn_gate/ServerChunkCacheSpawnGateMixin.java)
 
@@ -797,7 +897,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_tag_membership_ids
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixins:** [`HolderReferenceTagIdsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tag_ids/HolderReferenceTagIdsMixin.java), [`TagKeyIdMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/tag_ids/TagKeyIdMixin.java)
 
@@ -813,7 +913,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_ticker_range_memo
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`DistanceManagerTrackerAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ticker_gate/DistanceManagerTrackerAccessor.java), [`TickingTrackerEpochsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ticker_gate/TickingTrackerEpochsMixin.java), [`TickerWrapperMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ticker_gate/TickerWrapperMemoMixin.java), [`LevelTickerContextMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ticker_gate/LevelTickerContextMixin.java), [`ServerLevelTickerGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/ticker_gate/ServerLevelTickerGateMixin.java)
 
@@ -827,7 +927,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_framed_map_holder_scan
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`MapItemSavedDataFramedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_framed_maps/MapItemSavedDataFramedMixin.java)
 
@@ -841,7 +941,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_game_event_registry_lookup
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`GameEventDispatcherMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_game_events/GameEventDispatcherMixin.java), [`LevelChunkRegistriesAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_game_events/LevelChunkRegistriesAccessor.java)
 
@@ -855,7 +955,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_goal_flags_none_disabled
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`GoalSelectorFlagsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_goal_flags/GoalSelectorFlagsMixin.java)
 
@@ -869,7 +969,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_item_merge_candidates
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`ItemEntityMergeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_item_merge/ItemEntityMergeMixin.java)
 
@@ -885,7 +985,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_long_jump_weighted_pick
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`LongJumpToRandomPosMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_long_jump/LongJumpToRandomPosMixin.java)
 
@@ -913,7 +1013,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_turtle_egg_search_sections
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`MoveToBlockGoalSearchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_search/MoveToBlockGoalSearchMixin.java), [`RemoveBlockGoalAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_search/RemoveBlockGoalAccessor.java)
 
@@ -927,7 +1027,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_repellent_search_sections
 
-**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.30 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`PiglinRepellentSearchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_search/PiglinRepellentSearchMixin.java), [`HoglinRepellentSearchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_search/HoglinRepellentSearchMixin.java)
 
@@ -936,6 +1036,10 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Idea:** Lithium (non-POI block searches), Leaf; idea text only
 
 **Measured:** public value; not visible in this pack (0.00% of the integrated server thread, Bons and Furious 1.0.26). Offline on the real classes, nether terrain: 144 -> 80 us per search with vanilla's chunk cache, 105 -> 68 us with Radium's (1.5-1.8x; +32 bytes per search); 6,000 searches identical to vanilla incl. chunk lookups, chunk cache and load tickets.
+
+**Since 1.0.45** the search also runs where other mods' ServerLevel mixins carry a synthetic "getChunk(int, int)" bridge (javac's forward to the same Level method): before, the switch took such a bridge for an override and kept the original search on every server level (in this pack: Corgilib, Friends and Foes, Moonlight, Oh The Trees You'll Grow, Supplementaries, The Bumblezone). A level type that really reads blocks its own way still keeps the original search and is named once in the log.
+
+**Measured** (1.0.45, Core Ultra 9 285K): on the transformed ServerLevel with every other mod's mixin on it, with and without Radium, 3,000 piglin / hoglin searches each (30,008 checks, 0 differences); a repellent search 42 -> 28 us (Radium), 56 -> 31 us.
 
 ---
 
@@ -959,9 +1063,9 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Mixins:** [`EntityClassCountStorageMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/crittersandcompanions_c2/EntityClassCountStorageMixin.java), [`EntityClassCountSectionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/crittersandcompanions_c2/EntityClassCountSectionMixin.java), [`LevelClassCountMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/crittersandcompanions_c2/LevelClassCountMixin.java), [`EntityGetterClassCountMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/crittersandcompanions_c2/EntityGetterClassCountMixin.java)
 
-**Vanilla: a few entity types are counted where each level keeps its entities.** Needed by crittersandcompanions_red_panda_gate and fdbosses_spawner_presence_gate; it does nothing by itself. Each level keeps a count of red pandas (Critters and Companions) and of boss spawners, Malkuth spawners and Chesed kinetic fields (FD Bosses), updated in the two places where an entity enters or leaves one of the level's entity sections. Searches are not changed by this switch. If something makes a count doubtful (two entities with the same id in one section, or an entity added from another thread), that level's gates run their original searches from then on, with one warning. -Dbons_and_furious.entityClassCountLayer.shadow=true checks every "none" answer by walking the level (for testing).
+**Vanilla: a few entity types are counted where each level keeps its entities.** Needed by crittersandcompanions_red_panda_gate, fdbosses_spawner_presence_gate, (since 1.0.45) the five camera-shake gates and (since 1.0.46) immersiveaircraft_vehicle_trace_gate and knightlib_bone_hitbox_gate; it does nothing by itself. Each level keeps a count of red pandas (Critters and Companions), of boss spawners, Malkuth spawners and Chesed kinetic fields (FD Bosses), since 1.0.45 of the camera-shake entities of Cataclysm, Legendary Monsters, Mowzie's Mobs and Cryptic Foes and of Alex's Caves' screen-shaking creatures and, since 1.0.46, of Immersive Aircraft's vehicles and KnightLib's bone-hitbox entities, updated in the two places where an entity enters or leaves one of the level's entity sections. Searches are not changed by this switch. If something makes a count doubtful (two entities with the same id in one section, or an entity added from another thread), that level's gates run their original searches from then on, with one warning. -Dbons_and_furious.entityClassCountLayer.shadow=true checks every "none" answer by walking the level (for testing).
 
-**Measured:** offline on the game's own entity managers, 24,000 random adds, moves, removals, visibility changes and unloads: every count equal to a full walk of the sections (4.35 million checks), and every duplicate-id or wrong-thread case was caught. Cost: about 5 ns per entity entering or leaving a section, about 50 ns for a counted entity.
+**Measured:** offline on the game's own entity managers, 24,000 random adds, moves, removals, visibility changes and unloads with all ten counted types (an interface among them): every count equal to a full walk of the sections (4.71 million checks), and every duplicate-id or wrong-thread case was caught. Cost: about 5 ns per entity entering or leaving a section, about 30 ns for a counted entity (Core Ultra 9 285K, 1.0.45).
 
 ---
 
@@ -991,7 +1095,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_mob_class_warmup
 
-**Since:** 1.0.35 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts in the JVM that runs a server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.35 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts in the JVM that runs a server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`ServerStartedWarmupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_mob_warmup/ServerStartedWarmupMixin.java)
 
@@ -1007,7 +1111,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_state_codec_dispatch_memo
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`StateHolderDispatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/StateHolderDispatchMixin.java)
 
@@ -1021,7 +1125,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_chunk_biome_codec_memo
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`ChunkSerializerBiomeCodecMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/ChunkSerializerBiomeCodecMixin.java)
 
@@ -1035,7 +1139,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_chunk_palette_direct_nbt
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
 **Mixin:** [`ChunkSerializerPaletteMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_codecs/ChunkSerializerPaletteMixin.java)
 
@@ -1051,7 +1155,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_ticking_tracker_prune
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (every server level, incl. the integrated server) · **Kind:** fix
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (every server level, incl. the integrated server) · **Kind:** fix
 
 **Mixin:** [`TickingTrackerPruneMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_ticking_prune/TickingTrackerPruneMixin.java)
 
@@ -1065,7 +1169,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_inventory_trigger_index
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (the server, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`InventoryChangeTriggerContextMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/InventoryChangeTriggerContextMixin.java), [`ItemPredicateFieldsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/ItemPredicateFieldsAccessor.java), [`SimpleCriterionTriggerIndexMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/SimpleCriterionTriggerIndexMixin.java), [`TriggerInstancePredicatesAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_inventory_index/TriggerInstancePredicatesAccessor.java)
 
@@ -1079,7 +1183,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_selector_single_type
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`EntitySelectorSingleTypeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorSingleTypeMixin.java)
 
@@ -1093,7 +1197,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_selector_find_loop
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`EntitySelectorFindMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorFindMixin.java)
 
@@ -1107,7 +1211,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_selector_tag_index
 
-**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.36 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
 
 **Mixins:** [`EntityTagsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntityTagsMixin.java), [`EntitySelectorParserTagMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorParserTagMixin.java), [`EntitySelectorTagOptionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorTagOptionMixin.java), [`EntitySelectorTagScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorTagScanMixin.java)
 
@@ -1121,7 +1225,7 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 ### vanilla_spawn_area_preload
 
-**Since:** 1.0.42 · **Target:** Minecraft 1.20.1 (Forge 47.4.16) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
+**Since:** 1.0.42 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (acts on the server, incl. the integrated server) · **Kind:** opt
 
 **Mixin:** [`ServerStartingPreloadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_spawn_preload/ServerStartingPreloadMixin.java)
 
@@ -1130,3 +1234,65 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Idea:** ours
 
 **Measured:** a fresh player's join that hung for about 34 s (past the 30 s login timeout) reached gameplay in 1.2, 0.2 and 0.2 s over three logins. Preparing the 36 chunks took 39 s on a fresh world and about 1 s on an explored one.
+
+---
+
+### vanilla_leveldat_encode_reuse
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`ParameterListCodecMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_leveldat_encode/ParameterListCodecMixin.java)
+
+**level.dat reuses its unchanged biome lists.** Every level.dat save (each autosave and the stop) encodes the world's whole generation settings again on the server thread. Dimensions that keep their biome list inside the save (here graveyard:past with 7,593 entries and Terralith's overworld) re-encode it entry by entry, about 20 ms per save in this pack. While such a list is unchanged (the same list of the same entries, the same registries) its last encoding is now read back from the bytes kept from the first save instead. The list cannot change without being noticed, and reading the bytes back gives the same tags in the same order, so level.dat is byte for byte what it was.
+
+**Idea:** ours
+
+**Measured:** this pack's level.dat save on a dedicated server, createTag 23.3 -> 13.1 ms and the whole save 180 -> 154 ms (Core Ultra 9 285K); 3,463 offline and 718 shadow byte comparisons identical.
+
+---
+
+### vanilla_fire_scan_idle_skip
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** BOTH (acts on the server, also the integrated one in single player) · **Kind:** opt
+
+**Mixin:** [`EntityFireIdleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_entity/EntityFireIdleMixin.java)
+
+**Moving entities that are not burning skip the block reads of their fire check.** At the end of every movement, every moving entity reads all blocks in its box to see whether fire or lava touches it. For an entity that is not burning and whose fire timer already holds its reset value, the answer only decides whether the timer is set to the value it already has. For such entities the block reads are now skipped: the same chunk lookups still run and the timer is set exactly as before. The one internal difference: when fire or lava does touch such an entity (a strider in lava, for example), the timer is written once more with the value it already holds. Burning entities, mobs whose mod changes the fire timer methods, and boxes reaching outside the world height are left as before; the check also steps aside when Radium applies its experimental fire and lava cache. A client resets the fire timer of every entity each tick, so there the check practically never applies. Each class that keeps the check off is named once in the log.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1): its option vanilla.skipIrrelevantFireScan skips the same fire scan. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on the transformed Entity, Level and ServerLevel with every other mod's mixins on them, with and without Radium (Core Ultra 9 285K): 30,000 random boxes, timers, fire-immune mobs, players, fire, lava and loaded or unloaded chunks per run (105,909 checks each, 0 differences besides the one above). An idle mob's fire check: 191 ns -> 52 ns with Radium, 216 ns -> 77 ns without (the original stream: 282 / 345 ns). On a dedicated server with mobs by fire and lava: 896,964 checks against the original, 0 differences.
+
+---
+
+### vanilla_owner_name_empty_skip
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`OldUsersConverterOwnerNameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_owner_name/OldUsersConverterOwnerNameMixin.java)
+
+**Wild animal loads without an owner exception.** Loading any tameable animal or horse without an owner (every wild one; with Untamed Wilds 3 of every 4 saved entities here) parses the empty owner name as a UUID, which always throws and is caught into "no owner". The empty name now gives "no owner" directly; every other name is parsed as before, so owners load the same.
+
+**Idea:** Collections Of Optimizations (vanilla.skipEmptyOwnerUuidParse), idea text only
+
+With Collections Of Optimizations (tested 5.1): its option vanilla.skipEmptyOwnerUuidParse skips the same parse. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** owner lookup 624 -> 7 ns (100 extra frames: 2,420 -> 7 ns); a wild wolf's NBT load 2,256 -> 1,253 ns, re-saved NBT identical; 100,022 names identical (Core Ultra 9 285K, JDK 21)
+
+---
+
+### vanilla_zip_pack_listing_index
+
+**Since:** 1.0.45 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`FilePackResourcesZipIndexMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_zip_index/FilePackResourcesZipIndexMixin.java)
+
+**Zipped resource and data packs list a folder from an index.** Listing a folder of a zipped resource or data pack walks every entry of the zip (a new ZipEntry and a lock per entry), and a reload lists every folder of every namespace the zip declares: Better Leaves (54 namespaces, 3,428 entries) is walked 54 times per folder. The first listing now sorts the zip's entries once into buckets by their first three folder levels; later listings give vanilla's own filter loop only that bucket, in the zip's order, so the same files come out in the same order with the same warnings. A zip with duplicate entry names is walked as before. Steps aside when ModernFix's own zip index (stability level BETA) or another mod's untested mixin is on FilePackResources.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1): its option vanilla.indexZipPacks indexes the same zips. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured** (Core Ultra 9 285K): 20 enabled zips, 3,472 listings per reload-like sweep: 305.0 ms -> 11.9 ms and 1,476 MB -> 7.7 MB allocated; 124,930 listings over 65 zips and synthetic edge cases identical to vanilla (0 mismatches)

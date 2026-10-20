@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twelve controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), all added in 1.0.36. On both sides: capabilities are kept on the entity, area attacks and the Monstrous Helm look for targets only when they can act, and Coral Golems read their swim flag first. On the server: the leg probes of Clawdians and Ancient Remnants are skipped (only the client reads the leg heights), and the Leviathan's rift and the Netherite Monstrosities break blocks with less work. On the client: beams look for entities only on the server, the arm-pose event is built only when a listener can act, idle bosses skip their keyframe pass, shield layers reuse the pose just computed, item renderers are reused, and a fix lets the lightning and sound caches release old worlds. Its models are drawn with [[Lionfish API]], which has two more controls for them. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Thirteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve of them added in 1.0.36. On both sides: capabilities are kept on the entity, area attacks and the Monstrous Helm look for targets only when they can act, and Coral Golems read their swim flag first. On the server: the leg probes of Clawdians and Ancient Remnants are skipped (only the client reads the leg heights), and the Leviathan's rift and the Netherite Monstrosities break blocks with less work. On the client: beams look for entities only on the server, the arm-pose event is built only when a listener can act, idle bosses skip their keyframe pass, shield layers reuse the pose just computed, item renderers are reused, and a fix lets the lightning and sound caches release old worlds. Its models are drawn with [[Lionfish API]], which has two more controls for them. Since 1.0.45 its camera-shake search walks no entity sections while nothing shakes, and since 1.0.46 its capability lookups keep the value they found. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Twelve controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), all added
 | [`cataclysm_item_renderer_reuse`](#cataclysm_item_renderer_reuse) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
 | [`cataclysm_pose_hand_events`](#cataclysm_pose_hand_events) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
 | [`cataclysm_server_leg_solver`](#cataclysm_server_leg_solver) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | SERVER | 1.0.36 | opt |
+| [`cataclysm_shake_scan_presence_gate`](#cataclysm_shake_scan_presence_gate) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.45 | opt |
 | [`cataclysm_shield_layer_pose`](#cataclysm_shield_layer_pose) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | CLIENT | 1.0.36 | opt |
 
 ---
@@ -39,13 +40,13 @@ Twelve controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), all added
 
 **Since:** 1.0.36 · **Target:** L_Ender's Cataclysm 3.16 · **Side:** BOTH · **Kind:** opt
 
-**Mixins:** [`ModCapabilitiesLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/ModCapabilitiesLookupMixin.java), [`CapabilityProviderTokenStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/CapabilityProviderTokenStateAccessor.java), [`LivingEntityTokenHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/LivingEntityTokenHandlesMixin.java)
+**Mixins:** [`ModCapabilitiesLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/ModCapabilitiesLookupMixin.java), [`ModCapabilitiesValueMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/ModCapabilitiesValueMixin.java), [`CapabilityProviderTokenStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/CapabilityProviderTokenStateAccessor.java), [`LivingEntityTokenHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/LivingEntityTokenHandlesMixin.java)
 
-**Cataclysm capabilities kept on the entity.** Cataclysm asks every living entity for its hook, charge and render-rush capabilities every tick on both sides, each time walking the entity's capability providers twice (0.29-0.74% of the integrated server thread, measured with ModernFix's faster capabilities). The first answer is now kept on the entity with the provider set it came from, in one table shared by every mod-private capability, and handed out while the entity's capabilities are valid, the provider set is the same object and the answer has not been invalidated: the very object the walk returns. Mod entities with their own getCapability, and anything else, ask the entity as before.
+**Cataclysm capabilities kept on the entity.** Cataclysm asks every living entity for its hook, charge and render-rush capabilities every tick on both sides, each time walking the entity's capability providers twice (0.29-0.74% of the integrated server thread, measured with ModernFix's faster capabilities). The first answer is now kept on the entity with the provider set it came from, in one table shared by every mod-private capability, and handed out while the entity's capabilities are valid, the provider set is the same object and the answer has not been invalidated: the very object the walk returns. Since 1.0.46 the kept entry also holds the value itself, so Cataclysm's whole lookup is answered from it (Cataclysm's own checks still run first), and an ask that found nothing is kept as well. Mod entities with their own getCapability, and anything else, ask the entity as before. -Dbons_and_furious.cataclysmCapabilityHandles.values=false keeps the 1.0.36 form; ...cataclysmCapabilityHandles.shadow=true checks every answer against a real lookup (for testing).
 
-**Idea:** Collections Of Optimizations (cataclysm.cacheCapabilities), idea text only; shared token table: ours
+**Idea:** Collections Of Optimizations (cataclysm.cacheCapabilities), idea text only; shared token table and value form: ours
 
-**Measured:** 68.8 -> 37.8 ns per lookup with 25 capability providers and ModernFix's dispatcher, no change with Cataclysm's providers first; 241,382 checks identical, shadow 64,263 checks, 0 mismatches (Core Ultra 9 285K).
+**Measured:** 1.0.46 on real classes with ModernFix's dispatcher and 25 providers per mob, 48.0 -> 23.2 ns per lookup (1.0.44's form: 31.9), with cold caches 327 -> 188 ns (1.0.44's form: 273); 281,169 checks identical, shadow 118,486 checks, 0 mismatches (Ryzen 9 5900X).
 
 ---
 
@@ -186,3 +187,19 @@ Twelve controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), all added
 **Idea:** Collections Of Optimizations (cataclysm.pruneLightningRenders, cataclysm.sandstormSoundCleanup), idea text only
 
 **Measured:** bug reproduced on the real classes: with the switch off the old world stays reachable after it unloads; with it on it is collected (Ryzen 9 3900X).
+
+---
+
+### cataclysm_shake_scan_presence_gate
+
+**Since:** 1.0.45 · **Target:** L_Ender's Cataclysm 3.16 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`CataclysmShakeGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/client_shake_gate/CataclysmShakeGateMixin.java)
+
+**Cataclysm: the camera-shake search walks no entity sections while nothing shakes.** Every frame Cataclysm looks for its screen-shake entities within 20 blocks of the player. vanilla_entity_class_count_layer now counts them; while the level holds none, the search is answered without walking the entity sections (see vanilla_entity_walk_skip). The camera is moved exactly as before; while a boss shakes the screen the search runs in full.
+
+**Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option cataclysm.cacheShakeScan changes the same search. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 474 ns and 792 bytes per frame with 300 mobs around, 14 ns and 72 bytes with the switch (Core Ultra 9 285K).

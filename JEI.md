@@ -2,18 +2,21 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Eight controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Since 1.0.42, optional recipe deferral moves anvil-book and grindstone work until after joining; it ships off because those recipes appear later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Eleven controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ingredient keeps its own display stack, the item registry is looked up once instead of for every recipe slot, part of the search index is built in the background, and the ingredient list is sorted by keys worked out in advance. Since 1.0.33, brewing recipes are found by their ID while JEI builds its recipe list, tooltip search words are read without regex matching, and JEI's hidden anvil and grindstone menus skip synchronization scans nobody observes. Since 1.0.42, optional recipe deferral moves anvil-book and grindstone work until after joining; it ships off because those recipes appear later. Since 1.0.46 it also works with JEI 15.62 and newer. Since 1.0.45 and 1.0.46 three fixes stop JEI from keeping old worlds in memory after respawns and dimension changes (the list of unsupported menus, and the fake anvil and grindstone menus). `jei_server_item_registry` and `jei_sort_index_keys` stand down on JEI 15.62 and newer, which make the same changes (one from our pull request), and keep working on older builds. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`jei_anvil_menu_player_release`](#jei_anvil_menu_player_release) | JEI 15.71.0.224 (15.59.0.212 too) | CLIENT | 1.0.46 | fix |
 | [`jei_baked_index_background_grams`](#jei_baked_index_background_grams) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_brewing_lookup`](#jei_brewing_lookup) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
+| [`jei_grindstone_menu_player_release`](#jei_grindstone_menu_player_release) | JEI 15.71.0.224 (15.59.0.212 too) | CLIENT | 1.0.46 | fix |
 | [`jei_hidden_menu_sync`](#jei_hidden_menu_sync) | JEI 15.59.0.212 / Minecraft 1.20.1 | CLIENT | 1.0.31 | opt |
-| [`jei_join_recipe_deferral`](#jei_join_recipe_deferral) | JEI 15.59.0.212 | CLIENT | 1.0.42 | opt |
+| [`jei_join_recipe_deferral`](#jei_join_recipe_deferral) | JEI 15.71.0.224 (15.59.0.212 too) | CLIENT | 1.0.42 | opt |
 | [`jei_server_item_registry`](#jei_server_item_registry) | JEI 15.59.0.212 + Forge 47.4.16 | CLIENT | 1.0.26 | opt |
 | [`jei_sort_index_keys`](#jei_sort_index_keys) | JEI 15.59.0.212 | CLIENT | 1.0.30 | opt |
 | [`jei_tooltip_words`](#jei_tooltip_words) | JEI 15.59.0.212 | CLIENT | 1.0.31 | opt |
 | [`jei_typed_stack_cache`](#jei_typed_stack_cache) | JEI 15.59.0.212 | CLIENT | 1.0.26 | opt |
+| [`jei_unsupported_menu_weak_set`](#jei_unsupported_menu_weak_set) | Just Enough Items 15.59.0.212 | CLIENT | 1.0.45 | fix |
 
 ---
 
@@ -23,7 +26,7 @@ Eight controls for **JEI 15.59.0.212** (mod id `jei`), all client-side: each ing
 
 **Mixins:** [`ServerItemRegistryMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei/ServerItemRegistryMixin.java)
 
-For every stack of every recipe slot it indexes, JEI checks that the server knows the item, and built a new wrapper around Forge's item registry for each check (a map lookup and an allocation). The wrapper of the active item registry is now kept once that registry exists. Forge never replaces or removes that registry object (a sync with a server changes its contents in place), so the check itself is unchanged.
+For every stack of every recipe slot it indexes, JEI checks that the server knows the item, and built a new wrapper around Forge's item registry for each check (a map lookup and an allocation). The wrapper of the active item registry is now kept once that registry exists. Forge never replaces or removes that registry object (a sync with a server changes its contents in place), so the check itself is unchanged. JEI 15.62.0.218 and newer keep the registry wrapper themselves (JEI PR 4525); there this switch stands down.
 
 **Measured:** offline with JEI's own platform code and Forge's registry manager, every vanilla item plus unregistered items, before and after removing items from the registry: identical answers; 18.6 -> 12.3 ns per check. 1.1% of the main thread while JEI starts before.
 
@@ -61,7 +64,7 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 
 **Mixins:** [`IngredientSorterMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_search/IngredientSorterMixin.java), [`SorterComparatorsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_search/SorterComparatorsAccessor.java), [`SortingConfigAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_search/SortingConfigAccessor.java), [`MappedSortingConfigAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_search/MappedSortingConfigAccessor.java)
 
-**JEI ingredient list sorted by precomputed keys.** When you join a world JEI sorts its ingredient list (about 40,000 entries here) by mod name, ingredient type and creative-menu position. For every comparison it looks both mod names up again in its list of all mod names, one by one, about 1.3 million times per sort. Now each entry's sort keys are worked out once, with JEI's own functions, and the list is sorted by them. Entries with equal keys keep their order, as before, so the list comes out in exactly the same order. Other sort settings (tag, armour, durability) still use JEI's own sort.
+**JEI ingredient list sorted by precomputed keys.** When you join a world JEI sorts its ingredient list (about 40,000 entries here) by mod name, ingredient type and creative-menu position. For every comparison it looks both mod names up again in its list of all mod names, one by one, about 1.3 million times per sort. Now each entry's sort keys are worked out once, with JEI's own functions, and the list is sorted by them. Entries with equal keys keep their order, as before, so the list comes out in exactly the same order. Other sort settings (tag, armour, durability) still use JEI's own sort. JEI 15.62 and newer sort with an index map of their own; there this switch stands down.
 
 **Idea:** JEIOptimizer (cheaper single-threaded JEI index build), idea text only; the keyed sort itself is ours
 
@@ -105,14 +108,60 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 
 ### jei_join_recipe_deferral
 
-**Since:** 1.0.42 · **Target:** JEI 15.59.0.212 · **Side:** CLIENT · **Kind:** opt
+**Since:** 1.0.42 · **Target:** JEI 15.71.0.224 (15.59.0.212 too) · **Side:** CLIENT · **Kind:** opt
 
 **Mixins:** [`VanillaPluginDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/VanillaPluginDeferralMixin.java), [`AnvilRecipeMakerDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/AnvilRecipeMakerDeferralMixin.java), [`GrindstoneRecipeMakerDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/GrindstoneRecipeMakerDeferralMixin.java), [`RecipeManagerInternalDeferralMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_deferral/RecipeManagerInternalDeferralMixin.java)
 
-**JEI: anvil book and grindstone recipes are built after joining, a little each frame.** JEI 15.59 builds its anvil enchanted-book recipes and its grindstone repair and disenchanting recipes by simulating an anvil or a grindstone for every enchantable item at every level, all while you join a world. In a large pack that holds the join for 10 to 20 seconds and can run past a server's login timeout. With this switch JEI starts as usual with everything else, including its anvil repair recipes, and the anvil book and grindstone recipes are built afterwards in a 2 ms slice of each frame, with JEI's own code and in JEI's own order. Recipes other mods add to those two types are held and added right after them, so the final lists are the same. Off by default because those recipes show up in JEI a minute or two after joining instead of at once. Steps aside when JEI is started off the render thread (Just Enough Threads does that) and when FastJEI is installed (it leaves the disenchanting recipes out on purpose).
+**JEI: anvil book and grindstone recipes are built after joining, a little each frame.** JEI 15.59 builds its anvil enchanted-book recipes and its grindstone repair and disenchanting recipes by simulating an anvil or a grindstone for every enchantable item at every level, all while you join a world. In a large pack that holds the join for 10 to 20 seconds and can run past a server's login timeout. With this switch JEI starts as usual with everything else, including its anvil repair recipes, and the anvil book and grindstone recipes are built afterwards in a 2 ms slice of each frame, with JEI's own code and in JEI's own order. Recipes other mods add to those two types are held and added right after them, so the final lists are the same. Off by default because those recipes show up in JEI a minute or two after joining instead of at once. Steps aside when JEI is started off the render thread (Just Enough Threads does that) and when FastJEI is installed (it leaves the disenchanting recipes out on purpose). JEI 15.62 and newer show one disenchanting recipe per enchantment and level; it is built the same way, in JEI's order.
 
 **Idea:** ours
 
 **Measured:** full-pack client: JEI's vanilla recipe step during the join 16 -> 8 s; "Starting JEI took" 52 -> 30 s under load. The 124,817 deferred recipes then took about a minute, 12 s of render-thread work in all. Full-NBT recipe dumps: grindstone recipes identical in order, anvil recipes the same set (their order already varies between unpatched runs).
 
 **Ships switched off.** Set the key to `true` to use it.
+
+**Since 1.0.44** a deferral that JEI stops midway (when you leave a world while it runs, for example) clears all of its state.
+
+---
+
+### jei_unsupported_menu_weak_set
+
+**Since:** 1.0.45 · **Target:** Just Enough Items 15.59.0.212 · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`RecipeTransferManagerWeakSetMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_menu_weak/RecipeTransferManagerWeakSetMixin.java)
+
+**JEI no longer keeps old worlds alive after a respawn or dimension change.** The first time JEI looks for a recipe transfer handler for your inventory (a recipe opened from the inventory), it notes the inventory menu in a list of menus that have no menu type, and it never lets go of it. The menu holds your player and the player holds the whole client world, and every respawn and dimension change makes a new player, so each one left a complete old world (chunks, entities) in memory until JEI restarted. The list now lets a menu go once nothing else uses it, the moment it could never be asked about again, so every answer JEI gets from it stays the same; menu classes with their own idea of equality are kept exactly as before.
+
+**Idea:** Collections Of Optimizations (jei.weakUnsupportedContainers), idea text only
+
+With Collections Of Optimizations (tested 5.1, client): its option jei.weakUnsupportedContainers replaces the same menu set. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** bug reproduced on the real classes: with the switch off 3 of 3 old worlds stay reachable after three new players, with it on 0 of 3; 17,040 answers over 80 call sequences identical; shadow mode 6,208,069 checks, 0 differences; a repeat lookup 14.4 ns before and 13.6 ns after (Core Ultra 9 285K).
+
+---
+
+### jei_anvil_menu_player_release
+
+**Since:** 1.0.46 · **Target:** JEI 15.71.0.224 (15.59.0.212 too) · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`AnvilMenuReleaseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_fake_menus/AnvilMenuReleaseMixin.java)
+
+**Let JEI's fake anvil follow the current player.** JEI works out anvil results with one fake anvil menu that it builds for the player when it starts and keeps until you log out. A dimension change or a respawn gives the client a new player, so the menu kept the old player, and with it the old world, in memory for the rest of the session. When Forge reports the new player (or a logout), a fake anvil that belongs to someone else is now released with JEI's own reset, the same one JEI does at logout, and JEI builds a new one for the current player the next time it shows an anvil cost. The recipes JEI builds are unchanged; the only visible difference is that an anvil cost shown after a respawn that changed creative mode follows the current mode, as it does after a world join.
+
+**Idea:** ours
+
+**Measured:** offline on JEI's own classes, 15.71 and 15.59 (Core Ultra 9 285K): after 6 dimension changes the first player and world stayed in memory as shipped (1 of 6), 0 with the switch; anvil costs and results identical in every step without a game mode change; a level cost lookup 7.2-7.8 ns as shipped and 7.0-7.9 ns now when nothing changed, about 5.2 us either way when the anvil has to recompute.
+
+---
+
+### jei_grindstone_menu_player_release
+
+**Since:** 1.0.46 · **Target:** JEI 15.71.0.224 (15.59.0.212 too) · **Side:** CLIENT · **Kind:** fix
+
+**Mixin:** [`GrindstoneMenuReleaseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/jei_fake_menus/GrindstoneMenuReleaseMixin.java)
+
+**Let JEI's fake grindstone follow the current player.** JEI's grindstone recipes are computed with a fake grindstone menu built for the player at JEI's start and kept until logout, so after a dimension change or a respawn it kept the old player and the old world in memory. It is now released with JEI's own reset when Forge reports a new player or a logout. JEI reads it only while it starts, so nothing JEI shows changes.
+
+**Idea:** ours
+
+**Measured:** offline on JEI's own classes, 15.71 and 15.59 (Core Ultra 9 285K), together with the anvil switch: the old player and world released after the first dimension change; JEI's next start builds the menu for the current player.
