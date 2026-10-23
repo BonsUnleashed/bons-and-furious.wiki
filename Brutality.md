@@ -1,6 +1,6 @@
 # Brutality
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Brutality 0.8.4** (mod id `brutality`), a client-side fix: its throw-animation modifiers no longer keep old player objects, and with them their worlds, after a session ends. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

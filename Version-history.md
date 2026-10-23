@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.47+mc1.21.1, 2026-10-23 (Minecraft 1.21.1 / NeoForge)
+
+Port of 1.0.47 to Minecraft 1.21.1: 260 of 384 controls, 49 added. Java 21 and NeoForge 21.1.252 or newer. Includes the TerraBlender saved-layer missing-noise fix and additional guarded optimizations for supported targets. All 211 previous NeoForge controls retained. Dedicated-server and Embeddium/Iris client checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.47%2Bmc1.21.1).
 
 ## 1.0.42+mc1.21.1, 2026-10-15 (Minecraft 1.21.1 / NeoForge)
 

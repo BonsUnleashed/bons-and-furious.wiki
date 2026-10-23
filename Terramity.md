@@ -1,6 +1,6 @@
 # Terramity
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Terramity 0.9.8-forge-1.20.1** (mod id `terramity`): its animation dispatcher returns early for entities that are not its own, and since 1.0.45 its look and aura accessories skip their scans on the client. Since 1.0.45 its held-item animation handler is covered on [[MCreator mods]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

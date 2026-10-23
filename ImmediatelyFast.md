@@ -1,6 +1,6 @@
 # ImmediatelyFast
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **ImmediatelyFast 1.5.5 (Forge, `+1.20.4` build)** (mod id `immediatelyfast`), all client-side: render-layer ordering compares path prefixes in place, HUD batching stays on with Call of Yucutan's entity shader, and flushes skip idle layers. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

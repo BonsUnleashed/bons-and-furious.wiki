@@ -1,6 +1,6 @@
 # Under the Moon
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Under the Moon 1.0.5** (mod id `underthemoon`): its animation dispatcher returns early for entities that are not its own. Since 1.0.45 its held-item animation handler is covered on [[MCreator mods]]. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

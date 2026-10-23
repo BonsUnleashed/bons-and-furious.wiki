@@ -1,6 +1,6 @@
 # Measurements and caveats
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Every number on this wiki was produced for a specific control, on a specific historical build, in a specific fixture. This page explains what kinds of numbers there are, how they were produced, and the limits of what they show.
 

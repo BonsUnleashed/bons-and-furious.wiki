@@ -1,6 +1,6 @@
 # Legendary Monsters
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Legendary Monsters 2.2.2** (mod id `legendary_monsters`), both client-side. One is a fix: the camera-shake listener no longer throws when there is no local player. Since 1.0.45 the camera-shake and camera-zoom searches walk no entity sections while nothing shakes or zooms. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

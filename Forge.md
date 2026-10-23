@@ -1,6 +1,6 @@
 # Forge
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Ten controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 

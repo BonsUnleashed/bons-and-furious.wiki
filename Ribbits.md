@@ -1,6 +1,6 @@
 # Ribbits
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Ribbits 3.0.2** (mod id `ribbits`). One is a fix: removing a maraca player that is not in the audience list no longer throws. Since 1.0.45 gardeners and fishermen skip the block reads of their search in sections where it cannot match. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # MCreator mods
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for five mods made with MCreator: **Born in Chaos 1.7.5, Luminous Beasts 1.2.3, Rustic Engineer 1.1.2, Terramity 0.9.8 and Under the Moon 1.0.5**. One switch covers several of these mods, and each mod is checked on its own. The held-item animation handlers of Born in Chaos, Rustic Engineer, Terramity and Under the Moon return before they copy both hands, and the entity animation handlers of Born in Chaos and Luminous Beasts skip entities that are not GeckoLib entities. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

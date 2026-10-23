@@ -1,6 +1,6 @@
 # Fusion
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two client-side controls for **Fusion 1.3.14+a** (mod id `fusion`), both added in 1.0.26: chunk-layer checks read the layer id Forge already stores on every render type, and connected-texture lookups compare blocks by identity and hash each connection key once. The separate BonsFusion mod is not part of this JAR. Another Fusion build is left untouched with one `WARN` line.
 

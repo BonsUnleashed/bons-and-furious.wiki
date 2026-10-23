@@ -1,6 +1,6 @@
 # L2 Hostility
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **L2 Hostility 2.5.19** (mod id `l2hostility`, with Curios API 5.14.1): its checks for a worn curio leave out a search whose answer was thrown away, and use tag keys that are already kept. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
