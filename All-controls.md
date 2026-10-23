@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.46, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.47, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 ## By mod
 
@@ -111,7 +111,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [[Structurify]] | 3 | 2.0.34+mc1.20.1 |
 | [[Subtle Effects]] | 3 | 1.15.1-hotfix.1 |
 | [Timeless and Classics Zero (TaCZ)](TaCZ) | 3 | 1.20.1-1.1.5 |
-| [[TerraBlender]] | 5 | 3.0.1.10 |
+| [[TerraBlender]] | 6 | 3.0.1.10 |
 | [[Terramity]] | 2 | 0.9.8-forge-1.20.1 |
 | [[Text Animator]] | 1 | 2.5.4 |
 | [[TreeChop]] | 1 | 0.19.0 |
@@ -996,6 +996,7 @@ Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/b
 | [`terrablender_namespace_rule_memo`](TerraBlender#terrablender_namespace_rule_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
 | [`terrablender_stacked_layer_dedupe`](TerraBlender#terrablender_stacked_layer_dedupe) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | opt |
 | [`terrablender_stacked_layer_save`](TerraBlender#terrablender_stacked_layer_save) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | fix |
+| [`terrablender_stale_layer_guard`](TerraBlender#terrablender_stale_layer_guard) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.47 | fix |
 
 ## Terramity
 

@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.46**
+**Minecraft 1.20.1 / Forge 1.0.47**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -129,7 +129,7 @@
 - [[Structurify]] (3)
 - [[Subtle Effects]] (3)
 - [[TaCZ]] (3)
-- [[TerraBlender]] (5)
+- [[TerraBlender]] (6)
 - [[Terramity]] (2)
 - [[Text Animator]] (1)
 - [[TreeChop]] (1)

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Five controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; three of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Six controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; four of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know, and since 1.0.47 a fix skips saved copies of its rules that need a noise no installed mod provides any more. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ Five controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; three of the
 | [`terrablender_namespace_rule_memo`](#terrablender_namespace_rule_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
 | [`terrablender_stacked_layer_dedupe`](#terrablender_stacked_layer_dedupe) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | opt |
 | [`terrablender_stacked_layer_save`](#terrablender_stacked_layer_save) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.45 | fix |
+| [`terrablender_stale_layer_guard`](#terrablender_stale_layer_guard) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.47 | fix |
 
 ---
 
@@ -52,6 +53,8 @@ Five controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; three of the
 
 **Measured:** surface pass at 10 stacked copies 8,875 -> 3,201 us and 1,350 -> 364 KB per chunk (Core Ultra 9 285K); 62,914,560 block positions and 31,360,681 rule answers identical offline; 2,083,890 in-game rule answers identical on a world stacked four times.
 
+**Known (1.0.47).** Next to VanillaBackport 1.1.7 and newer this control and `terrablender_stacked_layer_save` do not act: VanillaBackport puts its own rules in front of the overworld surface rules each time the world's settings are loaded, so the saved copy no longer sits where these controls look for it, and level.dat still keeps one more copy at every world open (checked on a dedicated server with VanillaBackport 1.2 and 1.1.7.10). Since 1.0.47 `terrablender_stale_layer_guard` keeps such worlds generating when one of those copies needs a noise that is gone.
+
 ---
 
 ### terrablender_stacked_layer_save
@@ -68,6 +71,8 @@ With Collections Of Optimizations (tested 5.1): its option terrablender.dedupeSt
 
 **Measured:** dedicated server, 3 starts: 1/2/3 copies in level.dat -> 1/1/1, chunk digests identical at every start; a world stacked 3 times kept 1 copy at its next save, chunks identical to the stacked run (Core Ultra 9 285K).
 
+**Known (1.0.47).** Next to VanillaBackport 1.1.7 and newer this control and `terrablender_stacked_layer_dedupe` do not act: VanillaBackport puts its own rules in front of the overworld surface rules each time the world's settings are loaded, so the saved copy no longer sits where these controls look for it, and level.dat still keeps one more copy at every world open (checked on a dedicated server with VanillaBackport 1.2 and 1.1.7.10). Since 1.0.47 `terrablender_stale_layer_guard` keeps such worlds generating when one of those copies needs a noise that is gone.
+
 ---
 
 ### terrablender_climate_search_distance_reuse
@@ -81,3 +86,19 @@ With Collections Of Optimizations (tested 5.1): its option terrablender.dedupeSt
 **Idea:** Moonrise, idea text only
 
 **Measured:** In a pack pregen (Core Ultra 9 285K) 12,928,269 of 13,358,836 biome searches came from TerraBlender's two call sites; with both switches on, TerraBlender's merged lookup gives vanilla's biome in 40,000 offline lookups, and its searches take the timing of the switch above.
+
+---
+
+### terrablender_stale_layer_guard
+
+**Since:** 1.0.47 · **Target:** TerraBlender 3.0.1.10 and 3.0.1.11 · **Side:** SERVER · **Kind:** fix
+
+**Mixin:** [`NamespacedSourceStaleGuardMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender_stale/NamespacedSourceStaleGuardMixin.java)
+
+**Skip saved TerraBlender rules that need a noise no mod provides any more.** In worlds whose overworld settings are stored in level.dat (see terrablender_stacked_layer_save), TerraBlender keeps an older copy of its surface rules for every time the world was opened, and rebuilds all of them for every new chunk. When a mod whose rules use a noise was removed, or changed to a version without that noise, an old copy asks for a noise that no longer exists and every new chunk of that dimension crashes with "Missing element ResourceKey[minecraft:worldgen/noise / ...]" (for example minecraft:small_patch after going from VanillaBackport 1.2 back to 1.1.7.10). That saved copy's rules for that mod are now skipped, with one warning naming the noise; the current rules and every other saved rule still apply, and the current rules are never skipped. Worlds without such a copy generate exactly as before.
+
+**Idea:** ours
+
+**Measured:** offline on TerraBlender 3.0.1.10 and 3.0.1.11 (Core Ultra 9 285K): saved stacks without such a copy gave the same blocks with and without the switch (6.7 M positions per build); a saved copy that needs minecraft:small_patch failed 16 of 16 chunks without it and generated all of them with it, identical to the same stack without that copy. Dedicated server, VanillaBackport 1.2 for two starts and then 1.1.7.10: 1.0.46 generated no new chunk, 1.0.47 all.
+
+The skipped copy stays in level.dat as it is, so installing the mod version that has the noise again brings its rules back. The crash itself also happens without Bons and Furious: in its stack trace `bons$deferNamespaces` ([`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules)) and `bons$flattenStackedBase` ([`terrablender_stacked_layer_dedupe`](#terrablender_stacked_layer_dedupe)) only hand the call on. The log line is listed on [[Troubleshooting and log messages]].

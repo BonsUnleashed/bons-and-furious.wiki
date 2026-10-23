@@ -186,3 +186,9 @@ The release ran on client and dedicated-server copies of the reference pack twic
 The memory fixes were checked by counting the old worlds each fixed holder keeps after six dimension changes and three reconnects: none with the fixes. In the reference pack, Distant Horizons and Valkyrien Skies keep old worlds through three more holders that this release does not fix yet.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.46. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.47 artifact
+
+SHA-256 `30d93a841fc1f6a688718713254f560785bc5dfc3ccfbfeb080de822efec4083`. 1.0.47 adds one control to 1.0.46, `terrablender_stale_layer_guard`; the other controls are unchanged. The new control was compared with TerraBlender's own code on the real classes of TerraBlender 3.0.1.10 and 3.0.1.11, and run on a dedicated server whose world was opened with VanillaBackport 1.2 and then 1.1.7.10 (its section on [[TerraBlender]] has the figures). The release ran on client and dedicated-server copies of the reference pack with Forge 47.4.28, JEI 15.71 and ModernFix 5.27.89.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.47. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

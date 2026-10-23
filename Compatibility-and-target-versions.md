@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 211-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.46 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **111 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.47 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **111 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -91,7 +91,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [SlashBlade: Resharped](SlashBlade-Resharped) (`slashblade`) | 1.9.65 | CLIENT | 1 | MIT (art: All Rights Reserved) |
 | [Slice & Dice](Slice-and-Dice) (`sliceanddice`) | 3.6.0 | BOTH | 1 | see the project's LICENSE.txt |
 | [Storage Drawers](Storage-Drawers) (`storagedrawers`) | 12.15.1; 1.20.1-12.15.1 | BOTH / CLIENT | 2 | MIT |
-| [TerraBlender](TerraBlender) (`terrablender`) | 3.0.1.10 | BOTH / SERVER | 5 | LGPL-3.0 |
+| [TerraBlender](TerraBlender) (`terrablender`) | 3.0.1.10 | BOTH / SERVER | 6 | LGPL-3.0 |
 | [Aquaculture](Aquaculture) (`aquaculture`) | 2.5.5 | CLIENT | 1 | All Rights Reserved |
 | [ElysiumAPI](ElysiumAPI) (`elysium_api`) | 1.1.3 | BOTH | 1 | LGPL |
 | [L_Ender's Cataclysm](L-Enders-Cataclysm) (`cataclysm`) | 3.16 | BOTH / CLIENT / SERVER | 13 | CC BY-NC-ND 4.0 |

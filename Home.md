@@ -1,16 +1,16 @@
 # Bons and Furious wiki
 
-**Choose your build:** [[Minecraft 1.21.1 NeoForge]] (211 controls; Java 21) or the Forge 1.20.1 documentation below (383 controls). [[NeoForge 1.21.1 control coverage]] explains the differences; [[NeoForge 1.21.1 test results]] records the port checks. All performance figures below are from Forge 1.20.1.
+**Choose your build:** [[Minecraft 1.21.1 NeoForge]] (211 controls; Java 21) or the Forge 1.20.1 documentation below (384 controls). [[NeoForge 1.21.1 control coverage]] explains the differences; [[NeoForge 1.21.1 test results]] records the port checks. All performance figures below are from Forge 1.20.1.
 
 **Bons and Furious** (mod id `bons_and_furious`; 1.0.15 and earlier: `bons_pure_optimizations`) is a Minecraft 1.20.1 Forge mod that patches specific, measured hot spots in vanilla Minecraft, in Forge itself and in 111 optional mods. Every patch is either a *behaviour-preserving optimization* (same answers, less work), a clearly labelled *fix* for a reproduced stall, crash or defect, or one of five documented deliberate changes. Each one has its own switch in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`), applies only when the exact supported version of its target is installed, and is skipped with a log line otherwise.
 
-This wiki describes **every one of the 383 controls plus the separate Trackwork model repair** in far more detail than the project pages: what the upstream code did, what the patch changes, what is deliberately kept identical, how it was measured, and what to expect when a target is missing or at another version.
+This wiki describes **every one of the 384 controls plus the separate Trackwork model repair** in far more detail than the project pages: what the upstream code did, what the patch changes, what is deliberately kept identical, how it was measured, and what to expect when a target is missing or at another version.
 
 | | |
 |---|---|
-| Current Forge release | **1.0.46** (2026-10-21): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.46) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). Seventy new controls, eighteen of them fixes (most for memory that mods kept after dimension changes and logouts), and support for Forge 47.4.28, JEI 15.71 and ModernFix 5.27.89 next to the older builds. Includes 1.0.44 and 1.0.45; see [[Version history]]. |
+| Current Forge release | **1.0.47** (2026-10-23): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.47) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). One new control, a fix for worlds whose saved TerraBlender surface rules need a noise that a removed or downgraded mod used to add (every new chunk crashed). See [[Version history]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.28 and 47.4.16). No mandatory mod dependencies. |
-| Contents | 383 controls: 322 optimizations, 56 fixes and 5 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
+| Contents | 384 controls: 322 optimizations, 57 fixes and 5 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 111 optional mods; see [[Compatibility and target versions]] |
 | License | GPL-3.0-only, upstream notices retained; source at [github.com/BonsUnleashed/bons-and-furious](https://github.com/BonsUnleashed/bons-and-furious) |
 | Issues | [github.com/BonsUnleashed/bons-and-furious/issues](https://github.com/BonsUnleashed/bons-and-furious/issues) |
@@ -73,7 +73,7 @@ Every control belongs to one target: Minecraft, Forge or one of 110 optional mod
 | [[Lionfish API]] | 4 | Model boxes without new vectors per vertex, fluid-walk check without throwaway arrays; 1.0.36: Cataclysm models keep their part lists and found bones, keyframes reuse their maps and transforms |
 | [[ModernFix]] | 6 | Stronghold cache given back next to C2ME, model-location walk, cube sharing, creative-tab index; 1.0.45: mod-file caches built ahead in the background; 1.0.46: capability provider guards in its dispatcher (24-27 → 17-18 ns per query); one control stands down on 5.27.89, which makes the same change |
 | [[Spawn]] | 5 | Sea life without a `Random` per tick, fly check, waterlogged memo, zombified-flower search fix; 1.0.46: fly capability kept on the entity (37 → 10 ns per lookup) |
-| [[TerraBlender]] | 5 | Surface rule picked once per biome, only the surface rules a chunk uses built (since 1.0.45 also with C2ME: 214 → 34 µs per chunk); 1.0.45: stacked copies of its surface rules skipped, and a fix stops level.dat from saving one more copy at every world open; 1.0.46: its biome searches reuse the distances they already know |
+| [[TerraBlender]] | 6 | Surface rule picked once per biome, only the surface rules a chunk uses built (since 1.0.45 also with C2ME: 214 → 34 µs per chunk); 1.0.45: stacked copies of its surface rules skipped, and a fix stops level.dat from saving one more copy at every world open; 1.0.46: its biome searches reuse the distances they already know; 1.0.47: a fix skips saved copies of its rules that need a noise no installed mod provides |
 
 **Three controls each (9 mods):** [Alex's Mobs](Alexs-Mobs), [[AmbientSounds]], [[Ars Nouveau]], [[Cryptic Foes]], [Farmer's Delight](Farmers-Delight), [[ImmediatelyFast]], [[Structurify]], [[Subtle Effects]], [[TaCZ]].
 
