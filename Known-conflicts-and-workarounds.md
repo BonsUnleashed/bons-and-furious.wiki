@@ -10,7 +10,7 @@ A workaround is one line. Open `config/bons_and_furious.properties`, set the nam
 
 ## Crashes and failed starts
 
-None is known with 1.0.48. The cases fixed so far are listed under [Fixed](#fixed). New chunks that crash with `Missing element ResourceKey[minecraft:worldgen/noise / ...]` after a mod was removed or downgraded are not a conflict with this mod: see [[Troubleshooting and log messages]].
+None is known with 1.0.48.1. The cases fixed so far are listed under [Fixed](#fixed). New chunks that crash with `Missing element ResourceKey[minecraft:worldgen/noise / ...]` after a mod was removed or downgraded are not a conflict with this mod: see [[Troubleshooting and log messages]].
 
 ## Works, with something worth knowing
 
@@ -37,6 +37,7 @@ In these cases nothing breaks. One of the two mods does the work and the other s
 
 | Other mod | What happened | Fixed in |
 |---|---|---|
+| A mod that changes one of the two entity section calls of `vanilla_entity_section_x_overflow` first (reported on GitHub from a large pack; the mod was not identified) | With 1.0.30 to 1.0.48 world creation stopped: the log shows `InjectionError: Critical injection failure: Redirector bons$columnRange ... (1/2) succeeded`. The control now leaves that call to the other mod and keeps its fix on the other one, with one log line naming the method. On the older versions, `vanilla_entity_section_x_overflow=false` avoids it. | 1.0.48.1 |
 | Collections Of Optimizations 5.6 to 5.8 | With 1.0.36 to 1.0.47 every world start stopped: the log shows `InvalidInjectionException` with `cannot inject into ... TickingTracker ... merged by ... MixinTickingTrackerMemo`. COO 5.6 replaces the method `vanilla_ticking_tracker_prune` changes, and the two changes cannot be applied together. The control now steps aside while COO's `vanilla.tickingLevelMemo` option is on, with one log line, and applies with COO's change to that method left out while the option is off. On the older versions, `vanilla_ticking_tracker_prune=false` avoids it. | 1.0.48 |
 | Lithoform 2.0.0 (alpha8 and later) | With 1.0.30 to 1.0.47, world generation stopped at the first new chunk: the log shows `InvalidInjectionException` with `cannot inject into ... NamespacedRule ... merged by ... NamespacedRuleMemoMixin`. Lithoform changes a call inside TerraBlender's `NamespacedRule.tryApply`, which `terrablender_namespace_rule_memo` replaces. The control now steps aside next to Lithoform 2.0, with one log line. On 1.0.30 to 1.0.47, `terrablender_namespace_rule_memo=false` avoids it. Lithoform 0.45.1 was not affected. | 1.0.48 |
 | Collections Of Optimizations 4.7 to 5.1 | With 1.0.42 and older, four controls ran in neither mod: `terrain_density_memo`, `terrain_final_density_reuse`, `terrain_surface_estimate_share` and `curios_lazy_modifier_map` stepped aside for COO's copies, and COO 4.7 and newer leave those copies out next to Bons and Furious. Nothing broke; those optimizations just did not run. A control now steps aside only when COO's own mixin plugin applies its copy. `vanilla_beardifier_influence_bounds` also works next to COO 4.6 to 5.1 now, and `basalt_guards_vanilla_first` no longer steps aside in packs without L_Ender's Cataclysm. | 1.0.45 (published in 1.0.46) |

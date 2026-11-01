@@ -1079,6 +1079,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Measured:** offline on the transformed class against the original, 90,000 random searches and 40,448 chunk reads: 29,013 searches crashed the original and now return the right sections, all others gave identical results. Ordinary searches cost the same as before (4.7 us, no allocation).
 
+**Since 1.0.48.1.** When another mod has already changed one of the two calls this control changes (it replaces the method, or changes the call itself first), the control leaves that call to the other mod and keeps its fix on the other call, with one log line naming the method and, when Mixin recorded it, the other mod's mixin. With 1.0.30 to 1.0.48 such a mod stopped world creation ("Critical injection failure ... (1/2) succeeded"); on those versions `vanilla_entity_section_x_overflow=false` avoids it.
+
 ---
 
 ### vanilla_cursor_counters

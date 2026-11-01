@@ -198,3 +198,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31
 SHA-256 `d11a4b03889f7f750d4adc3b41d8b16f969c52708907b81e4e9102e7d252eda1`. 1.0.48 adds no controls and changes no measurement. It fixes two crashes next to other mods (see [[Known conflicts and workarounds]]). It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.47.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.48. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.48.1 artifact
+
+SHA-256 `09813431facb5526daab7258fb888014cb1de63b9d0c41ef73b1f6ed5261c0c6`. 1.0.48.1 adds no controls and changes no measurement. It fixes a crash at world creation next to another mod (see [[Known conflicts and workarounds]]). It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.48.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.48.1. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
