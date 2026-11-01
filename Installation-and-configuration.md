@@ -53,7 +53,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example:
 
 ```text
-Bons and Furious 1.0.47: 381 of 384 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral
+Bons and Furious 1.0.48: 381 of 384 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral
 ```
 
 ## JVM overrides

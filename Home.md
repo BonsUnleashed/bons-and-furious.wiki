@@ -8,7 +8,7 @@ This wiki describes **every one of the 384 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current Forge release | **1.0.47** (2026-10-23): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.47) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). One new control, a fix for worlds whose saved TerraBlender surface rules need a noise that a removed or downgraded mod used to add (every new chunk crashed). See [[Version history]]. |
+| Current Forge release | **1.0.48** (2026-11-01): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.48) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls: two crash fixes next to other mods; see [[Known conflicts and workarounds]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.28 and 47.4.16). No mandatory mod dependencies. |
 | Contents | 384 controls: 322 optimizations, 57 fixes and 5 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 111 optional mods; see [[Compatibility and target versions]] |

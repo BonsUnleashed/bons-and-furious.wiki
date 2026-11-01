@@ -192,3 +192,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31
 SHA-256 `30d93a841fc1f6a688718713254f560785bc5dfc3ccfbfeb080de822efec4083`. 1.0.47 adds one control to 1.0.46, `terrablender_stale_layer_guard`; the other controls are unchanged. The new control was compared with TerraBlender's own code on the real classes of TerraBlender 3.0.1.10 and 3.0.1.11, and run on a dedicated server whose world was opened with VanillaBackport 1.2 and then 1.1.7.10 (its section on [[TerraBlender]] has the figures). The release ran on client and dedicated-server copies of the reference pack with Forge 47.4.28, JEI 15.71 and ModernFix 5.27.89.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.47. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.48 artifact
+
+SHA-256 `d11a4b03889f7f750d4adc3b41d8b16f969c52708907b81e4e9102e7d252eda1`. 1.0.48 adds no controls and changes no measurement. It fixes two crashes next to other mods (see [[Known conflicts and workarounds]]). It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.47.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.48. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

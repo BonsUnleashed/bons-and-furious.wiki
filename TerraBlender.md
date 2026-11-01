@@ -27,6 +27,8 @@ Six controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; four of them 
 
 **Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
 
+**Since 1.0.48.** Lithoform 2.0.0 (alpha8 and later) changes a call inside `NamespacedRule.tryApply`, the method this control replaces, and the two changes cannot be applied together: with 1.0.30 to 1.0.47, world generation stopped at the first new chunk next to it. This control now steps aside whenever Lithoform has that change, with one log line, and Lithoform's version runs. Lithoform 0.45.1 does not have it. On 1.0.30 to 1.0.47, `terrablender_namespace_rule_memo=false` avoids the crash.
+
 ---
 
 ### terrablender_lazy_namespace_rules

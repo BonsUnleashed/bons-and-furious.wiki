@@ -1165,6 +1165,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Measured:** after a 4,000-chunk walk at simulation distance 8 the table holds 361 instead of 55,917 chunks (about 5 KB instead of 1.2 MB per walked player and dimension, growing with every new chunk visited); 3,000 random ticket changes gave identical answers for every chunk and identical memo counters.
 
+**Since 1.0.48.** Collections Of Optimizations 5.6 and newer replace `TickingTracker.setLevel`, the method this control changes, and the two changes cannot be applied together: with 1.0.36 to 1.0.47 every world start stopped next to those versions. While COO's `vanilla.tickingLevelMemo` option is on (its default), this control now steps aside with one log line and COO's version of the method runs; that version keeps the "not ticking" entries, so the table grows as it does without this control. With that option or COO's master switch off, this control applies and COO's change to the method is left out. On 1.0.36 to 1.0.47, `vanilla_ticking_tracker_prune=false` avoids the crash.
+
 ---
 
 ### vanilla_inventory_trigger_index
