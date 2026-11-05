@@ -2,23 +2,29 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Thirteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve of them added in 1.0.36. On both sides: capabilities are kept on the entity, area attacks and the Monstrous Helm look for targets only when they can act, and Coral Golems read their swim flag first. On the server: the leg probes of Clawdians and Ancient Remnants are skipped (only the client reads the leg heights), and the Leviathan's rift and the Netherite Monstrosities break blocks with less work. On the client: beams look for entities only on the server, the arm-pose event is built only when a listener can act, idle bosses skip their keyframe pass, shield layers reuse the pose just computed, item renderers are reused, and a fix lets the lightning and sound caches release old worlds. Its models are drawn with [[Lionfish API]], which has two more controls for them. Since 1.0.45 its camera-shake search walks no entity sections while nothing shakes, and since 1.0.46 its capability lookups keep the value they found. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Nineteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve of them added in 1.0.36. On both sides: capabilities are kept on the entity, area attacks and the Monstrous Helm look for targets only when they can act, and Coral Golems read their swim flag first. On the server: the leg probes of Clawdians and Ancient Remnants are skipped (only the client reads the leg heights), and the Leviathan's rift and the Netherite Monstrosities break blocks with less work. On the client: beams look for entities only on the server, the arm-pose event is built only when a listener can act, idle bosses skip their keyframe pass, shield layers reuse the pose just computed, item renderers are reused, and a fix lets the lightning and sound caches release old worlds. Its models are drawn with [[Lionfish API]], which has two more controls for them. Since 1.0.45 its camera-shake search walks no entity sections while nothing shakes, and since 1.0.46 its capability lookups keep the value they found. Since 1.0.49 a Deepling's Coralssus search walks no entity sections while it cannot ride or no Coralssus exists; on the client the Leviathan's tongue and the tidal tentacles ask the light of each block once per draw, and models reset their pose without streams when Embeddium is not installed. Three are trade-offs that ship switched off: deeplings skip a size refresh that would change nothing, without posting Forge's size event; homing missiles count their fuse down without syncing it to clients; and an idle boss sends its boss-music stop once instead of every tick, which in one case can leave the music playing. Four of the 1.0.49 controls also apply to 3.31. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`cataclysm_area_attack_scans`](#cataclysm_area_attack_scans) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
 | [`cataclysm_beam_client_scans`](#cataclysm_beam_client_scans) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
 | [`cataclysm_boss_block_breaking`](#cataclysm_boss_block_breaking) | L_Ender's Cataclysm 3.16 | SERVER | 1.0.36 | opt |
+| [`cataclysm_boss_music_stop_once`](#cataclysm_boss_music_stop_once) | L_Ender's Cataclysm 3.16 (3.31 the same) | SERVER | 1.0.49 | change |
 | [`cataclysm_capability_handles`](#cataclysm_capability_handles) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
 | [`cataclysm_client_leaks`](#cataclysm_client_leaks) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | fix |
 | [`cataclysm_coral_swim_checks`](#cataclysm_coral_swim_checks) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
+| [`cataclysm_deepling_ride_presence_gate`](#cataclysm_deepling_ride_presence_gate) | L_Ender's Cataclysm 3.16 (3.31 the same) | BOTH | 1.0.49 | opt |
+| [`cataclysm_deepling_swim_refresh_skip`](#cataclysm_deepling_swim_refresh_skip) | L_Ender's Cataclysm 3.16 and 3.31 | BOTH | 1.0.49 | change |
 | [`cataclysm_helm_scan`](#cataclysm_helm_scan) | L_Ender's Cataclysm 3.16 | BOTH | 1.0.36 | opt |
 | [`cataclysm_idle_animate_skip`](#cataclysm_idle_animate_skip) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
 | [`cataclysm_item_renderer_reuse`](#cataclysm_item_renderer_reuse) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_missile_fuse_unsynced`](#cataclysm_missile_fuse_unsynced) | L_Ender's Cataclysm 3.16 and 3.31 | SERVER | 1.0.49 | change |
 | [`cataclysm_pose_hand_events`](#cataclysm_pose_hand_events) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_pose_reset_loop`](#cataclysm_pose_reset_loop) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.49 | opt |
 | [`cataclysm_server_leg_solver`](#cataclysm_server_leg_solver) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | SERVER | 1.0.36 | opt |
 | [`cataclysm_shake_scan_presence_gate`](#cataclysm_shake_scan_presence_gate) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.45 | opt |
 | [`cataclysm_shield_layer_pose`](#cataclysm_shield_layer_pose) | L_Ender's Cataclysm 3.16, Lionfish API 2.8 | CLIENT | 1.0.36 | opt |
+| [`cataclysm_tentacle_light_memo`](#cataclysm_tentacle_light_memo) | L_Ender's Cataclysm 3.16 | CLIENT | 1.0.49 | opt |
 
 ---
 
@@ -54,11 +60,13 @@ Thirteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve 
 
 **Since:** 1.0.36 · **Target:** L_Ender's Cataclysm 3.16 · **Side:** BOTH · **Kind:** opt
 
-**Mixins:** [`SandstormScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/SandstormScanMixin.java), [`AshenBreathScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/AshenBreathScanMixin.java), [`EarthQuakeScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/EarthQuakeScanMixin.java), [`PhantomHalberdScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/PhantomHalberdScanMixin.java), [`VoidRuneScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/VoidRuneScanMixin.java)
+**Mixins:** [`SandstormScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/SandstormScanMixin.java), [`AshenBreathScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/AshenBreathScanMixin.java), [`EarthQuakeScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/EarthQuakeScanMixin.java), [`PhantomHalberdScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/PhantomHalberdScanMixin.java), [`VoidRuneScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/VoidRuneScanMixin.java), [`FlameStrikeScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm/FlameStrikeScanMixin.java)
 
 **Cataclysm area attacks look for targets only when they can hurt.** Sandstorms, ashen breath, earthquakes, phantom halberds and void runes search for living entities every tick but can hurt them only on every 3rd or 5th tick; on the other ticks the code that walks the result only reads. On those ticks the search is not made. Attacks that look up their caster on the first hit keep searching until that lookup is settled.
 
 **Idea:** Collections Of Optimizations (cataclysm.scanOnlyOnDamageTicks), idea text only; caster lookup rule: ours
+
+With Collections Of Optimizations: COO's cataclysm.scanOnlyOnDamageTicks makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 0.28-3.1 us -> 0.07-1.05 us per attack and tick with 11-43 mobs around; 30,000 cases identical (Ryzen 9 3900X).
 
@@ -174,6 +182,8 @@ Thirteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve 
 
 **Measured:** shield layer per frame: Ignis attacking 81.3 us -> 0.9 us, idle 4.3-4.8 -> 2.7-3.4 us; Harbinger 3.2-3.4 -> 0.15-0.9 us; Ignited Revenant attacking 2.3 -> 0.7 us, idle 2.5-2.8 us -> 1.2-3.5 us (noisy); 30,000 frames with bit-identical poses (Ryzen 9 3900X).
 
+**Fixed in 1.0.49.** This control kept the last Ignis, Ignited Revenant or Harbinger it drew, and with it the world, in memory. It now holds them weakly.
+
 ---
 
 ### cataclysm_client_leaks
@@ -203,3 +213,111 @@ Thirteen controls for **L_Ender's Cataclysm 3.16** (mod id `cataclysm`), twelve 
 With Collections Of Optimizations (tested 5.1, client): its option cataclysm.cacheShakeScan changes the same search. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 474 ns and 792 bytes per frame with 300 mobs around, 14 ns and 72 bytes with the switch (Core Ultra 9 285K).
+
+---
+
+### cataclysm_deepling_swim_refresh_skip
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 and 3.31 · **Side:** BOTH · **Kind:** change
+
+**Mixins:** [`DeeplingSwimRefreshMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_c49/DeeplingSwimRefreshMixin.java), [`CataclysmEntityDimensionsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_c49/CataclysmEntityDimensionsAccessor.java)
+
+**Cataclysm deeplings skip a size refresh that changes nothing.** Every tick each deepling (the Deepling, Angler, Brute, Priest and Warlock, and the Lionfish) tests whether its swimming box (in water) or its normal box (out of water) is free of blocks and, when it is, sets its swim state and refreshes its size. With the switch on, a tick on which the swim state and the size already are what that refresh would set skips the box test and the refresh; every other tick runs both as before.
+
+**Trade-off** (off by default): on the skipped ticks Forge's entity size event is not posted and the deepling's hit box is not rebuilt from its position, so a mod that resizes deeplings through that event, or code that moved a deepling's box away from its position, is caught up only at its next change of swim state or pose.
+
+**Idea:** Collections Of Optimizations (cataclysm.leanDeeplingSwimRefresh), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.leanDeeplingSwimRefresh makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on L_Ender's Cataclysm 3.16 and 3.31 (Ryzen 9 3900X): 200,000 random ticks gave the same swim state and size after every tick with the switch on and off (65,787 of them skipped on 3.16, 70,462 on 3.31); a swimming deepling's tick check 390 -> 40 ns, 1,136 -> 32 bytes.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### cataclysm_missile_fuse_unsynced
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 and 3.31 · **Side:** SERVER · **Kind:** change
+
+**Mixin:** [`MissileFuseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_c49/MissileFuseMixin.java)
+
+**Cataclysm homing missiles count their fuse down without syncing it.** The Wither homing missiles of the Harbinger and the Prowler keep their 80-tick fuse as synced entity data and count it down every tick, so every player who sees a missile gets an entity-data update for it every tick. With the switch on the server counts the fuse down in a copy of its own, taken from the synced fuse at launch and again whenever that changes from outside; the missile explodes on the same tick and saves the same fuse, and each client counts its own copy down as before.
+
+**Trade-off** (off by default): the clients' fuse copies are no longer corrected by the server (no client code reads them), and a player who starts seeing a missile in mid-flight gets its launch value.
+
+**Idea:** Collections Of Optimizations (cataclysm.unsyncedMissileFuse), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.unsyncedMissileFuse makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on L_Ender's Cataclysm 3.16 and 3.31 (Ryzen 9 3900X): 2,000 flights (149,659 ticks) exploded on the same tick with the same saved fuse with the switch on and off; synced-fuse writes over all flights 146,642 -> 50,216 (the rest are the client-side flights' own countdown and changes from outside); one missile tick's countdown and data packing 138 -> 39 ns, 168 -> 32 bytes.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### cataclysm_tentacle_light_memo
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`LeviathanTongueLightMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_client_c49/LeviathanTongueLightMixin.java), [`TidalTentacleLightMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_client_c49/TidalTentacleLightMixin.java)
+
+**Cataclysm tongue and tentacle segments share their light.** The Leviathan's tongue and the tidal tentacles are drawn as up to 128 short segments half a block apart, and every segment asks the world for the light at its block. Within one draw the light of a block is now asked once and reused by the other segments in that block; the light of the world does not change while entities are drawn.
+
+**Idea:** Collections Of Optimizations (cataclysm.cacheTentacleLight), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.cacheTentacleLight makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on Cataclysm 3.16 and 3.31 (Ryzen 9 3900X): 263,062 light lookups in 4,000 random draws gave the same light with the switch on and off (44,971 more compared one by one); one 128-segment draw 5,192 -> 4,976 ns, 18.5 -> 14.4 KB.
+
+---
+
+### cataclysm_pose_reset_loop
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`ModelPoseResetMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_client_c49/ModelPoseResetMixin.java), [`ModelPartChildrenAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/cataclysm_client_c49/ModelPartChildrenAccessor.java)
+
+**Cataclysm models reset their pose without streams.** Before animating, 21 Cataclysm boss and mob models reset every part of their model each frame through nested streams over the whole part tree. They now walk the tree directly and reset the same parts. Embeddium already makes that reset cheap, so with Embeddium installed this switch stands aside and Cataclysm's own reset runs.
+
+**Idea:** Collections Of Optimizations (cataclysm.leanPoseReset), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.leanPoseReset makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on Cataclysm 3.16 and 3.31 (Ryzen 9 3900X): 21 part trees (718 parts) x 300 random poses ended exactly as Cataclysm's reset leaves them; a 123-part model's reset 13,534 -> 1,923 ns and 52,200 -> 48 bytes without Embeddium.
+
+---
+
+### cataclysm_boss_music_stop_once
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 (3.31 the same) · **Side:** SERVER · **Kind:** change
+
+**Mixin:** [`CataclysmBossMusicStopOnceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/boss_music_c49/CataclysmBossMusicStopOnceMixin.java)
+
+**Cataclysm: an idle boss sends its boss-music stop message once instead of every tick.** Every tick a Cataclysm boss with boss music sends a play message to the players tracking it while it can play its music, and a stop message otherwise, so an idle boss sends 20 stop messages a second to each of them. With the switch on, a stop is sent once, the first time after the boss was loaded or after a play; every play is sent as before. A client stops the music only while it is playing for that boss, and only a play starts it, so the repeated stops did nothing there.
+
+**Trade-off** (off by default): a player whose own boss-music option is off at the moment of that one stop and turned back on while the boss stays idle keeps hearing the music until the boss plays again, dies or is unloaded.
+
+**Idea:** Collections Of Optimizations (cataclysm.bossMusicOnChange), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.bossMusicOnChange makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on Cataclysm's own boss class, 200 bosses over 48,549 random play and stop ticks: every play and every first stop sent, 45 % of all messages left out, and clients tracking from any tick ended every tick with the same music state as with every stop sent; an idle boss leaves out 19 of 20 stop messages a second per player; the check costs 6.2 ns per tick (Ryzen 9 3900X).
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### cataclysm_deepling_ride_presence_gate
+
+**Since:** 1.0.49 · **Target:** L_Ender's Cataclysm 3.16 (3.31 the same) · **Side:** BOTH (where mob AI runs) · **Kind:** opt
+
+**Mixin:** [`CataclysmDeeplingRideGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/mod_scan_presence_gates/CataclysmDeeplingRideGateMixin.java)
+
+**Cataclysm: a Deepling's Coralssus search walks no entity sections when it cannot ride or no Coralssus exists.** Every other tick each Deepling searches 15 blocks around it for a Coralssus to ride, and only then checks whether it already rides something or is too dry to ride (moistness 300 or less). While it rides or is dry the search's walk over the entity sections is left out (its answer is no either way), and while the level holds no Coralssus at all (vanilla_entity_class_count_layer) every Coralssus search of the goal leaves its walk out (see vanilla_entity_walk_skip). Deeplings mount Coralssus exactly as before.
+
+**Idea:** Collections Of Optimizations (cataclysm.deeplingRideCheckFirst), idea text only
+
+With Collections Of Optimizations: COO's cataclysm.deeplingRideCheckFirst makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 725 ns and 461 bytes -> 158 ns and 384 bytes per check of a moist Deepling with no Coralssus in the level, 300 mobs around (Ryzen 9 3900X).

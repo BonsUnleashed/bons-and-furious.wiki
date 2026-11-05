@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Eight controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. Since 1.0.45 animation tokens that cannot be numbers no longer throw an exception first. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Ten controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. Since 1.0.45 animation tokens that cannot be numbers no longer throw an exception first. Since 1.0.49 two trade-offs ship switched off (both also for 3.3.10 and 3.3.12): `nbt()` conditions of custom models are evaluated once per game tick instead of every frame, so a model reacts to a change of the mob's data up to one tick later, and during a resource reload missing model files are answered from EMF's own file list instead of asking every pack, which leaves out Minecraft's log warning for such a file. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -11,6 +11,8 @@ Eight controls for **Entity Model Features 3.2.4** (mod id `entity_model_feature
 | [`emf_block_entity_type_string`](#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
 | [`emf_cube_vertex_vector`](#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_listed_resource_misses`](#emf_listed_resource_misses) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
+| [`emf_nbt_tick_memo`](#emf_nbt_tick_memo) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
 | [`emf_token_number_precheck`](#emf_token_number_precheck) | Entity Model Features 3.2.4 | CLIENT | 1.0.45 | opt |
 | [`emf_variable_default_unboxed`](#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
@@ -100,11 +102,13 @@ EMF compiles every animated entity model variant into bytecode at each resource 
 
 **Since:** 1.0.36 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** fix
 
-**Mixin:** [`EmfAngerMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfAngerMapMixin.java)
+**Mixins:** [`EmfAngerMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfAngerMapMixin.java), [`EmfMathAngerMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_render/EmfMathAngerMapMixin.java)
 
 **Entity Model Features: the anger-time table forgets mobs whose anger ended [FIX].** EMF remembers the highest anger time it has seen for each mob (by UUID) in a table that lives until the game closes, so anger animations can count down. When a mob is calm it stores 0 for that mob instead of removing it, so every neutral mob ever drawn with a model that uses anger (wolves, bees, piglins, endermen, many modded mobs) keeps an entry forever. The switch removes the entry instead; every read of the table treats a missing mob as 0, so every animation value stays the same and only the memory goes.
 
 **Idea:** Collections Of Optimizations, idea text only
+
+With Collections Of Optimizations: COO's emf.dropZeroAngerEntries makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 10,000 calm neutral mobs drawn once leave 10,000 entries before and 0 after; 200 random sequences gave 80,000 identical anger-time results (Core Ultra 9 285K).
 
@@ -123,3 +127,43 @@ EMF compiles every animated entity model variant into bytecode at each resource 
 With Collections Of Optimizations (tested 5.1, client): its option emf.parseTokensWithoutExceptions changes the same number parse. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** one model load pass 239.2 -> 147.8 ms (80 extra stack frames: 349.7 -> 186.2 ms), 57-146 MB less allocation per pass; 1,024,315 strings x 2 JDKs and 93,662 real-class calls identical (Core Ultra 9 285K, JDK 25)
+
+---
+
+### emf_nbt_tick_memo
+
+**Since:** 1.0.49 · **Target:** Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`EmfNbtTickMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_lean/EmfNbtTickMemoMixin.java)
+
+**EMF nbt() animation conditions are evaluated once per game tick.** A custom entity model can switch parts on a mob's data with nbt(key, query); EMF asks ETF to search the mob's NBT for it every time the animation is evaluated, which is every frame, so at 120 fps each such condition of each drawn mob is searched six times per game tick. With the switch on, the first answer of a tick for each mob and condition is kept for the rest of that tick and the next tick searches again; resource packs without nbt() conditions are not affected.
+
+**Trade-off** (off by default): a model reacts to a change of the mob's data (equipment, name, other NBT) up to one game tick (1/20 s) later, and ETF's print-mode log lines for such a condition appear once per tick instead of once per frame.
+
+**Idea:** Collections Of Optimizations (emf.cacheNbtPerTick), idea text only
+
+With Collections Of Optimizations: COO's emf.cacheNbtPerTick makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 155.2 -> 53.2 ns and 544 -> 164 bytes per condition evaluation at six frames per tick (Core Ultra 9 285K); 9,600 evaluations per EMF build (3.2.4, 3.3.10, 3.3.12) with mob data changing between frames: off identical to EMF as shipped, on equal to the first answer of each tick.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### emf_listed_resource_misses
+
+**Since:** 1.0.49 · **Target:** Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`EmfListedMissesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_lean/EmfListedMissesMixin.java)
+
+**EMF answers missing model files from its own file list.** On every resource reload EMF lists all files under emf/cem and optifine/cem once, but for every model, texture or properties file that is not in that list it still asks each resource pack in turn whether the file exists; nearly every such question is a miss, thousands per reload. With the switch on such a miss is answered from EMF's own list, but only while every pack is the vanilla pack, a zip resource pack or a mod jar (their lists name exactly the files they serve); with any other kind of pack (a folder pack, a generated pack) the switch stands aside for that reload.
+
+**Trade-off** (off by default): a model file that does not exist no longer writes Minecraft's "not found, but was filtered by pack" warning to the log, and a folder inside a zip pack or mod jar that is named like a model file (for example "creeper.jem/") counts as absent. Files that exist are found exactly as before.
+
+**Idea:** Collections Of Optimizations (emf.indexedResourceExists), idea text only
+
+With Collections Of Optimizations: COO's emf.indexedResourceExists makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** a reload with 3,450 EMF questions (3,259 misses) over 60 zip packs: 20.8 -> 3.3 ms and 81 -> 12 MB allocated (Core Ultra 9 285K, EMF 3.2.4 and 3.3.12); every answer identical except the folder case; with a folder pack in the stack nothing changes.
+
+**Ships switched off.** Set the key to `true` to use it.

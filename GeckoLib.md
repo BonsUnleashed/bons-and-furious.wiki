@@ -2,16 +2,19 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Ten controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Since 1.0.49, on the client, GeckoLib models made with MCreator keep the texture location built for each texture name instead of building it again every frame, and baked models find a bone by name from an index instead of searching the whole bone tree. A trade-off that ships switched off lets small distant mobs re-pose once per tick, so their animated parts move 20 times a second instead of every frame. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 80 → 0 B keyframe hash |
+| [`geckolib_bone_lookup_memo`](#geckolib_bone_lookup_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt | 268 → 13 ns per bone lookup in a 30-bone model |
 | [`geckolib_bone_queue_reuse`](#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | opt | 855 → 552 ns and 6,920 → 40 B per 20-bone controller per frame |
 | [`geckolib_constant_resource_reuse`](#geckolib_constant_resource_reuse) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 24-33 → 15-16 ns and 24 → 0 B per call |
+| [`geckolib_distant_pose_hold`](#geckolib_distant_pose_hold) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | change | 5,437 ns and 17,272 B → 106 ns and 0 B per held frame (30 bones) |
 | [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 120 → 88 B per call |
 | [`geckolib_primitive_easing`](#geckolib_primitive_easing) | GeckoLib 4.8.4 | BOTH | 1.0.6 | opt | −49.6 % mixed easing |
 | [`geckolib_quad_vectors`](#geckolib_quad_vectors) | GeckoLib 4.8.4 | CLIENT | 1.0.28 | opt | 128 → 0 B per quad |
+| [`geckolib_texture_template_memo`](#geckolib_texture_template_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt | 213.5 → 80.0 ns and 144 → 24 B per call on JDK 21 |
 | [`molang_number_precheck`](#molang_number_precheck) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 9,901 → 7,665 ns per text keyframe value |
 
 ---
@@ -84,7 +87,7 @@ Seven controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with 
 
 **Mixin:** [`GeoRendererQuadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib/GeoRendererQuadMixin.java)
 
-**GeckoLib quads without a new vector per vertex.** Every GeckoLib entity, block, item and armour renderer transformed each vertex through a new vector. In play the JIT does not remove it (review-8 profile: 69 MB in 38 seconds, 0.9% of the render thread's time). On the render thread the vertex is now transformed in one reused vector with the same matrix call, so the same floats reach the vertex call. Other threads, and renderers that override the method, keep GeckoLib's code.
+**GeckoLib quads without a new vector per vertex.** Every GeckoLib entity, block, item and armour renderer transformed each vertex through a new vector. In play the JIT does not remove it (review-8 profile: 69 MB in 38 seconds, 0.9% of the render thread's time). On the render thread the vertex is now transformed in one reused vector with the same matrix call, so the same floats reach the vertex call. Other threads, and renderers that override the method, keep GeckoLib's code. With Collections Of Optimizations: COO's geckolib.reuseRenderVectors makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 128 -> 0 B per quad on real classes; 5,275,383 checks identical (with the queue switch above).
 
@@ -117,3 +120,55 @@ Seven controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with 
 With Collections Of Optimizations (tested 5.1, client): its option geckolib.parseMolangNumbersWithoutExceptions changes the same number parse. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 9,901 -> 7,665 ns per text keyframe value (80 extra frames: 10,895 -> 7,307 ns); 149,143 values identical (Core Ultra 9 285K, JDK 25)
+
+---
+
+### geckolib_texture_template_memo
+
+**Since:** 1.0.49 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeoModelTextureTemplateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_constant_resources/GeoModelTextureTemplateMixin.java)
+
+**GeckoLib MCreator textures build each location once per texture name.** MCreator's GeckoLib models build the texture location of every mob every frame from the mob's texture name ("textures/entities/" + name + ".png"), so each frame joins the strings and builds, checks and interns a new location for a name it has seen before. For a model class whose texture getter is proven from its bytecode to be exactly that template, and a mob whose texture name is the plain synced value, the switch keeps the location built for each name (at most 64 names per model class; a class with more names stops looking) and hands it out again; a new name, an invalid name and every other getter run as before. Exact variant: the texture location of a name seen before is the kept location object, equal and with the same strings, instead of a new one per frame.
+
+**Idea:** Collections Of Optimizations (borninchaos.reuseModelLocations), idea text only
+
+**Measured:** 382 MCreator texture templates in 22 GeckoLib jars of the pack, 190,715 shadow comparisons without a difference; 213.5 ns and 144 B -> 80.0 ns and 24 B per call on JDK 21 (JDK 25: 226.7 -> 112.3 ns), median of 15 interleaved rounds on Ryzen 9 3900X
+
+---
+
+### geckolib_bone_lookup_memo
+
+**Since:** 1.0.49 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`BakedGeoModelBoneMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/BakedGeoModelBoneMemoMixin.java), [`GeoBoneCountingChildrenMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/GeoBoneCountingChildrenMixin.java), [`BuiltinTopLevelListMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/BuiltinTopLevelListMixin.java)
+
+**GeckoLib bone lookups by name from an index.** A baked GeckoLib model found a bone by name by searching its whole bone tree on every call; GeckoLib's own renderers never ask, but several mods' renderers do every frame. With this switch each baked model indexes its bones by name once and answers from the index while the bone tree is unchanged: any change to any bone list (add, remove, set, sort, clear, through list methods, iterators or sublists) rebuilds the index at the next lookup, and a model the index cannot vouch for (another model factory, bone types that override their name or child list, cycles, a list that handed out its raw array) keeps GeckoLib's search. The same bone is found as before. Exact variant: GeckoLib's bone child lists and its built-in factory's top-level bone list are a counting subclass of the same list type (their class differs; elements and order are the same).
+
+**Idea:** Collections Of Optimizations (geckolib.cacheBoneLookup), idea text only
+
+With Collections Of Optimizations: COO's geckolib.cacheBoneLookup makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** 460,338 lookups after 76,723 random changes through 39 list operations, 0 differences; a lookup 84 -> 15 ns (8 bones), 268 -> 13 ns (30 bones), 532 -> 13 ns (60 bones), 185-1,210 -> 13 B (Ryzen 9 3900X)
+
+---
+
+### geckolib_distant_pose_hold
+
+**Since:** 1.0.49 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** change
+
+**Mixins:** [`GeoModelPoseHoldMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/GeoModelPoseHoldMixin.java), [`AnimationProcessorEpochMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/AnimationProcessorEpochMixin.java), [`AnimationControllerTickOffsetAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/geckolib_lean/AnimationControllerTickOffsetAccessor.java)
+
+**Small distant GeckoLib mobs re-pose once per tick.** GeckoLib runs every animation controller and poses the model again for every animated mob on every frame, and once more in a shader pack's shadow pass. With this switch a mob that is less than the set number of pixels tall on screen (from its size, its distance, the field of view with zoom, and the window height) and is not a player, the camera entity, a boss, riding or ridden, gets back its own pose from earlier in the same tick instead. It animates every frame while an animation change, a triggered animation, a sound, particle or script keyframe or the end of an animation stage is due, and head turning and other per-frame tweaks still run every frame. It stands aside when GeckoLib Animation Optimizer is installed.
+
+**Trade-off** (off by default): small distant mobs move their animated parts 20 times a second instead of every frame (at most one tick behind), and an animation change they start shows up to one tick later.
+
+**Value:** on-screen height in pixels below which a mob counts as small, default 24 (COO ships 0 as its off position and names 24 as its example), range 1-256
+
+**Idea:** Collections Of Optimizations (geckolib.holdDistantPosePixels), idea text only
+
+With Collections Of Optimizations: COO's geckolib.holdDistantPosePixels makes the same change. That option is a number of pixels whose default, 0, is off, so Bons and Furious counts any value as off: while this switch is on it applies and leaves COO's copy out; while it is off, COO's copy runs as COO is set. One log line says which.
+
+**Measured:** posing 30 animated bones 5,437 ns and 17,272 B per frame, restoring a saved pose 106 ns and 0 B; twin runs (every frame vs the switch): 3,819 of 4,800 frames held, every frame that animated equal bit for bit, sound keyframe events equal (Ryzen 9 3900X)
+
+**Ships switched off.** Set the key to `true` to use it.

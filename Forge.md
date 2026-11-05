@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Ten controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Twelve controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Since 1.0.49 (tested on 47.4.28) listeners of tick events and world render stages that would return at once (most start with a test such as "only at the end of the tick") are not called, and every other listener runs in the same order with the same result. A trade-off that ships switched off answers a request to remove an effect an entity does not have at once, without Forge's removal event, so mods listening for removals no longer hear about such effects. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
@@ -16,6 +16,8 @@ Ten controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own clas
 | [`forge_mod_resources_namespace_index`](#forge_mod_resources_namespace_index) | `DelegatingPackResources, PathPackResources` | CLIENT | 1.0.45 | client: 186.1 → 26.9 ms for 8,820 asset listings |
 | [`forge_capability_handle_layer`](#forge_capability_handle_layer) | `CapabilityProvider` | BOTH | 1.0.46 | needed by three capability controls; no cost by itself |
 | [`forge_registry_wrapper_growth`](#forge_registry_wrapper_growth) | `NamespacedWrapper, NamespacedDefaultedWrapper` | BOTH | 1.0.46 | 421 → 12 ms per pass over 41 registries |
+| [`forge_absent_effect_remove_skip`](#forge_absent_effect_remove_skip) | `LivingEntity` | BOTH | 1.0.49 | 47.67 → 4.84 ns and 104 → 0 bytes per removal of an absent effect (6 listeners) |
+| [`forge_listener_prologue_guard`](#forge_listener_prologue_guard) | `ForgeEventFactory, ForgeHooks` | BOTH | 1.0.49 | living entity tick 933.6 → 722.0 ns per entity (139 listeners), client tick 1,031.6 → 910.3 ns per post (136 listeners) |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -80,6 +82,7 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Measured:** offline on Forge's own classes, 178 registry passes compared with the switch off and on from the same state (holders updated, errors and their order, a holder added mid-pass) were identical on both sides; 300 passes over 103,000 holders took 4.2-4.6 s -> 76 ms (about 150 -> 2.5 ns per holder). In this pack's profiles the walk was 7% of the dedicated server's startup thread (about 1.1 s) and 2.7% of the client's (about 1.5 s).
 
+**Fixed in 1.0.49.** From 1.0.40 to 1.0.48.1, with Forge before 47.4.27 (where this control applies), it kept a closed single-player world's whole server in memory until the next world started. It now remembers only the object-holder calls of Forge's registry pass, the ones it works on, and answers every call as before.
 
 ---
 
@@ -143,7 +146,7 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Since:** 1.0.46 · **Target:** Forge 47.4.28 (47.4.16 too) · **Side:** BOTH · **Kind:** opt
 
-**Mixins:** [`CapabilityProviderCallerStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/CapabilityProviderCallerStateAccessor.java), [`LivingEntityCallerHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/LivingEntityCallerHandlesMixin.java)
+**Mixins:** [`CapabilityProviderCallerStateAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/CapabilityProviderCallerStateAccessor.java), [`LivingEntityCallerHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/LivingEntityCallerHandlesMixin.java), [`LevelCallerHandlesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/capability_callers/LevelCallerHandlesMixin.java)
 
 **Forge: a table on every living entity where kept capability answers are stored.** Needed by spawn_capability_handles, botania_capability_handles and clanginghowl_capability_handles; it does nothing by itself. Every living entity gets one empty reference field, filled the first time one of those switches keeps an answer for it. With this switch off the three switches change nothing.
 
@@ -164,3 +167,37 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **Idea:** NeoForge PR #279 (the same fix for vanilla's registry only), idea text only
 
 **Measured:** one pass over the pack's 41 saved registries 421 ms -> 12 ms; item registry 7,307 ns and 65,882 B -> 231 ns and 184 B per registration (this PC, 5900X, workers busy; Forge 47.4.28 with ModernFix 5.27.89 and Aquamirae mixins applied)
+
+---
+
+### forge_absent_effect_remove_skip
+
+**Since:** 1.0.49 · **Target:** Forge 47.4.28 · **Side:** BOTH · **Kind:** change
+
+**Mixin:** [`LivingEntityAbsentEffectRemoveMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/effect_remove_skip/LivingEntityAbsentEffectRemoveMixin.java)
+
+**Removing an effect an entity does not have skips the removal event.** Asking an entity to drop an effect it does not have still posts Forge's effect-removal event to every listening mod and allocates it, then finds nothing to remove. Some mods do this for every mob very often (Skarrier's Mobs' Resisteel Sword strips an effect from everything around it every 30 ticks; its older version did it every tick). With the switch on, such a call answers "nothing removed" at once, as it does today, without the event. Entities whose class removes effects in its own way always take the stock path.
+
+**Trade-off** (off by default): mods listening for effect removals no longer hear about effects the entity did not have; removals of effects it has are announced exactly as before.
+
+**Idea:** Collections Of Optimizations (skarriermobs.leanResisteelSwordScan), idea text only; ours works for every caller
+
+**Measured:** 47.67 -> 4.84 ns and 104 -> 0 bytes per removal of an absent effect with 6 listeners, Core Ultra 9 285K; 252,662 checks: same answers and effect maps, the listener lost exactly the events of absent effects.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### forge_listener_prologue_guard
+
+**Since:** 1.0.49 · **Target:** Forge 47.4.28 (eventbus 6.2.33) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ForgeEventFactoryPostMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeEventFactoryPostMixin.java), [`ForgeHooksPostMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeHooksPostMixin.java), [`ForgeHooksClientPostMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeHooksClientPostMixin.java)
+
+**Forge event listeners that would return at once are not called.** Forge hands every tick phase, every level, player and living entity tick and every world render stage to every listener of that event, and most listeners start with a test such as "only at the end of the tick", "only in this render stage" or "only for my own mobs" and return at once otherwise. Each listener's opening instructions are read once from its class file; a listener whose test shows that it would return straight away on this event (it reads only final fields of the event) is left out, and every other listener runs in the same order, with the same event, exceptions and result. Lambda listeners, listeners of classes another mod changed and every listener at a hook another mod also changes are always called.
+
+**Idea:** Collections Of Optimizations (vanilla.guardedEvents), idea text only
+
+With Collections Of Optimizations: COO's vanilla.guardedEvents makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** living entity tick with 139 listeners (51 that can be left out) 933.6 -> 722.0 ns per entity (-22.7 %), client tick with 136 listeners (74) 1031.6 -> 910.3 ns per post (-11.8 %), no extra allocation (Core Ultra 9 285K)

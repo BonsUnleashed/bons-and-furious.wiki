@@ -2,10 +2,11 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Six controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; four of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know, and since 1.0.47 a fix skips saved copies of its rules that need a noise no installed mod provides any more. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seven controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; four of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know, and since 1.0.47 a fix skips saved copies of its rules that need a noise no installed mod provides any more. Since 1.0.49 each world generation thread keeps its own table of region answers in front of every layer, so a spot it asked about before is answered without the lock that all generation threads share. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`terrablender_area_thread_memo`](#terrablender_area_thread_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.49 | opt |
 | [`terrablender_climate_search_distance_reuse`](#terrablender_climate_search_distance_reuse) | TerraBlender 3.0.1.10 with Minecraft 1.20.1 | BOTH | 1.0.46 | opt |
 | [`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules) | TerraBlender 3.0.1.10 and 3.0.1.11 | SERVER | 1.0.28 | opt |
 | [`terrablender_namespace_rule_memo`](#terrablender_namespace_rule_memo) | TerraBlender 3.0.1.10 | SERVER | 1.0.28 | opt |
@@ -104,3 +105,19 @@ With Collections Of Optimizations (tested 5.1): its option terrablender.dedupeSt
 **Measured:** offline on TerraBlender 3.0.1.10 and 3.0.1.11 (Core Ultra 9 285K): saved stacks without such a copy gave the same blocks with and without the switch (6.7 M positions per build); a saved copy that needs minecraft:small_patch failed 16 of 16 chunks without it and generated all of them with it, identical to the same stack without that copy. Dedicated server, VanillaBackport 1.2 for two starts and then 1.1.7.10: 1.0.46 generated no new chunk, 1.0.47 all.
 
 The skipped copy stays in level.dat as it is, so installing the mod version that has the noise again brings its rules back. The crash itself also happens without Bons and Furious: in its stack trace `bons$deferNamespaces` ([`terrablender_lazy_namespace_rules`](#terrablender_lazy_namespace_rules)) and `bons$flattenStackedBase` ([`terrablender_stacked_layer_dedupe`](#terrablender_stacked_layer_dedupe)) only hand the call on. The log line is listed on [[Troubleshooting and log messages]].
+
+---
+
+### terrablender_area_thread_memo
+
+**Since:** 1.0.49 · **Target:** TerraBlender 3.0.1.10 · **Side:** SERVER · **Kind:** opt
+
+**Mixin:** [`AreaThreadMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/terrablender_area_memo/AreaThreadMemoMixin.java)
+
+**TerraBlender region lookups answered per thread without the lock.** TerraBlender decides which biome region every spot of a new world belongs to through a stack of layers, and every layer answers through a small table behind one lock that all world generation threads share. Each thread now keeps its own table in front of every layer: a spot that thread asked about before is answered from there without the lock, anything else is asked of TerraBlender exactly as before and its answer kept. A layer's answer depends only on the spot and the world seed, so the answers are the same. About 64 KB per world generation thread.
+
+**Idea:** Collections Of Optimizations (terrablender.threadLocalAreaCache), idea text only
+
+With Collections Of Optimizations: COO's terrablender.threadLocalAreaCache makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on TerraBlender's real classes (Ryzen 9 3900X): 2 million lookups on one thread and 3.2 million on 8 threads, every answer equal to a fresh unmodified layer stack; one lookup 21.69 -> 18.00 ns on one thread and 92.83 -> 79.63 ns with 8 threads (11 rounds, interleaved, median).

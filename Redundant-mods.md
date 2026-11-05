@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026.
+Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026; Collections Of Optimizations on 4 November 2026.
 
 Two rules apply to every entry:
 
@@ -20,7 +20,7 @@ Two rules apply to every entry:
 | [Fast Async World Save](#fast-async-world-save) 2.6 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as two controls |
 | [VMD Animation Cache](#more-mods-that-were-compared) 1.0.0 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as one control |
 | [Just Enough Freezes](#just-enough-freezes-fastjei) (FastJEI) 2.0 | Partly redundant | Yes. Run together with 1.0.34. | Works on the same parts of JEI |
-| [Collections Of Optimizations](#collections-of-optimizations) 4.4 to 5.1 | Partly redundant | Yes, since 1.0.27 (4.6: since 1.0.36; with ElysiumAPI: since 1.0.38; 4.7 to 5.1: since 1.0.45). | 103 controls make the same change as one of its options |
+| [Collections Of Optimizations](#collections-of-optimizations) 4.4 to 5.8 | Redundant since 1.0.49, apart from the listed exceptions | Yes, since 1.0.27 (4.6: since 1.0.36; with ElysiumAPI: since 1.0.38; 4.7 to 5.1: since 1.0.45; 5.6 to 5.8: since 1.0.48 and 1.0.49). | 547 controls make the same change as one of its options |
 | [FastChunkGen](#fastchunkgen) 0.3 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [LighterCitadel](#lightercitadel) 1.0 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [Accelerated Rendering](#accelerated-rendering) 1.0.14 | Not redundant | Yes, since 1.0.30. | A player reported a crash |
@@ -93,9 +93,20 @@ Since 1.0.33 the brewing and menu work is covered here too. What only Just Enoug
 
 ## Collections Of Optimizations
 
-**Verdict: partly redundant.** Both mods are collections of many separate patches for many mods. Neither replaces the other.
+**Verdict since 1.0.49: redundant, apart from the exceptions below.** With Bons and Furious 1.0.49, Collections Of Optimizations 5.8 adds nothing that Bons and Furious does not already do, apart from the exceptions listed here. This was checked against both mods' JARs and in game with both installed, on a dedicated server and in single player. 547 Bons controls make the same change as one of its patches (578 patches), and 7 more step aside where it rewrites the same code differently. Its other patches are left out next to Bons and Furious by COO itself, combine safely with a Bons control, do nothing in the tested builds, or are its own support code. The exceptions:
 
-What this rests on: both mods' code was compared and the two were run together (Collections Of Optimizations 4.4, 2 October 2026). The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied; 1.0.38 also ran them in a game with ElysiumAPI, on a client and a dedicated server. The 1.0.45 rules for its versions 4.7 to 5.1 were checked on the game's classes and run on a dedicated server with COO 5.1 and on a small client pack.
+- Nine COO patches that COO switched off by itself in our test packs, so they were never tested next to Bons and Furious, and that have no match yet: two Subtle Effects fluid hooks and its dry chest ticker, TerraBlender's lazy namespace source, and five that have no COO option (the Create Big Cannons autocannon seat, Does Potato Tick, ElysiumAPI's biome source replacers, a Goety glow gate and a vanilla structure state patch). They are planned for 1.0.50.
+- ByePregen (COO's `MixinColumnTemplate`): no match yet.
+- Five controls written for this release were held back for a later in-game check (listed under Other changes), so the COO patches they match are not covered yet.
+- COO's change that lets a server accept NBT of any size from a client: left out on purpose, since it removes a safety limit.
+- Covenant of the Seven (three COO patches): the mod could not be downloaded to test against.
+- Not Enough Animations (two client patches): left out because of that mod's licence.
+- COO's trade-off options: their Bons and Furious twins ship switched off, so turn on the matching switch (its wiki section names the COO option).
+- Eight COO options that are not patches still run next to Bons and Furious, without conflict.
+
+COO 5.8 itself does not load next to Entity Model Features 3.2.4, with or without Bons and Furious.
+
+What this rests on: both mods' code was compared and the two were run together (Collections Of Optimizations 4.4, 2 October 2026). The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied; 1.0.38 also ran them in a game with ElysiumAPI, on a client and a dedicated server. The 1.0.45 rules for its versions 4.7 to 5.1 were checked on the game's classes and run on a dedicated server with COO 5.1 and on a small client pack. The 1.0.49 rules were checked against every patch of its version 5.8, on the game's classes with both mods' changes applied, and both mods ran together on a dedicated server and in single player, each also without the other, with the same vanilla terrain.
 
 - 103 controls make the same change as one of its options. Four did so in 1.0.27: the frame-rate limiter before the display update ([`frame_pacing`](Minecraft#frame_pacing)), Architectury's event dispatch ([`architectury_event_dispatch`](Architectury-API#architectury_event_dispatch)), GeckoLib's easing ([`geckolib_primitive_easing`](GeckoLib#geckolib_primitive_easing)) and the magnet query of Alex's Caves ([`alexscaves_magnet_query`](Alexs-Caves#alexscaves_magnet_query)). Twenty more came with 1.0.30, for Minecraft itself and for Alex's Caves, Artifacts, Citadel, CoFH Core, Cucumber, Curios, Distant Horizons, FancyMenu, GeckoLib, ImmediatelyFast, Mowzie's Mobs, Oh The Biomes We've Gone, Pehkui, Placebo, Storage Drawers and TerraBlender. Twenty-eight more came with 1.0.36 for its version 4.6: fourteen older controls whose code it now also changes, and fourteen new ones for L_Ender's Cataclysm, Lionfish API and basalt columns. Fifty-one more came with 1.0.45 for its versions 4.7 to 5.1: twenty older controls and thirty-one new ones.
 - Exactly one copy of each runs. While the other mod's option for it is on, the Bons control steps aside. While it is off, the Bons control applies and the other copy is left out. Since 1.0.45 the Bons control steps aside only when that copy really applies: COO 4.7 and newer leave some of their copies out next to Bons and Furious. One log line per control says which.

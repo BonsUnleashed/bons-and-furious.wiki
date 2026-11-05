@@ -204,3 +204,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31
 SHA-256 `09813431facb5526daab7258fb888014cb1de63b9d0c41ef73b1f6ed5261c0c6`. 1.0.48.1 adds no controls and changes no measurement. It fixes a crash at world creation next to another mod (see [[Known conflicts and workarounds]]). It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.48.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.48.1. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.49 artifact
+
+SHA-256 `ebae74e636852f44f81658c36d4187eb732e3f79ed731d2ccaaeceeb233385c7`. 1.0.49 adds 501 controls; each is documented on its mod page with the same kind of evidence as before: it was compared with the original code on the real classes, with every other installed mod's changes to those classes applied, and checked in the running game. 189 of them ship switched off: their sections say what they trade or change, and their measurements are for the switch turned on.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.31 and has not been repeated for 1.0.49. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

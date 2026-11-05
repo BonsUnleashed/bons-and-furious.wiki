@@ -89,6 +89,8 @@ Six controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its ma
 
 **Measured:** per draw 248 ns and 1,400 B -> 39 ns and 16 B before capability listeners; 0 state differences (Core Ultra 9 285K).
 
+**Fixed in 1.0.49.** The reused renderers kept the last world's client level in memory after you left it. They are now reset when the client level unloads.
+
 ---
 
 ### alexscaves_shake_scan_presence_gate

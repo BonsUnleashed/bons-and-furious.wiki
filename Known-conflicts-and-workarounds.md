@@ -10,7 +10,7 @@ A workaround is one line. Open `config/bons_and_furious.properties`, set the nam
 
 ## Crashes and failed starts
 
-None is known with 1.0.48.1. The cases fixed so far are listed under [Fixed](#fixed). New chunks that crash with `Missing element ResourceKey[minecraft:worldgen/noise / ...]` after a mod was removed or downgraded are not a conflict with this mod: see [[Troubleshooting and log messages]].
+None is known with 1.0.49. The cases fixed so far are listed under [Fixed](#fixed). New chunks that crash with `Missing element ResourceKey[minecraft:worldgen/noise / ...]` after a mod was removed or downgraded are not a conflict with this mod: see [[Troubleshooting and log messages]].
 
 ## Works, with something worth knowing
 

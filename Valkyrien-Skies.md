@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Eighteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and seven fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again.
+Nineteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and eight fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again. Since 1.0.49 its entity unload loop keeps going when a mod changes chunks while entities unload, instead of printing an error and skipping the whole unload round.
 
 | Key | Patched class | Kind | Since sweep |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Eighteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimiza
 | [`valkyrien_packets_server_thread`](#valkyrien_packets_server_thread) | `VSForgeNetworking` | **fix** | 1.0.40 |
 | [`valkyrien_client_ship_chunk_unload`](#valkyrien_client_ship_chunk_unload) | `MixinClientChunkCache, MixinLevelChunk` | **fix** | 1.0.46 |
 | [`valkyrien_client_chunk_drop`](#valkyrien_client_chunk_drop) | `MixinClientChunkCache, VSGameUtilsKt` | **fix** | 1.0.46 |
+| [`valkyrien_entity_unload_snapshot`](#valkyrien_entity_unload_snapshot) | `MixinPersistentEntitySectionManager, PersistentEntitySectionManager` | **fix** | 1.0.49 |
 
 Up to 1.0.19 the scripts were `resources/coremods/furious15-valkyrien-*.js`; from 1.0.20 the mixins are under `src/bons/furious/mixin/valkyrienskies_core/` and `src/bons/furious/mixin/valkyrienskies_mod/`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
 
@@ -273,6 +274,8 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 **Measured:** a two-player ship session on a dedicated server: 1,356 player moves on the network thread with 1.0.39, none with 1.0.40 (1,359 packets queued, none dropped or failed).
 
+**Fixed in 1.0.49.** An `Error` thrown by a Valkyrien Skies packet handler stopped the server, since vanilla's task loop catches exceptions only. It is now caught like an exception; out-of-memory and similar virtual machine errors still pass.
+
 ---
 
 ### valkyrien_client_ship_chunk_unload
@@ -300,6 +303,20 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 **Idea:** ours (found while measuring valkyrien_client_ship_chunk_unload)
 
 **Measured:** client rig, 12 one-chunk steps away from a player-built ship and back: without the switch the client kept the chunks the server forgot on the way (153 more held after the walk, 114 more live block-entity tickers, 0 client chunk unload events); with it they were unloaded (433 chunk unload events, none held), the area reloaded on the way back and the ship loaded and rendered as before
+
+---
+
+### valkyrien_entity_unload_snapshot
+
+**Since:** 1.0.49 · **Target:** Valkyrien Skies 2.4.11 · **Side:** SERVER · **Kind:** fix
+
+**Mixin:** [`ValkyrienUnloadSnapshotMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_unload_safety/ValkyrienUnloadSnapshotMixin.java)
+
+**Valkyrien Skies' entity unloading survives chunk changes during it.** Valkyrien Skies replaces the server's entity unload walk with its own loop over the same list, with the same problem: a mod that changes chunks while entities unload breaks the loop, Valkyrien Skies prints the error and skips the whole unload round, again and again. Its loop now runs with the waiting changes of the switch above (the same chunks, the same order, the same error handling). Fix: no more printed unload errors and skipped unload rounds in that situation; nothing else changes.
+
+**Idea:** Collections Of Optimizations (vanilla.snapshotEntityUnloads), idea text only
+
+**Measured:** offline on the real classes with Valkyrien Skies 2.4.11's own loop (Ryzen 9 3900X): 40 worlds of 576 chunks without such a mod: the same unloads as without the switch; 200 worlds with a mod that shows and hides chunks while entities unload: without the switch Valkyrien Skies printed the error and gave up the round in 110 of them and 191 left chunks loaded that had to unload; with it all 200 ended as intended.
 
 ---
 

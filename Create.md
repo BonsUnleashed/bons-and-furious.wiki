@@ -2,11 +2,13 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Four controls for **Create 6.0.8** (mod id `create`), all added in 1.0.30: contraption collision boxes are built in one pass, and three changes make funnel extraction and contraption storage cheaper. Create itself shipped these ideas only for Minecraft 1.21.1; each section names its source. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Six controls for **Create 6.0.8** (mod id `create`). Four were added in 1.0.30: contraption collision boxes are built in one pass, and three changes make funnel extraction and contraption storage cheaper. Create itself shipped those four ideas only for Minecraft 1.21.1; each section names its source. Since 1.0.49 Create block entities tick only the behaviours that do real work per tick (about half of Create's behaviour classes only count down an unused timer there), and on the client the line-of-sight search for blocks with big outlines, such as water wheels and large cogs, no longer reads the same blocks again at each step. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
+| [`create_big_outline_probe_dedupe`](#create_big_outline_probe_dedupe) | Create 6.0.8 | CLIENT | 1.0.49 | opt |
 | [`create_collision_single_pass`](#create_collision_single_pass) | Create 6.0.8 | BOTH | 1.0.30 | opt |
+| [`create_idle_behaviour_tick_skip`](#create_idle_behaviour_tick_skip) | Create 6.0.8 | BOTH | 1.0.49 | opt |
 | [`create_item_helper_empty_slots`](#create_item_helper_empty_slots) | Create 6.0.8 | BOTH | 1.0.30 | opt |
 | [`create_mounted_slot_index`](#create_mounted_slot_index) | Create 6.0.8 | BOTH | 1.0.30 | opt |
 | [`create_single_pass_extraction`](#create_single_pass_extraction) | Create 6.0.8 | BOTH | 1.0.30 | opt |
@@ -66,3 +68,35 @@ Four controls for **Create 6.0.8** (mod id `create`), all added in 1.0.30: contr
 **Idea:** Create PR #9706 (1.21.1) and Create Repair, idea text only
 
 **Measured:** a funnel taking one item from a chest 257 -> 212 ns (item in the first slot), 724 -> 393 ns (last slot); 30,000 funnel extraction cases identical (results, contents, call logs)
+
+---
+
+### create_idle_behaviour_tick_skip
+
+**Since:** 1.0.49 · **Target:** Create 6.0.8 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`SmartBlockEntityIdleTickMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/create_coo49/SmartBlockEntityIdleTickMixin.java), [`BehaviourIdleStateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/create_coo49/BehaviourIdleStateMixin.java)
+
+**Create: block entity behaviours that do nothing per tick are skipped.** Every Create block entity ticks each of its behaviours (scroll values, filters, brackets, links, advancements, belt inputs...) on every tick, on both sides. About half of Create's behaviour classes do nothing in that tick except count down a private timer for a "lazy tick" they do not use. The switch ticks only the behaviours whose class does real work per tick (one that overrides the tick or the lazy tick), in the same order, so every behaviour that does work runs exactly as before. Block entities that walk their behaviours their own way are left alone. Exact variant: the countdown of a behaviour that does nothing per tick is no longer counted down; nothing reads it.
+
+**Idea:** Collections Of Optimizations (create.skipIdleBehaviourTicks), idea text only
+
+With Collections Of Optimizations: COO's create.skipIdleBehaviourTicks makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on the real classes, 4,000 block entities x 200 ticks (every tenth with its own behaviour walk): identical tick and lazy-tick call sequences, exceptions and counters on every working behaviour (12,494 checks). One block entity tick with 3 idle + 1 working behaviour 17.7 -> 12.6 ns, 6 + 1: 25.7 -> 16.1 ns (Core Ultra 9 285K, Core Ultra 9 285K, interleaved medians).
+
+---
+
+### create_big_outline_probe_dedupe
+
+**Since:** 1.0.49 · **Target:** Create 6.0.8 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`BigOutlineDedupeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/create_outline_coo49/BigOutlineDedupeMixin.java)
+
+**Create: the big-outline pick reads each block once per look.** On every frame Create follows your line of sight block by block to find the blocks whose outline reaches past their own block (water wheels, large cogs and the like), and at every step it reads all 27 blocks around that step. Two neighbouring steps share up to 18 of those 27 blocks, so most of them were read and checked one step earlier. That check found nothing (Create only takes the next step when nothing was found), and the world does not change during the look, so checking them again cannot find anything either. The switch skips those repeated reads. The block you end up looking at, and the outline Create draws, are the same. None of Create's code is copied.
+
+**Idea:** Collections Of Optimizations (create.dedupeBigOutlineProbes), idea text only
+
+With Collections Of Optimizations: COO's create.dedupeBigOutlineProbes makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on the real classes (Core Ultra 9 285K): 40,000 random looks, 19,904 of them hitting a big outline, gave the same block, face, point and trace result; block reads per look 172 -> 75 on average; one 5-block look 2.20 -> 1.66 us.

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fourteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of them changes what a shader receives or draws; every one was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices.
+Nineteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of the controls before 1.0.49 changes what a shader receives or draws; every one of them was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices. Since 1.0.49 five trade-offs ship switched off: four save work in the shadow pass by leaving banner patterns, enchantment glint, name tags and sign text out of the shadow map (coloured shadows lose the pattern and glint tints, and text casts no letter-shaped shadows), and one keeps the game's own entity buffers on frames that use no shader pack (where see-through parts of different entities overlap, they can be drawn in another order).
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -20,6 +20,11 @@ Fourteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). The
 | [`oculus_shadow_outline_discard`](#oculus_shadow_outline_discard) | `ShadowRenderer, MixinRenderBuffers` | 1.0.30 | outline buffer stays at its first-pass size (2 MB → 4 MB after 60 passes before) |
 | [`oculus_entity_vertex_direct`](#oculus_entity_vertex_direct) | `BufferBuilder, VertexConsumer` | 1.0.36 | 61.5 → 56.8 ns per entity vertex with a shader pack |
 | [`oculus_glyph_extended_vertex_fix`](#oculus_glyph_extended_vertex_fix) | `GlyphExtVertexSerializer, QuadViewEntity` | 1.0.36 | fix: text vertices get the normal, tangent and mid-texture data of their own quad |
+| [`oculus_shadow_skip_banner_patterns`](#oculus_shadow_skip_banner_patterns) | `BannerRenderer, IrisApi` | 1.0.49 | skips only while Oculus draws the shadow map (offline check); frame time saved depends on the shader pack |
+| [`oculus_shadow_skip_name_tags`](#oculus_shadow_skip_name_tags) | `EntityRenderer, IrisApi` | 1.0.49 | skips only while Oculus draws the shadow map (offline check); frame time saved depends on the shader pack |
+| [`oculus_shadow_skip_sign_text`](#oculus_shadow_skip_sign_text) | `SignRenderer, IrisApi` | 1.0.49 | skips only while Oculus draws the shadow map (offline check); frame time saved depends on the shader pack |
+| [`oculus_shadow_skip_item_glint`](#oculus_shadow_skip_item_glint) | `ItemStack, RenderSystem` | 1.0.49 | skips only in the render thread's shadow pass (offline check); frame time saved depends on the shader pack |
+| [`oculus_vanilla_buffers_without_shaders`](#oculus_vanilla_buffers_without_shaders) | `MixinLevelRenderer, MixinRenderBuffers` | 1.0.49 | never chose the game's buffers for a frame that then used a shader pack (18,791 random frames, offline) |
 
 All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
@@ -235,3 +240,103 @@ All are **CLIENT** only; a dedicated server never loads these classes. Every swi
 **Idea:** Oculus PR #760 (merged, unreleased), idea text only
 
 **Measured:** 20,000 random glyph quads: all 20,000 differed from Oculus's own path before (25.9 bytes per quad, and every quad wrote into the next vertex slot), 0 after (Core Ultra 9 285K).
+
+---
+
+### oculus_shadow_skip_banner_patterns
+
+**Since:** 1.0.49 · **Target:** Minecraft 1.20.1 and Oculus 1.8.0 · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`BannerPatternShadowMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_passes/BannerPatternShadowMixin.java)
+
+**Oculus: banner patterns left out of the shadow map.** While Oculus draws the shadow map, banners, banner items and shields render their whole pattern stack again: up to 16 layers that each repeat the flag model. With this on, only the base cloth is drawn into the shadow map; the normal view is unchanged. Without Oculus it does nothing.
+
+**Trade-off** (off by default): pattern colours no longer tint coloured shadows; the shape of the shadow stays the same.
+
+**Idea:** Collections Of Optimizations (oculus.skipBannerPatternsInShadowPass), idea text only
+
+With Collections Of Optimizations: COO's oculus.skipBannerPatternsInShadowPass makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline, the decision follows Oculus's shadow-pass flag in every checked case (Ryzen 9 3900X); the frame time it saves depends on the shader pack and is measured in game.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### oculus_shadow_skip_name_tags
+
+**Since:** 1.0.49 · **Target:** Minecraft 1.20.1 (Forge 47.4.28) and Oculus 1.8.0 · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`NameTagShadowMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_passes/NameTagShadowMixin.java)
+
+**Oculus: name tags left out of the shadow map.** While Oculus draws the shadow map, every visible name tag is drawn twice more as text (a see-through pass and a normal one). With this on, name tags are left out of the shadow map; the normal view and the name tag event are unchanged. Without Oculus it does nothing.
+
+**Trade-off** (off by default): name tags no longer cast letter-shaped shadows.
+
+**Idea:** Collections Of Optimizations (oculus.skipNameTagsInShadowPass), idea text only
+
+With Collections Of Optimizations: COO's oculus.skipNameTagsInShadowPass makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline, the decision follows Oculus's shadow-pass flag in every checked case (Ryzen 9 3900X); the frame time it saves depends on the shader pack and is measured in game.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### oculus_shadow_skip_sign_text
+
+**Since:** 1.0.49 · **Target:** Minecraft 1.20.1 and Oculus 1.8.0 · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`SignTextShadowMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_passes/SignTextShadowMixin.java)
+
+**Oculus: sign text left out of the shadow map.** While Oculus draws the shadow map, every sign and hanging sign within shadow distance draws up to four lines of text per side again. With this on, sign text is left out of the shadow map; the sign boards still cast their shadows and the normal view is unchanged. Without Oculus it does nothing.
+
+**Trade-off** (off by default): sign text no longer casts letter-shaped shadows.
+
+**Idea:** Collections Of Optimizations (oculus.skipSignTextInShadowPass), idea text only
+
+With Collections Of Optimizations: COO's oculus.skipSignTextInShadowPass makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline, the decision follows Oculus's shadow-pass flag in every checked case (Ryzen 9 3900X); the frame time it saves depends on the shader pack and is measured in game.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### oculus_shadow_skip_item_glint
+
+**Since:** 1.0.49 · **Target:** Minecraft 1.20.1 (Forge 47.4.28) and Oculus 1.8.0 · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`ItemGlintShadowMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_passes/ItemGlintShadowMixin.java)
+
+**Oculus: enchantment glint left out of the shadow map.** While Oculus draws the shadow map, every enchanted item and armour piece is drawn a second time with its glint layer. With this on, the glint layer is left out of the shadow map; the items themselves still cast their shadows, and other threads and the normal view are unchanged. Without Oculus it does nothing.
+
+**Trade-off** (off by default): the enchantment sheen no longer tints coloured shadows; glint never writes depth, so the shape of the shadow stays the same.
+
+**Idea:** Collections Of Optimizations (oculus.skipGlintInShadowPass), idea text only
+
+With Collections Of Optimizations: COO's oculus.skipGlintInShadowPass makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline, the decision follows Oculus's shadow-pass flag on the render thread and never applies on another thread (Ryzen 9 3900X); the frame time it saves depends on the shader pack and is measured in game.
+
+**Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### oculus_vanilla_buffers_without_shaders
+
+**Since:** 1.0.49 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** change
+
+**Mixin:** [`BatchedNoPackMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_passes/BatchedNoPackMixin.java)
+
+**Oculus: vanilla entity buffers while no shader pack is loaded.** Oculus routes all entity drawing through its batched buffers on every frame, also when no shader pack is loaded. With this on, a frame that is known to use no shader pack keeps the game's own entity buffers. With a shader pack, and on the first frame after a pack or dimension change, Oculus's batching stays. Without Oculus it does nothing.
+
+**Trade-off** (off by default): without a shader pack, where see-through parts of different entities overlap they can be drawn in another order.
+
+**Idea:** Collections Of Optimizations (oculus.skipBatchingWithoutShaders), idea text only
+
+With Collections Of Optimizations: COO's oculus.skipBatchingWithoutShaders makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
+
+**Measured:** offline on Oculus's own pipeline manager, the frame prediction never chose the game's buffers for a frame that then used a shader pack (18,791 random frames, Ryzen 9 3900X); the frame time it saves is measured in game.
+
+**Ships switched off.** Set the key to `true` to use it.
