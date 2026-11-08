@@ -1,6 +1,6 @@
 # Goety Delight
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Goety Delight 1.5.2 (and 1.5.0fix4, 1.5.1)** (mod id `goetydelight`): the log list of its boat plate recipe, which it builds by walking every registered item each time the recipe is checked or shown, is kept until the logs tag is bound again or item ids are remapped. One is a trade-off that ships switched off: when that list is built, each item's tags are asked directly instead of through a throwaway item stack, which cuts a scan of ordinary items to about 40 % of its time but costs a little more for items that make their own default stack. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

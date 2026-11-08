@@ -1,6 +1,6 @@
 # Create
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Create 6.0.8** (mod id `create`). Four were added in 1.0.30: contraption collision boxes are built in one pass, and three changes make funnel extraction and contraption storage cheaper. Create itself shipped those four ideas only for Minecraft 1.21.1; each section names its source. Since 1.0.49 Create block entities tick only the behaviours that do real work per tick (about half of Create's behaviour classes only count down an unused timer there), and on the client the line-of-sight search for blocks with big outlines, such as water wheels and large cogs, no longer reads the same blocks again at each step. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

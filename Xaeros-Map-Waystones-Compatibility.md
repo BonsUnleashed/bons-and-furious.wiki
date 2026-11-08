@@ -1,6 +1,6 @@
 # Xaero's Map - Waystones Compatibility
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Xaero's Map - Waystones Compatibility 1.1 (with Xaero's Minimap)** (mod id `w2w2`), client-side: a waypoint world of Xaero's Minimap that waystone updates changed is written to disk once, at the end of the client tick and before you log out or a world unloads, instead of in full after every update. It is a trade-off that ships switched off: a game crash inside the tick of a waystone update loses that tick's waypoint changes. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

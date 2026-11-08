@@ -1,6 +1,6 @@
 # Tome of Wonders
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Tome of Wonders 1.0.0** (mod id `tome_of_wonders`), both server-side. One is a fix: squills that spawn while new chunks generate no longer put the rest of their school straight into the live world from the generation thread, which could crash the server or damage its entity lists; the server thread adds the same squills at the same positions moments later. The other is a trade-off that ships switched off: natural baitfish schools bring at most 24 extra fish instead of up to 72, about a third of the fish. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Peyro's Scythe
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Peyro's Scythe 1.20.1-1.3.3** (mod id `peyroscythe`). Two are trade-offs that ship switched off: the Crimson Moon, the Golden Bell and the Mundus give their effects to the creatures inside them every few ticks instead of every tick, so a creature that steps in gets its effect a few ticks later and one that steps out loses it a few ticks earlier, and your game leaves the aura searches and effect hand-outs (the Frost Fog's too) to the server, so an aura's effect on you arrives about one network round trip later. The third is a gameplay fix that ships switched off: your game no longer runs Black Flame Wings' contact damage itself, which fired Iron's Spellbooks' spell damage event and Forge's attack event for hits that never land; the server's damage stays as it is. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

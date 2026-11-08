@@ -1,6 +1,6 @@
 # Goety Cataclysm
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Goety Cataclysm 1.20-1.9.2 (and 1.20-1.7.0)** (mod id `goety_cataclysm`): an idle Draugr Necromancer's summon check no longer walks every creature around it to count its servants, and Goety Cataclysm's pass over the golem types on every world and dimension unload, which changes nothing, is skipped. One is a fix: its five golem types are registered once instead of on every world and dimension load, so its own list of them no longer grows by five entries each time. One is a gameplay fix that ships switched off: the Ring of Want's bonus for kills of Cataclysm creatures tests the creature's name key instead of its displayed name, which almost never contains the word cataclysm, so the bonus applies to every creature of L_Ender's Cataclysm and Goety Cataclysm as intended. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

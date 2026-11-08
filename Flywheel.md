@@ -1,6 +1,6 @@
 # Flywheel
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Flywheel 1.0.5 (inside Create 6.0.8)** (mod id `flywheel`), both client-side. One is a fix: Flywheel's data for a level is freed together with that level, so the Create contraptions the client has seen, and the previous world after a dimension change, no longer stay in memory. Since 1.0.49 each task the render thread hands to Flywheel's worker threads wakes one idle worker without a shared lock, so the render thread no longer waits on that lock behind a low-priority worker, and no worker sleeps on while a task waits. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Biolith
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Biolith 1.0.1-beta.1** (mod id `biolith`): once Biolith has built its biome list for a world, biome lookups get it without taking a lock, so world generation threads no longer wait for each other. One is a fix: Biolith gets the server's registries at the start of world setup instead of at its end, so older BCLib builds that ask for biomes in the middle of it no longer make Biolith throw and stop the world from loading. A gameplay fix that ships switched off brings Biolith's biome replacements and sub-biomes back in newly generated chunks of packs where a mod swaps a biome source while the server starts, as MCreator's older overworld-biome template does. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

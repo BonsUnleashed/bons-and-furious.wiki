@@ -1,6 +1,6 @@
 # L2 Hostility
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **L2 Hostility 2.5.19** (mod id `l2hostility`): its checks for a worn curio (tested with Curios API 5.14.1) leave out a search whose answer was thrown away, and use tag keys that are already kept. Since 1.0.49 its trait tick reuses each entity's capability handle instead of walking all of its capability providers, and trait attribute bonuses that are already applied with the same values are not applied again, so the attribute is not worked out again and sent to nearby players each time. A trade-off that ships switched off lets the name plates of hidden mobs test the hovered mob directly: about 30 times faster for mobs off the crosshair, about 5 percent slower for the mobs the look ray crosses. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

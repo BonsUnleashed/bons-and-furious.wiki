@@ -1,6 +1,6 @@
 # FancyMenu
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **FancyMenu 3.9.14** (mod id `fancymenu`), all client-side: on the render thread its render state lives in a plain field instead of three thread-local lookups per pose change. Since 1.0.49 the screenshot that its seamless world loading takes every second is read back in the background instead of stalling a frame, and open screens are identified without repeating its blacklist, identifier and class lookups several times a frame. Two are trade-offs that ship switched off: it checks the internet connection once per interval (600 seconds by default) instead of every 20 seconds, so a lost or restored connection is noticed later, and local file paths that passed its check against links outside the game folder are remembered until FancyMenu reloads, so a file swapped for such a link during the session is not dropped at once. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Powah
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Powah 5.0.11** (mod id `powah`): an Energy Hopper charges the items of the container in front of it without first copying every slot into a stream and a new list, and Powah's energy items no longer rewrite their energy tag when the value did not change; offers, totals and item data stay the same. Three are trade-offs that ship switched off: an empty Energy Hopper leaves its container alone and any hopper marks its container changed only when it charged something, an empty Player Transmitter or Battery leaves the player's inventory alone (the Forge event that lets other mods add items is then not posted), and a Powah block with no energy to give no longer offers its neighbours nothing. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

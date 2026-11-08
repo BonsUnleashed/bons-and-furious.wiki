@@ -1,6 +1,6 @@
 # FTB Chunks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **FTB Chunks 2001.3.8** (mod id `ftbchunks`), all client-side: map region saves write their pixels straight into the images, giving byte for byte the same files without 1.3 million single-pixel calls on the render thread, and each minimap rebuild uploads its texture in at most four rectangles instead of 225 pieces, looks each map region up once, and holds its uploads back while the minimap is hidden (FTB Chunks hides it by default next to Xaero's Minimap, JourneyMap or VoxelMap). One is a trade-off that ships switched off: FTB Chunks stops recording terrain into its map, so its minimap, large map and claim screen show only what was recorded before, while claims, force-loading and waypoints keep working. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

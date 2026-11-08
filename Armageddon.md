@@ -1,6 +1,6 @@
 # Armageddon
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Armageddon 3.3.0b** (mod id `armageddon_mod`): the progression checks it runs on every player every tick, on both sides (the armour-tier gates, the Hollow pickaxe, the Nether gate and others), reuse their advancement ids, tag keys and item id texts instead of rebuilding them from text on every run, so they cost less than half. Its animation handler returns at its first check for entities that are not GeckoLib entities, which none of its 30 animated entity classes can match. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

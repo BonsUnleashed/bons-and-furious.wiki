@@ -1,6 +1,6 @@
 # More Relics
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **More Relics 1.7.7** (mod id `morerelics`): a delayed relic effect (Twin Fangs' second hit, Gravitum Strider's clouds) that schedules another one no longer breaks the server tick, and pending effects and the Twin Fangs strike flag are cleared when the server stops, so they no longer keep a closed single-player world in memory, run in the next world opened or leave Twin Fangs switched off until the game restarts. To list a player's equipped relics, More Relics now builds Curios' combined view of the curio slots once per scan, when no slot change is pending, instead of twice for every slot it reads. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

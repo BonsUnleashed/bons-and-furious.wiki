@@ -1,6 +1,6 @@
 # Ritchie's Projectile Library
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Ritchie's Projectile Library 2.1.1** (mod id `ritchiesprojectilelib`), server-side: a projectile chunk manager that holds nothing skips its tick until something is queued, so an idle level no longer reads its forced chunks and config values on every server tick or rewrites an empty file at every autosave. Everything the manager loads, forces and saves is the same. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

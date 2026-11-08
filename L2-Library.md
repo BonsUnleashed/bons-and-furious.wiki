@@ -1,6 +1,6 @@
 # L2 Library
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **L2 Library** (mod id `l2library`; the first two tested with the 2.5.1 builds that ship inside Ars Delight 1.2.2): the effect-icon pass returns at once for entities without client effects, and a fix keeps the other players' effect icons when one player stops seeing a mob. Since 1.0.49 the holders through which L2 mods read their entity and player data reuse each entity's capability handle instead of walking all of its capability providers (tested with 2.5.5), and the tracked-effect check answers from a set instead of walking the tag's whole list (the 2.5.1 build in Ars Delight; 2.5.5 is identical). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

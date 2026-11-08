@@ -1,6 +1,6 @@
 # Ars Elemental
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Ars Elemental 0.6.7.8 and 0.6.8.0** (mod id `ars_elemental`), both gameplay fixes that ship switched off: the 1.5 times heal bonus goes only to a player with an earth focus in a hand or a Curios slot, where as shipped every heal of every creature, mobs, bosses and pets included, gets it while "Enable glyph empowering" is on (its default). The key that opens the curio pouch you wear (J by default) works, because Ars Elemental's own handler for it is hooked up once when the game starts. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

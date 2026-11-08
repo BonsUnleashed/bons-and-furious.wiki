@@ -1,6 +1,6 @@
 # TACT
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **TACT 1.3.0 (1.5.3 identical) with Alex's Caves 2.0.2** (mod id `tact`): when TACT's `unlockAllCompendiumInfo` option is on (TACT's default is off), the Alex's Caves compendium unlock at each login saves the book and sends it to every online player once instead of after each of its 36 steps; the book that ends up saved and on every client is the same. One is a gameplay fix that ships switched off: the subterranodon flight meter stays between empty and full when TACT's meter speed options are above 1; at the default speeds of 1 nothing changes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

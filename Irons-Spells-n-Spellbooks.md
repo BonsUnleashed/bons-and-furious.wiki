@@ -1,6 +1,6 @@
 # Iron's Spells 'n Spellbooks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Iron's Spells 'n Spellbooks 1.20.1-3.16.3 (and 1.20.1-3.15.6 for one control)** (mod id `irons_spellbooks`), both client-side: the search for players and spell casting mobs within 64 blocks that it runs at the end of each of your ticks, to draw the burning dash trail and the particles of the Ray of Siphoning, Recall and Raise Hell casts, is skipped while no player within reach is casting or spin attacking and no spell casting mob is in the world. One is a fix: the spell state it keeps for other players is cleared when you leave or join a world, so the table no longer grows for the whole session and a player in the next world is no longer shown with an old player's cast or trail. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

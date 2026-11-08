@@ -1,6 +1,6 @@
 # Lionfish API
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Lionfish API** (mod id `lionfishapi`; the library of L_Ender's Cataclysm): model boxes are drawn without new vectors per vertex (tested with 3.0), and the fluid-walk check reads its cells without throwaway arrays (tested with 2.8; 3.0 has the same check). Since 1.0.36 two more serve L_Ender's Cataclysm's models (tested with 2.8): each model keeps its part list and the bones it found, and keyframes reuse their maps and transforms. Since 1.0.49 (tested with 2.8; 3.0 is the same) the fluid render-layer event it posts for every water and lava block of a built chunk section is skipped while no mod listens for it, and on the render thread model boxes rotate without a new quaternion each time. A trade-off that ships switched off writes each model box into Embeddium's buffer in one block: faster without a shader pack, but 2 to 12 % slower per box with one. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # The Immersive Music Mod
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **The Immersive Music Mod 1.1.0** (mod id `timm`): its 147 songs are streamed like Minecraft's own music instead of being decoded whole and kept in sound memory, so that memory no longer grows with every song heard and a song starts after its first second is decoded. Its debug messages are logged at DEBUG level, so they no longer fill the console and the main log, and the once-a-second structure check around each player is left out while the structure playlist is empty (1.1.0 never loads it). One is a gameplay fix that ships switched off: creative mode plays the current biome's playlist first, as survival does. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

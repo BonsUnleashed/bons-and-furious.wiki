@@ -1,6 +1,6 @@
 # Animus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Animus 3.0.35** (mod id `animus`), client-side: while the Sigil of Equivalency is held and aimed at a block, its preview looks again at the blocks its last search looked at, in the same order, and hands back the same outline while none of them changed, instead of rebuilding its search (up to 65 by 65 blocks at the largest radius) on every frame. At the first changed block the search carries on from there, so the same blocks are read and the same outline is drawn. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

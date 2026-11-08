@@ -1,6 +1,6 @@
 # Ars Énergistique
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Ars Énergistique 1.2.0** (mod id `arseng`). One is a fix: relay splitters no longer add a capability listener to each listed neighbour on every transfer pass (once a second) without ever removing it, so a neighbour that stays no longer collects one more listener every second for as long as both blocks live. The other is a trade-off that ships switched off: block entities whose class never answers capabilities itself no longer get Ars Énergistique's AE2 inventory provider, one less to ask in every capability lookup on them, and one that has AE2's generic inventory only through another mod's capability stops being a source tile. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

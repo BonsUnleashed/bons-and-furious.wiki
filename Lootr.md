@@ -1,6 +1,6 @@
 # Lootr
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Lootr 0.7.35.94** (mod id `lootr`), server-side: every chest still waiting to become a Lootr chest remembers which chunk test held it back, and on the next tick repeats only that test (after Lootr's own checks of the level, age and own chunk) instead of up to 26 chunk-loaded tests and 25 lookups. Once it passes, Lootr's full checks run again, so every chest is converted in the same tick and order as before; none is delayed or capped. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Enigmatic Delicacy
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Enigmatic Delicacy 1.0.1** (mod id `enigmaticdelicacy`): its tick handler reads the Slicing number from every living entity's saved data on every tick, and asking for that data makes Forge create an empty ForgeData compound that the entity then keeps in memory and in its save. With the switch an entity without saved data is answered 0 at once, which is what the empty compound answers, so every modifier stays the same and entities that nothing else writes to no longer carry an empty ForgeData compound. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Lithostitched
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Lithostitched 1.4.11** (mod id `lithostitched`), both server-side: the template pool shuffle for every jigsaw connector runs on plain arrays instead of streams, with the same random draws in the same order, and each block swap processor turns its id map into a block-to-block table once instead of looking every block of a structure piece up in the registry and its id map. Structures are assembled from the same pieces in the same order and come out block for block the same, so a world seed still gives the same world. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

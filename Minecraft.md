@@ -1,6 +1,6 @@
 # Minecraft
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One hundred and fifteen controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land.
 

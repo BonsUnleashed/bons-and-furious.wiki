@@ -1,6 +1,6 @@
 # Brutality
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Brutality 0.8.4** (mod id `brutality`; 0.8.5 for the 1.0.49 controls). One is a client-side fix: its throw-animation modifiers no longer keep old player objects, and with them their worlds, after a session ends. Since 1.0.49 loading its seal type no longer throws and catches an exception every time, its effect syncs go only to the players whose game shows the entity, and on the client the miracle blight particle search is left out while no entity is blighted and the sky colour checks look at the level's players only while no black hole or explosion ray exists. A trade-off that ships switched off sends those syncs only for Brutality's own four effects, so values it changes without a sync of their own, such as rage and mana, reach clients at its next own effect change. A gameplay fix that ships switched off makes its tick counters count once per tick instead of twice, so the Sine and Cosine charms and its interface animation run at the speed they were made for. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

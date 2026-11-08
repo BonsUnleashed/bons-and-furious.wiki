@@ -1,6 +1,6 @@
 # Transmog
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Transmog forge-1.3.0+1.20** (mod id `transmog`), client-side: a transmogged item that is drawn or shows its tooltip finds its appearance by the stored appearance tag itself instead of hashing the whole stored appearance again each time (three times per drawn item, for every armour slot of every drawn player and mob). It is a trade-off that ships switched off: a look is remembered for the item's stored data, so if a mod changes that data in place on your client the earlier look shows until the item is replaced, and two looks that share a hash can show each other's look. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

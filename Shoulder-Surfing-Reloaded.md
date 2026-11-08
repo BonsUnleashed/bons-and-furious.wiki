@@ -1,6 +1,6 @@
 # Shoulder Surfing Reloaded
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Shoulder Surfing Reloaded 5.2.0** (mod id `shouldersurfing`), all client-side: the third-person camera traces only the steps of its arm that pass near a block it could hit, instead of 129 short traces every frame; the two crosshair picks it makes every frame for its obstruction indicator are skipped while nothing shows their result (with the default settings, whenever you are not aiming); and each configured item, entity and block expression is compiled once instead of at every check. The camera, the crosshair and every check give the same results; the crosshair and expression switches also cover Shoulder Surfing 5.0.11. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

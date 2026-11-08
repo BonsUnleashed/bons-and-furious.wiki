@@ -1,6 +1,6 @@
 # Sky Arena
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Sky Arena 1.3.6** (mod id `skyarena`), all server-side: the battle altar's search for the squares it may pull a stray mob back to walks the arena with one reusable position instead of building a new one for every block it asks about; the squares and where mobs land are the same. One is a fix: the altar forgets players who respawned or logged out, so their old player objects no longer stay in memory until a restart. One is a trade-off that ships switched off: altars reuse that search for a few ticks (20 by default), so a square built over or cleared in that time can still be chosen and a mob may land in a new block and be pushed out of it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

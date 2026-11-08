@@ -1,6 +1,6 @@
 # Valkyrien Skies
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Nineteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and eight fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again. Since 1.0.49 its entity unload loop keeps going when a mod changes chunks while entities unload, instead of printing an error and skipping the whole unload round.
 

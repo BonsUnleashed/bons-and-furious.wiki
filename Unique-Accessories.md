@@ -1,6 +1,6 @@
 # Unique Accessories
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Unique Accessories 1.3.3 (Curios 5.14.1)** (mod id `uniqueaccessories`), all server-side: the Waist Warmer check looks at freezing first, so an entity that is not freezing no longer searches its curio slots every tick, and the Rose of Temptation cleanup leaves out its scan of all mobs within 32 blocks of each player while the world holds no lured mob. One is a trade-off that ships switched off: lured mobs get a new path every few ticks (10 by default) instead of every tick, so they walk toward where the player was up to that many ticks ago. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

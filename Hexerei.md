@@ -1,6 +1,6 @@
 # Hexerei
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Hexerei 1.20.1-0.4.2.3** (mod id `hexerei`), both client-side: Hexerei carries its own copy of a dynamic light mod, and while its dynamic lights are on, every light query of chunk meshing and every entity drawn looks for the nearest Hexerei light; those lookups now answer at once while nothing is lit. One is a trade-off that ships switched off: it keeps Hexerei's dynamic lights off as Hexerei's own toggle does, so held or dropped torches and Hexerei's glowing entities no longer light up their surroundings through Hexerei and its toggle command cannot turn them back on; other dynamic light mods are not affected. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

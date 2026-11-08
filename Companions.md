@@ -1,6 +1,6 @@
 # Companions!
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Companions! 1.3.5 (1.3.6 identical)** (mod id `companions`): a dimension's tesla network works out its distances once per burst of changes, just before anything reads, saves or sends them, instead of after every change, so a tesla base that loads with its chunks no longer recomputes the whole network once per block. The friend-or-foe checks of its companions, summons and projectiles follow the same owners in a few local slots instead of building up to six new sets per check. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Fowl Play
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Fowl Play 1.1.2+1.20.1-forge** (mod id `fowlplay`): flocking headings are computed in primitive arithmetic, and birds only pick flight targets in chunks that are already loaded. The second one deliberately changes behaviour (a bird retries later instead of loading a chunk); its section explains it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

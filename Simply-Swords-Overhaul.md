@@ -1,6 +1,6 @@
 # Simply Swords Overhaul
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Simply Swords Overhaul 1.0.4 (with Simply Swords 1.56.0)** (mod id `simply_swords_overhaul`), all server-side: the timers of the Whisperwind, Storm's Edge and Emberlash dashes and the Stars Edge recall end with the world, so steps still pending no longer keep a closed world in memory and run in the next one, and a recall spot saved in one world is no longer used in another. One is a gameplay fix that ships switched off: a player who leaves during a dash is saved as the rest of the dash would have left them (gravity back on, Whisperwind's dash mark cleared), so they no longer hover after joining again. One is a trade-off that ships switched off: a held Molten Edge renews its buffs only when they have 4 seconds or less left instead of every tick, so a higher buff mostly ends up to a second sooner once the sword is put away or health recovers. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

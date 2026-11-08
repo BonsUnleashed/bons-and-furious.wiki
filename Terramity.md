@@ -1,6 +1,6 @@
 # Terramity
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Terramity 0.9.8-forge-1.20.1** (mod id `terramity`): its animation dispatcher returns early for entities that are not its own, and since 1.0.45 its look and aura accessories skip their scans on the client. Since 1.0.45 its held-item animation handler is covered on [[MCreator mods]]. Since 1.0.49 a trade-off that ships switched off lets its items and beams reuse a ray they have just traced instead of tracing it again, so a repeated ray cannot see a block that changed in between. A gameplay fix that ships switched off makes its Phasing, Flipped Gravity, Dizzy and Conductite Scouter screen effects follow only your own player, and stops Terramity from switching off screen effects it did not put on. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Advanced Wall Climber API
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Advanced Wall Climber API 1.0.3 (inside Nyf's Spiders 3.0.2)** (mod id `awcapi`), the climbing library of Nyf's Spiders: wall-climbing mobs gather the collision boxes around them without building a moved copy of every block shape and without reading chunk sections that hold only air. The same boxes come out in the same order. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

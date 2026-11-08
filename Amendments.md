@@ -1,6 +1,6 @@
 # Amendments
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Amendments 2.2.3** (mod id `amendments`), server-side: for an entity standing in a wall lantern's block space, the server sends the lantern's sway message to the players who can see that entity only on ticks where the entity moved, not on every tick (20 a second per mob in a pen lit by wall lanterns). It is a trade-off that ships switched off: a lantern can stay still where it would have twitched, when an entity that did not move on the server still seems to move on your screen. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Sophisticated Backpacks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Sophisticated Backpacks 3.26.17.2231** (mod id `sophisticatedbackpacks`), server-side: its tick check on every living entity reads its flags straight from the mob's data with one key look-up, instead of building and throwing away an empty data compound each time a mob has no backpack data (twice per mob and tick). Mob backpack spawning, the jukebox upgrade, the backpack contents clean-up and the saved data are unchanged. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

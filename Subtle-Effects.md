@@ -1,6 +1,6 @@
 # Subtle Effects
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Subtle Effects 1.15.1-hotfix.1** (mod id `subtle_effects`), all client-side: ambient effects reuse one biome answer per sampled block, the water and lava hooks return early where they would do nothing, and dry chests skip their blocked check. Since 1.0.49 each ambient block sample reuses the block the game just read, and leaves out the geyser check when no geyser list holds that block or its fluid. Two are trade-offs that ship switched off: finished tickers are removed in one pass, faster when many finish in the same tick but up to 30 percent slower when only a few finish among about a thousand, and whether any special block effect can apply is remembered per block kind, so a change that does not come through Subtle Effects' own block settings is seen only after they are saved again. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Create Crafts & Additions
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Create Crafts & Additions 1.20.1-1.3.3** (mod id `createaddition`), both client-side gameplay fixes that ship switched off: the hum of its electric machines keeps playing instead of being ended and started again every quarter second, because Create's "enable ambient sounds" setting is read the way Create reads it. Its machine-sound bookkeeping runs once per client tick, at the end as Create's does, so a second check in the same tick no longer ends a hum whose machines reported earlier in that quarter second. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

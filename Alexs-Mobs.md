@@ -1,6 +1,6 @@
 # Alex's Mobs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Alex's Mobs 1.22.9** (mod id `alexsmobs`). Two were added in 1.0.30: the nearest partner is found without sorting the whole list, and the crows' pumpkin search is answered from the chunk's block lists where nothing can be found. Since 1.0.36 its 3D items reuse one item renderer each on the client. Since 1.0.49 creepers skip their search for snow leopards, or for tigers, while the level holds none, spiders skip their fly search while it holds no fly, and wild crows skip the block reads of their crop search in sections that cannot hold crow food. Also since 1.0.49, a fix lets closed worlds go: Alex's Mobs kept every world opened and closed in a session, with its chunks and entities, in memory until the game quit. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

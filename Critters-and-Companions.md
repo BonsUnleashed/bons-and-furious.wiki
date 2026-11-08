@@ -1,6 +1,6 @@
 # Critters and Companions
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Critters and Companions 2.3.5 (Minecraft 1.20.1)** (mod id `crittersandcompanions`): mobs that avoid red pandas skip the search while their level has none. Since 1.0.49 the koi luck search around each player walks no entity sections while the level holds no koi (one switch for 2.3.5 and one for 2.7.1, whose classes moved), and on both builds the pearl necklace lookup walks the inventory in one loop instead of six stream steps and the silk leash drawing opens no new iterator for entities nobody leashes; on 2.7.1 a critter's behaviour is also read straight from its list. A trade-off that ships switched off lets idle otters (and on 2.7.1 leaf insects) look for dropped food only every few ticks, so a dropped item can be noticed a few ticks later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Better Spellcasting
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Better Spellcasting 1.2.0** (mod id `better_spellcasting`), both gameplay fixes that ship switched off: a weapon's on-hit spell, armed by a swing, is cast only when the hurt that uses it comes within a set time after that swing (40 ticks by default), not on whatever you hurt next, minutes or even a relog later. Your game also stops sending an extra swing message when you hit a creature, a message that could move the weapon's spell combo on a second time, or move it on for a hit the server refused. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # ChunkSending
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **ChunkSending 3.7** (mod id `chunksending`): cached chunk packets expire from a queue instead of a pass over every entry each tick. ChunkSending is All Rights Reserved, so the expiry queue's mixin holds only two injectors that call our own helper; ChunkSending's code stays in its jar. Since 1.0.49 a trade-off that ships switched off keeps no packet copies while fewer than two players are online: the server holds less memory while you play alone, but a chunk you walk back into within five minutes is built again instead of reusing its copy. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

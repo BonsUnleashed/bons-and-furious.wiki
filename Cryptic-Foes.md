@@ -1,6 +1,6 @@
 # Cryptic Foes
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Cryptic Foes 1.0.4** (mod id `crypticfoes`): the Howler model remembers its animation bones instead of walking the part tree for every bone on every frame, the sound listeners test a sound once instead of once per entity, and since 1.0.45 the camera-shake search walks no entity sections while nothing shakes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

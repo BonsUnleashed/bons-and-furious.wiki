@@ -1,6 +1,6 @@
 # Colorwheel
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Colorwheel 1.3.0+mc1.20.1** (mod id `colorwheel`), client-side: the 26 render-phase debug labels are built once and reused. Colorwheel is LGPL-3.0; the one patched method is carried as a modified copy. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Chimes
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 260-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Chimes 2.0.1** (mod id `chimes`): wind chimes and wind bells look for hunting phantoms around them on every tick, and while the world holds no phantom that search now skips its walk over the entity sections. Your game also skips it while no phantom on your side has a target, which only the server gives them. One is a trade-off that ships switched off: on the server each chime and bell searches only every few ticks, so a phantom that starts hunting nearby can be calmed up to 3 ticks later at the default. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
