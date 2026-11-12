@@ -8,7 +8,7 @@ This wiki describes **every one of the 885 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current Forge release | **1.0.49.1** (2026-11-09): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49.1) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls: fixes crashes next to five other performance mods; see [[Known conflicts and workarounds]]. |
+| Current Forge release | **1.0.49.2** (2026-11-12): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49.2) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls: fixes memory kept after leaving a world and crashes next to SuperChunk with Distant Horizons, Tinker Tantrum and Otherworld Core; see [[Version history]] and [[Known conflicts and workarounds]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.28 and 47.4.16). No mandatory mod dependencies. |
 | Contents | 885 controls: 597 optimizations, 94 fixes and 194 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 247 optional mods; see [[Compatibility and target versions]] |

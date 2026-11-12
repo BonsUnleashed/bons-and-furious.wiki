@@ -220,3 +220,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was repeated with 1.0.49
 ## 9 and 10 November whole-pack comparison
 
 Four measured runs per arm compared the published 1.0.49.1 at its default settings, the published 1.0.30 and no Bons, with every test on one Ryzen 9 3900X / RTX 3080 PC. 1.0.49.1 generated 512 chunks at 14.1 chunks per second against 0.664 without Bons (21x), reached a new world 59% sooner and ran the matched 64-mob scene at 25% higher average FPS. These are Forge 1.20.1 results, not measurements of the NeoForge build, and they do not compare with the 5 October run, which used a different server PC and an older pack. [[Whole-modpack benchmark]] records the test PC, the design, every arm's results and the limits.
+
+## Published 1.0.49.2 artifact
+
+SHA-256 `a9057858858e22b2f79ec3ab1c084811fac1a48d84803a741f1400af58683ed9`. 1.0.49.2 adds no controls and changes no measurement. It fixes memory kept after leaving a world, crashes next to other mods and error lines in server logs (see [[Version history]] and [[Known conflicts and workarounds]]). It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.49.1.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49.1 on 9 and 10 November 2026 and has not been repeated for 1.0.49.2. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

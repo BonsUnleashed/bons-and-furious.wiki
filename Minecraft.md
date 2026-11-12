@@ -463,7 +463,7 @@ With Collections Of Optimizations: COO's MixinStructureTemplateSharedPositions a
 
 **Structure pieces from mods drop the empty air above their builds.** A structure piece saves every block of the box it was drawn with, air included, and many mods draw that box far taller than the build. Each saved air block is placed when the piece generates, carving the terrain above it, and is held in memory while the piece is loaded. Pieces read from mods and data packs now drop, per palette, the air above their highest block (two blocks are kept above the highest saved mob); the piece's size, entities and every other block stay.
 
-**Trade-off** (off by default): in newly generated chunks such a piece no longer carves the terrain above itself (trees, hills or water above a buried piece stay).
+**Trade-off** (off by default): in newly generated chunks such a piece no longer carves the terrain above itself (trees, hills or water above a buried piece stay). Vanilla's own pieces count as data pack pieces. A piece placed with an integrity below 1 from one shared random (vanilla fossils, /place template with an integrity, some mods' features) can keep or lose different blocks than without the switch, chests and spawners included.
 
 **Idea:** Collections Of Optimizations (vanilla.trimTemplateTopAir), idea text only
 
