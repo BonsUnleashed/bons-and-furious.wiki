@@ -2,6 +2,10 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
+## 1.0.49.2+mc1.21.1, 2026-11-12 (Minecraft 1.21.1 / NeoForge)
+
+Fix release of 1.0.49+mc1.21.1: 556 of 885 controls, none added. Java 21 and NeoForge 21.1.252 or newer. Fixes server start crashes next to Moonrise 0.1.0-beta.15 and Afterburner 0.2.6, the SuperChunk 0.6.x and Distant Horizons conflict of `distanthorizons_unlocked_byte_stream`, memory kept after leaving a single-player world, `invalid dist` error lines on dedicated servers and three switches that turned themselves off next to common mods; old config files get `radium_experimental_tickets_spawning=false` once. Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49.2%2Bmc1.21.1).
+
 ## 1.0.49+mc1.21.1, 2026-11-08 (Minecraft 1.21.1 / NeoForge)
 
 Port of 1.0.49 to Minecraft 1.21.1: 556 of 885 controls, 296 added. Java 21 and NeoForge 21.1.252 or newer. Most of the new controls cut repeated work in Minecraft and about 120 supported mods; every new patch checks the target code before applying. All 260 previous NeoForge controls retained. Dedicated-server and client checks passed, including almost all supported mods installed at once. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49%2Bmc1.21.1).

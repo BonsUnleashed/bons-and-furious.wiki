@@ -1,20 +1,33 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.49. It uses mod ID `bons_and_furious`, version
-`1.0.49+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.0.49.2. It uses mod ID `bons_and_furious`, version
+`1.0.49.2+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.49+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
+[Download 1.0.49.2+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49.2%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.49+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.0.49.2+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
 The first launch creates `config/bons_and_furious.properties`. Set a switch to `false` and restart to disable it.
 Existing JVM disable flags remain supported. Client rendering patches only run on clients. The same JAR works on
 dedicated servers, where client-only target mods should not be installed.
+
+## Fixed in 1.0.49.2
+
+A fix release of 1.0.49+mc1.21.1 with the same 556 controls and no new switch.
+
+- A server stopped at start next to Moonrise 0.1.0-beta.15 or Afterburner 0.2.6. Both replace Minecraft code that some controls here also change; those controls now step aside next to them, with one log line each.
+- SuperChunk 0.6.0 and 0.6.1 change the same Distant Horizons code as `distanthorizons_unlocked_byte_stream`. On Forge that stopped a dedicated server at world load, and the NeoForge builds of both mods carry the same pair. The control now steps aside next to SuperChunk.
+- Memory that stayed in use after leaving a single-player world is released: the terrain tables (when the server stops), the memos next to Fluidium, Cataclysm, Immersive Optimization and Subtle Effects, the sky and fog colour memos, and the opt-in EMF and Xaero's Minimap switches.
+- The client class warm-up no longer stops as soon as the first world opens.
+- Config files from NeoForge builds before 1.0.41 still had `radium_experimental_tickets_spawning=true`, although it has been off by default since then. Such a file gets the new default once, with a comment in the file; setting it back to `true` keeps it on.
+- `vanilla_block_state_air_flag`, and `goetydelight_log_scan_lean` when it is turned on, no longer make a dedicated server log `invalid dist` errors.
+- Three switches that turned themselves off next to common mods now work: `vanilla_inventory_trigger_index` (next to Supplementaries, ElysiumAPI, Lithostitched and All The Leaks), `forge_render_layer_memo` (next to Sodium, Iris, Embeddium and Lionfish API) and the camera zoom part of `legendary_monsters_shake_scan_presence_gate`.
+- Smaller fixes: a block entity whose capability code throws an error no longer breaks its chunk's packet next to Supplementaries, and a config file saved with a byte order mark is read correctly where the guard reads Lithium's own options.
 
 ## Added in 1.0.49
 
@@ -68,7 +81,7 @@ The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata,
 build of that mod exists to test them against. Missing, changed or unknown targets stay unpatched.
 
 Exact dependency versions, authors, licenses and hashes are in
-[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
+[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49.2%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
 inspected and then retired, not required installation lists.
 
 Celestisynth 1.3.9 and Distant Horizons 3.3.3 have a world-generation interaction in Wintereis spikes, reproduced with every Bons and Furious control disabled. This release does not fix that combination.
@@ -82,7 +95,7 @@ long-session test. No 1.20.1 performance claim is reused for this port.
 
 ## Build
 
-Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
+Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.49.2%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
 JDK:
 
 ```text
@@ -103,5 +116,5 @@ entries). No wildcard hashes are accepted.
 The output is in `build/libs/`. `src/probe` is a separate qualification mod; `gradlew.bat probeJar` builds it
 separately. It is excluded from the release JAR. The archive order, timestamps and compression are deterministic.
 
-License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49%2Bmc1.21.1/source/NOTICE.md). Optional target
+License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49.2%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.49.2%2Bmc1.21.1/source/NOTICE.md). Optional target
 JARs, Minecraft, shader packs, game worlds and local account data are not included in the source archive.
