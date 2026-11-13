@@ -1,6 +1,6 @@
 # Advanced Bow Enchantments
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Advanced Bow Enchantments 1.2.0** (mod id `bowenchants`), both gameplay fixes that ship switched off: Fast Draw and other mods' draw speed attributes speed up only bows and crossbows, so eating, drinking, blocking with a shield and other item uses in the main hand take their normal time again. Enhanced Power is applied once, when an arrow is shot, not again each time the arrow is reloaded with its chunk or goes through a portal, and other projectiles such as spells and fireballs get it only while their owner draws the bow. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

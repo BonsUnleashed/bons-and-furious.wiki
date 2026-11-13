@@ -1,6 +1,6 @@
 # Create: Copycats+
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Create: Copycats+ 3.0.10 (3.0.8 identical)** (mod id `copycats`): block states remember whether they are Create's copycat base, so the light and face-hiding checks that light updates and chunk meshing make for nearly every block skip a registry lookup and a text comparison. Its migration checks return at once for block entities and structure template blocks that are not copycats, and nothing that loads or generates comes out differently. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # RevelationFix
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **RevelationFix 4.8** (mod id `revelationfix`): while no other mod listens for the same events, mobs' revenge-target checks build their event only where RevelationFix's own listener can act on it (the last step, for spiders), and the walk-on-fluid lookup for its Apocalyptium boots runs for players only; each line of text is also checked for RevelationFix's two special colours before a colour map of the line is built. All three are trade-offs that ship switched off: where a check cannot be skipped (another listener is there, a player moves, or a line uses one of the two colours late in it) it costs a little more than without the switch. RevelationFix comes bundled inside Goety Revelation 2.3.5. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

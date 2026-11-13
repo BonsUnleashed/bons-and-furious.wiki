@@ -1,6 +1,6 @@
 # Item Filters
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Item Filters 2001.1.0-build.53** (mod id `itemfilters`): tag filters use the tag key they already hold instead of turning it into text and parsing it again on every check. FTB Quests runs such checks for every item task. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

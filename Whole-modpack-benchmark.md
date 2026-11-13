@@ -252,7 +252,7 @@ No whole-pack measurements of 1.0.33 through 1.0.39 or the NeoForge build are in
 ## Historical benchmarks: 2 October and 30 September 2026
 
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 ## Measured on top of an already optimized modpack
 

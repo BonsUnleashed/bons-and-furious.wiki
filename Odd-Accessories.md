@@ -1,6 +1,6 @@
 # Odd Accessories
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Odd Accessories 1.1.6** (mod id `oddaccessories`), all server-side: the Suspicious Bag and the chest rolls of Odd Accessories' loot modifier keep their reward list between rolls instead of running every registered item through four filters each time, and the same random seed still gives the same reward; carried or worn Guts and Clay Vessels check their name every tick without parsing the stored name text. Three are trade-offs that ship switched off: the Fiberglass Cloak clears mob aggro, and re-sends an unchanged action-bar indicator, only every few ticks, and the Collectible Meal Toy searches the mobs in its range only on its own path and pulse ticks, so a mob can keep its target a few ticks longer and the indicator can come back a little late after another action-bar text. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

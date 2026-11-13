@@ -1,6 +1,6 @@
 # Titanium
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Titanium 3.8.35** (mod id `titanium`): Titanium machines, Industrial Foregoing's among them, get their recipe lists copied from a kept list instead of rebuilt by reflection on every call, read their block state once per facing question instead of two or three times, and no longer scan the inventory next to them for room when a sided push or pull starts from an empty slot. One is a trade-off that ships switched off: a progress bar written with the value it already holds no longer marks its machine changed, so such a write no longer notifies the machine's neighbours or runs Industrial Foregoing's recipe re-check. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Mystical Agriculture
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Mystical Agriculture 7.0.24** (mod id `mysticalagriculture`): the five essence furnaces find their smelting recipe from an index instead of walking every smelting recipe of the pack on every tick they burn, an idle Soul Extractor answers "no recipe" at once instead of testing every soul extraction recipe against its empty input slot, and the per-tick reads of every player's augments and active augment abilities run without streams, rebuilt slot keys or re-parsed ids. Seeds, essences and crop blocks also format their name key once per crop instead of on every name look-up. The sixth is a trade-off that ships switched off, for packs where another mod's changes to the recipe look-up or the ingredient test make the idle Soul Extractor check stand aside: a Soul Extractor with an empty input looks no recipe up at all, so a recipe whose input accepts an empty slot no longer runs from nothing. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

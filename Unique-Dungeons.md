@@ -1,6 +1,6 @@
 # Unique Dungeons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Unique Dungeons 0.70.3.2** (mod id `uniquedungeons`), both fixes: its item-cooldown map lets go of players who left, so a server no longer keeps every player who ever logged in and a client no longer keeps the first world of its session. A second, client-only switch lets the records of other players go when they leave view. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

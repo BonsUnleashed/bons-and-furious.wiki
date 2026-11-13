@@ -1,6 +1,6 @@
 # Skarrier Mobs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Skarrier Mobs 1.1.2 (also 1.0.6 for four controls)** (mod id `skarrier_mobs`): twenty-five area searches in eleven Skarrier mobs' tick procedures collect only the entities their loops act on instead of collecting and sorting every entity in the box, and the daylight-burn and Resisteel tool tag keys are made once instead of being built from text on every test. Three are trade-offs that ship switched off: the Carnager's and Endorah's bound searches stop giving nearby entities an empty ForgeData compound, the Resisteel set handler leaves entities that never wore Resisteel alone (they no longer get its five zero numbers in their saved data), and target-near searches test the mob's own target alone (near the edge of the loaded area or on a Valkyrien Skies ship the answer can differ). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

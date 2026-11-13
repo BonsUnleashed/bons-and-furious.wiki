@@ -1,6 +1,6 @@
 # Mahou Tsukai
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Mahou Tsukai 1.20.1-v1.34.81** (mod id `mahoutsukai`): the Ripper's check on every living entity on every tick looks for its invisibility effect before it reads both hand items. One is a fix: a player who leaves while Insight Eyes show a target is no longer kept in memory for the rest of the game (in single player, together with the whole closed world). One is a gameplay fix that ships switched off: on a server, other players shown on your client no longer reset your Mystic Staff channelling slowdown. Three are trade-offs that ship switched off: your client skips the borrowed authority handler (in single player the integrated server pays for the extra side test), the per-frame entity set is built again only when the world's entities change (every entity add, remove and id change costs a little), and armour without NBT skips the projector enchantment lookup (armour with NBT, which is most worn armour, pays for the test). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

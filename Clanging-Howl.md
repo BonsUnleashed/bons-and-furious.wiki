@@ -1,6 +1,6 @@
 # Clanging Howl
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Clanging Howl 1.0.4** (mod id `clanginghowl`): its capability is answered from the entity, without walking the entity's capability providers and without building a spare object each time. It works through [`forge_capability_handle_layer`](Forge#forge_capability_handle_layer). The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

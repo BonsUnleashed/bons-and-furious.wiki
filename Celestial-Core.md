@@ -1,6 +1,6 @@
 # Celestial Core
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Celestial Core 1.6.1 (and 1.5.8)** (mod id `celestial_core`): on every tick of every dropped item on the server, Celestial Core now reads the block under the item first and skips its transformation recipe search when no transformation recipe uses that block, so items transform exactly as before. A gameplay fix that ships switched off lets a dropped item use the transformation recipe of the block it lies on, where as shipped only the first of two or more such recipes (from a datapack or KubeJS) can ever work. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

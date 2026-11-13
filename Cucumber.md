@@ -1,6 +1,6 @@
 # Cucumber
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Cucumber 7.0.16** (mod id `cucumber`): a block entity's update packet is built only when a player is in range to receive it. Since 1.0.49 a fix reads and reports a broken Cucumber tags file once, instead of again with a full stack trace for every Cucumber tag recipe at every join and reload, until the file changes; on the client the "Hold CTRL for tags" tooltip line is added without building and sorting three tag lists every frame. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

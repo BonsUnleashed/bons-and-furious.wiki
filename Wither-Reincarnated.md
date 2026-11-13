@@ -1,6 +1,6 @@
 # Wither Reincarnated
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Wither Reincarnated 1.0.5** (mod id `witherreincarnated`): its possession checks, thousands per tick in a crowd, keep their answer per entity instead of walking the entity's capability providers twice each time, and mobs that were never possessed skip their possession tick. While a world holds no wither, the mobs' search for a wither to flee from and the client's wither music skip their walk over the entities; with a wither anywhere in that world both run as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

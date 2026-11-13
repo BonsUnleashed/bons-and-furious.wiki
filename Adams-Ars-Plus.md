@@ -1,6 +1,6 @@
 # Adam's Ars Plus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Adam's Ars Plus 1.20.1-5.0.3** (mod id `adamsarsplus`): Disruption reads its victim's effect list in place instead of copying the whole list for every effect, with the same removals in the same order. A gameplay fix that ships switched off makes Disruption remove every beneficial effect: as shipped it skips about every other one and keeps the victim's other effects from counting down that tick. Two are trade-offs that ship switched off: the Flame Deity aura can look for creatures to mark every few ticks instead of every tick (a creature is marked up to half a second later at the default), and its search can run on the server only (on the holder's own screen, fire-immune creatures then burn without visible flames). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

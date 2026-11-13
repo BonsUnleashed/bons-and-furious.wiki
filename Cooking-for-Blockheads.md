@@ -1,6 +1,6 @@
 # Cooking for Blockheads
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Cooking for Blockheads 16.0.15 (Minecraft 1.20.1)** (mod id `cookingforblockheads`). One is a fix: its compat data no longer piles up on every world join and `/reload`. Since 1.0.49 the oven looks up its smelting results in a recipe index instead of walking every smelting recipe of the pack, and each recipe-book refresh of a cooking table answers "not found" at once for items the kitchen does not hold, instead of searching every slot of every counter, fridge and basket for them. A gameplay fix that ships switched off lights oven door handles from the block in front of the oven instead of the block north of it, so on ovens facing south, east or west against a wall they no longer render dark. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

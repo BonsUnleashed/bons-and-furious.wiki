@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.0.50+mc1.21.1, 2026-11-13 (Minecraft 1.21.1 / NeoForge)
+
+Port of Bons and Furious 1.0.50: 561 of 894 controls, five added (162 retired on this port, 171 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. New: one climate sampler per chunk, flat caches that remember columns outside their chunk, the Embeddium hidden block skip with Fusion models, ForgeEndertech config files read once per server start. Fixes a dedicated-server stop next to Mutant Monsters, controls that now step aside next to Animorph, VulkanMod and Moonrise Compats, and the Titanium, Mob Grinding Utils, Companions and Goety Delight switches. Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50%2Bmc1.21.1).
 
 ## 1.0.49.2+mc1.21.1, 2026-11-12 (Minecraft 1.21.1 / NeoForge)
 

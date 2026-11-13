@@ -1,6 +1,6 @@
 # Goety
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Goety 2.5.60.0 (and 2.5.58.4 for five controls)** (mod id `goety`): its soul energy, lichdom and misc data helpers, called from about 140 places, keep each entity's data object instead of walking its capability providers on every call, and an idle necromancer's summon check no longer walks every creature around it to count its servants. On the client, the boss-music check returns at once for every entity but the 14 Goety creatures it plays sounds and music for, the brewing pages of its book share one brew table instead of each building it twice, and the camera-shake and Wight searches skip their walk while no such entity exists. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

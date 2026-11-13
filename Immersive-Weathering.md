@@ -1,6 +1,6 @@
 # Immersive Weathering
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Six controls for **Immersive Weathering 1.20.1-2.0.5** (mod id `immersive_weathering`): on the server, random ticks skip the block growths that can never do anything and draw the chances of the rest in one batch with the same random numbers, area checks walk a cached table of positions in the same shuffled order, and the fluid generators and the moss and crack spread checks run without their temporary objects. On the client, leaf pile tints come from a colour table filled by Immersive Weathering's own formula. Blocks grow, spread and change exactly as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

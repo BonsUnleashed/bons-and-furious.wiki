@@ -1,6 +1,6 @@
 # The Undergarden
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **The Undergarden 0.8.14** (mod id `undergarden`): scintlings lay their goo trail on the server only, so a client no longer places goo of its own that the server never placed (with mob griefing off on the server, players met goo that held them like real goo). One is a gameplay fix that ships switched off: angry munchers obey the mob griefing rule for walls too, not only for floors and ceilings. Three are trade-offs that ship switched off: a scintling standing still tries its goo only every few ticks (goo mined from under it grows back a little later), rotspawns look for repellent blocks only while a player is near (with nobody near they no longer run from them), and their repellent searches are spread over two seconds instead of all running on one tick (each reacts up to two seconds earlier or later). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # SomakeSpells
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **SomakeSpells 1.0.9** (mod id `somakespells`): the ids of its attribute rebalance modifiers for weapons, staves, spell books and armour are kept per key instead of being hashed again (an MD5 digest per modifier) every time such an item is asked for its attributes. One is a trade-off that ships switched off: the server skips the connection-spell bookkeeping for entities without a connection, which saves little there and costs more on connected entities. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

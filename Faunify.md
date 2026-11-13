@@ -1,6 +1,6 @@
 # Faunify
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Faunify 1.3.3 (and 1.1.3 for one control)** (mod id `faunify`): a millipede segment whose parent segment has not arrived yet asks the client's entity list for it by id, instead of searching every entity in a box 101 blocks wide on every tick and frame. One is a trade-off that ships switched off: mice (and in 1.3.3 beeflies, dragonflies and silk moths) find nearby players in the world's player list instead of searching the entities around them, so players come in the order they joined rather than by where they stand, fake players some mods place are not seen and the part Valkyrien Skies adds to the search for ships is left out. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

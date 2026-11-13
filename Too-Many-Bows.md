@@ -1,6 +1,6 @@
 # Too Many Bows
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Too Many Bows 4.1.2** (mod id `too_many_bows`): every item stack shrink in the game, on every thread, skips its Origins quiver search (a shared lock and a map search) while that map has never had an entry, which without Origins is always, and the arrow lookup for players skips its set-up lock once the set-up has run. Every answer is the same. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

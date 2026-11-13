@@ -1,6 +1,6 @@
 # Jaden's Nether Expansion
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Jaden's Nether Expansion 2.3.5** (mod id `netherexp`). Two are fixes: an antidote whose stored effect is malformed or no longer exists no longer throws, and since 1.0.49 hovering a sanctum compass no longer adds an empty data tag to it. Since 1.0.36 the Jackhammer Fist, the Pump-Charge Shotgun and the Shotgun Fist reuse one item renderer each on the client. Since 1.0.49 a lit treacherous candle takes its players from the world's player list instead of searching every entity around it on every tick; it stands down while Valkyrien Skies is installed. A trade-off that ships switched off refreshes the candle's Betrayed effect about every 5 seconds instead of on every tick, so its timer counts down from 10 to 5 seconds and jumps back. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

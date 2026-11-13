@@ -1,6 +1,6 @@
 # Ars 'n' Spells
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Ars 'n' Spells 3.3.5** (mod id `ars_n_spells`), a gameplay fix that ships switched off: when a player respawns or comes back from the End, the player's per-category spell cooldowns are copied too, through the mod's own save and load, so a death no longer resets them. As shipped only the affinity and progression data is copied: the server clears every cooldown while the client's copy keeps counting. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

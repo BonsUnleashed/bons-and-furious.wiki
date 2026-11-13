@@ -1,6 +1,6 @@
 # Nether Depths Upgrade
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Nether Depths Upgrade 3.1.5-1.20** (mod id `netherdepthsupgrade`): the Hell Strider check decodes the boots' enchantments once instead of twice. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Enigmatic Legacy
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Enigmatic Legacy 2.30.1** (mod id `enigmaticlegacy`): an idle Heart of the Guardian searches only for guardians instead of every monster around its bearer, creative tabs find Enigmatic Legacy's items from the first walk over the item registry instead of walking every item of every mod each time, and each player's list of angered guardians drops guardians that were killed or discarded. The Ring of the Seven Curses skips its visibility check for mobs it cannot anger (it acts only on piglins and neutral mobs) while no other mod listens to or changes that check. A second version that skips it in any case is a trade-off that ships switched off: other mods' visibility listeners and hooks then no longer see the ring's checks, though the ring itself acts as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # L2 Backpack
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **L2 Backpack 2.6.0** (mod id `l2backpack`): to show how full a bag is (its count and its open or closed look, twice per bag icon per frame and on every insert), L2 Backpack counts the stored entries directly instead of rebuilding every stored item of the bag, up to 256 stacks; every bag shows the same count. What building those stacks did besides the count (other mods' capability set-up for each stack, the damage value written into a stored tool that has none) now waits until the bag is opened or changed. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

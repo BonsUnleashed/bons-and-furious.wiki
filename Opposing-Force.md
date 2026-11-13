@@ -1,6 +1,6 @@
 # Opposing Force
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Opposing Force 2.0.3** (mod id `opposing_force`): when mobs check whether they can see an entity, the stealth bonuses of its six equipment slots are read once per entity per tick and reused for the later checks in that tick while each slot holds the same item, instead of being read again for every mob; an item swapped in is seen at once. It is a trade-off that ships switched off: an item changed in place during a tick, or another mod's bonus that changes during the tick, is seen from the next tick on (at most 50 ms later). The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

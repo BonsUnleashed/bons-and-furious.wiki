@@ -1,6 +1,6 @@
 # Integrated API
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Integrated API 1.8.2** (mod id `integrated_api`): its own terrain blending around its structures adds, for every block of a chunk near structures, a term for every one of its structure pieces and jigsaw junctions nearby, although a term is exactly zero outside its reach. Now each chunk's pieces are looked at once and each block adds only the terms that reach it, in the same order, so the terrain comes out the same to the last bit. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

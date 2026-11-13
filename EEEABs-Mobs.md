@@ -1,6 +1,6 @@
 # EEEAB's Mobs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **EEEAB's Mobs 0.98.1** (mod id `eeeabsmobs`): the stun, frenzy, electricity and ability data it looks up on every living entity every tick is kept per entity and handed out again while the entity's capabilities are valid and unchanged, instead of two walks over all of the entity's capability providers per lookup. On the client, its camera-shake search on every frame walks no entity sections while no camera-shake entity exists. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

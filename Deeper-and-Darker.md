@@ -1,6 +1,6 @@
 # Deeper and Darker
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Deeper and Darker 1.3.3** (mod id `deeperdarker`): the check it runs on every block a player breaks returns at once unless the block is crystallized amber, an ice lily or an ancient vase, instead of first reading the Silk Touch level of the tool in hand. Two are gameplay fixes that ship switched off: a sculk jaw bites once each time it closes instead of on every tick while it stays shut, and it spares creative players, sneaking players and Deeper and Darker's own sculk monsters inside it, as it already does when they step on it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

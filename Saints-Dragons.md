@@ -1,6 +1,6 @@
 # Saint's Dragons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Saint's Dragons 0.9.88 (also 0.9.85 for one control)** (mod id `saintsdragons`), all client-side: the camera-shake search walks no entity sections while no shaking creature exists, and the skyfall screen effect skips its loop over every entity while no Ignivorus exists. One is a trade-off that ships switched off: the riding HUD is drawn once per frame instead of after every HUD layer (about twenty times a frame), so its translucent parts show their own transparency instead of stacking nearly opaque, and the ride health bar eases to a new value over about half a second. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

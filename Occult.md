@@ -1,6 +1,6 @@
 # Occult
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Occult 1.0.0 Alpha 5** (mod id `occult`): its bed scan runs only on the server and only in loaded chunks, and draws its 1-in-1000 roll before it reads any block. This deliberately changes when the work happens; the section explains it. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

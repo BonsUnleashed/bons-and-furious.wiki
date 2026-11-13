@@ -1,6 +1,6 @@
 # Dodo's Mobs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Dodo's Mobs 1.0.1 beta** (mod id `dodosmobs`), client-side: the search for screen-shake entities that Dodo's Mobs runs on every frame walks no entity sections while the world holds none of them. The camera moves exactly as before, and while something shakes the screen the search runs in full. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

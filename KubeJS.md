@@ -1,6 +1,6 @@
 # KubeJS
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **KubeJS 2001.6.5-build.26** (mod id `kubejs`): on every resource and data reload, KubeJS's generated pack finds the files of each listed folder from a sorted index instead of testing every file it holds against the folder's name, and hands them over in the same order. The second is a trade-off that ships switched off: it skips KubeJS's extra scan for badly named files and its per-file readability test at start-up and on every reload, so KubeJS no longer warns about file names with capital letters or invalid characters, and a file that cannot be read is loaded as an empty file (KubeJS prints an error for it) instead of being left out. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
