@@ -40,6 +40,8 @@ Five controls for **Spawn 4.0.7-1.20.1** (mod id `spawn`): sea-life decorations 
 
 **Measured:** offline on the real classes (with Create's fire-immunity hook) 44.1 -> 21.6 ns and 22.4 -> 7.5 B per call (an earlier run: 53.5 -> 25.0 ns); 400,000 calls identical (1.6 million checks), the entity's saved Forge data identical over 150 ticks in and out of water. 13 of the pack's 1,404 mob classes keep Spawn's code because of their own water update. In-game JFR before: Spawn's check was 0.6-1.7% of the integrated server thread (Bons and Furious 1.0.26).
 
+**Fixed in 1.0.50.** From 1.0.29 to 1.0.49.2 this control looked up methods of an entity's class in a way that fails on a dedicated server when one of the methods names a class that only clients have. A dedicated server with Rats then stopped with "Ticking entity" at the first tick of a Rats mount or a Rat Baron's plane. It now asks about the one method it needs.
+
 ---
 
 ### spawn_sealife_waterlogged_memo

@@ -66,3 +66,5 @@ With Collections Of Optimizations: COO's l2library.leanCapabilityResolve makes t
 With Collections Of Optimizations: COO's l2library.cacheTrackedEffects makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** offline on the real classes (Ryzen 9 3900X): 19,800 checks over 300 random tags (empty, unbound, re-bound), an effect with its own equality, a foreign tag and a missing effect, plus 1,600,000 checks on 8 threads: the same answers (19,805 checks, 0 failures); one check 26.9 -> 12.7 ns with 8 tagged effects, 102.9 -> 12.5 ns with 40 (9 rounds, interleaved, median).
+
+**Fixed in 1.0.50.** This control looked up a method of an effect's class in a way that fails on a dedicated server when the class has a method that names a class only clients have, so the Ascension effect of Iron's Spells 'n Spellbooks could not be applied there. It now asks about that one method directly.

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.49.2, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.50, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 The rows are in one table, sorted by mod: Minecraft first, then Forge, then the other mods by name. The Target column names the mod and the version it was tested with; the number of controls and the tested build of each mod are on [[Compatibility and target versions]].
 
@@ -37,6 +37,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_boat_fall_no_break`](Minecraft#vanilla_boat_fall_no_break) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
 | [`vanilla_camera_fluid_memo`](Minecraft#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
 | [`vanilla_chunk_biome_codec_memo`](Minecraft#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_chunk_climate_sampler_reuse`](Minecraft#vanilla_chunk_climate_sampler_reuse) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_chunk_palette_direct_nbt`](Minecraft#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_status_name_memo`](Minecraft#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
 | [`vanilla_climate_last_result_weak`](Minecraft#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
@@ -60,6 +61,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_entity_walk_skip`](Minecraft#vanilla_entity_walk_skip) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_fire_scan_idle_skip`](Minecraft#vanilla_fire_scan_idle_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`vanilla_fire_scan_loop`](Minecraft#vanilla_fire_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
+| [`vanilla_flat_cache_outside_columns`](Minecraft#vanilla_flat_cache_outside_columns) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_flying_kick_off`](Minecraft#vanilla_flying_kick_off) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
 | [`vanilla_fog_color_sample_memo`](Minecraft#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_fog_color_sample_tick_memo`](Minecraft#vanilla_fog_color_sample_tick_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | change |
@@ -254,6 +256,8 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`corpse_death_sweep_single_worker`](Corpse#corpse_death_sweep_single_worker) | Corpse 1.20.1-1.0.23 | SERVER | 1.0.49 | fix |
 | [`corpse_idle_scan_streamless`](Corpse#corpse_idle_scan_streamless) | Corpse 1.20.1-1.0.23 | BOTH | 1.0.49 | opt |
 | [`cosmeticarmor_restore_queue_field`](Cosmetic-Armor-Reworked#cosmeticarmor_restore_queue_field) | Cosmetic Armor Reworked 1.20.1-v1a | CLIENT | 1.0.49 | opt |
+| [`cosmichorizons_reload_unchanged_skip`](Cosmic-Horizons#cosmichorizons_reload_unchanged_skip) | Cosmic Horizons 0.0.7.3 | BOTH | 1.0.50 | opt |
+| [`cosmichorizons_sync_without_players_skip`](Cosmic-Horizons#cosmichorizons_sync_without_players_skip) | Cosmic Horizons 0.0.7.3 | BOTH | 1.0.50 | opt |
 | [`create_big_outline_probe_dedupe`](Create#create_big_outline_probe_dedupe) | Create 6.0.8 | CLIENT | 1.0.49 | opt |
 | [`create_collision_single_pass`](Create#create_collision_single_pass) | Create 6.0.8 | BOTH | 1.0.30 | opt |
 | [`create_idle_behaviour_tick_skip`](Create#create_idle_behaviour_tick_skip) | Create 6.0.8 | BOTH | 1.0.49 | opt |
@@ -348,6 +352,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`embeddium_direct_upload_preparation`](Embeddium#embeddium_direct_upload_preparation) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt |
 | [`embeddium_draw_batch_cache`](Embeddium#embeddium_draw_batch_cache) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_entity_sort_radix`](Embeddium#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
+| [`embeddium_hidden_block_skip`](Embeddium#embeddium_hidden_block_skip) | Embeddium 0.3.31 | CLIENT | 1.0.50 | opt |
 | [`embeddium_lazy_completed_jobs`](Embeddium#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_merged_draws`](Embeddium#embeddium_merged_draws) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_mesh_buffer_growth_fix`](Embeddium#embeddium_mesh_buffer_growth_fix) | Embeddium 0.3.31 | CLIENT | 1.0.36 | fix |
@@ -409,6 +414,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`fluidium_departed_dimension_refresh`](Fluidium#fluidium_departed_dimension_refresh) | Fluidium 1.20.1-1.4.0 | BOTH | 1.0.49 | change |
 | [`flywheel_level_attached_weak_keys`](Flywheel#flywheel_level_attached_weak_keys) | Flywheel 1.0.5 (inside Create 6.0.8) | CLIENT | 1.0.46 | fix |
 | [`flywheel_worker_parking`](Flywheel#flywheel_worker_parking) | Flywheel 1.0.5 (in Create 6.0.8) | CLIENT | 1.0.49 | opt |
+| [`forgeendertech_start_config_reads_once`](ForgeEndertech#forgeendertech_start_config_reads_once) | ForgeEndertech 11.1.6.0 | BOTH | 1.0.50 | opt |
 | [`fowlplay_air_targets_loaded_only`](Fowl-Play#fowlplay_air_targets_loaded_only) | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.13 | change |
 | [`fowlplay_flock_vectors`](Fowl-Play#fowlplay_flock_vectors) | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.1 | opt |
 | [`fromtheshadows_mask_tick_precheck`](From-the-Shadows-Reborn#fromtheshadows_mask_tick_precheck) | From the Shadows Reborn 2.9 | BOTH | 1.0.49 | opt |
@@ -421,6 +427,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`ftbxmodcompat_waystone_map_icons_off`](FTB-XMod-Compat#ftbxmodcompat_waystone_map_icons_off) | FTB XMod Compat 2.1.3 | CLIENT | 1.0.49 | change |
 | [`fusion_chunk_layer_id`](Fusion#fusion_chunk_layer_id) | Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
 | [`fusion_connection_lookups`](Fusion#fusion_connection_lookups) | Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
+| [`fusion_hidden_block_models`](Fusion#fusion_hidden_block_models) | Fusion 1.3.14+a (with Embeddium 0.3.31) | CLIENT | 1.0.50 | opt |
 | [`geckolib_animation_hashes`](GeckoLib#geckolib_animation_hashes) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt |
 | [`geckolib_bone_lookup_memo`](GeckoLib#geckolib_bone_lookup_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt |
 | [`geckolib_bone_queue_reuse`](GeckoLib#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | opt |
@@ -745,6 +752,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`simplyswords_config_unchanged_reuse`](Simply-Swords#simplyswords_config_unchanged_reuse) | Simply Swords 1.56.0-1.20.1 | BOTH | 1.0.30 | opt |
 | [`simplyswords_footfalls_unheld_skip`](Simply-Swords#simplyswords_footfalls_unheld_skip) | Simply Swords 1.56.0 | BOTH | 1.0.49 | opt |
 | [`simplyswords_incapacitated_lockfree`](Simply-Swords#simplyswords_incapacitated_lockfree) | Simply Swords 1.70.2 | BOTH | 1.0.49 | opt |
+| [`simplyswords_loot_table_name_first`](Simply-Swords#simplyswords_loot_table_name_first) | Simply Swords 1.56.0 | BOTH | 1.0.50 | opt |
 | [`simplyswords_pity_loot_deque_keep`](Simply-Swords#simplyswords_pity_loot_deque_keep) | Simply Swords 1.70.2 | SERVER | 1.0.49 | opt |
 | [`simplyswordsoverhaul_logout_dash_restore`](Simply-Swords-Overhaul#simplyswordsoverhaul_logout_dash_restore) | Simply Swords Overhaul 1.0.4 (with Simply Swords 1.56.0) | SERVER | 1.0.49 | change |
 | [`simplyswordsoverhaul_molten_edge_buff_refresh`](Simply-Swords-Overhaul#simplyswordsoverhaul_molten_edge_buff_refresh) | Simply Swords Overhaul 1.0.4 (with Simply Swords 1.56.0) | SERVER | 1.0.49 | change |
@@ -857,6 +865,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`stale_player_map_purge_uniquedungeons`](Unique-Dungeons#stale_player_map_purge_uniquedungeons) | Unique Dungeons 0.70.3.2 | BOTH | 1.0.45 | fix |
 | [`stale_player_map_purge_uniquedungeons_remote`](Unique-Dungeons#stale_player_map_purge_uniquedungeons_remote) | Unique Dungeons 0.70.3.2 | CLIENT | 1.0.45 | fix |
 | [`valkyrien_backoff_nan`](Valkyrien-Skies#valkyrien_backoff_nan) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | fix |
+| [`valkyrien_block_registration_lazy_cache`](Valkyrien-Skies#valkyrien_block_registration_lazy_cache) | Valkyrien Skies 2.4.11 (with ModernFix's lazy block-state cache) | BOTH | 1.0.50 | opt |
 | [`valkyrien_chunk_bookkeeping`](Valkyrien-Skies#valkyrien_chunk_bookkeeping) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
 | [`valkyrien_chunk_set_version`](Valkyrien-Skies#valkyrien_chunk_set_version) | Valkyrien Skies 2.4.11 | BOTH | 1.0.15 | opt |
 | [`valkyrien_client_chunk_drop`](Valkyrien-Skies#valkyrien_client_chunk_drop) | Valkyrien Skies 2.4.11 | CLIENT | 1.0.46 | fix |

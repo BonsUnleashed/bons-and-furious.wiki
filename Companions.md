@@ -25,6 +25,8 @@ With Collections Of Optimizations: COO's tesla rebuild deferral (MixinCompanions
 
 **Measured:** offline on the real classes: 300 random networks, 90,000 changes and 27,038 distance reads answer the same as a recomputation after every change, final distances included; 50 tesla blocks loading 1,122 us -> 387 us, 200 blocks 16.8 ms -> 5.2 ms (Ryzen 9 3900X, interleaved medians).
 
+**Fixed in 1.0.50.** The delayed rebuild runs only on the server thread (a chunk save on another thread, as C2ME makes them, could start it there), and a base whose chunks load a second time keeps the saving.
+
 ---
 
 ### companions_owner_walk

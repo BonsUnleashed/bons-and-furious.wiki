@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.49.2**
+**Minecraft 1.20.1 / Forge 1.0.50**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,7 +26,7 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (115)
+- [[Minecraft]] (117)
 - [[Forge]] (12)
 - [[Ad Astra]] (1)
 - [Adam's Ars Plus](Adams-Ars-Plus) (4)
@@ -83,6 +83,7 @@
 - [[Cooking for Blockheads]] (4)
 - [[Corpse]] (3)
 - [[Cosmetic Armor Reworked]] (1)
+- [[Cosmic Horizons]] (2)
 - [[Create]] (6)
 - [Create Crafts & Additions](Create-Crafts-Additions) (2)
 - [Create: Copycats+](Create-Copycats) (2)
@@ -105,7 +106,7 @@
 - [[Echelon]] (1)
 - [EEEAB's Mobs](EEEABs-Mobs) (2)
 - [[ElysiumAPI]] (2)
-- [[Embeddium]] (15)
+- [[Embeddium]] (16)
 - [[EndingLibrary]] (1)
 - [[Enigmatic Addons]] (2)
 - [[Enigmatic Delicacy]] (1)
@@ -121,11 +122,12 @@
 - [[FD Bosses]] (2)
 - [[Fluidium]] (2)
 - [[Flywheel]] (2)
+- [[ForgeEndertech]] (1)
 - [[Fowl Play]] (2)
 - [[From the Shadows Reborn]] (2)
 - [[FTB Chunks]] (5)
 - [[FTB XMod Compat]] (1)
-- [[Fusion]] (2)
+- [[Fusion]] (3)
 - [[GeckoLib]] (10)
 - [[Goblins Tyranny]] (2)
 - [[Goety]] (6)
@@ -225,7 +227,7 @@
 - [[Scorched]] (1)
 - [[Scuba Gear]] (1)
 - [[Shoulder Surfing Reloaded]] (3)
-- [[Simply Swords]] (5)
+- [[Simply Swords]] (6)
 - [[Simply Swords Overhaul]] (3)
 - [[Skarrier Mobs]] (5)
 - [[Sky Arena]] (3)
@@ -266,7 +268,7 @@
 - [[Under the Moon]] (1)
 - [[Unique Accessories]] (3)
 - [[Unique Dungeons]] (2)
-- [[Valkyrien Skies]] (19)
+- [[Valkyrien Skies]] (20)
 - [[Wither Reincarnated]] (2)
 - [Xaero's Map - Waystones Compatibility](Xaeros-Map-Waystones-Compatibility) (1)
 - [Xaero's Minimap](Xaeros-Minimap) (4)

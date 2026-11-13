@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Five controls for **Simply Swords 1.56.0-1.20.1** (mod id `simplyswords`; 1.70.2 for two of the 1.0.49 controls): a config file whose bytes have not changed is not parsed again. Since 1.0.49 a unique weapon outside the main hand no longer makes Simply Swords read its config file from disk for footfall particles on every tick, and on 1.70.2 the incapacitation check runs without its shared lock and loot unpacking keeps its empty per-thread list instead of building a new one on every container access. A trade-off that ships switched off answers a config value asked again within an interval (1000 milliseconds by default) from the last read, so an edit made while the game runs takes effect up to that much later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Six controls for **Simply Swords 1.56.0-1.20.1** (mod id `simplyswords`; 1.70.2 for two of the 1.0.49 controls): a config file whose bytes have not changed is not parsed again. Since 1.0.49 a unique weapon outside the main hand no longer makes Simply Swords read its config file from disk for footfall particles on every tick, and on 1.70.2 the incapacitation check runs without its shared lock and loot unpacking keeps its empty per-thread list instead of building a new one on every container access. A trade-off that ships switched off answers a config value asked again within an interval (1000 milliseconds by default) from the last read, so an edit made while the game runs takes effect up to that much later. Since 1.0.50 its four loot table hooks look at the table name before they read the Loot config file, so the file is read only for the tables a hook can act on, not for every table that loads. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Five controls for **Simply Swords 1.56.0-1.20.1** (mod id `simplyswords`; 1.70.2
 | [`simplyswords_config_unchanged_reuse`](#simplyswords_config_unchanged_reuse) | Simply Swords 1.56.0-1.20.1 | BOTH | 1.0.30 | opt |
 | [`simplyswords_footfalls_unheld_skip`](#simplyswords_footfalls_unheld_skip) | Simply Swords 1.56.0 | BOTH | 1.0.49 | opt |
 | [`simplyswords_incapacitated_lockfree`](#simplyswords_incapacitated_lockfree) | Simply Swords 1.70.2 | BOTH | 1.0.49 | opt |
+| [`simplyswords_loot_table_name_first`](#simplyswords_loot_table_name_first) | Simply Swords 1.56.0 | BOTH | 1.0.50 | opt |
 | [`simplyswords_pity_loot_deque_keep`](#simplyswords_pity_loot_deque_keep) | Simply Swords 1.70.2 | SERVER | 1.0.49 | opt |
 
 ---
@@ -91,3 +92,17 @@ With Collections Of Optimizations: COO's simplyswords.configRereadInterval makes
 **Measured:** offline on Simply Swords' own Config with real files (Ryzen 9 3900X): 6,000 random reads of four value types from two files with edits in between: every read equals the file except reads right after an edit (237, never later than the interval: at most 25 ms at 1000, 14 ms at 50); one value read 65.89 -> 0.053 us (interval 1000) and 72.66 -> 0.053 us (interval 50) (7 rounds, interleaved, median).
 
 **Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### simplyswords_loot_table_name_first
+
+**Since:** 1.0.50 · **Target:** Simply Swords 1.56.0 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`LootHookNameFirstMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/simplyswords_loot_hooks/LootHookNameFirstMixin.java)
+
+**Simply Swords: loot table hooks look at the table name before the config file.** Simply Swords runs four hooks for every loot table that loads. Each hook first reads a setting from its Loot config file, which Simply Swords reads from disk on every question, and only then looks at the table's name. Three hooks act only on chest tables, the fourth on chest tables and the tables of its own built-in list. With the switch the name is tested first, with the same tests, and the setting is read only for a table the hook can act on. The same pools are added to the same tables. Exact variant: the Loot config file is read only for the tables a hook can act on, not once per hook for every table that loads.
+
+**Idea:** ours
+
+**Measured:** starting a new world on the dedicated server, two runs per setting on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): launch to ready 103.0 s with the switch and 122.2 s without (the loot tables load before the server's own start timer). 95,466 of 100,968 hook calls skipped the config file; a run that let every hook run as shipped found 0 pools that the name test would have left out.

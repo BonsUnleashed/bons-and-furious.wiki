@@ -55,7 +55,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example (shortened here; since 1.0.49 the line names all 192 switches that are off):
 
 ```text
-Bons and Furious 1.0.49.2: 693 of 885 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
+Bons and Furious 1.0.50: 702 of 894 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
 ```
 
 ## Opt-in switches

@@ -44,3 +44,5 @@ With Collections Of Optimizations: COO's goetydelight.leanLogScan makes the same
 **Measured:** offline on the real classes (Core Ultra 9 285K): every vanilla item and generated items that override those methods, on both sides: the same answers as the original test (1,252 of 1,263 answered directly, the rest by the original test); against the shipped class (9 rounds, interleaved, median): 40,000 registered items one scan 1.07 ms and 3.5 MB -> 0.41 ms and 7 KB; 40,000 items that all make their own default stack 551.8 -> 566.7 us.
 
 **Ships switched off.** Set the key to `true` to use it.
+
+**Fixed in 1.0.50.** In 1.0.49.2 this switch did almost nothing: it counted nearly every item class as one that changes three of the checked methods, which those classes only inherit from Forge, and ran the original test for them. The answers were right; the saving is back.

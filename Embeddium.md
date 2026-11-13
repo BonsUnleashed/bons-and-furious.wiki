@@ -2,13 +2,14 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Fifteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. One fix, added in 1.0.36, makes chunk mesh buffers grow by what they need instead of jumping to 105 MB or more of native memory. Since 1.0.45, without a shader pack, each chunk shader source is read once. These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Sixteen controls for **Embeddium 0.3.31+mc1.20.1** (mod id `embeddium`), all client-side. They cover chunk upload bookkeeping, vertex serializer lookups, hidden faces of connected-texture models, random block-model variants, sprite ticks and, since 1.0.30, section searches that are replayed while nothing changed, draw commands that are reused and merged, and a faster sort for translucent quads. One fix, added in 1.0.36, makes chunk mesh buffers grow by what they need instead of jumping to 105 MB or more of native memory. Since 1.0.45, without a shader pack, each chunk shader source is read once. Since 1.0.50 chunk meshing leaves out the model step of a block none of whose six faces can be seen, before its model is asked for anything; Fusion's models take part through [`fusion_hidden_block_models`](Fusion#fusion_hidden_block_models). These gains come on top of the work Embeddium already does; the hidden-face control reduced the tested chunk-meshing workload by 25 % with byte-identical vertices and indices. Embedded Block Entities, Oculus and Valkyrien Skies also modify `RenderSectionManager`; their call sites are preserved and the transformed class was audited. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`embeddium_direct_upload_preparation`](#embeddium_direct_upload_preparation) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt |
 | [`embeddium_draw_batch_cache`](#embeddium_draw_batch_cache) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_entity_sort_radix`](#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
+| [`embeddium_hidden_block_skip`](#embeddium_hidden_block_skip) | Embeddium 0.3.31 | CLIENT | 1.0.50 | opt |
 | [`embeddium_lazy_completed_jobs`](#embeddium_lazy_completed_jobs) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.12 | opt |
 | [`embeddium_merged_draws`](#embeddium_merged_draws) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_mesh_buffer_growth_fix`](#embeddium_mesh_buffer_growth_fix) | Embeddium 0.3.31 | CLIENT | 1.0.36 | fix |
@@ -234,6 +235,20 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 With Collections Of Optimizations (tested 5.1, client): its option embeddium.cacheShaderSources remembers the same shader sources. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured** (Core Ultra 9 285K, 672 modules): one renderer reload's 7 reads 3.96 ms -> 0.025 ms, 9.3 MB -> 0.2 KB allocated
+
+---
+
+### embeddium_hidden_block_skip
+
+**Since:** 1.0.50 · **Target:** Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`BlockRendererOcclusionAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/BlockRendererOcclusionAccessor.java), [`BlockRendererRegistryAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/BlockRendererRegistryAccessor.java), [`MeshingTaskHiddenBlockMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/MeshingTaskHiddenBlockMixin.java), [`SimpleBakedModelCulledOnlyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/SimpleBakedModelCulledOnlyMixin.java), [`WeightedBakedModelCulledOnlyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/WeightedBakedModelCulledOnlyMixin.java)
+
+**Embeddium: a block with no visible face skips the model step.** When Embeddium builds the mesh of a chunk section it asks the model of every block for its model data and its render layers and walks the model once per layer. Only inside that walk, face by face, does it test whether the face can be seen. Underground and inside walls most blocks have no face that can be seen (88 to 96 % of the model blocks in our test world), and for models with connected textures the model data alone is a scan of the block's neighbours. With the switch a block skips the model step when none of its six faces is drawn, by the renderer's own test with the same arguments, and its model can only produce quads that belong to a face. Nothing was going to be drawn for such a block. Its fluid, its block entity and its part in the visibility graph are handled as before. Known models are vanilla models without free-standing quads and weighted models made of those; Fusion's models join through fusion_hidden_block_models. Every other model keeps the original code, and so does every block of a model that Fabric's rendering API draws itself. With a mod that registers its own block renderers with Embeddium (CodeChickenLib) the switch leaves every block alone and says so in one log line.
+
+**Idea:** ours
+
+**Measured:** in game with this pack's resource packs (most terrain drawn through Fusion's connected textures) on a Ryzen 9 3900X (32 GB, RTX 3080), every section around the player meshed with the switch off and on, alternating, 6 rounds, at two places: a full rebuild of 730 sections took 2,890 ms instead of 5,156 ms and one of 924 sections 3,321 ms instead of 7,963 ms, with 87 % and 95 % less memory allocated; without shaders 2,836 ms instead of 4,849 ms and 3,660 ms instead of 7,742 ms. Every section's vertex, range and index data came out byte-identical. 89.7 % and 95.8 % of the model blocks were skipped; a run that asked 12,626,912 skipped blocks for quads without a face found none.
 
 ---
 

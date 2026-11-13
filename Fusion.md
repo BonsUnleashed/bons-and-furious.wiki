@@ -2,13 +2,14 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Two client-side controls for **Fusion 1.3.14+a** (mod id `fusion`), both added in 1.0.26: chunk-layer checks read the layer id Forge already stores on every render type, and connected-texture lookups compare blocks by identity and hash each connection key once. The separate BonsFusion mod is not part of this JAR. Another Fusion build is left untouched with one `WARN` line.
+Three client-side controls for **Fusion 1.3.14+a** (mod id `fusion`), two of them added in 1.0.26: chunk-layer checks read the layer id Forge already stores on every render type, and connected-texture lookups compare blocks by identity and hash each connection key once. Since 1.0.50 the third lets [`embeddium_hidden_block_skip`](Embeddium#embeddium_hidden_block_skip) recognise Fusion's models (connected textures, the empty model and block-model modifiers), so chunk meshing also leaves out the blocks of those models that show no face; it does nothing without that switch. The separate BonsFusion mod is not part of this JAR. Another Fusion build is left untouched with one `WARN` line.
 
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`fusion_chunk_layer_id`](#fusion_chunk_layer_id) | Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
 | [`fusion_connection_lookups`](#fusion_connection_lookups) | Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
+| [`fusion_hidden_block_models`](#fusion_hidden_block_models) | Fusion 1.3.14+a (with Embeddium 0.3.31) | CLIENT | 1.0.50 | opt |
 
 ---
 
@@ -40,3 +41,17 @@ Two lookups on Fusion's connected-texture path. The key under which Fusion store
 In-game section comparisons found no differing vertex/index data. The isolated in-game timing difference was inside the rig's noise; the method-level speedup above is not a demonstrated whole-meshing or FPS gain. The separate BonsFusion changes are not part of this JAR.
 
 **Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
+
+---
+
+### fusion_hidden_block_models
+
+**Since:** 1.0.50 · **Target:** Fusion 1.3.14+a (with Embeddium 0.3.31) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`BaseBakedModelCulledOnlyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/BaseBakedModelCulledOnlyMixin.java), [`BlockModelModifierCulledOnlyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/BlockModelModifierCulledOnlyMixin.java), [`ConditionalModelAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/ConditionalModelAccessor.java), [`EmptyBakedModelCulledOnlyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/EmptyBakedModelCulledOnlyMixin.java), [`QuadsGetInvoker`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_hidden_blocks/QuadsGetInvoker.java)
+
+**Fusion: its models take part in the hidden block skip.** Lets embeddium_hidden_block_skip recognise Fusion's models: a base model (plain or connected textures) whose quads all belong to a face, the empty model, and a block-model modifier whose original model, override models and appended models are all of that kind. With a resource pack that draws most terrain through Fusion (connected textures), these are the blocks the skip saves the most on, because their model data is a scan of the neighbours. Without this switch such blocks keep the original code. It does nothing without embeddium_hidden_block_skip.
+
+**Idea:** ours
+
+**Measured:** with this switch off, embeddium_hidden_block_skip saved nothing in the same test (6,223 ms instead of 6,079 ms, 8,122 ms instead of 8,163 ms): 1.86 million of the 1.97 million blocks around spawn are drawn through Fusion's block-model modifiers. Meshes byte-identical in both settings.

@@ -2,15 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-One hundred and fifteen controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land.
+One hundred and seventeen controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49 and 1.0.50 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.0.50 two more world-generation controls cut repeated work while a chunk is generated: flat caches remember the columns they computed outside their chunk, and a chunk hands back its climate sampler when it is asked for it a second time.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (28) · [Client](#client) (25) · [Server, entities and general](#server-entities-and-general) (62)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (30) · [Client](#client) (25) · [Server, entities and general](#server-entities-and-general) (62)
 
 ---
 
 ## World generation and biomes
 
-The three older terrain controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on. Since 1.0.49 a fourth prepares the parts of the terrain recipe that several places use (the overworld's continents, erosion, depth and terrain shape) once per chunk and hands that result to the other places. Two more cut the memory that loaded structure pieces hold: one shares their block positions, and a trade-off that ships switched off drops the air above the highest block of pieces from mods and data packs, so in new chunks those pieces no longer carve the terrain above them.
+The three older terrain controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on. Since 1.0.49 a fourth prepares the parts of the terrain recipe that several places use (the overworld's continents, erosion, depth and terrain shape) once per chunk and hands that result to the other places. Two more cut the memory that loaded structure pieces hold: one shares their block positions, and a trade-off that ships switched off drops the air above the highest block of pieces from mods and data packs, so in new chunks those pieces no longer carve the terrain above them. Since 1.0.50 each flat cache keeps the values it computed for columns outside its chunk, which the aquifer's surface scans, Alex's Caves and YUNG's Cave Biomes ask for again and again, and a chunk makes its climate sampler once although YUNG's Cave Biomes asks for it a second time.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
 | [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_chunk_climate_sampler_reuse`](#vanilla_chunk_climate_sampler_reuse) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_climate_last_result_weak`](#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_sample_repeat`](#vanilla_climate_sample_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
@@ -31,6 +32,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
+| [`vanilla_flat_cache_outside_columns`](#vanilla_flat_cache_outside_columns) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_noise_column_cell_fill`](#vanilla_noise_column_cell_fill) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
 | [`vanilla_noise_column_summary`](#vanilla_noise_column_summary) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.36 | opt |
@@ -488,6 +490,34 @@ With Collections Of Optimizations: COO's vanilla.trimTemplateTopAir makes the sa
 With Collections Of Optimizations: COO's vanilla.reuseNoiseChunkDensityGraph makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which. With Collections Of Optimizations: COO's MixinHolderHolderReuse makes the same change; whenever COO's own mixin plugin applies it this switch steps aside, otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** offline on the real classes with all seven of the game's terrain settings: the same prepared tables and caches for 168 chunk and column preparations and the same blocks and heights for 448 columns (2,422 checks, 0 failures); preparing an overworld chunk 519.2 -> 275.8 us and 903 -> 461 KB, a single column 484.3 -> 241.2 us and 856 -> 414 KB (Core Ultra 9 285K; Ryzen 9 3900X: 903.7 -> 470.3 us), the nether unchanged (9 rounds, interleaved, median).
+
+---
+
+### vanilla_chunk_climate_sampler_reuse
+
+**Since:** 1.0.50 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`NoiseChunkSamplerReuseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_sampler_reuse/NoiseChunkSamplerReuseMixin.java)
+
+**World generation: one climate sampler per chunk.** To look up biomes while a chunk is generated, the game maps six functions of the noise router through the chunk's table of wrapped functions and makes a climate sampler from them. The biome step does that once per chunk. YUNG's Cave Biomes asks for the sampler again when the terrain fill of the same chunk starts, and every such request walks the six function graphs again only to arrive at the wrapped objects the first walk made. With the switch a chunk keeps the sampler it made together with the router and the spawn target it was made from, and hands it back when it is asked again with the same two objects. The sampler holds the same wrapped functions as a newly made one, so every biome lookup gets the same answer. Any other request runs the original code.
+
+**Idea:** ours
+
+**Measured:** the same pregeneration test: 42.9 chunks/s with the switch and 42.0 without (+2.1 %). 3,201 chunks asked for their sampler a second time, and every second request got the first sampler.
+
+---
+
+### vanilla_flat_cache_outside_columns
+
+**Since:** 1.0.50 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`FlatCacheOutsideMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/flat_cache_columns/FlatCacheOutsideMixin.java), [`NoiseChunkOutsideMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/flat_cache_columns/NoiseChunkOutsideMixin.java), [`MarkerOriginMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/flat_cache_columns/MarkerOriginMixin.java)
+
+**World generation: flat caches remember columns outside their chunk.** While a chunk is generated, each flat_cache of the noise router is a small grid of values over that chunk. A question about a column outside the grid is answered by computing the cached function again, every time, and nothing is kept. The aquifer does this constantly: its surface scans walk down one column in steps and ask for the same column's terrain shape at every step. Alex's Caves asks one far column for every biome lookup of a chunk, and YUNG's Cave Biomes asks at the aquifer's fluid positions. With the switch each flat cache keeps the outside columns it has computed in a small table (per chunk, keyed by block x and z) and answers a repeated column from it. The table is used only where the answer cannot depend on anything else: for a world generator whose noise router holds only density function types known to be pure, in flat caches that read x and z alone, for the flat caches the chunk made from that router. A flat cache whose function also reads the height keeps the original code, and so do every other generator, another mod's own flat cache and a pack where another mod changes the call that wraps the router or maps flat_cache markers itself (one log line says which). The first 256 answers of every generator and one in 4096 after that are computed again and compared bit for bit; a difference switches that generator back to the original code for good.
+
+**Idea:** ours
+
+**Measured:** pregenerating 2 x 1,024 chunks of a new world in this pack (about 520 mods, Tectonic terrain, C2ME), two runs per setting on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): 42.9 chunks/s with the switch and 38.1 without (+12.7 %); with all nine 1.0.50 switches off 37.4. 31 of the overworld's 33 flat caches qualify (Tectonic's mountain ridges read the height). A counting run answered 218.6 million requests from the tables and computed 8.3 million; a run that recomputed every answer compared 761,774,222 of them bit for bit and found 0 differences.
 
 ---
 

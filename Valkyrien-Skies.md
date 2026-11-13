@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Nineteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimizations and eight fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again. Since 1.0.49 its entity unload loop keeps going when a mod changes chunks while entities unload, instead of printing an error and skipping the whole unload round.
+Twenty controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): twelve optimizations and eight fixes. Fifteen of them are the whole of the former companion mod *Bons Valkyrien Fixes 1.3.0* (displayed as *Bons to Be Afloat*), folded into Bons and Furious at 1.0.15. If you still have that companion JAR installed, remove it. `valkyrien_packets_server_thread` was added in 1.0.40, and two client fixes in 1.0.46: block entities of ship chunks are unloaded with their chunks, and world chunks the server forgets are unloaded again. Since 1.0.49 its entity unload loop keeps going when a mod changes chunks while entities unload, instead of printing an error and skipping the whole unload round. Since 1.0.50, with ModernFix, its registration of every block state at world start computes the two answers it needs the way the block-state cache would, without building that cache, which ModernFix otherwise builds only for the states the game uses.
 
 | Key | Patched class | Kind | Since sweep |
 |---|---|---|---|
@@ -25,6 +25,7 @@ Nineteen controls for **Valkyrien Skies 2.4.11** (Forge 1.20.1): eleven optimiza
 | [`valkyrien_client_ship_chunk_unload`](#valkyrien_client_ship_chunk_unload) | `MixinClientChunkCache, MixinLevelChunk` | **fix** | 1.0.46 |
 | [`valkyrien_client_chunk_drop`](#valkyrien_client_chunk_drop) | `MixinClientChunkCache, VSGameUtilsKt` | **fix** | 1.0.46 |
 | [`valkyrien_entity_unload_snapshot`](#valkyrien_entity_unload_snapshot) | `MixinPersistentEntitySectionManager, PersistentEntitySectionManager` | **fix** | 1.0.49 |
+| [`valkyrien_block_registration_lazy_cache`](#valkyrien_block_registration_lazy_cache) | `MassDatapackResolver, BlockBehaviour$BlockStateBase` | optimization | 1.0.50 |
 
 Up to 1.0.19 the scripts were `resources/coremods/furious15-valkyrien-*.js`; from 1.0.20 the mixins are under `src/bons/furious/mixin/valkyrienskies_core/` and `src/bons/furious/mixin/valkyrienskies_mod/`; the helper classes live under `org.valkyrienskies.mod.common.util.AcVs*`, `org.valkyrienskies.core.impl.shadow.AcVsTerrainUpdates` and `bons.pure.valkyrien.ChunkSetGate` in the repository's `src/`.
 
@@ -317,6 +318,20 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 **Idea:** Collections Of Optimizations (vanilla.snapshotEntityUnloads), idea text only
 
 **Measured:** offline on the real classes with Valkyrien Skies 2.4.11's own loop (Ryzen 9 3900X): 40 worlds of 576 chunks without such a mod: the same unloads as without the switch; 200 worlds with a mod that shows and hides chunks while entities unload: without the switch Valkyrien Skies printed the error and gave up the round in 110 of them and 191 left chunks loaded that had to unload; with it all 200 ended as intended.
+
+---
+
+### valkyrien_block_registration_lazy_cache
+
+**Since:** 1.0.50 · **Target:** Valkyrien Skies 2.4.11 (with ModernFix's lazy block-state cache) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`BlockBehaviourPropertiesAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_block_registration/BlockBehaviourPropertiesAccessor.java), [`PropertiesSolidAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_block_registration/PropertiesSolidAccessor.java), [`RegisterAllBlockStatesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/valkyrien_block_registration/RegisterAllBlockStatesMixin.java)
+
+**Valkyrien Skies: block registration leaves ModernFix's block-state caches unbuilt.** At every world start Valkyrien Skies registers every block state of the game and asks each one whether it is solid and for its collision shape. With ModernFix those two questions are the first reads of a state's cache, so they build the whole cache of every state in the pack (occlusion shapes, face tests, light values), which ModernFix would otherwise build only for the states the game really uses. With the switch the two answers are computed the way the cache build computes them: the collision shape is asked of the block with the same arguments, under ModernFix's own lock and build flag, so a block whose shape looks at another state sees what it would see inside the build. The cache itself stays unbuilt. A state whose cache exists, a state whose cache build would fail, a game without ModernFix or with another ModernFix build run the original calls. Valkyrien Skies gets the same two answers for every state. Exact variant: the cache of a block state that nothing else asks for is not built at world start; ModernFix builds it, as it does for every state, at the first other read.
+
+**Idea:** ours
+
+**Measured:** starting a new world on the dedicated server, two runs per setting on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): the server's own start time 16.0 s with the switch and 23.5 s without, launch to ready 103.0 s instead of 112.3 s. 1,132,213 isSolid answers and 228,488 collision shapes were given without building a cache; a run that compared every answer with the built cache found 0 differences in 2,131,559, and the digest of all answers equals that of a run with the helper passing through.
 
 ---
 

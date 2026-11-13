@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 556-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.0.49.2 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **247 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.0.50 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **249 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -10,7 +10,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 115 | — |
+| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 117 | — |
 | [Forge](Forge) (`forge`) | 47.4.28 (47.4.16 too) | BOTH / CLIENT | 12 | LGPL-2.1 |
 | [Ad Astra](Ad-Astra) (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
 | [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / CLIENT / SERVER | 6 | LGPL |
@@ -25,7 +25,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Cryptic Foes](Cryptic-Foes) (`crypticfoes`) | 1.0.4 | BOTH / CLIENT | 3 | All Rights Reserved |
 | [Curios API](Curios-API) (`curios`) | 5.14.1+1.20.1 | BOTH / CLIENT | 10 | LGPL-3.0-or-later |
 | [Distant Horizons](Distant-Horizons) (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 21 | LGPL |
-| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 15 | LGPL-3.0-only |
+| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 16 | LGPL-3.0-only |
 | [Entity Model Features](Entity-Model-Features) (`entity_model_features`) | 3.2.4 | CLIENT | 10 | LGPL-3.0 |
 | [Entity Texture Features](Entity-Texture-Features) (`entity_texture_features`) | 7.1 | CLIENT | 2 | LGPL-3.0 |
 | [EntityCulling](EntityCulling) (`entityculling`) | 1.10.5 | CLIENT | 1 | tr7zw Protective License; the patched classes are the bundled OcclusionCulling library (MIT) |
@@ -52,9 +52,9 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Terramity](Terramity) (`terramity`) | 0.9.8-forge-1.20.1 | BOTH / CLIENT | 4 | All Rights Reserved |
 | [Trackwork](Trackwork-model-repair) (`trackwork`) | 1.20.1-1.2.3 | CLIENT | repair only | MIT code, all-rights-reserved assets |
 | [Under the Moon](Under-the-Moon) (`underthemoon`) | 1.0.5 | BOTH | 1 | not recorded |
-| [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH / CLIENT / SERVER | 19 | Apache-2.0 |
+| [Valkyrien Skies](Valkyrien-Skies) (`valkyrienskies`) | 2.4.11 (`valkyrienskies-120-2.4.11`) | BOTH / CLIENT / SERVER | 20 | Apache-2.0 |
 | [Farmer's Delight](Farmers-Delight) (`farmersdelight`) | 1.20.1-1.3.4 | BOTH / CLIENT / SERVER | 4 | MIT |
-| [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 2 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
+| [Fusion](Fusion) (`fusion`) | 1.3.14+a | CLIENT | 3 | All Rights Reserved; only our own injection/helper code and record-hash memo are distributed |
 | [JEI](JEI) (`jei`) | 15.59.0.212 (15.71.0.224 for the controls that name it) | CLIENT | 11 | MIT |
 | [Relics](Relics) (`relics`) | 0.8.0.13 | BOTH | 3 | All Rights Reserved; our own early-return injection only |
 | [Alex's Mobs](Alexs-Mobs) (`alexsmobs`) | 1.22.9 | BOTH / CLIENT | 7 | LGPL |
@@ -87,7 +87,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Placebo](Placebo) (`placebo`) | 8.6.3 | BOTH | 1 | MIT |
 | [Regions Unexplored](Regions-Unexplored) (`regions_unexplored`) | 0.5.6+1.20.1 | BOTH | 1 | All Rights Reserved |
 | [Ribbits](Ribbits) (`ribbits`) | 3.0.2 | BOTH / SERVER | 3 | LGPL-3.0 |
-| [Simply Swords](Simply-Swords) (`simplyswords`) | 1.56.0-1.20.1 | BOTH / SERVER | 5 | Timefall Development License |
+| [Simply Swords](Simply-Swords) (`simplyswords`) | 1.56.0-1.20.1 | BOTH / SERVER | 6 | Timefall Development License |
 | [SlashBlade: Resharped](SlashBlade-Resharped) (`slashblade`) | 1.9.65 | CLIENT | 1 | MIT (art: All Rights Reserved) |
 | [Slice & Dice](Slice-and-Dice) (`sliceanddice`) | 3.6.0 | BOTH | 1 | see the project's LICENSE.txt |
 | [Storage Drawers](Storage-Drawers) (`storagedrawers`) | 12.15.1; 1.20.1-12.15.1 | BOTH / CLIENT | 2 | MIT |
@@ -260,6 +260,8 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Xaero's Minimap](Xaeros-Minimap) (`xaerominimap`) | 26.6.0 | CLIENT | 4 | All Rights Reserved |
 | [Xaero's World Map](Xaeros-World-Map) (`xaeroworldmap`) | 1.47.0 | CLIENT | 6 | All Rights Reserved |
 | [XaeroLib](XaeroLib) (`xaerolib`) | 1.7.3 (in Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0) | CLIENT | 2 | All Rights Reserved |
+| [Cosmic Horizons](Cosmic-Horizons) (`cosmos`) | 0.0.7.3 | BOTH | 2 | All Rights Reserved |
+| [ForgeEndertech](ForgeEndertech) (`forgeendertech`) | 11.1.6.0 | BOTH | 1 | All Rights Reserved |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 

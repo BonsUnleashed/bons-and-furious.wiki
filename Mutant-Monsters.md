@@ -36,3 +36,5 @@ Two controls for **Mutant Monsters 8.0.7** (mod id `mutantmonsters`): the creepe
 With Collections Of Optimizations: COO's mutantmonsters.leanSpawnLimitScan makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** offline on Mutant Monsters 8.0.7 and 8.0.8 (Ryzen 9 3900X): 72,000 spawn decisions in 300 random worlds with adds, removals, reused ids and type changes were the same with the switch on and off; one decision among 2,000 entities 15,571 -> 506 ns.
+
+**Fixed in 1.0.50.** This control looked up methods of an entity's class by listing all of them. On a dedicated server that listing fails when one of the methods names a class that only clients have, so once a Mutant Monsters body part, endersoul fragment or creeper minion egg had spawned in a level, adding such an entity there (Rats' mounts, for example) failed, which can stop the server. It now asks about the one method it needs.
