@@ -8,7 +8,7 @@ This wiki describes **every one of the 894 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current Forge release | **1.0.50** (2026-11-13): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). Nine new controls for world generation, chunk meshing and the start of a world; fixes crashes next to Slice & Dice, Mutant Monsters, Spawn, Mythic Tinkers, Space and Komodo; see [[Version history]] and [[Known conflicts and workarounds]]. |
+| Current Forge release | **1.0.50.1** (2026-11-19): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls. Fixes a crash at world load next to Luxium: Let there be light with Embeddium; see [[Version history]] and [[Known conflicts and workarounds]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.28 and 47.4.16). No mandatory mod dependencies. |
 | Contents | 894 controls: 606 optimizations, 94 fixes and 194 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 249 optional mods; see [[Compatibility and target versions]] |

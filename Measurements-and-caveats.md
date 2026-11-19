@@ -232,3 +232,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49
 SHA-256 `3f1742c467fcac027b147480cedb0e5b5d6779bd870c5cdca859c5039e58de70`. 1.0.50 adds nine controls, all switched on by default; each is documented on its mod page. Each one was checked while the game ran, with every answer it changes computed with the original code as well; the world generation controls were also compared on whole worlds (the same biomes everywhere) and the chunk meshing controls on the vertex data of every chunk section. Six give exactly the same results as the original code; three are exact variants whose sections name the one thing that differs. 1.0.50 also fixes crashes next to other mods and wrong behaviour of four older controls (see [[Version history]] and [[Known conflicts and workarounds]]).
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49.1 on 9 and 10 November 2026 and has not been repeated for 1.0.50. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.0.50.1 artifact
+
+SHA-256 `b98974ac7f6668e84df7192dd8be1cb9943de0ef5ae496070a8ce2884072f6cb`. 1.0.50.1 adds no controls and changes no measurement. It fixes a crash at world load next to Luxium: Let there be light with Embeddium (see [[Known conflicts and workarounds]]). Next to Luxium, and next to any other mod that changes Embeddium's shader loader, `embeddium_shader_source_memo` now steps aside and saves nothing. It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.50.
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49.1 on 9 and 10 November 2026 and has not been repeated for 1.0.50.1. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

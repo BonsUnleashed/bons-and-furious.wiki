@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.50**
+**Minecraft 1.20.1 / Forge 1.0.50.1**
 
 - [[Home]]
 - [[Installation and configuration]]

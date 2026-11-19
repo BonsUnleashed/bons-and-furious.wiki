@@ -228,13 +228,15 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 
 **Mixin:** [`ShaderLoaderSourceMemoMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/embeddium_shader_sources/ShaderLoaderSourceMemoMixin.java)
 
-**Embeddium reads each chunk shader source once.** Without a shader pack, Embeddium reads its chunk shader sources again on every renderer reload (world join, dimension change, F3+A, video settings), and Forge's module class loader looks for each file in every mod jar (672 here). The text of a shader read successfully is now kept and returned on later reads; a missing or unreadable shader still throws every time. Jar contents cannot change while the game runs, so the text is the same. Idle with a shader pack (Oculus).
+**Embeddium reads each chunk shader source once.** Without a shader pack, Embeddium reads its chunk shader sources again on every renderer reload (world join, dimension change, F3+A, video settings), and Forge's module class loader looks for each file in every mod jar (672 here). The text of a shader read successfully is now kept and returned on later reads; a missing or unreadable shader still throws every time. Jar contents cannot change while the game runs, so the text is the same. Idle with a shader pack (Oculus). Since 1.0.50.1 it steps aside when another mod changes what Embeddium's shader loader returns (Luxium: Let there be light gives one shader another text for its water pass).
 
 **Idea:** Collections Of Optimizations, idea text only
 
 With Collections Of Optimizations (tested 5.1, client): its option embeddium.cacheShaderSources remembers the same shader sources. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured** (Core Ultra 9 285K, 672 modules): one renderer reload's 7 reads 3.96 ms -> 0.025 ms, 9.3 MB -> 0.2 KB allocated
+
+**Fixed in 1.0.50.1.** With 1.0.50 the game stopped at world load next to Luxium: Let there be light 2.8.0 and 2.8.4 (`No uniform exists with name: u_LuxiumWaterSceneColor`). While Luxium compiles its water pass, it gives the same terrain shader a different text, and this control had kept the first text it read. It now steps aside next to Luxium, with one log line. It also stands down for the rest of the session, with one log line naming the mixin, when any other mod changes Embeddium's shader loader; more than thirty mods do, among them Chunks Fade In, Immersive Portals, Colorful Lighting and Shimmer. On 1.0.50 and older, `embeddium_shader_source_memo=false` avoids the crash.
 
 ---
 
