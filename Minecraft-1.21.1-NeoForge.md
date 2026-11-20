@@ -1,20 +1,26 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.50. It uses mod ID `bons_and_furious`, version
-`1.0.50+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.0.50.1. It uses mod ID `bons_and_furious`, version
+`1.0.50.1+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.50+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
+[Download 1.0.50.1+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.50+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.0.50.1+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
 The first launch creates `config/bons_and_furious.properties`. Set a switch to `false` and restart to disable it.
 Existing JVM disable flags remain supported. Client rendering patches only run on clients. The same JAR works on
 dedicated servers, where client-only target mods should not be installed.
+
+## Fixed in 1.0.50.1
+
+A fix release of 1.0.50+mc1.21.1 with the same 561 controls and no new switch.
+
+- `embeddium_shader_source_memo` (Embeddium 1.0.15) keeps the first text Embeddium reads for each chunk shader. Another mod can hook Embeddium's shader loader and return a different text for the same shader depending on what is being compiled. On Forge 1.20.1, Luxium: Let there be light does this for its water pass, and the kept text stopped the game at world load. Before it keeps a text, the switch now lists the mixins merged into the shader loader; when one of them belongs to another mod, it stands down for the session with one log line and every shader is read as before. Luxium has no NeoForge build; the check covers any mod that changes the loader. Without such a mod the switch works as before.
 
 ## Added in 1.0.50
 
@@ -67,7 +73,7 @@ Four Ben's Sharks controls reduce empty-queue work, unrelated tick listeners and
 
 ## Coverage and compatibility
 
-The port ships **561 controls**: 557 switches guarded by 4,430 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.50 has 894 controls in all; 162 are retired on this port because the target changed or already does the work, and 171 depend on target mods without an author-published 1.21.1 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every control. All 556 controls from the previous NeoForge release are retained.
+The port ships **561 controls**: 557 switches guarded by 4,430 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.50 has 894 controls in all; 162 are retired on this port because the target changed or already does the work, and 171 depend on target mods without an author-published 1.21.1 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every control. All 561 controls from the previous NeoForge release are retained.
 
 The Oculus-prefixed switches target Iris. The tested Iris pairing is Iris 1.8.12 with Sodium 0.6.13; these switches leave other Iris builds alone. A client with Sodium 0.8.13 and no Iris also loaded a world and ran cleanly. Supplementaries 4.0.2 refuses Sodium below 0.8.12-beta.1, so it cannot be used with that Iris pairing; it was tested on Embeddium. Embeddium 1.0.15
 is tested separately; do not combine Embeddium with Sodium/Iris. Embeddium owns model bone lookup when installed.
@@ -101,7 +107,7 @@ The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata,
 build of that mod exists to test them against. Missing, changed or unknown targets stay unpatched.
 
 Exact dependency versions, authors, licenses and hashes are in
-[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
+[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
 inspected and then retired, not required installation lists.
 
 Celestisynth 1.3.9 and Distant Horizons 3.3.3 have a world-generation interaction in Wintereis spikes, reproduced with every Bons and Furious control disabled. This release does not fix that combination.
@@ -115,7 +121,7 @@ long-session test. No 1.20.1 performance claim is reused for this port.
 
 ## Build
 
-Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
+Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
 JDK:
 
 ```text
@@ -136,5 +142,5 @@ entries). No wildcard hashes are accepted.
 The output is in `build/libs/`. `src/probe` is a separate qualification mod; `gradlew.bat probeJar` builds it
 separately. It is excluded from the release JAR. The archive order, timestamps and compression are deterministic.
 
-License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50%2Bmc1.21.1/source/NOTICE.md). Optional target
+License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/NOTICE.md). Optional target
 JARs, Minecraft, shader packs, game worlds and local account data are not included in the source archive.

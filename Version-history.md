@@ -2,6 +2,10 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
+## 1.0.50.1+mc1.21.1, 2026-11-20 (Minecraft 1.21.1 / NeoForge)
+
+Fix release of 1.0.50+mc1.21.1: 561 of 894 controls, none added. Java 21 and NeoForge 21.1.252 or newer. `embeddium_shader_source_memo` now stands down for the session, with one log line, when another mod changes Embeddium's shader loader (the change of Forge 1.0.50.1, which fixed a crash next to Luxium: Let there be light on Forge 1.20.1). Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1%2Bmc1.21.1).
+
 ## 1.0.50+mc1.21.1, 2026-11-13 (Minecraft 1.21.1 / NeoForge)
 
 Port of Bons and Furious 1.0.50: 561 of 894 controls, five added (162 retired on this port, 171 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. New: one climate sampler per chunk, flat caches that remember columns outside their chunk, the Embeddium hidden block skip with Fusion models, ForgeEndertech config files read once per server start. Fixes a dedicated-server stop next to Mutant Monsters, controls that now step aside next to Animorph, VulkanMod and Moonrise Compats, and the Titanium, Mob Grinding Utils, Companions and Goety Delight switches. Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50%2Bmc1.21.1).
