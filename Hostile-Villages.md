@@ -1,6 +1,6 @@
 # Hostile Villages
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Hostile Villages 1.20.1-5.7** (mod id `hostilevillages`), both fixes for server freezes: villager replacement no longer queues spawns in the live world from Distant Horizons generation, and its spawn queue waits for unfinished village chunks instead of making the server thread wait for them. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

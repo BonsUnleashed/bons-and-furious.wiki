@@ -1,6 +1,6 @@
 # Tome of Blood: Rebirth
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Tome of Blood: Rebirth 0.4.5** (mod id `tomeofblood`): a Mimic augment with nothing in front of it no longer reads outside the spell's part list and throws, which took the server tick or the client down; it now applies only its own modifiers. The living mage armour keeps each Blood Magic living upgrade's modifier id instead of hashing it again (an MD5 digest) every time the armour is asked for its attributes, and the leftover template line `HELLO from server starting` is no longer logged at every server start. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

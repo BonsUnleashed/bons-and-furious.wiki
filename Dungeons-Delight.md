@@ -1,6 +1,6 @@
 # Dungeons Delight
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Dungeons Delight 1.2.10** (mod id `dungeonsdelight`; the 1.0.49 controls also 1.3.1). One is a fix: a Monster Yam's summoned zombie is added to the world once on Hard, not twice. Since 1.0.49 a second fix stops Tenacity from crashing the game with a division by zero at certain food levels, and monster effects such as Tenacity and Ravenous Rush check first whether their normal version is there to swap out, instead of searching all of the holder's effects every tick. A gameplay fix that ships switched off lets each player under Tenacity heal on their own interval instead of the interval of whoever used it last. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

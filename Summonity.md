@@ -1,6 +1,6 @@
 # Summonity
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Summonity 0.1.7.1 (0.1.7 the same)** (mod id `summonity`), all server-side: a summoned copper drone keeps the ids of its two support bonuses instead of building them from a hashed text twice per tick. Three are trade-offs that ship switched off: an owner's minion list is searched once per tick and shared by the later asks of that tick (a minion crossing the search box's edge or changing owner is seen a tick later), the Stardust Dragon reuses its part list for up to 4 ticks (a part that leaves its box or comes in with a loaded chunk is noticed later), and idle minions look for a target only every few ticks (every 4th by default), so they notice a new target a little later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

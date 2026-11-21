@@ -1,6 +1,6 @@
 # Torchmaster
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Torchmaster 20.1.9** (mod id `torchmaster`), both server-side: the spawn check takes Torchmaster's light registry from a handle kept per level instead of walking every capability provider of the level, and mega torches test the distance before their entity block list. Both are trade-offs that ship switched off, although neither changes which spawns are blocked: the first measured from 9 percent slower to 17 percent faster with few capability providers on a level, and the second costs about 4 ns more when a torch in range is asked about a mob that is not on its list. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

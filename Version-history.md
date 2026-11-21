@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.1.0+mc1.21.1, 2026-11-21 (Minecraft 1.21.1 / NeoForge)
+
+Port of Bons and Furious 1.1.0: 564 of 901 controls, three added (163 retired on this port, 174 without a 1.21.1 target). Java 21 and NeoForge 21.1.252 or newer. New: a density term multiplied by zero is computed only where it can change the sum; Formations structures look at their biome before they search for a place, and Distant Horizons light sections skip their thread-check lock (both switched off by default). Fixes: the draw batch cache next to Chunks Fade In, Structure Essentials' search timeout, ForgeEndertech's start copies, blocks with a block entity under the hidden block skip; controls step aside next to 25 mods whose own changes sit in code they skip, and next to Structurify from 2.0.36 on. Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.0%2Bmc1.21.1).
 
 ## 1.0.50.1+mc1.21.1, 2026-11-20 (Minecraft 1.21.1 / NeoForge)
 

@@ -1,6 +1,6 @@
 # Generation context fixes
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Nine fixes in seven mods exist for one reason: a mod's world-generation code reaches into the *live* world from inside a generation region, makes the server thread wait for chunks that are still being generated, or never terminates. Each one stops a specific reproduced server freeze, worker-thread crash or generation exception. This page explains the background; each fix is documented on the page of its mod.
 

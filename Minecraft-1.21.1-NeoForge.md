@@ -1,20 +1,38 @@
 # Minecraft 1.21.1 / NeoForge
 
-This is the Minecraft 1.21.1 port of Bons and Furious 1.0.50.1. It uses mod ID `bons_and_furious`, version
-`1.0.50.1+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
+This is the Minecraft 1.21.1 port of Bons and Furious 1.1.0. It uses mod ID `bons_and_furious`, version
+`1.1.0+mc1.21.1`, and requires Java 21 and NeoForge 21.1.252 or newer. Minecraft is restricted to exactly 1.21.1.
 The tested loader is 21.1.252; later loaders are not automatically qualified.
 
-[Download 1.0.50.1+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
+[Download 1.1.0+mc1.21.1](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.0%2Bmc1.21.1). This is a separate build from Forge 1.20.1.
 
 ## Install
 
-Put `bons_and_furious-neoforge-1.0.50.1+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
+Put `bons_and_furious-neoforge-1.1.0+mc1.21.1.jar` in the `mods` folder of a Minecraft 1.21.1 NeoForge instance. Optional
 target mods are not required; their patches only apply when the relevant targets and method fingerprints match.
 MixinSquared is bundled; NeoForge supplies MixinExtras.
 
 The first launch creates `config/bons_and_furious.properties`. Set a switch to `false` and restart to disable it.
 Existing JVM disable flags remain supported. Client rendering patches only run on clients. The same JAR works on
 dedicated servers, where client-only target mods should not be installed.
+
+## Added in 1.1.0
+
+Three controls from Bons and Furious 1.1.0:
+
+- `vanilla_density_zero_term_skip` (on by default): when a world's noise settings add a term that a constant 0 switches off, Minecraft still computes the term for every block before it multiplies it by zero. Such a term can change the sum only where the other side of the addition is -0.0 or not a number, so the switch computes it only there; every density value stays identical, bit for bit. Vanilla 1.21.1 has no such term; data packs and terrain mods can add one.
+- `formations_structure_biome_first` (Formations 1.0.4; ships switched off): a Formations structure looks up the biomes its start can land in before it searches for a place, and ends the attempt at once when it allows none of them. Where two biomes tie exactly in Minecraft's climate lookup, an attempt can then take the other of the two, which is why it ships off.
+- `distanthorizons_light_section_lock_skip` (Distant Horizons 3.3.3; ships switched off): Distant Horizons' light sections skip their thread-check lock, a debug check that two threads never touch one section at once. If Distant Horizons itself ever did that, it would no longer stop that task with an error, which is why it ships off.
+
+The other four controls of Bons and Furious 1.1.0 are not part of this port: Alex's Caves, Assets Protector and Oceanic Realms have no author-published Minecraft 1.21.1 NeoForge build, and Simply Swords 1.70.2 reads its loot settings from a config object it loads once, so the config file reads that `simplyswords_loot_hook_config_scope` removes on Forge do not happen here.
+
+## Fixed in 1.1.0
+
+- Next to Chunks Fade In, freshly loaded chunks could stay half transparent while the camera stood still (found on Forge 1.20.1; the NeoForge build of Chunks Fade In has the same hook): `embeddium_draw_batch_cache` replayed remembered draw commands instead of running Embeddium's command fill, where Chunks Fade In advances its fade. It now steps aside next to Chunks Fade In and Chunk Animator, and stands down for the session, with one log line, whenever another mod has changed that method. `embeddium_shader_source_memo` also steps aside next to Chunks Fade In and AnvilCraft, which change the text Embeddium's shader loader returns.
+- Structure Essentials stops a long structure search after its timeout, but not while `vanilla_structure_ring_search` answers the search itself (found on Forge 1.20.1; the NeoForge build has the same hook). The switch now steps aside next to Structure Essentials and Gensokyo Legacy, and next to Structurify from 2.0.36 on, the first Structurify for NeoForge 1.21.1 that changes this search; next to older Structurify builds it keeps working, and Structurify's own changes run as before.
+- `forgeendertech_start_config_reads_once` kept its start-time copies of ForgeEndertech's config files after the server had started. It now keeps nothing once the server has started or stopped.
+- `embeddium_hidden_block_skip`: blocks with a block entity take the stock path. On Forge 1.20.1 the skip had kept Fancy World Animations' finished jukebox animation drawn every frame; the port takes the same fix.
+- Nine more controls step aside next to mods whose own changes sit in code they skip, each with one log line: `bettercombat_weapon_attributes_memo` next to History Stages, Better Selective Combat, Raven DnD Origins, Create: Chromeware, Apprentice's Codex, NoBroken, Goety Mastery of Magic, Better Inventory, Barehand Better Combat, Reverie Foundry and Exception Melee Animation; `terrain_surface_estimate_share` next to Basal and Better Cubic Chunks; `jei_tooltip_words` next to JEI Rewired; `immersiveaircraft_hud_blit_batch` next to Auto Hide HUD; `vanilla_noise_column_cache` next to Berk Dragon Academy; `crittersandcompanions_red_panda_gate` next to Witchery; `patchouli_book_item_prefilter` next to Goldstein Wrench and EnigmaticLegacy+; `industrialforegoing_stasis_filter_peek` next to Android Optimizer; `mobgrindingutils_chicken_tag_peek` next to Android Optimizer.
 
 ## Fixed in 1.0.50.1
 
@@ -73,7 +91,7 @@ Four Ben's Sharks controls reduce empty-queue work, unrelated tick listeners and
 
 ## Coverage and compatibility
 
-The port ships **561 controls**: 557 switches guarded by 4,430 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.0.50 has 894 controls in all; 162 are retired on this port because the target changed or already does the work, and 171 depend on target mods without an author-published 1.21.1 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every control. All 561 controls from the previous NeoForge release are retained.
+The port ships **564 controls**: 560 switches guarded by 4,474 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.1.0 has 901 controls in all; 163 are retired on this port because the target changed or already does the work, and 174 depend on target mods without an author-published 1.21.1 NeoForge build. [[NeoForge 1.21.1 control coverage]] accounts for every control. All 561 controls from the previous NeoForge release are retained.
 
 The Oculus-prefixed switches target Iris. The tested Iris pairing is Iris 1.8.12 with Sodium 0.6.13; these switches leave other Iris builds alone. A client with Sodium 0.8.13 and no Iris also loaded a world and ran cleanly. Supplementaries 4.0.2 refuses Sodium below 0.8.12-beta.1, so it cannot be used with that Iris pairing; it was tested on Embeddium. Embeddium 1.0.15
 is tested separately; do not combine Embeddium with Sodium/Iris. Embeddium owns model bone lookup when installed.
@@ -81,7 +99,7 @@ Native Lithium owns block-entity state and POI indexing when installed. The Radi
 0.13.1, not native Lithium.
 
 Some switches step aside on purpose because another mod replaces the same code: three with C2ME (`0.4.0-alpha.0.122+1.21.1`, the reviewed build), whose density-function compiler also makes the three NoiseChunk
-switches stand down and the flat cache switch keep the original code; four with Radium 0.13.1; one with native Lithium's game-event dispatch; one with ServerCore 1.5.19; nine with Generator Accelerator 1.6.2; one with Structurify 2.0.42; two with Bye Pregen 1.1.3.0; nine with SuperChunk 0.5.0 to 0.6.1; one with Lomka 0.7.0; fourteen with Moonrise 0.1.0-beta.15; one with Moonrise Compats 0.1.0-beta.15+2eae1b1.5; one with Afterburner 0.2.6; one with VulkanMod 0.5.5; one with Animorph 1.1.0; and the beardifier
+switches stand down and the flat cache switch keep the original code; four with Radium 0.13.1; one with native Lithium's game-event dispatch; one with ServerCore 1.5.19; nine with Generator Accelerator 1.6.2; one with Structurify 2.0.36 or newer; two with Bye Pregen 1.1.3.0; nine with SuperChunk 0.5.0 to 0.6.1; one with Lomka 0.7.0; fourteen with Moonrise 0.1.0-beta.15; one with Moonrise Compats 0.1.0-beta.15+2eae1b1.5; one with Afterburner 0.2.6; one with VulkanMod 0.5.5; one with Animorph 1.1.0; and the beardifier
 switch whenever another mod adds code to `Beardifier`. The game log names each one and the reason. Distant Horizons direct reads stay disabled when
 C2ME's replacement chunk IO is active.
 
@@ -107,7 +125,7 @@ The foreign-patch coordination mechanism reads NeoForge's `[[mixins]]` metadata,
 build of that mod exists to test them against. Missing, changed or unknown targets stay unpatched.
 
 Exact dependency versions, authors, licenses and hashes are in
-[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
+[upstream-credits.json](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.1.0%2Bmc1.21.1/source/upstream-credits.json). They describe development targets, including targets
 inspected and then retired, not required installation lists.
 
 Celestisynth 1.3.9 and Distant Horizons 3.3.3 have a world-generation interaction in Wintereis spikes, reproduced with every Bons and Furious control disabled. This release does not fix that combination.
@@ -121,7 +139,7 @@ long-session test. No 1.20.1 performance claim is reused for this port.
 
 ## Build
 
-Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.0.50.1%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
+Download the [source ZIP](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.0%2Bmc1.21.1), enter its `source` directory, and use Python 3.11+ and a Java 21
 JDK:
 
 ```text
@@ -135,12 +153,12 @@ On Unix, use `./gradlew build`. The wrapper pins Gradle 9.2.1 and the build pins
 directories. It does not install those mods into a game.
 
 `build` checks all fingerprints against the pinned targets and refuses a stale guard table. Do not refresh fingerprints
-merely to silence a mismatch: review the target's behavior first. Fifty-eight methods have explicitly reviewed alternate
-fingerprints for the equivalent NeoForm development and Mojang production instruction layouts (77 guard
+merely to silence a mismatch: review the target's behavior first. Fifty-nine methods have explicitly reviewed alternate
+fingerprints for the equivalent NeoForm development and Mojang production instruction layouts (78 guard
 entries). No wildcard hashes are accepted.
 
 The output is in `build/libs/`. `src/probe` is a separate qualification mod; `gradlew.bat probeJar` builds it
 separately. It is excluded from the release JAR. The archive order, timestamps and compression are deterministic.
 
-License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.0.50.1%2Bmc1.21.1/source/NOTICE.md). Optional target
+License: GPL-3.0-only; see [LICENSE](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.1.0%2Bmc1.21.1/source/LICENSE) and [NOTICE.md](https://github.com/BonsUnleashed/bons-and-furious/blob/v1.1.0%2Bmc1.21.1/source/NOTICE.md). Optional target
 JARs, Minecraft, shader packs, game worlds and local account data are not included in the source archive.

@@ -1,6 +1,6 @@
 # Mekanism: Weapons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Mekanism: Weapons 4.2.1 (also 3.0 for one control)** (mod id `mekaweapons`). Two are fixes for the Meka-Gun: firing it no longer stops a dedicated server, because its laser sound now plays on the client only (single player no longer hears it twice), and your game leaves each shot's hit search to the server, so a mob no longer flickers with fire on your screen until the server's state arrives. Two are gameplay fixes that ship switched off: a Meka-Bow drawn in the off hand gives its arrows its own gravity, pickup and damage modules instead of those of the item in the main hand, and the Meka-Tana hits everything around its target only on a fully charged swing, as a vanilla sword does, instead of on every click. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

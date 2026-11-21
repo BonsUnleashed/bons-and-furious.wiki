@@ -1,6 +1,6 @@
 # EndingLibrary
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **EndingLibrary 2.2.2 (and EndingLibraryTweaked 2.2.1fix)** (mod id `ending_library`): about thirty parts of EndingLibrary (camera, key mappings, screens, renderers, player and server ticks) ask for an entity's EndingLibrary data many times per frame and tick, and each ask first builds a backup answer that is then thrown away. The switch skips that backup whenever the answer EndingLibrary already holds is there, which is always the case once its data is registered, so the result is the same. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # GeckoLib
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Ten controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Since 1.0.49, on the client, GeckoLib models made with MCreator keep the texture location built for each texture name instead of building it again every frame, and baked models find a bone by name from an index instead of searching the whole bone tree. A trade-off that ships switched off lets small distant mobs re-pose once per tick, so their animated parts move 20 times a second instead of every frame. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

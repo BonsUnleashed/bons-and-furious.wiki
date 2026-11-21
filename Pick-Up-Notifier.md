@@ -1,6 +1,6 @@
 # Pick Up Notifier
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Pick Up Notifier 8.0.0** (mod id `pickupnotifier`), client-side: a pick-up entry that is not fading is drawn straight onto the screen, which skips clearing a window-sized offscreen image and copying it back over the whole window for that entry on every frame; fading entries keep the offscreen image. It is a trade-off that ships switched off: see-through parts of a sprite (stained glass, ice, honey, slime) look as they do in the inventory instead of darker, and a sprite that overlaps another part of the HUD may be layered differently. Solid items and the experience orb look the same. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

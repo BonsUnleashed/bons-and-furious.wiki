@@ -1,6 +1,6 @@
 # Curios API
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Ten controls for **Curios API 5.14.1+1.20.1** (mod id `curios`): slot lookups with one map probe, a modifier map that is only allocated when used, a quick answer for other mods' capability queries, a tick skip for entities without slots, tag keys that are kept, and one fix that stops two threads from corrupting the shared slot caches. Curios is a shared library, so a saving per call is multiplied by every mod that uses it. Since 1.0.49 each entity keeps its last Curios inventory answer while it is still valid instead of walking all of its capability providers on every lookup; worn-item checks and searches with a mod's own test walk the slots without throwaway objects; and on the client the render layer returns at once for entities without curio slots. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

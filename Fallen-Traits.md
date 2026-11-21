@@ -1,6 +1,6 @@
 # Fallen Traits
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Fallen Traits 1.0.0** (mod id `fallen_traits`): the Fury of the Infernal, the Law of Scale and the Titan's Heart stop removing and re-adding attribute bonuses that did not change, the Yggdrasil Root builds its slot list only when it can use it, its clone and disabled-trait checks no longer create empty ForgeData on entities, and hurt mobs no longer get Rage Glove and Hand of Creation streak records that nothing reads. Three are trade-offs that ship switched off: heals look for Devourers only near mobs known to have the trait (a Devourer that has not ticked since it got the trait or was loaded takes no heals until it does), Infernal mobs path and pick new non-player targets within 256 blocks instead of a follow range raised by 2,048 blocks, and creature sizes are worked out once per tick while the world is drawn, so a size change can show up to a tick late. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Modular Routers
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Modular Routers 12.1.1+mc1.20.1** (mod id `modularrouters`), all server-side: item modules (sender, puller, distributor) hand back the target inventory handler they remembered without looking their target's world up first. One is a gameplay fix that ships switched off: a vacuum module with a regulator augment no longer duplicates items on the ground once the router's buffer holds more than the regulator amount. One is a trade-off that ships switched off: a router that never ran an extruder module reads its six redstone sides without six look-ups in its extra data, about twice as fast, while a router that has run one answers a few nanoseconds slower. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

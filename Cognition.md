@@ -1,6 +1,6 @@
 # Cognition
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Cognition 2.4.12** (mod id `experienceobelisk`): the once-a-second infection step of infected bookshelves and agar blocks remembers what each block would turn into until the recipes or tags change, and your game skips that step, since only the server ever infects. Its tooltip handler leaves other mods' items alone at once instead of building and looking up a description key for every tooltip. One is a trade-off that ships switched off: experience fountains and obelisks find players from the world's player list, so an obelisk serves several players with a linked memory tablet in the order they joined rather than by their positions. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

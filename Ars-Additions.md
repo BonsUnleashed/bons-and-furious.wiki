@@ -1,6 +1,6 @@
 # Ars Additions
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Ars Additions 1.20.1-1.6.7** (mod id `ars_additions`). One is a gameplay fix that ships switched off: spare charms in the inventory no longer spend charges of the charm you hold or wear (three spare night vision charms made the worn one drain four times as fast). Two are client-side trade-offs that ship switched off: a magelight lantern far from the camera skips the glow particles the game would drop anyway, at the cost of a check that can make a near lantern tick slower, and the glow can be limited to a set distance, which below 32 blocks also hides glow you would have seen. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

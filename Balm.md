@@ -1,6 +1,6 @@
 # Balm
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Balm 7.3.44** (mod id `balm`): a config read of a Balm mod (Waystones makes two per waystone per frame) works out the config's identifier once per config class and asks the config map directly, instead of rebuilding the identifier and a callback on every read. On the client, Balm's dynamic block models, such as Cooking for Blockheads' ovens, sinks and counters, reuse each block state's text key instead of building it on every quad request. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Born in Chaos
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Born in Chaos 1.7.5** (mod id `born_in_chaos_v1`): the Bonescaller Staff, the Missionary Hat, the Pumpkin Staff and the Spider Bite search the entities around their carrier on every tick for minions to tame, and while the level holds none of the minions an item tames, that search skips its walk over the entity sections and finds nothing, as it would have. It works through [`vanilla_entity_class_count_layer`](Minecraft#vanilla_entity_class_count_layer). The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

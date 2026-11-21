@@ -1,6 +1,6 @@
 # Oculus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Nineteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of the controls before 1.0.49 changes what a shader receives or draws; every one of them was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices. Since 1.0.49 five trade-offs ship switched off: four save work in the shadow pass by leaving banner patterns, enchantment glint, name tags and sign text out of the shadow map (coloured shadows lose the pattern and glint tints, and text casts no letter-shaped shadows), and one keeps the game's own entity buffers on frames that use no shader pack (where see-through parts of different entities overlap, they can be drawn in another order).
 

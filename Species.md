@@ -1,6 +1,6 @@
 # Species
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Species 3.5** (mod id `species`). One is a client-side fix: a mob disguised with a Wicked Mask no longer crashes the game when another mod draws it ridden or carried. Alex's Caves, Alex's Mobs, Cataclysm, Legendary Monsters, Primal and Unusual Prehistory draw mobs that way. Since 1.0.49 two trade-offs ship switched off: limpets look for nearby players only every few ticks, so they notice a player a few ticks later, and a wicked that is still looking for its haunted mob searches only every few ticks, so it finds it a little later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Hostile Neural Networks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Hostile Neural Networks 5.3.3 (with Placebo 8.6.3 for one control)** (mod id `hostilenetworks`): data model items remember which model each stored id names, instead of parsing the id and asking the model registry again on every question (the loot fabricator every tick, every drawn model every frame, tooltips), and on the client the display mob cache is aged with plain loops and answers cached mobs with two map reads. One is a fix: on a kill, a data model whose id is no longer registered (after a mob mod or datapack model was removed) is skipped instead of throwing an error that kept every model in that deep learner from gaining data. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # ElysiumAPI
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **ElysiumAPI 1.1.3** (mod id `elysium_api`). One is a world-generation control: its biome replacer check runs without new lists, sets and random generators on every biome lookup; that switch carries a modified copy of ElysiumAPI's handler. Since 1.0.49 each block remembers its ElysiumAPI sound transformer until the transformer list or the block's tags change, instead of a fresh search through every transformer each time the block is asked for its sound (each step of every walking mob, every block placed, broken or hit). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

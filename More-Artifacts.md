@@ -1,6 +1,6 @@
 # More Artifacts
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **More Artifacts 1.5.5** (mod id `moreartifacts`). One is a fix: nine of its player maps only grew, so every player who logged in stayed in memory. They now let go of players who left. Since 1.0.49 the equip check that runs twice per player tick reads the curio slots once instead of searching them again for each of its 49 artifacts. A trade-off that ships switched off runs that check once per tick, at its end, so damage taken in the tick an artifact is put on or taken off still uses the previous totals. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

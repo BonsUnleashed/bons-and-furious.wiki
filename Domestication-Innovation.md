@@ -1,6 +1,6 @@
 # Domestication Innovation
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Domestication Innovation 1.7.1** (mod id `domesticationinnovation`): for a mob that can never be tamed, the type test behind the tame checks it runs on every living entity each tick is answered once per mob class, instead of searching every interface other mods have added to that class (often 70 or more in a large pack) each time. Pet enchantments, looked up about 20 times per tame mob per tick, are found by comparing their stored names first and are parsed only where that cannot decide. Every mob and pet gets the same answers as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

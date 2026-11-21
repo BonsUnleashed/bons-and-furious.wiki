@@ -1,6 +1,6 @@
 # Bons and Furious wiki
 
-**Choose your build:** [[Minecraft 1.21.1 NeoForge]] (561 controls; Java 21) or the Forge 1.20.1 documentation below (901 controls). [[NeoForge 1.21.1 control coverage]] explains the differences; [[NeoForge 1.21.1 test results]] records the port checks. All performance figures below are from Forge 1.20.1.
+**Choose your build:** [[Minecraft 1.21.1 NeoForge]] (564 controls; Java 21) or the Forge 1.20.1 documentation below (901 controls). [[NeoForge 1.21.1 control coverage]] explains the differences; [[NeoForge 1.21.1 test results]] records the port checks. All performance figures below are from Forge 1.20.1.
 
 **Bons and Furious** (mod id `bons_and_furious`; 1.0.15 and earlier: `bons_pure_optimizations`) is a Minecraft 1.20.1 Forge mod that patches specific, measured hot spots in vanilla Minecraft, in Forge itself and in 252 optional mods. Every patch is either a *behaviour-preserving optimization* (same answers, less work), a clearly labelled *fix* for a reproduced stall, crash or defect, or a documented deliberate change (five up to 1.0.48.1; since 1.0.49 also the 189 opt-in switches, which ship off). Each one has its own switch in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`), applies only when the exact supported version of its target is installed, and is skipped with a log line otherwise.
 

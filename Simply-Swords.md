@@ -1,6 +1,6 @@
 # Simply Swords
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **Simply Swords 1.56.0-1.20.1** (mod id `simplyswords`; 1.70.2 for two of the 1.0.49 controls): a config file whose bytes have not changed is not parsed again. Since 1.0.49 a unique weapon outside the main hand no longer makes Simply Swords read its config file from disk for footfall particles on every tick, and on 1.70.2 the incapacitation check runs without its shared lock and loot unpacking keeps its empty per-thread list instead of building a new one on every container access. A trade-off that ships switched off answers a config value asked again within an interval (1000 milliseconds by default) from the last read, so an edit made while the game runs takes effect up to that much later. Since 1.0.50 its four loot table hooks look at the table name before they read the Loot config file, so the file is read only for the tables a hook can act on, not for every table that loads. Since 1.1.0 each call of such a hook reads the file once, not once for every setting it asks for. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

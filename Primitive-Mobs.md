@@ -1,6 +1,6 @@
 # Primitive Mobs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Primitive Mobs 1.0.4** (mod id `primitive_mobs`): villagers stop searching for goblins to flee from, and sheepmen for zombified piglins, while their level holds none; the mobs flee exactly as before. It works through [`vanilla_goal_class_presence_gate`](Minecraft#vanilla_goal_class_presence_gate). The second is a trade-off that ships switched off: villagers are not given the flee-from-goblins goal at all, so they no longer run from goblins. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

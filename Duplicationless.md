@@ -1,6 +1,6 @@
 # Duplicationless
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Duplicationless 1.20.1-1.2.1** (mod id `duplicationless`): it keeps, for every dimension, maps of the entities in each chunk and section, updated whenever an entity joins, leaves or crosses into another chunk or section, even when no mod ever asks them (Fluidium, which brings it into most packs, never does). It is a trade-off that ships switched off: with it on, a dimension's maps are only built when a mod first asks about that dimension, with a one-time pause of about 4 ms per 1,000 entities, and their answers can differ from the shipped maps in a few edge cases, which its section lists. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

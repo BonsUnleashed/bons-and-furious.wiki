@@ -1,6 +1,6 @@
 # Dynamic Trees
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Dynamic Trees 1.20.1-1.4.11** (mod id `dynamictrees`): thick trunk and trunk shell shapes are built once per size, and a fix stops rapid rot from looping until the stack overflows at the edge of a generation region. Background on [[Generation context fixes]]. Since 1.0.49 an ageing leaf reads each block of a possible new leaf site once instead of up to three times; the same leaves grow in the same places. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

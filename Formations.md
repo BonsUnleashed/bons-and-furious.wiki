@@ -1,6 +1,6 @@
 # Formations
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Formations 1.0.4** (mod id `formations`), the library of Formations Nether and Formations Overworld: a trade-off that ships switched off lets each structure attempt look at the biomes at every height it could stand at before it searches for a place, and ends the attempt at once when none of them is allowed. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

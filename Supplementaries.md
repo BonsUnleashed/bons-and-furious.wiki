@@ -1,6 +1,6 @@
 # Supplementaries
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Supplementaries 1.20-3.1.41** (mod id `supplementaries`), all server-side: held maps remember per block whether a pixel gets a tinted colour instead of testing up to five block tags for every pixel, chunks sent to a player queue the antique ink sync only for block entities that carry antique ink, and enderman skulls skip the look rays that cannot reach them. Map colours, signs and the skulls' watched state and redstone power are the same as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

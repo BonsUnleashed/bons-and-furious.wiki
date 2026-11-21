@@ -1,6 +1,6 @@
 # Critters n' Crawlers
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Nine controls for **Critters n' Crawlers 2.2.5** (mod id `cnc`): its 26 field guide handlers, run for every player on every tick, stop at once for animals the player has already met, and on the client they run only for your own player. Sasquatches make their log tag key once and roll their wood knocks on the server only, the caribou dash and Wechuge fog searches are answered at once while the level holds no caribou or Wechuge, and the animation handler returns at once for entities that are not GeckoLib entities. One is a trade-off that ships switched off: sasquatches choose their hidden or visible look every few ticks (up to 0.15 seconds late at the default). One is a gameplay fix that ships switched off: the Sobbing screen effect no longer shuts down other screen effects, such as a spectator's creeper, spider and enderman views, and another player's Sobbing no longer starts or stops it on your screen. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

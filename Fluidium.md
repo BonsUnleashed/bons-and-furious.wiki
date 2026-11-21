@@ -1,6 +1,6 @@
 # Fluidium
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Fluidium 1.20.1-1.4.0 (with FTB Chunks 2001.3.8 for one control)** (mod id `fluidium`): the FTB Chunks claim check that Fluidium makes before every fluid update, hundreds to thousands of times per tick near waterfalls and lava, is answered from memory per chunk until a claim is added or removed. One is a gameplay fix that ships switched off: after a portal trip, the dimension the player left stops treating the spot they left as near a player, so fluids there go back to Fluidium's random update delay instead of updating every time. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

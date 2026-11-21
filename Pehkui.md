@@ -1,6 +1,6 @@
 # Pehkui
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Pehkui 3.8.2** (mod id `pehkui`): scale ticks no longer build callbacks for callback lists that are empty. Since 1.0.49 every scale type of an entity, not only the nine in Pehkui's small array, is answered from a per-entity array without taking the lock of Pehkui's map. A trade-off that ships switched off lets Pehkui's own typed scale modifiers keep their scale type, which makes them faster but every other mod's typed modifier a little slower. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

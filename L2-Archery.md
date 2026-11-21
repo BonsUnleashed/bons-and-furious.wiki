@@ -1,6 +1,6 @@
 # L2 Archery
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **L2 Archery 2.5.0** (mod id `l2archery`): every L2 Archery arrow item keeps its texture location instead of looking its name up in Forge's item registry for each arrow on every frame, and bows keep the parsed form of each upgrade id instead of parsing the id strings again on every read. While the held bow, its upgrades and its enchantments stay the same and the stat config was not reloaded, the bow zoom reuses its zoom amount and time instead of building the bow's whole stat set twice on every frame. Arrows, upgrades and zoom come out the same. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

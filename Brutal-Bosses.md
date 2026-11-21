@@ -1,6 +1,6 @@
 # Brutal Bosses
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Brutal Bosses 8.5** (mod id `brutalbosses`), both client-side: dropped items, experience orbs, arrows and other entities that are not alive no longer get boss data on the client, since only living mobs can be bosses. A gameplay fix that ships switched off makes boss bars follow your own sight only: the client stops running the boss bar check, with its sight lines to every boss, for every other player it shows, so another player looking at a boss no longer keeps your bar open. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

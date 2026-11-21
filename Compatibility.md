@@ -1,6 +1,6 @@
 # Compatibility
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Bons and Furious needs no other mod and is meant to run next to whatever a pack already has, other optimization mods included. This section collects what is known about how it gets along with other mods. It describes release 1.0.34 and was last checked on 6 October 2026.
 

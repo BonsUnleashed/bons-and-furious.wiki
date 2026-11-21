@@ -1,6 +1,6 @@
 # Blessfulled
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Blessfulled 0.6** (mod id `blessfulled`), both client-side: GeckoLib mobs that were not hurt recently get no red hurt overlay, which stops a render-thread crash with the "only by player" setting and, with the default setting, an invisible second draw of every such mob on every frame. The overlay is also skipped while it is too faint for the game's shader to show, where Blessfulled kept drawing the whole mob model a second time until two seconds after the hit. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

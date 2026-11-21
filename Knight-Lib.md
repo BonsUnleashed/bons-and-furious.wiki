@@ -1,6 +1,6 @@
 # Knight Lib
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Knight Lib 2.0.3** (mod id `knightlib`), client-side: the crosshair pick skips its walk over every entity while the level holds no entity with bone hitboxes. It works through [`vanilla_entity_class_count_layer`](Minecraft#vanilla_entity_class_count_layer). The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

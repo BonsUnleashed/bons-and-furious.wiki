@@ -1,6 +1,6 @@
 # AllTheLeaks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **All The Leaks 1.1.3 (1.1.4 identical)** (mod id `alltheleaks`): its tracker files dead references by their own identity instead of piling them all into one slot, which after long travel at a high render distance could stall a frame. Where its leak summary is not shown on the debug screen, as on a dedicated server, the summary is rebuilt only for the log that reads it. Two are trade-offs that ship switched off: crash reports skip a forced garbage collection that freezes the game for a moment, and the collection when a world closes runs in the background, so leaving a world does not wait for it. Either way a leak list can count objects that were about to be collected. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

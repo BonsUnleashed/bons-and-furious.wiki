@@ -1,6 +1,6 @@
 # Immersive Armors
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Immersive Armors 1.6.1** (mod id `immersive_armors`), client-side: the check on every frame for the steampunk chestplate, which shows a clock and a compass on the HUD, compares each armour slot with the chestplate item directly instead of looking every slot's item up in the item registry and building a new id to compare with. The same slots match, so the HUD shows exactly as before. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Celestisynth
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Celestisynth 1.3.4** (mod id `celestisynth`). One is a client-side fix: the animation layers of players who left their world are freed instead of staying in memory with that world. Since 1.0.49 its entity data lookups, several per entity per tick and per frame, reuse each entity's capability handle instead of walking all of its capability providers every time. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

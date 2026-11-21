@@ -1,6 +1,6 @@
 # Echelon
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Echelon 1.2.6 (Linggango Variant)** (mod id `tiered`): each time the game asks a tiered item for its attribute modifiers (tooltips on every frame, equipment changes, other mods' checks), Echelon builds every tier modifier's id with a fresh MD5 hash; the switch keeps the ids it has made in a small table and hands the same ids out again. The modifiers are identical, only the hashing is skipped. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
