@@ -44,7 +44,7 @@ architectury_event_dispatch=true
 
 Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/pure/config/PureConfig.java)):
 
-- **`true` applies the patch; `false` leaves that target's code exactly as shipped.** Every key ships `true` except `jei_join_recipe_deferral`, `radium_experimental_tickets_spawning`, `vanilla_background_level_dat` and the 189 opt-in switches added in 1.0.49, trade-offs and gameplay fixes whose sections say **Ships switched off** (see their sections). Values are case-insensitive; anything else logs a warning, and the key keeps the default it ships with (since 1.0.34).
+- **`true` applies the patch; `false` leaves that target's code exactly as shipped.** Every key ships `true` except `jei_join_recipe_deferral`, `radium_experimental_tickets_spawning`, `vanilla_background_level_dat`, the 189 opt-in switches added in 1.0.49 and the two added in 1.1.0 (`distanthorizons_light_section_lock_skip` and `formations_structure_biome_first`), trade-offs and gameplay fixes whose sections say **Ships switched off** (see their sections). Values are case-insensitive; anything else logs a warning, and the key keeps the default it ships with (since 1.0.34).
 - **Some opt-in switches take a number** (since 1.0.49): an interval, a cap or a distance, on its own line `<key>.value=<number>` directly under the switch. A missing line is added with its default; a value that is not a number or lies outside the switch's range gives the default and one warning. The value is read only while its switch is on, and value lines are not counted as switches. `-Dbons_and_furious.value.<key>=<number>` sets one for a single run.
 - **If the file cannot be read or created** (a folder of that name, a read-only config folder, a file the loader rejects), every switch keeps its default, so the opt-in switches stay off, and one `ERROR` line says how many are on and which are off. Up to 1.0.48.1 every switch turned on in that case.
 - **Changes need a restart.** Every patch is applied while its target class is being loaded, so a running game cannot pick up an edit.
@@ -55,7 +55,7 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example (shortened here; since 1.0.49 the line names all 192 switches that are off):
 
 ```text
-Bons and Furious 1.0.50.1: 702 of 894 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
+Bons and Furious 1.1.0: 707 of 901 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
 ```
 
 ## Opt-in switches

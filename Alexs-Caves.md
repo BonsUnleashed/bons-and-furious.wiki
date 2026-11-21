@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Six controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. One, added in 1.0.45, answers the screen-shake search without walking the entity sections while no shaking mob exists. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Seven controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. One, added in 1.0.45, answers the screen-shake search without walking the entity sections while no shaking mob exists. One, added in 1.1.0, ends its rare cave biome hook at once in dimensions that none of its biome conditions lists (by default every dimension but the overworld), such as the Nether and the planets of space mods. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@ Six controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its ma
 | [`alexscaves_item_renderer_reuse`](#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt | 248 → 39 ns and 1,400 → 16 B per draw |
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt | one POI query instead of two |
 | [`alexscaves_rare_biome_column_memo`](#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt | 112 → 20 ns and 422 → 5 B per lookup |
+| [`alexscaves_rare_biome_dimension_first`](#alexscaves_rare_biome_dimension_first) | Alex's Caves 2.0.2 | BOTH | 1.1.0 | opt | 23.9 → 5.0 % of the Moon's generation time, 15.2 → 1.7 % on Mars |
 | [`alexscaves_shake_scan_presence_gate`](#alexscaves_shake_scan_presence_gate) | Alex's Caves 2.0.2 | CLIENT | 1.0.45 | opt | 5,523 → 14 ns and 5,040 → 72 B per frame with 300 mobs around |
 | [`alexscaves_teletor_generation_context`](#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix | fixes a crash with C2ME |
 
@@ -106,3 +107,17 @@ Six controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its ma
 With Collections Of Optimizations (tested 5.1, client): its option alexscaves.cacheShakeScan changes the same search. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 5,523 ns and 5,040 bytes per frame with 300 mobs around, 14 ns and 72 bytes with the switch (Core Ultra 9 285K).
+
+---
+
+### alexscaves_rare_biome_dimension_first
+
+**Since:** 1.1.0 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`AlexsCavesHandlerGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_dimension_gate/AlexsCavesHandlerGateMixin.java), [`BiomeConfigGenerationMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_dimension_gate/BiomeConfigGenerationMixin.java), [`ConditionDimensionsAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_dimension_gate/ConditionDimensionsAccessor.java)
+
+**Alex's Caves: rare cave biomes are not tried in dimensions they cannot appear in.** Alex's Caves hooks every biome lookup of every multi-noise dimension. For a position inside one of its rare-biome cells it samples the climate at the position, then for each of its biome conditions samples it again at the cell centre and tests five climate ranges and the depth, and only at the end tests whether the condition allows the dimension. Its cave biomes are overworld-only by default, so in the other dimensions it hooks (the Nether, the planets of space mods) all of that work is thrown away on every lookup. With the switch the dimension is tested first: when none of Alex's Caves' biome conditions lists the dimension, its hook ends at once, as it ends after the work. The answer is kept per biome source and worked out again when Alex's Caves reloads its biome config. A biome source that was not given its dimension, a condition without a dimension list, or any failure runs the original. Every biome stays the same.
+
+**Idea:** ours
+
+**Measured:** pregenerating 576 chunks on the Moon and 256 on Mars (two planets of a space mod) in this pack (about 520 mods, Tectonic terrain, C2ME) on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB), recorded with JFR: Alex's Caves' hook took 23.9 % of the Moon's and 15.2 % of Mars' world-generation worker time without the switch, 5.0 % and 1.7 % with it. This pack's Nether is unchanged (4.5 %): its lookups go through a biome source Alex's Caves never gives a dimension (BCLib's Nether source), where Alex's Caves lets every dimension pass, so the original runs there. A run that let every hook run as shipped counted 4,681,915 lookups the switch skips and 0 in which Alex's Caves set a biome.

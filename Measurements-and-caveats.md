@@ -238,3 +238,9 @@ The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49
 SHA-256 `b98974ac7f6668e84df7192dd8be1cb9943de0ef5ae496070a8ce2884072f6cb`. 1.0.50.1 adds no controls and changes no measurement. It fixes a crash at world load next to Luxium: Let there be light with Embeddium (see [[Known conflicts and workarounds]]). Next to Luxium, and next to any other mod that changes Embeddium's shader loader, `embeddium_shader_source_memo` now steps aside and saves nothing. It ran on client and dedicated-server copies of the reference pack; on the dedicated server every control made the same decision as with the published 1.0.50.
 
 The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49.1 on 9 and 10 November 2026 and has not been repeated for 1.0.50.1. No frame-rate or tick-rate gain is extrapolated from the per-control timings.
+
+## Published 1.1.0 artifact
+
+SHA-256 `9b9fef7e58a850dfe88d81d2d1030016982d232a888aec543b8f84f6541c2dbd`. 1.1.0 adds seven controls: five switched on by default and two trade-offs that ship switched off; each is documented on its mod page. Each one was checked while the game ran, wherever possible with every answer it changes computed with the original code as well. Four of the five that ship on give exactly the same results as the original code; one is an exact variant whose section names the one thing that differs, and the two trade-offs say in their sections what they change. 1.1.0 also fixes Chunks Fade In, Structure Essentials' search timeout and Illusion next to this mod, two closed-world leaks and two smaller bugs (see [[Version history]] and [[Known conflicts and workarounds]]).
+
+The whole-pack benchmark on [[Whole-modpack benchmark]] was measured with 1.0.49.1 on 9 and 10 November 2026 and has not been repeated for 1.1.0. No frame-rate or tick-rate gain is extrapolated from the per-control timings.

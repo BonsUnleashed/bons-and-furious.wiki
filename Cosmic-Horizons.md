@@ -36,3 +36,5 @@ Two controls for **Cosmic Horizons 0.0.7.3** (mod id `cosmos`): when Cosmic Hori
 **Idea:** ours
 
 **Measured:** together with cosmichorizons_sync_without_players_skip, the same test: 16.0 s with both and 29.2 s without. 592 of the 629 dimension rebuilds of a new world's start were left out; the first three were rebuilt and compared (0 differences), and a run that rebuilt and compared all 595 candidates found 0 differences.
+
+**Fixed in 1.1.0.** In single player this control kept the last closed world's server and its levels in memory after the world was left. It now keeps nothing once the server has started.

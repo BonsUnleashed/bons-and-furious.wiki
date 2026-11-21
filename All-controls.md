@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.0.50.1, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.1.0, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 The rows are in one table, sorted by mod: Minecraft first, then Forge, then the other mods by name. The Target column names the mod and the version it was tested with; the number of controls and the tested build of each mod are on [[Compatibility and target versions]].
 
@@ -53,6 +53,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_cooking_recipe_item_index`](Minecraft#vanilla_cooking_recipe_item_index) | Minecraft 1.20.1 on Forge 47.4.28 | BOTH | 1.0.49 | opt |
 | [`vanilla_cursor_counters`](Minecraft#vanilla_cursor_counters) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_data_merge_unchanged`](Minecraft#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
+| [`vanilla_density_zero_term_skip`](Minecraft#vanilla_density_zero_term_skip) | Minecraft 1.20.1 | BOTH | 1.1.0 | opt |
 | [`vanilla_effect_refresh_modifier_keep`](Minecraft#vanilla_effect_refresh_modifier_keep) | Minecraft 1.20.1 (Forge 47.4.28) | SERVER | 1.0.49 | opt |
 | [`vanilla_entity_class_count_layer`](Minecraft#vanilla_entity_class_count_layer) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_entity_outline_composite_skip`](Minecraft#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | CLIENT | 1.0.36 | opt |
@@ -149,6 +150,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`alexscaves_item_renderer_reuse`](Alexs-Caves#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt |
 | [`alexscaves_magnet_query`](Alexs-Caves#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt |
 | [`alexscaves_rare_biome_column_memo`](Alexs-Caves#alexscaves_rare_biome_column_memo) | Alex's Caves 2.0.2 | SERVER | 1.0.28 | opt |
+| [`alexscaves_rare_biome_dimension_first`](Alexs-Caves#alexscaves_rare_biome_dimension_first) | Alex's Caves 2.0.2 | BOTH | 1.1.0 | opt |
 | [`alexscaves_shake_scan_presence_gate`](Alexs-Caves#alexscaves_shake_scan_presence_gate) | Alex's Caves 2.0.2 | CLIENT | 1.0.45 | opt |
 | [`alexscaves_teletor_generation_context`](Alexs-Caves#alexscaves_teletor_generation_context) | Alex's Caves 2.0.2 | BOTH | 1.0.11 | fix |
 | [`alexsmobs_creeper_avoid_presence_gate`](Alexs-Mobs#alexsmobs_creeper_avoid_presence_gate) | Alex's Mobs 1.22.9 | BOTH | 1.0.49 | opt |
@@ -186,6 +188,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`arseng_generic_inv_wrapper_gate`](Ars-Energistique#arseng_generic_inv_wrapper_gate) | Ars Energistique 1.2.0 | BOTH | 1.0.49 | change |
 | [`arseng_relay_splitter_listener_leak`](Ars-Energistique#arseng_relay_splitter_listener_leak) | Ars Energistique 1.2.0 | BOTH | 1.0.49 | fix |
 | [`artifacts_living_tick_order`](Artifacts#artifacts_living_tick_order) | Artifacts 9.5.16 | BOTH | 1.0.28 | opt |
+| [`assetsprotector_undecryptable_skip`](Assets-Protector#assetsprotector_undecryptable_skip) | Assets Protector 1.0.0 | BOTH | 1.1.0 | opt |
 | [`azurelib_molang_number_precheck`](AzureLib#azurelib_molang_number_precheck) | AzureLib 3.0.13 | CLIENT | 1.0.45 | opt |
 | [`balm_config_identifier_memo`](Balm#balm_config_identifier_memo) | Balm 7.3.44 | BOTH | 1.0.49 | opt |
 | [`balm_dynamic_model_state_key`](Balm#balm_dynamic_model_state_key) | Balm 7.3.44 | CLIENT | 1.0.49 | opt |
@@ -319,6 +322,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`distanthorizons_ignored_dimension_match`](Distant-Horizons#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
 | [`distanthorizons_join_config_resend`](Distant-Horizons#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_keyed_level_pins`](Distant-Horizons#distanthorizons_keyed_level_pins) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
+| [`distanthorizons_light_section_lock_skip`](Distant-Horizons#distanthorizons_light_section_lock_skip) | Distant Horizons 3.3.2 | BOTH | 1.1.0 | change |
 | [`distanthorizons_lod_biome_memo`](Distant-Horizons#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](Distant-Horizons#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](Distant-Horizons#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
@@ -415,6 +419,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`flywheel_level_attached_weak_keys`](Flywheel#flywheel_level_attached_weak_keys) | Flywheel 1.0.5 (inside Create 6.0.8) | CLIENT | 1.0.46 | fix |
 | [`flywheel_worker_parking`](Flywheel#flywheel_worker_parking) | Flywheel 1.0.5 (in Create 6.0.8) | CLIENT | 1.0.49 | opt |
 | [`forgeendertech_start_config_reads_once`](ForgeEndertech#forgeendertech_start_config_reads_once) | ForgeEndertech 11.1.6.0 | BOTH | 1.0.50 | opt |
+| [`formations_structure_biome_first`](Formations#formations_structure_biome_first) | Formations 1.0.4 | BOTH | 1.1.0 | change |
 | [`fowlplay_air_targets_loaded_only`](Fowl-Play#fowlplay_air_targets_loaded_only) | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.13 | change |
 | [`fowlplay_flock_vectors`](Fowl-Play#fowlplay_flock_vectors) | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.1 | opt |
 | [`fromtheshadows_mask_tick_precheck`](From-the-Shadows-Reborn#fromtheshadows_mask_tick_precheck) | From the Shadows Reborn 2.9 | BOTH | 1.0.49 | opt |
@@ -649,6 +654,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`neobackports_component_defaults_memo`](NeoBackports#neobackports_component_defaults_memo) | NeoBackports 1.4.3 (and 1.4.2, bundled in Starcatcher) | BOTH | 1.0.49 | opt |
 | [`netherdepths_reuse_enchantment_decode`](Nether-Depths-Upgrade#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5-1.20 | BOTH | 1.0.14 | opt |
 | [`occult_bed_scan_guard`](Occult#occult_bed_scan_guard) | Occult 1.0.0 (Alpha 5) | BOTH | 1.0.2 (1.0.10) | change |
+| [`oceanicrealms_master_key_once`](Oceanic-Realms#oceanicrealms_master_key_once) | Oceanic Realms 1.0.7 | BOTH | 1.1.0 | opt |
 | [`oculus_dh_instance_lookup`](Oculus#oculus_dh_instance_lookup) | Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
 | [`oculus_empty_sampler_fast_return`](Oculus#oculus_empty_sampler_fast_return) | Oculus 1.8.0 | CLIENT | 1.0.8 | opt |
 | [`oculus_empty_transparency_graphs`](Oculus#oculus_empty_transparency_graphs) | Oculus 1.8.0 | CLIENT | 1.0.12 | opt |
@@ -752,6 +758,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`simplyswords_config_unchanged_reuse`](Simply-Swords#simplyswords_config_unchanged_reuse) | Simply Swords 1.56.0-1.20.1 | BOTH | 1.0.30 | opt |
 | [`simplyswords_footfalls_unheld_skip`](Simply-Swords#simplyswords_footfalls_unheld_skip) | Simply Swords 1.56.0 | BOTH | 1.0.49 | opt |
 | [`simplyswords_incapacitated_lockfree`](Simply-Swords#simplyswords_incapacitated_lockfree) | Simply Swords 1.70.2 | BOTH | 1.0.49 | opt |
+| [`simplyswords_loot_hook_config_scope`](Simply-Swords#simplyswords_loot_hook_config_scope) | Simply Swords 1.56.0 | BOTH | 1.1.0 | opt |
 | [`simplyswords_loot_table_name_first`](Simply-Swords#simplyswords_loot_table_name_first) | Simply Swords 1.56.0 | BOTH | 1.0.50 | opt |
 | [`simplyswords_pity_loot_deque_keep`](Simply-Swords#simplyswords_pity_loot_deque_keep) | Simply Swords 1.70.2 | SERVER | 1.0.49 | opt |
 | [`simplyswordsoverhaul_logout_dash_restore`](Simply-Swords-Overhaul#simplyswordsoverhaul_logout_dash_restore) | Simply Swords Overhaul 1.0.4 (with Simply Swords 1.56.0) | SERVER | 1.0.49 | change |

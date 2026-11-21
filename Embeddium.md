@@ -124,6 +124,8 @@ Embeddium builds each face's quads first and asks afterwards whether the face ca
 
 **Measured:** in game with this pack's resource packs, meshing the 733 non-empty sections around the player took 3.9 s instead of 5.2 s per full rebuild (median of 6 alternating rounds), and every section's vertex and index data came out byte-identical.
 
+**Fixed in 1.1.0.** Next to Illusion with Fusion, Mixin dropped Illusion's face-visibility redirect, because this control changes the same call. It now steps aside next to Illusion, with one log line.
+
 ---
 
 ### embeddium_weighted_pick_table
@@ -163,6 +165,8 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 **Idea:** Sodium 0.7 draw-batch caching, idea text only
 
 **Measured:** 2,690,603 checks over 300,000 builds (uploads, removals, resorts, buffer moves, list and camera changes, both passes, switch toggles), 0 mismatches; unchanged regions 80-89% less time (hot 503 -> 58 us, cold 1,498 -> 262 us per frame for 432 regions), changed regions +14-28%; 2.0% of the render thread with a still camera (1.6% shadow pass)
+
+**Fixed in 1.1.0.** Next to Chunks Fade In (and Chunk Animator's Embeddium compat), freshly loaded chunks could stay half transparent while the camera stood still: this control replayed remembered draw commands instead of running Embeddium's command fill, where those mods advance their fade. It now steps aside next to them, with one log line, and stands down whenever another mod has changed that method.
 
 ---
 
@@ -251,6 +255,8 @@ With Collections Of Optimizations (tested 5.1, client): its option embeddium.cac
 **Idea:** ours
 
 **Measured:** in game with this pack's resource packs (most terrain drawn through Fusion's connected textures) on a Ryzen 9 3900X (32 GB, RTX 3080), every section around the player meshed with the switch off and on, alternating, 6 rounds, at two places: a full rebuild of 730 sections took 2,890 ms instead of 5,156 ms and one of 924 sections 3,321 ms instead of 7,963 ms, with 87 % and 95 % less memory allocated; without shaders 2,836 ms instead of 4,849 ms and 3,660 ms instead of 7,742 ms. Every section's vertex, range and index data came out byte-identical. 89.7 % and 95.8 % of the model blocks were skipped; a run that asked 12,626,912 skipped blocks for quads without a face found none.
+
+**Fixed in 1.1.0.** Blocks with a block entity take the stock path, so Fancy World Animations removes its finished animations (the jukebox) again instead of drawing them every frame, and the control steps aside next to Illusion, whose redirect sits in the same code.
 
 ---
 

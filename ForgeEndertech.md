@@ -21,3 +21,5 @@ One control for **ForgeEndertech 11.1.6.0** (mod id `forgeendertech`), the libra
 **Idea:** ours
 
 **Measured:** starting a new world on the dedicated server, two runs per setting on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): the server's own start time 16.0 s with the switch and 31.2 s without, launch to ready 103.0 s instead of 117.9 s. 35,206 config loads came from memory and 494 from disk; a run that read every load from disk and compared found 0 differences in 140,824 answers and files.
+
+**Fixed in 1.1.0.** In single player this control kept its start-time copies of the config files, and with them the server, after the server had started. It now keeps nothing.

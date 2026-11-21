@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 561-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twenty-one controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Twenty-two controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. A trade-off added in 1.1.0, which ships switched off, reads and writes LOD light values without the lock Distant Horizons takes for every single value to report its own threading bugs. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ Twenty-one controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). T
 | [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
 | [`distanthorizons_join_config_resend`](#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_keyed_level_pins`](#distanthorizons_keyed_level_pins) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
+| [`distanthorizons_light_section_lock_skip`](#distanthorizons_light_section_lock_skip) | Distant Horizons 3.3.2 | BOTH | 1.1.0 | change |
 | [`distanthorizons_lod_biome_memo`](#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
@@ -310,3 +311,21 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 **Idea:** ours
 
 **Measured:** offline on Distant Horizons 3.3.2's own classes (Core Ultra 9 285K): after 6 dimension changes 1 old world was still held by this cache as shipped, 0 with the switch; every lookup returns the same wrapper as shipped; 15.8-16.0 ns per lookup as shipped, 16.0-16.4 ns now, 0 bytes either way.
+
+---
+
+### distanthorizons_light_section_lock_skip
+
+**Since:** 1.1.0 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** change
+
+**Mixin:** [`LightSectionLockSkipMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_light_check/LightSectionLockSkipMixin.java)
+
+**Distant Horizons: light sections skip their thread-check lock.** Distant Horizons stores the light of every chunk it turns into LOD data in sections, and every single light value it reads or writes takes and releases a lock first. The lock is not there to wait for anything: when it is already taken, Distant Horizons throws an error, to catch its own code using one section from two threads at once. In this pack the lock was a fifth to a quarter of the LOD builder thread's time. With the switch the light values are read and written without the lock.
+
+**Trade-off** (off by default): a light section used from two threads at once (a Distant Horizons bug) is no longer reported with an error; the values are read and written as they would be after the check.
+
+**Idea:** ours
+
+**Measured:** recorded with JFR while a dedicated server pregenerated squares in the Nether, on the Moon and on Mars (an otherwise idle Ryzen 9 3900X (12 cores, 32 GB)): the lock calls were 22 %, 34 % and 31 % of Distant Horizons' LOD builder thread without the switch and 0 % with it, time the thread spends building LOD data instead. No error in any run with the switch on.
+
+**Ships switched off.** Set the key to `true` to use it.

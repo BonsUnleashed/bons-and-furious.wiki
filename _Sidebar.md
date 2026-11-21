@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.0.50.1**
+**Minecraft 1.20.1 / Forge 1.1.0**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,13 +26,13 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (117)
+- [[Minecraft]] (118)
 - [[Forge]] (12)
 - [[Ad Astra]] (1)
 - [Adam's Ars Plus](Adams-Ars-Plus) (4)
 - [[Advanced Bow Enchantments]] (2)
 - [[Advanced Wall Climber API]] (1)
-- [Alex's Caves](Alexs-Caves) (6)
+- [Alex's Caves](Alexs-Caves) (7)
 - [Alex's Mobs](Alexs-Mobs) (7)
 - [[AllTheLeaks]] (4)
 - [[Almost Unified]] (1)
@@ -48,6 +48,7 @@
 - [[Ars Nouveau]] (4)
 - [Ars Énergistique](Ars-Energistique) (2)
 - [[Artifacts]] (1)
+- [[Assets Protector]] (1)
 - [[AzureLib]] (1)
 - [[Balm]] (2)
 - [Ben's Sharks](Bens-Sharks) (4)
@@ -96,7 +97,7 @@
 - [[Curios API]] (10)
 - [[Dark Doppelganger]] (2)
 - [[Deeper and Darker]] (3)
-- [[Distant Horizons]] (21)
+- [[Distant Horizons]] (22)
 - [Dodo's Mobs](Dodos-Mobs) (1)
 - [[Domestication Innovation]] (2)
 - [[Dungeons Delight]] (4)
@@ -123,6 +124,7 @@
 - [[Fluidium]] (2)
 - [[Flywheel]] (2)
 - [[ForgeEndertech]] (1)
+- [[Formations]] (1)
 - [[Fowl Play]] (2)
 - [[From the Shadows Reborn]] (2)
 - [[FTB Chunks]] (5)
@@ -193,6 +195,7 @@
 - [[NeoBackports]] (1)
 - [[Nether Depths Upgrade]] (1)
 - [[Occult]] (1)
+- [[Oceanic Realms]] (1)
 - [[Oculus]] (19)
 - [[Odd Accessories]] (5)
 - [Oh The Biomes We've Gone](Oh-The-Biomes-Weve-Gone) (1)
@@ -227,7 +230,7 @@
 - [[Scorched]] (1)
 - [[Scuba Gear]] (1)
 - [[Shoulder Surfing Reloaded]] (3)
-- [[Simply Swords]] (6)
+- [[Simply Swords]] (7)
 - [[Simply Swords Overhaul]] (3)
 - [[Skarrier Mobs]] (5)
 - [[Sky Arena]] (3)

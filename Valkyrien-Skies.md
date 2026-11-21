@@ -333,6 +333,8 @@ The sweep-2 column measures the whole ac-review.2 change set, which also include
 
 **Measured:** starting a new world on the dedicated server, two runs per setting on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): the server's own start time 16.0 s with the switch and 23.5 s without, launch to ready 103.0 s instead of 112.3 s. 1,132,213 isSolid answers and 228,488 collision shapes were given without building a cache; a run that compared every answer with the built cache found 0 differences in 2,131,559, and the digest of all answers equals that of a run with the helper passing through.
 
+**Fixed in 1.1.0.** Blocks with an offset function get the cache test again, so a broken block reports its error at world start, as without this control.
+
 ---
 
 ## Known upstream behaviour that is *not* changed
