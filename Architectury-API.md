@@ -27,6 +27,8 @@ Two controls for **Architectury API 9.2.14** (mod id `architectury`): events are
 
 **Measured.** **649 → 34 ns per invocation (19×)** in a 2,000,000-call JDK 17 harness. After installation, the client render-thread share of Architectury dispatch measured 0.39 %.
 
+**Since 1.1.0.1** this control steps aside, with one log line, while ModernFix 5.28.8 or later applies its own copy of the same change (ModernFix's `architectury_event_dispatch`, a BETA feature that is on only with `stability_level=BETA` in `config/modernfix-mixins.properties`). Before, both replaced the same method and Mixin kept only one of them.
+
 ---
 
 ### architectury_receiver_registration_lock

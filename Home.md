@@ -8,7 +8,7 @@ This wiki describes **every one of the 901 controls plus the separate Trackwork 
 
 | | |
 |---|---|
-| Current Forge release | **1.1.0** (2026-11-21): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.0) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). Seven new controls for world generation, the start of a world and resource loading, two of them trade-offs that ship switched off; fixes next to Chunks Fade In, Structure Essentials and Illusion and for two closed-world leaks; see [[Version history]] and [[Known conflicts and workarounds]]. |
+| Current Forge release | **1.1.0.1** (2026-11-26): [GitHub release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.0.1) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious) · [Modrinth](https://modrinth.com/mod/bons-and-furious). No new controls. Fixes a crash at start next to ModernFix 5.28.8 and later; see [[Version history]] and [[Known conflicts and workarounds]]. |
 | Requirements | Minecraft **1.20.1**, Forge **47.3.22 or newer** within 47.x (tested with 47.4.28 and 47.4.16). No mandatory mod dependencies. |
 | Contents | 901 controls: 611 optimizations, 94 fixes and 196 deliberate changes; 2 built-in data-pack function controls and 1 runtime resource repair |
 | Targets | Vanilla Minecraft and Forge plus 252 optional mods; see [[Compatibility and target versions]] |

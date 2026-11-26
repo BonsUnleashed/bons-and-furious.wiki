@@ -168,6 +168,8 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 
 **Measured:** one pass over the pack's 41 saved registries 421 ms -> 12 ms; item registry 7,307 ns and 65,882 B -> 231 ns and 184 B per registration (this PC, 5900X, workers busy; Forge 47.4.28 with ModernFix 5.27.89 and Aquamirae mixins applied)
 
+**Fixed in 1.1.0.1.** ModernFix 5.28.8 and later make the same change to these lists with a redirect of the same call (ModernFix's `mojang_registry_size`, on by default). When ModernFix's patch was applied first, Mixin refused this control's patch and the game stopped while Forge built its registries (`Specified index 0 for @ModifyArg is invalid`). The control now steps aside while ModernFix's patch is on, with one log line, and ModernFix's copy grows the lists. With 1.0.46 to 1.1.0, `forge_registry_wrapper_growth=false` avoids the crash.
+
 ---
 
 ### forge_absent_effect_remove_skip

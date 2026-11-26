@@ -1911,6 +1911,8 @@ With Collections Of Optimizations: COO's vanilla.movementCheckSlack makes the sa
 
 **Measured:** offline on the real SystemReport with the real hardware library (Ryzen 9 3900X): building a report 94.80 -> 13.76 ms and 2,956 -> 32 KB (9 rounds, interleaved, median); every line the same off and on except the live memory figures (37 lines; 156 checks, 0 failures).
 
+**Since 1.1.0.1** this control steps aside, with one log line, while ModernFix 5.28.8 or later collects the same hardware information once itself (ModernFix's `background_system_info`, a BETA feature that is on only with `stability_level=BETA` in `config/modernfix-mixins.properties`).
+
 ---
 
 ### vanilla_block_entity_ticker_compaction
