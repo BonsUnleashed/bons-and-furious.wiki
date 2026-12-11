@@ -1,6 +1,6 @@
 # Living Engineering
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Up to 1.0.19 this mod carried three controls for **Living Engineering 3.0.1** (mod id `biomancy_engineering`), a Bons addon from the same author's pack. **In 1.0.20 those three optimizations moved into Living Engineering itself (3.0.2)**, which no longer depends on Bons and Furious: the `engineering_*` keys are gone from `config/bons_and_furious.properties` (a leftover key is ignored with one warning line) and this mod no longer patches that addon. The sections below describe what the controls did, for the record; the helper classes they name left with them. [[Version history]] explains why the version number still stays below 1.1.0.
 

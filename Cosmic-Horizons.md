@@ -1,6 +1,6 @@
 # Cosmic Horizons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Cosmic Horizons 0.0.7.3** (mod id `cosmos`): when Cosmic Horizons initialises a dimension it no longer builds its planet data packet while nobody is in that dimension to receive it, and while a server starts, a dimension whose list of planet data files has not changed is not initialised again (in a new world Cosmic Horizons did that for every loaded dimension at each further dimension load). Once the server has started, every reload runs as before. Cosmic Horizons is also one of the MCreator mods that [`mcreator_shared_default_player_variables`](MCreator-mods#mcreator_shared_default_player_variables) covers. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

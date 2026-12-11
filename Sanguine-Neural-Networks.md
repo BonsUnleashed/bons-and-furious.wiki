@@ -1,6 +1,6 @@
 # Sanguine Neural Networks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Eight controls for **Sanguine Neural Networks 2.0.1 (1.2.1 for four controls)** (mod id `sanguine_networks`), four for 2.0.1 and the same four for the mod's 1.x line: a running Virtual Sacrificer works out its data model's figures once per tick instead of for every question (twice per tick in 2.0.1, up to five times in 1.x), and on the client its slot changes no longer rebuild the look of the blocks around it. Two of each are trade-offs that ship switched off: the sacrificer sends its block data only when it differs from what it last sent (an idle one sends nothing, but each packet that still goes out costs about 4 % more to build), or a running one updates nearby players when a cycle starts or ends instead of every tick (anything else that reads the client's copy, such as a tooltip mod, shows the energy and progress of the last packet). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

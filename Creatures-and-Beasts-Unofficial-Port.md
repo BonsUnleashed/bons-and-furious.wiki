@@ -1,6 +1,6 @@
 # Creatures and Beasts: Unofficial Port
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Creatures and Beasts: Unofficial Port 1.7.10** (mod id `cnb`), all server-side: cactems look for an elder, and for an elder to follow, less often, cactem elders reuse their heal search and look for dropped totems of undying less often, and friendly sporelings look for items to convert less often. All five are trade-offs that ship switched off: each one leaves out repeated searches of a large box around the mob, and at the defaults a mob can react up to half a second to two seconds later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

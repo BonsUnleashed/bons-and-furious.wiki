@@ -1,6 +1,6 @@
 # Moonlight Library
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Moonlight Library 1.20-2.16.19** (mod id `moonlight`): while a player holds an unlocked map, the game checks the map's banners for every block column it samples, thousands of times per tick, and Moonlight adds a refresh of its own block markers to each of those checks. That refresh is now skipped on maps that hold no Moonlight block marker, where it would find and change nothing; a map with any block marker refreshes exactly as before. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

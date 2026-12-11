@@ -1,6 +1,6 @@
 # Punchy
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Punchy 2.8g** (mod id `punchy`), client-side: its geo and model scans, whose tables nothing in Punchy 2.8g reads, wait until something reads them, and its debug trace around every entity render, which nothing reads either, returns at once. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

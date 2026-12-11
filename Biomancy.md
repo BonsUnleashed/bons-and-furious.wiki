@@ -1,6 +1,6 @@
 # Biomancy
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Biomancy 2.9.8.1-alpha.0 (and 2.8.19.0)** (mod id `biomancy`), server-side: queries to the spatial database that holds the shapes of its cradles, membranes and flesh veins, made on spawn checks and block ticks, reuse each dimension's name instead of building it as new text every time. On 2.8.19.0 they also reuse the database the server keeps instead of looking it up again on every query; every query sees the same results. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

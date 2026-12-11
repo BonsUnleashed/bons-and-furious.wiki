@@ -1,6 +1,6 @@
 # Marium's Soulslike Weaponry
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Marium's Soulslike Weaponry 1.4.10** (mod id `soulsweapons`): the despawn timer check (the Chungus Tonic countdown) that runs on every entity of the world on every tick reads the timer without writing "despawn_timer: 0" into every entity that has none, and its checks for Better Combat and Epic Fight, asked on every equipment lookup of every player, are answered once from Forge's mod list. Every answer stays the same; entities without a timer simply no longer carry that entry, in memory or in saved chunks. The third is a trade-off that ships switched off: an entity at 0 posture no longer works out its maximum posture on every tick (for a player on a server, that also stops a packet on every tick), but a player's posture bar stays empty until the first posture hit. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

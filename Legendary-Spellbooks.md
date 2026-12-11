@@ -1,6 +1,6 @@
 # Legendary Spellbooks
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Legendary Spellbooks 0.4.1** (mod id `legendary_spellbooks`): your game skips its search for creatures using Flameborn Drift while no player within reach spin attacks and no spell casting mob is in the world, and the trail stays the same. One is a gameplay fix that ships switched off: the Flameborn Drift trail code runs for your own player only, so a drifting player's trail is drawn once instead of once for every player your game ticks. Two are trade-offs that ship switched off: the per-creature tornado search skips its entity walk while a world holds no tornado (but every creature's tick is up to a tenth slower while one exists), and the Annihilation bonus is recomputed only after the spell powers or config factors it reads have changed (a creature whose spell power changes all the time is slower). Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

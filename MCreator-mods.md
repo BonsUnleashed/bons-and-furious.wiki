@@ -1,6 +1,6 @@
 # MCreator mods
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for mods made with MCreator. Two cover five mods: **Born in Chaos 1.7.5, Luminous Beasts 1.2.3, Rustic Engineer 1.1.2, Terramity 0.9.8 and Under the Moon 1.0.5**. One switch covers several of these mods, and each mod is checked on its own. The held-item animation handlers of Born in Chaos, Rustic Engineer, Terramity and Under the Moon return before they copy both hands, and the entity animation handlers of Born in Chaos and Luminous Beasts skip entities that are not GeckoLib entities. Since 1.0.49 a third control covers Cosmic Horizons 0.0.7.3, RealmRPG Quests 0.1.1 and 9 other MCreator mods: reading a player's variables built a new blank copy every time, even when the player had a copy; reads of the fields a blank copy holds as fixed values now share one, and give the same values. On a dedicated server it leaves Another Flashlight Mod's and Cosmic Horizons' procedures as they are, because their code names client classes. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

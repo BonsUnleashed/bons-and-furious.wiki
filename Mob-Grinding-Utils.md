@@ -1,6 +1,6 @@
 # Mob Grinding Utils
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Mob Grinding Utils 1.20.1-1.1.0** (mod id `mob_grinding_utils`): the Ender Inhibitor check made for every teleport on the server (endermen dodging, chorus fruit, shulkers) skips the chunk sections that cannot hold an active inhibitor, with the same answer and the same chunk lookups, and fans build and send their block entity data only when it changed instead of twenty times a second. The swelling body drawn over chickens fed with chicken feed is built once instead of on every frame, and the chicken fuse checks no longer give every chicken an empty Forge data tag that it keeps and saves. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

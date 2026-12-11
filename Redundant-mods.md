@@ -1,6 +1,6 @@
 # Redundant mods
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026; Collections Of Optimizations on 4 November 2026.
 

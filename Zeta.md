@@ -1,6 +1,6 @@
 # Zeta
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Zeta 1.0-24 (with Quark 4.0-460)** (mod id `zeta`), the library of Quark: in every chunk a big Quark stone cluster touches, the cluster's shape is tested before Quark's block check, which is skipped where the cluster cannot reach. The same blocks are placed in the same order. Since 1.0.49, while a structure generates, Zeta asks its block replacement functions (Quark's gold bars and variant chests) about each block from an array instead of walking a hash set, empty buckets included. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

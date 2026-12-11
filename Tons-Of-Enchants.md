@@ -1,6 +1,6 @@
 # Tons Of Enchants
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Tons Of Enchants 1.0** (mod id `tonsofenchants`): removing a Slowness, Swimmer's Boots or Enhanced Handling modifier that a player does not have no longer reports the attribute changed, so the server no longer resends the player's attributes every tick; the attribute helper looks the attribute up once instead of three times; and the client skips the Frostbite scan, whose mark only exists on the server. One is a fix: the Excavator enchantment forgets players who logged out, so they no longer stay in the server's memory until a restart. One is a trade-off that ships switched off: the 17 player tick enchantments run once per tick instead of twice, so those that act on a timer or at random (Vitality's healing, Nutrition's feeding, Hunger and others) act half as often. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

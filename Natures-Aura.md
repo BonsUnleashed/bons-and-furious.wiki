@@ -1,6 +1,6 @@
 # Nature's Aura
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Nature's Aura 39.4** (mod id `naturesaura`), a server-side fix: a chunk a player stopped watching leaves the list of chunks that wait for their aura data, so the list no longer grows with every chunk flown past. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

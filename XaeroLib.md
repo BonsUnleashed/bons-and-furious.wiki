@@ -1,6 +1,6 @@
 # XaeroLib
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **XaeroLib 1.7.3 (in Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0)** (mod id `xaerolib`), both client-side: every config read of Xaero's Minimap and World Map (100 to 250 per frame) reuses the current config profile found last, and on servers with XaeroLib and in single player also the "ignore enforcement if you may edit" answer, until something in XaeroLib's config changes or, for that answer, a world is loaded or left. Every answer is the one XaeroLib would give; the second switch relies on the first and stands aside while it is off. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

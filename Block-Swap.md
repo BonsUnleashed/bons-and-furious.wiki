@@ -1,6 +1,6 @@
 # Block Swap
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Block Swap 5.0.0.0** (mod id `blockswap`), server-side: with its `retro_gen` option on, Block Swap first checks which block states each 16-block section of an old chunk holds, skips the sections with nothing to swap and looks closely only where a swap target sits, instead of looking up all 98,304 positions of the chunk one by one. The same blocks are swapped in the same order; nothing changes while `retro_gen` is off. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

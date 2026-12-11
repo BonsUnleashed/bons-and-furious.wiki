@@ -1,6 +1,6 @@
 # Caster Curios Bonus
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Caster Curios Bonus 1.20.1-1.1.1** (mod id `caster_curios_bonus`), both gameplay fixes that ship switched off: the Eureka charm and the Mind to Matter necklace refresh every wearer on its own countdown, where the one countdown they share for the whole game can leave every wearer but one without a refresh. The necklace's health bonus can also be left to the server alone, instead of your game also working it out from its own copy of your max mana and its own config. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

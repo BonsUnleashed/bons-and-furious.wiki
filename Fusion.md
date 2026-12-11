@@ -1,6 +1,6 @@
 # Fusion
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three client-side controls for **Fusion 1.3.14+a** (mod id `fusion`), two of them added in 1.0.26: chunk-layer checks read the layer id Forge already stores on every render type, and connected-texture lookups compare blocks by identity and hash each connection key once. Since 1.0.50 the third lets [`embeddium_hidden_block_skip`](Embeddium#embeddium_hidden_block_skip) recognise Fusion's models (connected textures, the empty model and block-model modifiers), so chunk meshing also leaves out the blocks of those models that show no face; it does nothing without that switch. The separate BonsFusion mod is not part of this JAR. Another Fusion build is left untouched with one `WARN` line.
 

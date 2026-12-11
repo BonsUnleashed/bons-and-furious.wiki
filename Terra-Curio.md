@@ -1,6 +1,6 @@
 # Terra Curio
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Terra Curio 0.2.0 (0.1.13 for two controls)** (mod id `terra_curio`; Terra Curio 0.1.13 still used the mod id `confluence`, and two of the controls are for that build): its attribute replacement table, asked about every living entity on every tick on the client and the server, answers from a copy made once it is filled, without taking its lock, so in single player the two threads no longer wait for each other. When a hostile mob picks the only player of a level as its new target, the search for a player in reach with more aggro is left out, since it could only find that same player. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # FTB XMod Compat
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **FTB XMod Compat 2.1.3** (mod id `ftbxmodcompat`), client-side: with Waystones installed, it adds every waystone the player knows in the current dimension to FTB Chunks' minimap and large map, and the minimap draws each one on its rim on every frame, however far away it is. It is a trade-off that ships switched off: with it on, Waystones markers no longer show on FTB Chunks' maps and the large map's teleport on a marker is gone, while the waystones themselves, teleporting through them and every other map icon stay as they are. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

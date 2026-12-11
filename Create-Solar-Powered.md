@@ -1,6 +1,6 @@
 # Create: Solar Powered
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Create: Solar Powered 1.2.6** (mod id `createsolar`), client-side: its goggles check looks up Create's goggles class and method once and reuses the answer, instead of looking them up by reflection on every frame. Create 6 has no such method, so every frame ended in an error with a full stack trace that the mod caught and ignored; the screen stays exactly as it was. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

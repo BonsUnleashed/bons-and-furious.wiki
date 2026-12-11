@@ -1,6 +1,6 @@
 # Projectile Damage Attribute
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Projectile Damage Attribute 3.2.3+1.20.1** (mod id `projectile_damage`), server-side: for every arrow it spawns (three per shot with multishot), the mod no longer puts the shooter's weapon modifiers on again when the shooter already holds every one of them unchanged, which leaves out an attribute recompute, an attribute update packet and, with Apothic Attributes, a pair of value-change events. Any difference re-applies them as before. Because the held modifiers keep their order, a value can differ from the shipped one in its last bit. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

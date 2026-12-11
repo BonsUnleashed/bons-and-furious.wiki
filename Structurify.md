@@ -1,6 +1,6 @@
 # Structurify
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Structurify 2.0.34+mc1.20.1** (mod id `structurify`): its height cache no longer keeps unloaded chunks in memory, structure-set settings are looked up with one map walk, and each checked structure start is remembered once instead of four times. Since 1.0.49 the terrain heights its structure checks sample are kept in a small fixed table per thread instead of a linked map, with no new objects on a hit. A trade-off that ships switched off returns a structure set's filtered list at once while it cannot have changed, instead of copying and comparing the set's list for every chunk, so during a `/reload` a structure check already running on another thread may still see the list from before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

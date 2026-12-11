@@ -1,6 +1,6 @@
 # Scorched Guns
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Scorched Guns 0.5.5** (mod id `scguns`): a wounded Adjudicator that leaps aside no longer stops the whole server for 0.4 s; the dodge ends exactly as before, in the same tick. Only the Scorched Guns timers that count real time (fire rate, spread and barrel heat of players' guns) see 0.4 s less pass, as on any faster server. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Enigmatic Addons
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Enigmatic Addons 1.2.7 (1.2.6 the same)** (mod id `enigmaticaddons`): an entity with no frozen ticks skips the freezing checks and the Frost Protection lookup that Enigmatic Addons runs for every living entity on every tick, since neither can change anything for it. The Annihilating Sword's tick handler, which removes the sword's attack speed bonus from every living entity on every tick, builds that bonus once and reuses it instead of building it anew each time. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

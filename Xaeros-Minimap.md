@@ -1,6 +1,6 @@
 # Xaero's Minimap
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Xaero's Minimap 26.6.0** (mod id `xaerominimap`), all client-side and all trade-offs that ship switched off: the radar lists are not rebuilt while the minimap is hidden, their rebuild runs right after the frame instead of inside the client tick, the minimap picture is redrawn at most a set number of times per second (60 by default), and an element pass that drew nothing waits for the next client tick. The trades: other mods see empty radar lists while the minimap is hidden, radar dots move one frame later on frames that run a tick, the picture changes at most that many times per second, and a waypoint or dot coming into view can appear up to 50 ms later. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # MmmMmmMmmMmm
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **MmmMmmMmmMmm 1.20-2.0.12** (mod id `dummmmmmy`): animals stop searching for scarecrow dummies to flee from, and monsters for decoy dummies to attack, while their level holds no target dummy; scarecrows and decoys work exactly as before. It works through [`vanilla_goal_class_presence_gate`](Minecraft#vanilla_goal_class_presence_gate). The other two keep damage numbers from throwing errors inside the damage code: the message is built only when the mod's settings say someone gets it (with damage numbers off, the default, nothing is built), and a number for a damage type that another mod creates without registering it is sent in the mod's own "true damage" colour. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

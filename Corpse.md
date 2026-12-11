@@ -1,6 +1,6 @@
 # Corpse
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Corpse 1.20.1-1.0.23** (mod id `corpse`): every corpse checks whether its stored items are all gone with plain loops instead of four new streams on every server tick, with the same answer. One is a fix: the clean-up of expired death files that every player death starts runs on one background thread, one after another, instead of on a new thread per death, so deaths close together no longer print "file not found" and "file in use" stack traces. One is a trade-off that ships switched off: that clean-up runs at most once per interval (300 seconds by default), so expired death files can stay on disk until the first death after it. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

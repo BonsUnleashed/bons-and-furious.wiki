@@ -1,6 +1,6 @@
 # Immersive Engineering
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Immersive Engineering 10.2.0-183** (mod id `immersiveengineering`). One is a client-side fix: machine sounds no longer pile up while you wear IE's earmuffs. The other, added in 1.1.1, makes the test whether a new mineral vein would cross an existing one ask only the veins near the chunk, filed in a grid, instead of going through every vein of the dimension, a list that grows with every generated chunk. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

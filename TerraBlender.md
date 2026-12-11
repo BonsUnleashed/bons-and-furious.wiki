@@ -1,6 +1,6 @@
 # TerraBlender
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Seven controls for **TerraBlender 3.0.1.10** (mod id `terrablender`; four of them also 3.0.1.11), all world-generation controls: the surface rule is picked once per biome, and only the surface rules a chunk uses are built (since 1.0.45 also with C2ME). Since 1.0.45 stacked copies of its surface rules are skipped, and a fix stops level.dat from saving one more copy at every world open; since 1.0.46 its biome searches reuse the distances they already know, and since 1.0.47 a fix skips saved copies of its rules that need a noise no installed mod provides any more. Since 1.0.49 each world generation thread keeps its own table of region answers in front of every layer, so a spot it asked about before is answered without the lock that all generation threads share. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

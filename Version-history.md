@@ -1,6 +1,10 @@
 # Version history
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+
+## 1.1.2+mc1.21.1, 2026-12-11 (Minecraft 1.21.1 / NeoForge)
+
+Port of Bons and Furious 1.1.2: 567 of 909 controls, three added (165 retired on this port, 175 without a 1.21.1 target, two new in Forge 1.1.2 not in this port). Java 21 and NeoForge 21.1.252 or newer. New: additions in the terrain graph borrow their work array; Immersive Engineering's test for crossing mineral veins asks a grid instead of every vein; Distant Horizons looks up LOD textures without waiting for a lock. Fixes: the draw batch cache also sees other mods' MixinExtras injectors; terms that can give NaN keep the original fill; Formations forgets a stopped world; controls step aside next to Vanilla Backport, tiefbau and ModernFix 5.28; switches whose target build changed since the last port say whether they still apply. Dedicated-server and client checks passed. The public source rebuilds the release JAR exactly. No Minecraft 1.21.1 speed benchmark. [[Minecraft 1.21.1 NeoForge]] · [Release](https://github.com/BonsUnleashed/bons-and-furious/releases/tag/v1.1.2%2Bmc1.21.1).
 
 ## 1.1.0+mc1.21.1, 2026-11-21 (Minecraft 1.21.1 / NeoForge)
 

@@ -1,6 +1,6 @@
 # Composite Material
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Composite Material 1.3.0** (mod id `composite_material`): every time any creature heals, and mobs that regenerate heal every tick, Composite Material searches 16 blocks around it for every living thing to find players blocking with the Dungeon Shield. The search is now skipped while no player in the world is using the Dungeon Shield; heals, sounds and cancelled heals are unchanged. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

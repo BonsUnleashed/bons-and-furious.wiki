@@ -1,6 +1,6 @@
 # Blood Magic
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Three controls for **Blood Magic 3.3.8-50** (mod id `bloodmagic`): in furnace mode, the alchemical reaction chamber finds its smelting recipe through Bons and Furious' cooking recipe index instead of walking every smelting recipe of the pack on every tick. On the server, chambers reuse one copy of the ARC recipe list per recipe table instead of copying it on every ask, and master routing nodes check the connections of networks of 16 nodes or more with a hash set, with the same search and answers. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

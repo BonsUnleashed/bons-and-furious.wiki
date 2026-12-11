@@ -1,6 +1,6 @@
 # Photon
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Photon 1.1.17** (mod id `photon`), all client-side: Photon's map of block effects drops the empty entries that ended effects leave behind, where it used to grow by about 140 bytes for every such block position until you changed dimension. On the render thread, billboard particles and trail ribbons reuse the vectors they used to build anew on every frame, and particles without a light module reuse their light position while they stay in one block; Photon draws the same vertices with the same light. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

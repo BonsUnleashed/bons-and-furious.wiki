@@ -1,6 +1,6 @@
 # Integrated Villages
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Integrated Villages 1.3.2** (mod id `integrated_villages`), server-side: the processor that swaps a village placeholder for a random workstation adds the whole candidate set to one shared list for every workstation it places, so the list grows for as long as the server runs, and two world generation threads using it at once can throw an error out of chunk generation. With the switch each placement builds and picks from a list of its own, and every candidate keeps the same chance. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

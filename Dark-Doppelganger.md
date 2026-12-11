@@ -1,6 +1,6 @@
 # Dark Doppelganger
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **DarkDoppelganger 9.9.0** (mod id `darkdoppelganger`): on every frame, each boss bar's name is checked piece by piece for the "Dark Doppelganger" prefix as it is read, instead of being turned into a new text string first. A gameplay fix that ships switched off adds each minion the Dark Doppelganger summons to the world once instead of twice, so mods that react to a mob joining the world see it join once and the "UUID of added entity already exists" warning goes away. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

@@ -1,6 +1,6 @@
 # Touch'n Motion
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Touch'n Motion 1.0.4** (mod id `touch_n_motion`), both client-side: its floor raycasts (up to 289 per balance step) and step raycasts walk the same blocks with Minecraft's own ray walk and one collision context per player and frame, without a clip context each and without reading fluids they ignore. The second switch, which needs the first, gives the wall, support and crouch probes the same path and lets the floor probes of one frame read each block and its shape once. Every hit is the same; neither switch is applied with Valkyrien Skies installed. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

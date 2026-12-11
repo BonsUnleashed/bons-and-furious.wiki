@@ -1,6 +1,6 @@
 # Celestial Enchantments
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Celestial Enchantments 1.3.7** (mod id `celestial_enchantments`): every fourth tick it builds seven lists of the enchantments on each living creature's six equipment slots to find the ones that act each tick, even when nothing the creature wears is enchanted. The work is now skipped when no slot holds an item with data, cut short when the first list holds none of its enchantments, and the lists of slots whose item has no data are left out; the same enchantments act. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

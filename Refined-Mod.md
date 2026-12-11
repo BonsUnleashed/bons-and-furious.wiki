@@ -1,6 +1,6 @@
 # Refined Mod
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Five controls for **Refined Mod 1.1.6** (mod id `refined_mod`): clients leave it to the server to put out fire and turn lava into cobblestone around a tidal wave, so they no longer write made-up air or cobblestone blocks, at their own interpolated wave position, that stay on screen until the block is next updated. Two are gameplay fixes that ship switched off: a level 1 Hunter's Mark no longer lowers the damage of the marked hits once the caster's spell power is above 2, and a storm blade whose caster is gone vanishes at its first hit instead of sending sparks and hitting again every tick until its second of life is over. Two are trade-offs that ship switched off: an option for server admins stops tidal waves from putting out fire and turning lava into cobblestone, and a wave looks for fire and lava again only after it enters a new block, so fire or lava that appears beside a wave still standing in one block is left until it moves on. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

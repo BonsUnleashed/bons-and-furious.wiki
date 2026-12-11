@@ -1,6 +1,6 @@
 # Easy Villagers
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Easy Villagers 1.20.1-1.1.39** (mod id `easy_villagers`): its trader, auto trader, farmer, breeder and iron farm blocks with a villager inside mark themselves changed on every tick, even when only the villager's age counter moved, and each mark flags the chunk for saving and updates the comparators around the block. It is a trade-off that ships switched off: with it on, that idle mark runs once every few ticks (20 by default, adjustable), so nearby comparators hear it later and a chunk saved in between can keep a villager's age counter up to one interval behind, while marks after real work, such as a trade, a crop or an inventory change, are untouched. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

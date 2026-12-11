@@ -1,6 +1,6 @@
 # Too Many Glyphs
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Too Many Glyphs 1.20.1-2.3.2.12345** (mod id `toomanyglyphs`), client-side: the beams of the Ray and Chaining glyphs share a budget of ray particles per client tick (1,024 by default), so a Chaining cast that links 64 blocks no longer asks your client for about four thousand particles at once. It is a trade-off that ships switched off: on a tick over the budget the last beams are not drawn; the spell still hits everything it hit before. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

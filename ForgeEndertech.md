@@ -1,6 +1,6 @@
 # ForgeEndertech
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **ForgeEndertech 11.1.6.0** (mod id `forgeendertech`), the library of AdLods and the other EnderTech mods: while a server starts, each of its config files is read from disk once, and ForgeEndertech's own parser gets the same bytes at every later load of that file during the start. ForgeEndertech rebuilds its table of biome winds every time a dimension loads, from every file of `config/forgeendertech/Biomes`, and loads each file twice. A file it saves, or one that failed to load, is read from disk again, and nothing is kept once the server has started. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

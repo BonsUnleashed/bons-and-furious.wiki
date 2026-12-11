@@ -1,6 +1,6 @@
 # AzureLib
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **AzureLib 3.0.13** (mod id `azurelib`), client-side: an animation value that cannot be a number goes to AzureLib's own formula parser without first throwing an exception with a full stack trace. It is the same change as [`molang_number_precheck`](GeckoLib#molang_number_precheck) makes for GeckoLib. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

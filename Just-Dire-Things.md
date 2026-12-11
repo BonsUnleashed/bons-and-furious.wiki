@@ -1,6 +1,6 @@
 # Just Dire Things
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **Just Dire Things 1.1.11** (mod id `justdirethings`), both client-side: the per-frame search for machines with their area preview switched on walks each nearby chunk's own list of block entities instead of copying it first, and draws the same previews. The second is a trade-off that ships switched off: a chunk that held no machine with its preview on is looked at again only once a second, so a preview switched on, or a newly placed machine with its preview on, can take up to a second to appear. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

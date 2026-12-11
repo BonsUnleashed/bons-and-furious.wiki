@@ -1,6 +1,6 @@
 # Farmer's Delight
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Four controls for **Farmer's Delight 1.20.1-1.3.4** (mod id `farmersdelight`): tool-action ingredients scan the item registry once per action and recipe load instead of once each, and the HUD listeners reuse their overlay lookup. Since 1.0.45 baskets look for items without rebuilding boxes and streams. Since 1.0.49 the client's copies of the animals it tempts with its food, such as horses and rabbits, no longer get a tempt goal when they come into view, since goals never run on the client; the server adds its goals as before. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

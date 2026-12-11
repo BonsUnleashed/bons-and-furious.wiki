@@ -1,6 +1,6 @@
 # Goety Awaken
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Goety Awaken 1.3.9.4** (mod id `goetyawaken`), client-side: the four searches its client effects run on every frame, for the Nameless One's fog and fog colour and for the beams of Sorcerer Servants and Bound Sorcerers, skip their walk over the creatures within 64 blocks while the world holds none of those creatures. With one anywhere in the world the searches run in full. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

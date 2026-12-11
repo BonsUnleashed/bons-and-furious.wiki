@@ -1,6 +1,6 @@
 # Patchouli
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 One control for **Patchouli 1.20.1-84.1-FORGE** (mod id `patchouli`): the question of which guide book the item in your main hand belongs to, asked on every frame for the "open the book" hint and by item tooltips, is answered from an index of the loaded books' items instead of comparing the item with every loaded book in turn. The index is rebuilt whenever Patchouli loads or replaces a book, so the answer is always the same book, or none. The switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 

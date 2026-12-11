@@ -1,6 +1,6 @@
 # T.O Magic 'n Extras
 
-> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
+> **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
 Two controls for **T.O Magic 'n Extras 6.3.0** (mod id `traveloptics`), both trade-offs that ship switched off: its Blackout and Casting effects are looked up only on Iron's Spells' spell-casting mobs, the only ones it acts on, and the curio walk for its Sigil of the Spider Sorcerer is left out for entities without Spider Aspect. The same casts are cancelled and the same entities climb; each switch saves time on most entities and costs a little more on some others. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
