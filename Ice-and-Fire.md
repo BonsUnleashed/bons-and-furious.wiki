@@ -233,6 +233,8 @@ With Collections Of Optimizations: COO's iafdragonfix.structureDens makes the sa
 
 **Ships switched off.** Set the key to `true` to use it.
 
+**Since 1.1.2** this switch steps aside next to Sannan's Dragons 1.1.0, which keeps dragon caves away from its citadels in the method that the dens of this switch do not call.
+
 ---
 
 ### iceandfire_structure_dens_cave_spawn_distance

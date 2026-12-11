@@ -168,6 +168,8 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 
 **Fixed in 1.1.0.** Next to Chunks Fade In (and Chunk Animator's Embeddium compat), freshly loaded chunks could stay half transparent while the camera stood still: this control replayed remembered draw commands instead of running Embeddium's command fill, where those mods advance their fade. It now steps aside next to them, with one log line, and stands down whenever another mod has changed that method.
 
+**Changed in 1.1.2.** The check that makes this control stand down when another mod changes Embeddium's command fill now also sees changes made with MixinExtras hooks (`@WrapOperation`, `@ModifyExpressionValue`, `@WrapWithCondition` and the like), which Mixin applies after the check had looked. Chunks Fade In 3.0.27 changes the method that way; until now only its own compatibility row made the control step aside next to it.
+
 ---
 
 ### embeddium_merged_draws

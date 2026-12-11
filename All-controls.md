@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.1.0.1, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.1.2, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 The rows are in one table, sorted by mod: Minecraft first, then Forge, then the other mods by name. The Target column names the mod and the version it was tested with; the number of controls and the tested build of each mod are on [[Compatibility and target versions]].
 
@@ -25,6 +25,8 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_armor_layer_bake_reuse`](Minecraft#vanilla_armor_layer_bake_reuse) | Minecraft 1.20.1 on Forge 47.4.28 | CLIENT | 1.0.49 | change |
 | [`vanilla_attribute_instance_fast_lookup`](Minecraft#vanilla_attribute_instance_fast_lookup) | Minecraft 1.20.1 (Radium's attribute map too) | BOTH | 1.0.49 | opt |
 | [`vanilla_background_level_dat`](Minecraft#vanilla_background_level_dat) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_background_save_direct_recorder`](Minecraft#vanilla_background_save_direct_recorder) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
+| [`vanilla_background_save_file_waits`](Minecraft#vanilla_background_save_file_waits) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
 | [`vanilla_background_saves`](Minecraft#vanilla_background_saves) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_beardifier_influence_bounds`](Minecraft#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
 | [`vanilla_biome_fiddle_mask`](Minecraft#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
@@ -53,6 +55,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_cooking_recipe_item_index`](Minecraft#vanilla_cooking_recipe_item_index) | Minecraft 1.20.1 on Forge 47.4.28 | BOTH | 1.0.49 | opt |
 | [`vanilla_cursor_counters`](Minecraft#vanilla_cursor_counters) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_data_merge_unchanged`](Minecraft#vanilla_data_merge_unchanged) | Minecraft 1.20.1 data commands | BOTH | 1.0.0 | opt |
+| [`vanilla_density_add_scratch`](Minecraft#vanilla_density_add_scratch) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
 | [`vanilla_density_zero_term_skip`](Minecraft#vanilla_density_zero_term_skip) | Minecraft 1.20.1 | BOTH | 1.1.0 | opt |
 | [`vanilla_effect_refresh_modifier_keep`](Minecraft#vanilla_effect_refresh_modifier_keep) | Minecraft 1.20.1 (Forge 47.4.28) | SERVER | 1.0.49 | opt |
 | [`vanilla_entity_class_count_layer`](Minecraft#vanilla_entity_class_count_layer) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
@@ -83,6 +86,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_mob_class_warmup`](Minecraft#vanilla_mob_class_warmup) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.35 | opt |
 | [`vanilla_model_bone_lookup`](Minecraft#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
 | [`vanilla_model_bone_lookup_memo`](Minecraft#vanilla_model_bone_lookup_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | change |
+| [`vanilla_model_variant_state_index`](Minecraft#vanilla_model_variant_state_index) | Minecraft 1.20.1 | CLIENT | 1.1.2 | opt |
 | [`vanilla_movement_check_slack`](Minecraft#vanilla_movement_check_slack) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
 | [`vanilla_multiface_face_loop`](Minecraft#vanilla_multiface_face_loop) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
 | [`vanilla_noise_column_cache`](Minecraft#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
@@ -330,6 +334,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`distanthorizons_rough_surface_xz_cache`](Distant-Horizons#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_save_folder_weak_keys`](Distant-Horizons#distanthorizons_save_folder_weak_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_sql_script_lookup_index`](Distant-Horizons#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
+| [`distanthorizons_texture_registry_reads`](Distant-Horizons#distanthorizons_texture_registry_reads) | Distant Horizons 3.3.2 | CLIENT | 1.1.1 | opt |
 | [`distanthorizons_tint_neighbour_index`](Distant-Horizons#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
 | [`distanthorizons_unlocked_byte_stream`](Distant-Horizons#distanthorizons_unlocked_byte_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_unlocked_output_stream`](Distant-Horizons#distanthorizons_unlocked_output_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.36 | opt |
@@ -339,6 +344,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`dodosmobs_shake_scan_presence_gate`](Dodos-Mobs#dodosmobs_shake_scan_presence_gate) | Dodo's Mobs 1.0.1 beta | CLIENT | 1.0.49 | opt |
 | [`domesticationinnovation_enchant_id_compare`](Domestication-Innovation#domesticationinnovation_enchant_id_compare) | Domestication Innovation 1.7.1 | BOTH | 1.0.49 | opt |
 | [`domesticationinnovation_tame_type_memo`](Domestication-Innovation#domesticationinnovation_tame_type_memo) | Domestication Innovation 1.7.1 | BOTH | 1.0.49 | opt |
+| [`dungeonnowloading_search_lazy_pieces`](Dungeon-Now-Loading#dungeonnowloading_search_lazy_pieces) | Dungeon Now Loading 2.2 | BOTH | 1.1.1 | opt |
 | [`dungeonsdelight_monster_effect_lookup`](Dungeons-Delight#dungeonsdelight_monster_effect_lookup) | Dungeons Delight 1.2.10 and 1.3.1 | BOTH | 1.0.49 | opt |
 | [`dungeonsdelight_tenacity_per_player_interval`](Dungeons-Delight#dungeonsdelight_tenacity_per_player_interval) | Dungeons Delight 1.2.10 and 1.3.1 | SERVER | 1.0.49 | change |
 | [`dungeonsdelight_tenacity_zero_interval_guard`](Dungeons-Delight#dungeonsdelight_tenacity_zero_interval_guard) | Dungeons Delight 1.2.10 and 1.3.1 | BOTH | 1.0.49 | fix |
@@ -492,6 +498,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`immersiveaircraft_vehicle_trace_gate`](Immersive-Aircraft#immersiveaircraft_vehicle_trace_gate) | Immersive Aircraft 1.1.8 | BOTH | 1.0.46 | opt |
 | [`immersivearmors_steampunk_item_identity`](Immersive-Armors#immersivearmors_steampunk_item_identity) | Immersive Armors 1.6.1 | CLIENT | 1.0.49 | opt |
 | [`ie_multiblock_sound_replaced`](Immersive-Engineering#ie_multiblock_sound_replaced) | Immersive Engineering 10.2.0-183 | CLIENT | 1.0.30 | fix |
+| [`immersiveengineering_vein_overlap_grid`](Immersive-Engineering#immersiveengineering_vein_overlap_grid) | Immersive Engineering 10.2.0-183 | BOTH | 1.1.1 | opt |
 | [`immersiveoptimization_be_priority_front_cache`](Immersive-Optimization#immersiveoptimization_be_priority_front_cache) | Immersive Optimization 0.2.0 | CLIENT | 1.0.49 | opt |
 | [`immersiveweathering_area_scan_table`](Immersive-Weathering#immersiveweathering_area_scan_table) | Immersive Weathering 1.20.1-2.0.5 | SERVER | 1.0.49 | opt |
 | [`immersiveweathering_fluid_generator_lean`](Immersive-Weathering#immersiveweathering_fluid_generator_lean) | Immersive Weathering 1.20.1-2.0.5 | SERVER | 1.0.49 | opt |
@@ -750,6 +757,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`sanguinenetworks_sync_relevant_only`](Sanguine-Neural-Networks#sanguinenetworks_sync_relevant_only) | Sanguine Neural Networks 2.0.1 | SERVER | 1.0.49 | change |
 | [`sanguinenetworks_tick_stats_reuse`](Sanguine-Neural-Networks#sanguinenetworks_tick_stats_reuse) | Sanguine Neural Networks 2.0.1 | SERVER | 1.0.49 | opt |
 | [`scorched_sandcrab_burrow_gate`](Scorched#scorched_sandcrab_burrow_gate) | Scorched 1.1.3e | BOTH | 1.0.13 | change (function pack) |
+| [`scguns_adjudicator_dodge_no_sleep`](Scorched-Guns#scguns_adjudicator_dodge_no_sleep) | Scorched Guns 0.5.5 | BOTH | 1.1.2 | opt |
 | [`scuba_gear_generation_context`](Scuba-Gear#scuba_gear_generation_context) | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix |
 | [`shouldersurfing_camera_sweep_prefilter`](Shoulder-Surfing-Reloaded#shouldersurfing_camera_sweep_prefilter) | Shoulder Surfing Reloaded 5.2.0 | CLIENT | 1.0.49 | opt |
 | [`shouldersurfing_idle_crosshair_pick_skip`](Shoulder-Surfing-Reloaded#shouldersurfing_idle_crosshair_pick_skip) | Shoulder Surfing Reloaded 5.2.0 | CLIENT | 1.0.49 | opt |

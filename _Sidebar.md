@@ -4,7 +4,7 @@
 - [[NeoForge 1.21.1 control coverage]]
 - [[NeoForge 1.21.1 test results]]
 
-**Minecraft 1.20.1 / Forge 1.1.0.1**
+**Minecraft 1.20.1 / Forge 1.1.2**
 
 - [[Home]]
 - [[Installation and configuration]]
@@ -26,7 +26,7 @@
 
 **Controls by mod**
 
-- [[Minecraft]] (118)
+- [[Minecraft]] (122)
 - [[Forge]] (12)
 - [[Ad Astra]] (1)
 - [Adam's Ars Plus](Adams-Ars-Plus) (4)
@@ -97,9 +97,10 @@
 - [[Curios API]] (10)
 - [[Dark Doppelganger]] (2)
 - [[Deeper and Darker]] (3)
-- [[Distant Horizons]] (22)
+- [[Distant Horizons]] (23)
 - [Dodo's Mobs](Dodos-Mobs) (1)
 - [[Domestication Innovation]] (2)
+- [[Dungeon Now Loading]] (1)
 - [[Dungeons Delight]] (4)
 - [[Duplicationless]] (1)
 - [[Dynamic Trees]] (3)
@@ -146,7 +147,7 @@
 - [[ImmediatelyFast]] (3)
 - [[Immersive Aircraft]] (2)
 - [[Immersive Armors]] (1)
-- [[Immersive Engineering]] (1)
+- [[Immersive Engineering]] (2)
 - [[Immersive Optimization]] (1)
 - [[Immersive Weathering]] (6)
 - [[Industrial Foregoing]] (1)
@@ -228,6 +229,7 @@
 - [Sake's Structures](Sakes-Structures) (1)
 - [[Sanguine Neural Networks]] (8)
 - [[Scorched]] (1)
+- [[Scorched Guns]] (1)
 - [[Scuba Gear]] (1)
 - [[Shoulder Surfing Reloaded]] (3)
 - [[Simply Swords]] (7)

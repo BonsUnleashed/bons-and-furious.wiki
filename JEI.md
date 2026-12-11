@@ -56,6 +56,8 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 
 **Measured:** offline on JEI's own classes, 2,324,956 checks (2.3 million searches over name, tooltip, mod and tag indexes and 154 edge-case sets) identical, incl. the internal map layout; with 1.5 us of tooltip work per word the 487,810-word tooltip index took 1,199 -> 845 ms in total and its final build step 398 -> 23 ms (loaded machine).
 
+**Since 1.1.2.** JEI 15.74 and newer no longer have the search index this control prepares, so on those builds this control stands down with one `INFO` line (`fixed upstream in jei 15.74.0.229, stands down`). On older builds it works as before.
+
 ---
 
 ### jei_sort_index_keys
@@ -93,6 +95,8 @@ JEI kept the ItemStack of every listed or indexed ingredient in one shared cache
 **JEI: read tooltip search words without regex matching or temporary split arrays.** Formatting codes and spaces are scanned directly, producing the same search words in the same set order. Tooltip callbacks, component text and JEI's locale conversion stay on their original thread and run afresh. Dynamic tooltips, language changes, repeated spaces and leading empty words retain JEI's original behavior. Since 1.0.34 every tooltip line is read with the same type check as JEI's own method (1.0.33 refused a line of plain formatted text that JEI itself accepts).
 
 **Measured:** 20,000 randomized tooltip lists across four locales matched the original transformed JEI method. A focused worker measurement of 30,000 lines took 7.86 ms instead of 12.40 ms, not a whole-pack timing.
+
+**Since 1.1.2.** JEI 15.74 and newer no longer split tooltip lines into words, so on those builds this control stands down with one `INFO` line (`fixed upstream in jei 15.74.0.229, stands down`). On older builds it works as before.
 
 ---
 
@@ -138,6 +142,8 @@ With Collections Of Optimizations (tested 5.1, client): its option jei.weakUnsup
 
 **Measured:** bug reproduced on the real classes: with the switch off 3 of 3 old worlds stay reachable after three new players, with it on 0 of 3; 17,040 answers over 80 call sequences identical; shadow mode 6,208,069 checks, 0 differences; a repeat lookup 14.4 ns before and 13.6 ns after (Core Ultra 9 285K).
 
+**Since 1.1.2.** JEI 15.75 and newer no longer keep the set of unsupported menus that this control holds weakly, so on those builds this control stands down with one `INFO` line (`fixed upstream in jei 15.75.0.244, stands down`). On older builds it works as before.
+
 ---
 
 ### jei_anvil_menu_player_release
@@ -152,6 +158,8 @@ With Collections Of Optimizations (tested 5.1, client): its option jei.weakUnsup
 
 **Measured:** offline on JEI's own classes, 15.71 and 15.59 (Core Ultra 9 285K): after 6 dimension changes the first player and world stayed in memory as shipped (1 of 6), 0 with the switch; anvil costs and results identical in every step without a game mode change; a level cost lookup 7.2-7.8 ns as shipped and 7.0-7.9 ns now when nothing changed, about 5.2 us either way when the anvil has to recompute.
 
+**Since 1.1.2.** JEI 15.75 and newer release their fake anvil menu themselves when the player respawns or changes dimension, so on those builds this control stands down with one `INFO` line (`fixed upstream in jei 15.75.0.244, stands down`). On older builds it works as before.
+
 ---
 
 ### jei_grindstone_menu_player_release
@@ -165,3 +173,5 @@ With Collections Of Optimizations (tested 5.1, client): its option jei.weakUnsup
 **Idea:** ours
 
 **Measured:** offline on JEI's own classes, 15.71 and 15.59 (Core Ultra 9 285K), together with the anvil switch: the old player and world released after the first dimension change; JEI's next start builds the menu for the current player.
+
+**Since 1.1.2.** JEI 15.75 and newer release their fake grindstone menu themselves when the player respawns or changes dimension, so on those builds this control stands down with one `INFO` line (`fixed upstream in jei 15.75.0.244, stands down`). On older builds it works as before.

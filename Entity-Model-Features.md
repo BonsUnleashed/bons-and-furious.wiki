@@ -32,6 +32,8 @@ Ten controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`
 
 **Measured.** 69 → 10 ns per rendered block entity; 0.19 % of the render thread in a storage-heavy client profile.
 
+**Since 1.1.2.** Entity Model Features 3.3.16 and newer keep the block entity type string themselves, so on those builds this control stands down with one `INFO` line (`fixed upstream in entity_model_features 3.3.16, stands down`). On older builds it works as before.
+
 ---
 
 ### emf_hierarchical_id_memo
@@ -111,6 +113,8 @@ EMF compiles every animated entity model variant into bytecode at each resource 
 With Collections Of Optimizations: COO's emf.dropZeroAngerEntries makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** 10,000 calm neutral mobs drawn once leave 10,000 entries before and 0 after; 200 random sequences gave 80,000 identical anger-time results (Core Ultra 9 285K).
+
+**Since 1.1.2.** Entity Model Features 3.3.13 and newer remove an ended entry themselves (Entity Model Features pull request 611), so on those builds this control stands down with one `INFO` line (`fixed upstream in entity_model_features 3.3.13, stands down`). On older builds it works as before.
 
 ---
 

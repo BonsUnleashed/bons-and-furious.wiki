@@ -55,6 +55,8 @@ Six controls for **Create 6.0.8** (mod id `create`). Four were added in 1.0.30: 
 
 **Measured:** an idle poll of an empty chest 887 -> 576 ns, of a chest with 3 stacks 794 -> 296 ns; 60,000 extraction cases on 13 inventory kinds identical (results, contents, predicate and handler call logs)
 
+**Fixed in 1.1.2.** Create: Andesite Abound and Create: Wheels Upon Chairs replace Create's extraction loop in this method with their own, and this control ran Create's loop instead, so their funnels moved items in other batch sizes and an exact-amount filter could pull a different item. The control now steps aside next to them, with one log line; both already skip empty slots themselves.
+
 ---
 
 ### create_single_pass_extraction

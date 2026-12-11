@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twenty-two controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. A trade-off added in 1.1.0, which ships switched off, reads and writes LOD light values without the lock Distant Horizons takes for every single value to report its own threading bugs. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Twenty-three controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. A trade-off added in 1.1.0, which ships switched off, reads and writes LOD light values without the lock Distant Horizons takes for every single value to report its own threading bugs. Since 1.1.1 the LOD texture lookups of a client read a published copy of Distant Horizons' texture table instead of waiting for its lock. Distant Horizons 3.4.1 rewrote much of the code these controls change: there twelve keep working (`distanthorizons_c2me_direct_reads`, `distanthorizons_lod_biome_memo` and `distanthorizons_join_config_resend` accept it since 1.1.2), and eleven, `distanthorizons_texture_registry_reads` and `distanthorizons_update_queue_wait` among them, are skipped until a later release supports 3.4. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Twenty-two controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). T
 | [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_save_folder_weak_keys`](#distanthorizons_save_folder_weak_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_sql_script_lookup_index`](#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
+| [`distanthorizons_texture_registry_reads`](#distanthorizons_texture_registry_reads) | Distant Horizons 3.3.2 | CLIENT | 1.1.1 | opt |
 | [`distanthorizons_tint_neighbour_index`](#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
 | [`distanthorizons_unlocked_byte_stream`](#distanthorizons_unlocked_byte_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_unlocked_output_stream`](#distanthorizons_unlocked_output_stream) | Distant Horizons 3.3.2 | BOTH | 1.0.36 | opt |
@@ -322,10 +323,26 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 
 **Distant Horizons: light sections skip their thread-check lock.** Distant Horizons stores the light of every chunk it turns into LOD data in sections, and every single light value it reads or writes takes and releases a lock first. The lock is not there to wait for anything: when it is already taken, Distant Horizons throws an error, to catch its own code using one section from two threads at once. In this pack the lock was a fifth to a quarter of the LOD builder thread's time. With the switch the light values are read and written without the lock.
 
-**Trade-off** (off by default): a light section used from two threads at once (a Distant Horizons bug) is no longer reported with an error; the values are read and written as they would be after the check.
+**Trade-off** (off by default): a light section used from two threads at once (a Distant Horizons bug) is no longer reported with an error, and that bug can then do damage unnoticed: the section's light can collapse to one wrong value, or two threads can hand the same light array back to Distant Horizons' pool, so that two sections overwrite each other's light and the wrong light is saved into the LOD data.
 
 **Idea:** ours
 
 **Measured:** recorded with JFR while a dedicated server pregenerated squares in the Nether, on the Moon and on Mars (an otherwise idle Ryzen 9 3900X (12 cores, 32 GB)): the lock calls were 22 %, 34 % and 31 % of Distant Horizons' LOD builder thread without the switch and 0 % with it, time the thread spends building LOD data instead. No error in any run with the switch on.
 
 **Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### distanthorizons_texture_registry_reads
+
+**Since:** 1.1.1 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`TextureRegistryPublishMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_texture_reads/TextureRegistryPublishMixin.java), [`FaceTileIdsReadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_texture_reads/FaceTileIdsReadMixin.java), [`TileCountReadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_texture_reads/TileCountReadMixin.java)
+
+**Distant Horizons: LOD textures are looked up without waiting for a lock.** With textured LODs on (Distant Horizons' default), every data point of every nearby LOD section asks one shared table which textures its faces use, and the game's render thread asks the same table on every frame how many textures exist. Each question takes the table's lock. The LOD loader threads ask up to tens of thousands of times per section, so the render thread regularly waits behind them. With the switch the table also publishes its contents for readers, and these two questions read that copy instead of taking the lock. New textures are still registered under Distant Horizons' own lock and get the same numbers, and the same textures are uploaded before anything that uses them is drawn.
+
+**Idea:** ours
+
+**Measured:** a flight of 114 s over new terrain in a new world, client in this pack (about 520 mods, Tectonic terrain, C2ME) with shaders, on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB) with an RTX 3080, one run per setting: without the switch the render thread waited 13 times for 10 ms or more for this lock (0.3 s) and the LOD loader threads 1.1 s; with it nothing waited for it, and all 22.6 million lookups were answered from the published copy. Two runs that asked both ways compared 19.0 and 26.5 million lookups and found 0 differences.
+
+**On Distant Horizons 3.4.1**, which replaced the texture table this switch reads, the switch is skipped until a later release supports 3.4. It works on Distant Horizons 3.3.2, the build it was written for.

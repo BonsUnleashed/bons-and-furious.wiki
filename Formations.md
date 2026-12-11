@@ -25,3 +25,5 @@ One control for **Formations 1.0.4** (mod id `formations`), the library of Forma
 **Measured:** in a Nether square of 576 chunks in this pack (about 520 mods, Tectonic terrain, C2ME) (with Formations Nether) on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB): Formations tried 1,103 placements and the switch skipped 714 of them; recorded with JFR, Formations' placement search fell from 6.9 % to 4.9 % of the Nether's world-generation worker time (the attempts in one chunk share their column reads, so the first attempt that is kept still pays for them). A run that checked every stub found, in 1,104 Nether and 373 overworld attempts, 0 skipped attempts whose stub the biome test would have kept and 0 stubs outside their predicted column and heights.
 
 **Ships switched off.** Set the key to `true` to use it.
+
+**Fixed in 1.1.2.** A world-generation thread that outlives a world (C2ME's workers, single player) kept the biome source, climate sampler and biomes of the last closed world. They are now forgotten when the server stops.

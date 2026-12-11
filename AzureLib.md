@@ -21,3 +21,5 @@ One control for **AzureLib 3.0.13** (mod id `azurelib`), client-side: an animati
 **Idea:** ours (the GeckoLib idea of Collections Of Optimizations applied to AzureLib)
 
 **Measured:** 8,543 -> 7,752 ns per text keyframe value (80 extra frames: 10,153 -> 6,911 ns); 149,143 values identical (Core Ultra 9 285K, JDK 25)
+
+**Since 1.1.2.** AzureLib 3.2.13 and newer keep the Molang strings they parsed and no longer parse a number in this call, so on those builds this control stands down with one `INFO` line (`fixed upstream in azurelib 3.2.13, stands down`). On older builds it works as before.

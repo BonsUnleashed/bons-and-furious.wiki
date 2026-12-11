@@ -2,9 +2,9 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 564-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-One hundred and eighteen controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49, 1.0.50 and 1.1.0 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.0.50 two more world-generation controls cut repeated work while a chunk is generated: flat caches remember the columns they computed outside their chunk, and a chunk hands back its climate sampler when it is asked for it a second time. Since 1.1.0 a density term that the noise router multiplies by zero, as Tectonic's switched-off lava tunnels are, is computed only at the points where it could change the sum.
+One hundred and twenty-two controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49, 1.0.50, 1.1.0, 1.1.1 and 1.1.2 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.0.50 two more world-generation controls cut repeated work while a chunk is generated: flat caches remember the columns they computed outside their chunk, and a chunk hands back its climate sampler when it is asked for it a second time. Since 1.1.0 a density term that the noise router multiplies by zero, as Tectonic's switched-off lava tunnels are, is computed only at the points where it could change the sum. Since 1.1.1 additions in the terrain graph borrow their work array instead of allocating a new one, and two switches make the background writer's work cheaper for the server thread: a read or a direct write waits only for the queued saves of its own file, and saved data is recorded without a lock per value. Since 1.1.2 block models find the block states of each blockstate entry through an index while resources load.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (31) · [Client](#client) (25) · [Server, entities and general](#server-entities-and-general) (62)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (32) · [Client](#client) (26) · [Server, entities and general](#server-entities-and-general) (64)
 
 ---
 
@@ -32,6 +32,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
+| [`vanilla_density_add_scratch`](#vanilla_density_add_scratch) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
 | [`vanilla_density_zero_term_skip`](#vanilla_density_zero_term_skip) | Minecraft 1.20.1 | BOTH | 1.1.0 | opt |
 | [`vanilla_flat_cache_outside_columns`](#vanilla_flat_cache_outside_columns) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_noise_column_cache`](#vanilla_noise_column_cache) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
@@ -536,11 +537,27 @@ With Collections Of Optimizations: COO's vanilla.reuseNoiseChunkDensityGraph mak
 
 **Measured:** pregenerating 2 x 1,024 chunks of a new world in this pack (about 520 mods, Tectonic terrain, C2ME), where Tectonic's lava tunnels are turned off, two runs per setting on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB): 27.3 chunks/s with the switch and 25.8 without (+5.8 %), 331 instead of 362 ms of generation CPU per chunk (-8.4 %). A run that filled every qualifying addition both ways compared 17,159,703 fills bit for bit and found 0 differences.
 
+**Fixed in 1.1.2.** A term with finite bounds was taken to be finite at every point. Three shapes a data pack can write still give not-a-number at some points: a y gradient whose two heights are equal, Tectonic's invert over a range that touches zero, and a noise with an extreme scale. There the original sum is not-a-number too, and the switch gave the other side's value instead. Additions with such a term now keep the original code. None of the mods and data packs we checked has such a term.
+
+---
+
+### vanilla_density_add_scratch
+
+**Since:** 1.1.1 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`Ap2AddScratchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_zero_term/Ap2AddScratchMixin.java)
+
+**World generation: additions in the terrain graph reuse their work array.** When the terrain graph fills a block of density values, every addition in it allocates a second array for its other argument, fills it, adds it and throws it away. A terrain graph has dozens of additions, so these arrays add up to a few percent of all the memory the game allocates while it generates terrain. With the switch an addition borrows that array from a small store of its thread, cleared to zeros like a new one, and returns it afterwards. The values are computed in the same order with the same results, bit for bit.
+
+**Idea:** ours
+
+**Measured:** pregenerating 3,072 new chunks in this pack (about 520 mods, Tectonic terrain, C2ME) on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): 42.3 million additions borrowed their array and 51 arrays were created. The collector freed 68.8 to 71.0 MB per chunk with the switch (four runs) and 73.1 MB without it (one run), about 5 % less, in 67 to 69 young collections instead of 71. Generation speed did not change (32.5 to 33.1 chunks/s with it, 33.1 without). A run that marked every borrowed array found no element left unwritten in 41.8 million fills.
+
 ---
 
 ## Client
 
-These twenty-five only load on a client. Up to 1.0.48.1 `frame_pacing` was the one deliberate change among the Minecraft controls; its section explains the tradeoff. The 1.0.49 controls that ship switched off are deliberate changes too. Of the thirteen added in 1.0.49, four ship switched on: the classes the game defines in its first three minutes in a world are noted and, on the next launch, loaded in the background from the title screen; resource lookups that found nothing in archive packs are remembered; text looks up each font once instead of once per character; and the sky colour's biome blend is computed once per frame. The other nine are trade-offs that ship switched off. Per-frame time budgets for queued packets and for the light of newly received chunks, and ambient particles moved to the next frame, can make chunks, entity updates and particles appear a little later; sky and fog biome blends once per client tick can let their biome tint lag up to one tick behind the camera at a biome border; for glow layers drawn without their sort, reused armour model bakes, remembered bone positions and fewer copies of dropped item stacks, each section says what can differ.
+These twenty-six only load on a client. The newest, added in 1.1.2, indexes the block states of a block with many states once while resources load, so that each entry of its blockstate file finds its states without testing every one of them. Up to 1.0.48.1 `frame_pacing` was the one deliberate change among the Minecraft controls; its section explains the tradeoff. The 1.0.49 controls that ship switched off are deliberate changes too. Of the thirteen added in 1.0.49, four ship switched on: the classes the game defines in its first three minutes in a world are noted and, on the next launch, loaded in the background from the title screen; resource lookups that found nothing in archive packs are remembered; text looks up each font once instead of once per character; and the sky colour's biome blend is computed once per frame. The other nine are trade-offs that ship switched off. Per-frame time budgets for queued packets and for the light of newly received chunks, and ambient particles moved to the next frame, can make chunks, entity updates and particles appear a little later; sky and fog biome blends once per client tick can let their biome tint lag up to one tick behind the camera at a biome border; for glow layers drawn without their sort, reused armour model bakes, remembered bone positions and fewer copies of dropped item stacks, each section says what can differ.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -562,6 +579,7 @@ These twenty-five only load on a client. Up to 1.0.48.1 `frame_pacing` was the o
 | [`vanilla_light_poll_budget`](#vanilla_light_poll_budget) | Minecraft 1.20.1 (Forge 47.4.28) | CLIENT | 1.0.49 | change |
 | [`vanilla_model_bone_lookup`](#vanilla_model_bone_lookup) | Minecraft 1.20.1 client models | CLIENT | 1.0.21 | opt |
 | [`vanilla_model_bone_lookup_memo`](#vanilla_model_bone_lookup_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | change |
+| [`vanilla_model_variant_state_index`](#vanilla_model_variant_state_index) | Minecraft 1.20.1 | CLIENT | 1.1.2 | opt |
 | [`vanilla_order_independent_sort_skip`](#vanilla_order_independent_sort_skip) | Minecraft 1.20.1 (Forge 47.4.28); with Oculus 1.8.0 also its batched entity buffers | CLIENT | 1.0.49 | change |
 | [`vanilla_outline_edge_memo`](#vanilla_outline_edge_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_outline_style_memo`](#vanilla_outline_style_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
@@ -1000,6 +1018,20 @@ With Collections Of Optimizations: COO's vanilla.memoBiomeFogColour makes the sa
 
 ---
 
+### vanilla_model_variant_state_index
+
+**Since:** 1.1.2 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ModelBakeryVariantIndexMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/model_variant_index/ModelBakeryVariantIndexMixin.java)
+
+**Minecraft: block models find their block states through an index.** When the game reads a block's blockstate file, each "variants" entry ("facing=north,waterlogged=true") picks its block states by testing every state of the block against the entry, one property at a time. Blocks with hundreds of states and as many entries (furniture, roofs, windows; Every Compat and Stone Zone make tens of thousands of them) turn that into one of the longest loops of every resource load. With the switch the entry is still read by the game first (same errors for a broken file), then a block's states are indexed once (per property, which states hold which value) and each entry's states come from that index: the same states for every entry, found without the per-state map walks. Blocks with fewer than 16 states keep the original test.
+
+**Idea:** ours
+
+**Measured:** Core Ultra 9 285K, a 44-mod pack with Every Compat 2.9.30, Stone Zone 2.9.13, Gems Realm 2.9.9, ModernFix 5.28.9 and FerriteCore 6.0.1 (978,646 blockstate variant entries per resource load): the model loading took 20.9 s without the switch and 16.9 s with it (four alternating pairs), the whole resource load 62.1 s and 56.5 s (three pairs). A run that compared both answers for every state of every entry found 0 differences in 460,820,092.
+
+---
+
 ## Server, entities and general
 
 Block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, commands, saving and packet sending. In singleplayer the same code runs on the integrated server. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms). Since 1.0.49 attribute and cooking recipe lookups, lookups in chunk sections that hold a single block or biome, effect refreshes at the same strength, block-range walks, multiface checks, ray tests, resource id text and crash reports repeat less work; removed block entities leave the ticker list in one pass; chunks with overdue block and fluid ticks that may not tick are asked again only when something changes, not every tick; and avoid and target goals that four mod switches mark skip their entity walk while the level holds none of their kind. Entity unloading no longer skips chunks or crashes when a mod changes chunks while it runs, and a fix lets go of the closed worlds that Citadel, Opposing Force, Xaero's config library and Simply Swords kept. Of the nineteen added in 1.0.49, four are trade-offs that ship switched off: no "Flying is not enabled" kick and looser movement checks (both also give cheating clients more room), block drops that hop straight up instead of scattering, and Born in Chaos and Critters n' Crawlers mobs that skip their unchanged size refresh (a mod that changes their size through Forge's size event then sees only refreshes that change it). One is a gameplay fix that ships switched off: boats survive a fall onto land.
@@ -1010,6 +1042,8 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`mob_tick_dimension_refresh_always_skip`](#mob_tick_dimension_refresh_always_skip) | Minecraft 1.20.1 (Born in Chaos 1.7.5, Critters n' Crawlers 2.2.5) | BOTH | 1.0.49 | change |
 | [`vanilla_attribute_instance_fast_lookup`](#vanilla_attribute_instance_fast_lookup) | Minecraft 1.20.1 (Radium's attribute map too) | BOTH | 1.0.49 | opt |
 | [`vanilla_background_level_dat`](#vanilla_background_level_dat) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_background_save_direct_recorder`](#vanilla_background_save_direct_recorder) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
+| [`vanilla_background_save_file_waits`](#vanilla_background_save_file_waits) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
 | [`vanilla_background_saves`](#vanilla_background_saves) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_block_drops_centred`](#vanilla_block_drops_centred) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
 | [`vanilla_block_entity_tick_state`](#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.25 | opt |
@@ -1458,6 +1492,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 **Measured:** offline on the transformed class against the original, 90,000 random searches and 40,448 chunk reads: 29,013 searches crashed the original and now return the right sections, all others gave identical results. Ordinary searches cost the same as before (4.7 us, no allocation).
 
 **Since 1.0.48.1.** When another mod has already changed one of the two calls this control changes (it replaces the method, or changes the call itself first), the control leaves that call to the other mod and keeps its fix on the other call, with one log line naming the method and, when Mixin recorded it, the other mod's mixin. With 1.0.30 to 1.0.48 such a mod stopped world creation ("Critical injection failure ... (1/2) succeeded"); on those versions `vanilla_entity_section_x_overflow=false` avoids it.
+
+**Fixed in 1.1.2.** Terbium 0.1.0 replaces `EntitySectionStorage.forEachAccessibleNonEmptySection`, one of the two methods this control changes, and Mixin then refused this control's patch: the game stopped when a world loaded. The control now steps aside next to Terbium, with one log line, and so do six more controls whose code Terbium also changes (see [[Known conflicts and workarounds]]).
 
 ---
 
@@ -2000,3 +2036,33 @@ With Collections Of Optimizations: COO's borninchaos.skipRedundantDimensionRefre
 **Measured:** offline on Forge's Entity with real mobs (Ryzen 9 3900X): random pose, size, position and data changes with no size listener and with the pack's four size listeners (Alex's Mobs, Create, Alex's Caves): size, eye height, box and position identical to the game's, skips only for the Born in Chaos mob; a listener that starts acting is not reached for unchanged refreshes (the trade-off). One unchanged refresh of a Born in Chaos mob: 21.57 -> 20.34 ns with no size listener, 48.14 -> 20.68 ns with the pack's four listeners, 64-112 -> 0 bytes (5 child JVMs, median).
 
 **Ships switched off.** Set the key to `true` to use it.
+
+**Since 1.1.2** this switch steps aside next to Vanilla Backport (1.1.7 and 1.2.2), which resets an entity's known speed at the end of the method this switch leaves out. With the switch on, the spear charge of Vanilla Backport 1.2.2 counted the motion of Born in Chaos and Critters n' Crawlers mobs.
+
+---
+
+### vanilla_background_save_file_waits
+
+**Since:** 1.1.1 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** none of its own; the background writer of [`vanilla_background_saves`](#vanilla_background_saves) reads it.
+
+**Background saves: a read or a direct write waits only for its own file.** The background writer of vanilla_background_saves keeps the order of the game's saves, and everything that reads a file through the game's readers, or still writes one directly, first waits for the writer. Until now that wait was for everything queued. On a world with one large saved-data file the writer is busy with that file for seconds at every autosave, and the level.dat write that follows on the server thread waited for all of it: the server stood still for that time every five minutes. With the switch a read waits only for the queued saves of the file it reads, a direct write only for those of the files in the same folder (it may fill a temporary file that then replaces a file beside it), and a saved-data class that writes its own file only for that file. Every file still gets the same bytes, and every reader still finds the newest copy of the file it reads. Flushes (/save-all flush, server stop, backups), closing, renaming and deleting a world and the readers of level.dat wait for everything, as before. One difference in timing: level.dat can reach the disk before a saved-data file queued in the same autosave, so after a hard crash in that moment level.dat is the newer of the two (without the background writer it is the older one).
+
+**Idea:** ours
+
+**Measured:** a dedicated server on a copy of the reference world's settings and saved data (no terrain), whose Immersive Engineering save data lists 578,000 mineral veins (57 MB, written again at every save while new chunks add veins), on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): a save held the server thread 0.73 to 0.80 s with the switch and 1.51 to 1.54 s without it (level.dat written directly, as shipped; the second and third save of each run); the build before needed 1.56 to 1.73 s (two runs). On the reference server, a Ryzen 9 5900X with the whole world, the wait this removes was 2.4 s of each 3.6 s autosave. A run that also wrote every file the way Minecraft does compared 959 files byte for byte and found 0 differences.
+
+---
+
+### vanilla_background_save_direct_recorder
+
+**Since:** 1.1.1 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** none of its own; the background writer of [`vanilla_background_saves`](#vanilla_background_saves) reads it.
+
+**Background saves: saved data is recorded without a lock per value.** To hand a save to the background writer the server thread first writes the data to memory, through the same buffered stream Minecraft uses. Java's buffered stream takes a lock on every write, and NBT is written one value per write: for a saved-data file of tens of megabytes that is tens of millions of locks at every autosave. The recording also grew its memory by doubling from 8 KB. With the switch the recording applies the buffered stream's rule itself (what is passed on, and when), without the lock, and starts with the size the file had the last time. The writer thread replays the same list of writes into the same compressor, so the file is the same byte for byte.
+
+**Idea:** ours
+
+**Measured:** a dedicated server on a copy of the reference world's settings and saved data (no terrain), whose Immersive Engineering save data lists 578,000 mineral veins (57 MB, written again at every save while new chunks add veins), on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): the saves that write the 57 MB file again held the server thread 0.69 to 0.81 s with the switch (ten saves in five runs) and 0.78 and 0.86 s without it (two saves in one run): a small gain, at the edge of the spread on this fast processor. A run that recorded every file both ways compared 959 recordings and found them identical.

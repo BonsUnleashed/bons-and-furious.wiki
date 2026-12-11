@@ -42,6 +42,8 @@ In-game section comparisons found no differing vertex/index data. The isolated i
 
 **Since 1.0.34.** The values this control keeps on a record class are skipped by Gson. Up to 1.0.33 a mod that saves such a record with Gson failed with a `NoSuchMethodException`, because Gson asks a record for an accessor for every field it holds (reported with Dragon Mounts Remastered on Minecraft 1.21.1; no case is confirmed on Forge 1.20.1). Nothing else changes.
 
+**Since 1.1.2.** Fusion 1.3.17 and newer work out a connection key's hash once themselves, the change Fusion pull request 316 proposed, so on those builds this control stands down with one `INFO` line (`fixed upstream in fusion 1.3.17, stands down`). On older builds it works as before. Its block comparison by identity stands down with it on those builds.
+
 ---
 
 ### fusion_hidden_block_models

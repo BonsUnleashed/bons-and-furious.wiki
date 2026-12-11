@@ -24,6 +24,8 @@ Two controls for **Entity Texture Features 7.1** (mod id `entity_texture_feature
 
 **Measured.** 134 → 7 ns per call on the real classes (−95 %). The hook was 0.43 % of the render thread in a storage-heavy client profile, 0.27 % of it constructing ids.
 
+**Since 1.1.2.** Entity Texture Features 7.2.9 and newer remember a sprite's texture id themselves, so on those builds this control stands down with one `INFO` line (`fixed upstream in entity_texture_features 7.2.9, stands down`). On older builds it works as before.
+
 ---
 
 ### etf_stackless_property_exception

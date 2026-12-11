@@ -29,6 +29,8 @@ With Collections Of Optimizations: COO's celestialcore.matchStatBlockRecipe make
 
 **Ships switched off.** Set the key to `true` to use it.
 
+**Since 1.1.2** this switch steps aside next to fastvalus 9.0.0, whose recipe cache does not know the block under the item and could reuse one answer for an item on another block.
+
 ---
 
 ### celestialcore_transform_lookup_precheck

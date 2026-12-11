@@ -29,6 +29,8 @@ With Collections Of Optimizations: COO's castercuriosbonus.serverOnlyManaToHealt
 
 **Ships switched off.** Set the key to `true` to use it.
 
+**Since 1.1.2.** Caster Curios Bonus 1.1.5 and newer work out the necklace's health bonus on the server alone, so on those builds this control stands down with one `INFO` line (`fixed upstream in caster_curios_bonus 1.20.1-1.1.5, stands down`). On older builds it works as before.
+
 ---
 
 ### caster_curios_bonus_per_wearer_refresh
@@ -48,3 +50,5 @@ With Collections Of Optimizations: COO's castercuriosbonus.perPlayerCurioThrottl
 **Measured:** offline on the real classes: 700 random groups of 1 to 10 wearers, some joining and leaving, on server and client levels: switch off = the shared countdown (1,374 of 4,037 wearers never refreshed, in groups of 2, 4, 5, 6, 8 and 10); on = every wearer refreshed exactly every 20 / 10 of its own ticks (60,643 refreshes). The test of a wearer's own ticks costs about 1 ns per worn trinket tick: 21.4 -> 22.5 ns (necklace), 13.8 -> 14.4 ns (charm) (Ryzen 9 3900X)
 
 **Ships switched off.** Set the key to `true` to use it.
+
+**Since 1.1.2.** Caster Curios Bonus 1.1.5 and newer refresh Eureka and Mind to Matter on each wearer's own schedule, so on those builds this control stands down with one `INFO` line (`fixed upstream in caster_curios_bonus 1.20.1-1.1.5, stands down`). On older builds it works as before.
