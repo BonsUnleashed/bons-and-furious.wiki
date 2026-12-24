@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twelve controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Since 1.0.49 (tested on 47.4.28) listeners of tick events and world render stages that would return at once (most start with a test such as "only at the end of the tick") are not called, and every other listener runs in the same order with the same result. A trade-off that ships switched off answers a request to remove an effect an entity does not have at once, without Forge's removal event, so mods listening for removals no longer hear about such effects. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
+Sixteen controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own classes, not a mod). Five are pure equivalences on both sides (since 1.0.36 also level.dat saves that reuse unchanged registry snapshots); the render-layer memo is client-only and also covers the hook Oculus adds to the same method, and `forge_custom_payload_heap_copy` fixes a memory leak on clients that are connected to a server. Since 1.0.45 the client's mod resources are listed only from the mod files that have a namespace; since 1.0.46 registry holder lists grow in powers of two, and one control adds the table in which three capability controls of other mods keep their answers. Since 1.0.49 (tested on 47.4.28) listeners of tick events and world render stages that would return at once (most start with a test such as "only at the end of the tick") are not called, and every other listener runs in the same order with the same result. A trade-off that ships switched off answers a request to remove an effect an entity does not have at once, without Forge's removal event, so mods listening for removals no longer hear about such effects. Since 1.1.3 a mod's resource files are found through an index, the numbers of the block states are kept when a world opens with the same ones, and the texture names of worn armour are kept. Since 1.1.4 the busiest events call their listeners directly instead of walking a list; that needs Forge's event library 6.2.33 (Forge 47.4.16 and 47.4.28), and with Forge 47.4.13 and older it stays off. Four of these controls stand down on Forge 47.4.24 to 47.4.27, which make the same changes (several from our pull requests), and keep working on older builds. Forge is LGPL-2.1; none of its code is carried, the mixins hold only our own code and call the original methods.
 
 | Key | Patched | Side | Since | Result |
 |---|---|---|---|---|
@@ -18,6 +18,10 @@ Twelve controls patch **Forge 47.4.28** (47.4.16 too) itself (the loader's own c
 | [`forge_registry_wrapper_growth`](#forge_registry_wrapper_growth) | `NamespacedWrapper, NamespacedDefaultedWrapper` | BOTH | 1.0.46 | 421 → 12 ms per pass over 41 registries |
 | [`forge_absent_effect_remove_skip`](#forge_absent_effect_remove_skip) | `LivingEntity` | BOTH | 1.0.49 | 47.67 → 4.84 ns and 104 → 0 bytes per removal of an absent effect (6 listeners) |
 | [`forge_listener_prologue_guard`](#forge_listener_prologue_guard) | `ForgeEventFactory, ForgeHooks` | BOTH | 1.0.49 | living entity tick 933.6 → 722.0 ns per entity (139 listeners), client tick 1,031.6 → 910.3 ns per post (136 listeners) |
+| [`forge_armor_texture_path`](#forge_armor_texture_path) | `HumanoidArmorLayer` | CLIENT | 1.1.3 | 373 → 42 ns per texture question |
+| [`forge_delegating_resource_index`](#forge_delegating_resource_index) | `DelegatingPackResources, PathPackResources` | CLIENT | 1.1.3 | 307 → 1.2 ms for 7,590 file names |
+| [`forge_snapshot_same_state_ids`](#forge_snapshot_same_state_ids) | `GameData$ClearableObjectIntIdentityMap, GameData$BlockCallbacks` | BOTH | 1.1.3 | 401 → 7.6 ms with 4 million block states |
+| [`forge_event_direct_calls`](#forge_event_direct_calls) | `ForgeGui, ForgeHooksClient` | BOTH | 1.1.4 | 83 → 18 ns per listener; 3-5.5 % less work per frame |
 
 Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge build within 47.x is left untouched with one `WARN`.
 
@@ -35,6 +39,8 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 **What stays the same.** The layer set: in game 1,109,161 block states identical with the memo on and off, also after a fancy-graphics toggle and a shader reload; 20,757 blocks remembered, 180 leaves blocks always ask.
 
 **Measured.** 50 ns instead of 122 ns per call; the lookup was 11.7-13.9 % of chunk meshing in review 8.
+
+**Fixed in 1.1.4.** With Lionfish API installed this control had switched itself off, because it took `lionfishapi_fluid_render_event_gate`, another control of this mod, for a change by a foreign mod. It works again.
 
 ---
 
@@ -203,3 +209,65 @@ Every switch fingerprints the Forge 47.4.16 methods it touches; another Forge bu
 With Collections Of Optimizations: COO's vanilla.guardedEvents makes the same change. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** living entity tick with 139 listeners (51 that can be left out) 933.6 -> 722.0 ns per entity (-22.7 %), client tick with 136 listeners (74) 1031.6 -> 910.3 ns per post (-11.8 %), no extra allocation (Core Ultra 9 285K)
+
+---
+
+### forge_armor_texture_path
+
+**Since:** 1.1.3 · **Target:** Forge 47.4.28 (47.4.16 too) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`HumanoidArmorLayerNameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_armor_texture_path/HumanoidArmorLayerNameMixin.java)
+
+**Forge: worn armour no longer builds its texture name every frame.** For every armour piece on every mob and player, and once more for the dyed layer, Forge puts the texture name together with a slow text formatter in every frame. The switch keeps each finished name and hands it out again for the same material, layer and overlay. The item is still asked for its own texture every time, so mods that change armour textures keep working.
+
+**Idea:** Collections Of Optimizations (forge.armorTexturePathCache), idea text only; the code is ours
+
+**Measured:** outside the game, one question for a texture: vanilla armour 373 -> 42 ns and 771 -> 35 bytes, armour of mods 397 -> 104 ns and 907 -> 147 bytes (Ryzen 9 3900X); 206 -> 33 ns and 214 -> 58 ns (Core Ultra 9 285K). 156,000 questions answered the same as before.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `forge.armorTexturePathCache` is on, with one log line, because both make the same change. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### forge_delegating_resource_index
+
+**Since:** 1.1.3 · **Target:** Forge 47.4.28 mod resources (DelegatingPackResources.getResource) · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`DelegatingResourceLookupMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_delegating_index/DelegatingResourceLookupMixin.java), [`ModFilePackInvoker`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_delegating_index/ModFilePackInvoker.java)
+
+**Mod resources looked up by an index of the mod files.** Forge puts the resources of all mods in one pack. To find one file it asks every mod that has files under the same name (for "minecraft" that is dozens of mods), one after another, and a file that no mod has costs a question to all of them. With the switch the file names of those mods are read once, and Forge asks only the mods that have the file, in Forge's order. The mod that answers still serves the file. Packs that are not plain mod files are always asked.
+
+**Idea:** Collections Of Optimizations (vanilla.indexDelegatingPacks), idea text only; the code is ours
+
+**Measured:** outside the game with the 638 mod files of our test client, the 7,590 file names of Minecraft's own assets asked once on one thread, Ryzen 9 3900X: 649 -> 1.3 ms with Forge alone, 307 -> 1.2 ms with ModernFix and Fusion (Core Ultra 9 285K: 342 -> 1 ms and 141 -> 0.9 ms), plus 12 to 25 ms once to read the file names. 660,000 lookups of right and wrong names with and without the switch, and 817,520 on eight threads: the same file or the same "not there" every time.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `vanilla.indexDelegatingPacks` is on, with one log line, because both change the same call and only one of them can. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### forge_snapshot_same_state_ids
+
+**Since:** 1.1.3 · **Target:** Minecraft Forge 47.4.28 for 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`BlockCallbacksBakeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_state_ids/BlockCallbacksBakeMixin.java), [`IdMapperContentAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_state_ids/IdMapperContentAccessor.java), [`StateIdMapMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_state_ids/StateIdMapMixin.java)
+
+**Forge: the table of block state numbers is not emptied and filled again when it comes out the same.** When a world is opened, a server is joined or a world is left, Forge puts its registries in the order that world or server uses. For blocks it also empties the table that gives every block state of the game its number and adds every state again, even though in the usual case each one gets the number it already had. The old table is now set aside, and while Forge adds the states again each one is compared with the one that had that number. When all of them match, the old table is taken back; at the first difference the table is filled as before. The rest of Forge's registry work runs unchanged.
+
+**Idea:** Collections Of Optimizations (vanilla.skipIdenticalRegistrySnapshot), idea text only; the code is ours and leaves far less out
+
+**Measured:** 3,000 steps of a random history (worlds opened with the same and with changed blocks, refills that stop with an error, other code adding and removing states) gave the same table as Forge after every step. Emptying and refilling (Core Ultra 9 285K): 85.6 ms before and 2.1 ms after with 1 million states, 401 ms and 7.6 ms with 4 million. In a recording of our pack opening a world this was 1.2 of the 5.4 seconds Forge spent on its registries; the other 4.2 seconds stay.
+
+---
+
+### forge_event_direct_calls
+
+**Since:** 1.1.4 · **Target:** Forge 47.4.28 (eventbus 6.2.33) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ForgeGuiDirectMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeGuiDirectMixin.java), [`ForgeHooksClientDirectMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeHooksClientDirectMixin.java), [`ForgeHooksDirectMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeHooksDirectMixin.java), [`ForgeEventFactoryDirectMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_listener_guard/ForgeEventFactoryDirectMixin.java)
+
+**Forge's busiest events call their listeners directly.** Forge walks a list for every event and reaches each listener through two in-between calls. In a large pack that walk alone costs several percent of a frame: the HUD posts two events for every HUD element in every frame, each to dozens of listeners. With the switch the list of a busy event is written out once as code that calls the listeners one after the other. The same listeners run in the same order, with the same event, the same tests, exceptions and result. When a mod adds or removes a listener, Forge's own loop runs again until the new list has proven busy too. Covers ticks, render stages, the HUD, camera, fog, field of view, movement input, attacks, breathing, jumps, targets, game events, despawning, capabilities and tracking.
+
+**Idea:** ours
+
+**Measured:** switched off and on every 1.2 seconds in the running game (this pack, about 520 mods, 1920x1080, a Core Ultra 9 285K with an RTX 4090), 57 pairs at a large base and 28 beside a ship: a frame took 4.4 % and 5.5 % less work (standard error 1.2 and 1.5) and a server tick 6.6 % and 7.1 % less CPU time (1.6 and 2.3). On a Ryzen 9 3900X, four pairs: 2.9 % and 6.5 %. Test harness, 48 listeners with cold caches: 18 instead of 83 nanoseconds per listener. Runs that compared both ways checked 10 million event posts and found 0 differences.
+
+**Which Forge.** It needs Forge's event library 6.2.33, which Forge 47.4.16 and 47.4.28 have. With Forge 47.4.13 and older it stays off.

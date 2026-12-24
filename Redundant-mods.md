@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026; Collections Of Optimizations on 4 November 2026.
+Which other mods does Bons and Furious 1.0.34 replace, which does it only overlap, and which should you keep? This page lists every mod that has been compared with it so far, including the ones players asked about. Last checked on 6 October 2026; Collections Of Optimizations on 4 November 2026, its version 6.0.19 on 22 December 2026.
 
 Two rules apply to every entry:
 
@@ -20,7 +20,7 @@ Two rules apply to every entry:
 | [Fast Async World Save](#fast-async-world-save) 2.6 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as two controls |
 | [VMD Animation Cache](#more-mods-that-were-compared) 1.0.0 | Mostly redundant | Yes. Run together with 1.0.34. | Does the same job as one control |
 | [Just Enough Freezes](#just-enough-freezes-fastjei) (FastJEI) 2.0 | Partly redundant | Yes. Run together with 1.0.34. | Works on the same parts of JEI |
-| [Collections Of Optimizations](#collections-of-optimizations) 4.4 to 5.8 | Redundant since 1.0.49, apart from the listed exceptions | Yes, since 1.0.27 (4.6: since 1.0.36; with ElysiumAPI: since 1.0.38; 4.7 to 5.1: since 1.0.45; 5.6 to 5.8: since 1.0.48 and 1.0.49). | 547 controls make the same change as one of its options |
+| [Collections Of Optimizations](#collections-of-optimizations) 4.4 to 5.8 | Redundant since 1.0.49, apart from the listed exceptions | Yes, since 1.0.27 (4.6: since 1.0.36; with ElysiumAPI: since 1.0.38; 4.7 to 5.1: since 1.0.45; 5.6 to 5.8: since 1.0.48 and 1.0.49). | 553 controls make the same change as one of its options |
 | [FastChunkGen](#fastchunkgen) 0.3 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [LighterCitadel](#lightercitadel) 1.0 | Not redundant | Yes. Run together with 1.0.34. | A player asked |
 | [Accelerated Rendering](#accelerated-rendering) 1.0.14 | Not redundant | Yes, since 1.0.30. | A player reported a crash |
@@ -105,6 +105,8 @@ Since 1.0.33 the brewing and menu work is covered here too. What only Just Enoug
 - Eight COO options that are not patches still run next to Bons and Furious, without conflict.
 
 COO 5.8 itself does not load next to Entity Model Features 3.2.4, with or without Bons and Furious.
+
+**Version 6.0.19** was compared on 22 December 2026 by its patch list and option texts; the two mods were not run together. It has 133 options more than 5.8, and Bons and Furious did what about 20 of them do already. Thirteen of the 47 controls published with 1.1.4 take an idea from it, written anew. Ten of them step aside while its option for the same code is on. The verdict above is about version 5.8.
 
 What this rests on: both mods' code was compared and the two were run together (Collections Of Optimizations 4.4, 2 October 2026). The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied; 1.0.38 also ran them in a game with ElysiumAPI, on a client and a dedicated server. The 1.0.45 rules for its versions 4.7 to 5.1 were checked on the game's classes and run on a dedicated server with COO 5.1 and on a small client pack. The 1.0.49 rules were checked against every patch of its version 5.8, on the game's classes with both mods' changes applied, and both mods ran together on a dedicated server and in single player, each also without the other, with the same vanilla terrain.
 
@@ -263,6 +265,9 @@ This alone does **not** make the named mods redundant. Most of them do far more,
 | Create funnels and contraption storage | Create for 1.21.1, Create Repair | [`create_single_pass_extraction`](Create#create_single_pass_extraction), [`create_mounted_slot_index`](Create#create_mounted_slot_index), [`create_item_helper_empty_slots`](Create#create_item_helper_empty_slots) |
 | Contraption collision boxes in one pass | Create 6.0.9 for 1.21.1, Create Optimized Trains | [`create_collision_single_pass`](Create#create_collision_single_pass) |
 | Nearest-partner search of Alex's Mobs | Alex's Mobs: Tweaks | [`alexsmobs_partner_min_scan`](Alexs-Mobs#alexsmobs_partner_min_scan) |
+| Starting a sound without waiting for the sound thread | Lomka | [`vanilla_sound_start_no_wait`](Minecraft#vanilla_sound_start_no_wait) |
+| Kept noise, biome and climate answers while Alex's Caves carves a cave | Alex's Caves Optimization | [`alexscaves_cave_noise_memo`](Alexs-Caves#alexscaves_cave_noise_memo), [`alexscaves_cave_biome_writes_once`](Alexs-Caves#alexscaves_cave_biome_writes_once), [`alexscaves_cell_climate_memo`](Alexs-Caves#alexscaves_cell_climate_memo) |
+| Data-pack questions for a score that nobody has | Equivium | [`vanilla_selector_score_gate`](Minecraft#vanilla_selector_score_gate) |
 | SlashBlade pose cache | VMD Animation Cache | [`slashblade_motion_update_memo`](SlashBlade-Resharped#slashblade_motion_update_memo) |
 | CIT item caches built on first use | HTP CIT Resewn Optimizer (Fabric) | [`citreforged_lazy_stack_caches`](CIT-Reforged#citreforged_lazy_stack_caches) |
 | Files of named mods found without searching every jar | lazyyyyy | [`kiwi_manifest_lookup_index`](Kiwi#kiwi_manifest_lookup_index), [`iceandfire_tabula_lookup_index`](Ice-and-Fire#iceandfire_tabula_lookup_index), [`distanthorizons_sql_script_lookup_index`](Distant-Horizons#distanthorizons_sql_script_lookup_index) |

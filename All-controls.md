@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.1.2, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
+Every key in `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) as of 1.1.4, grouped by the mod it patches. Every key links to its section on that mod's page. *Kind* is **opt** for a behaviour-preserving optimization, **fix** for a repair of a reproduced defect, and **change** for an optimization that deliberately alters when or where something happens (each page explains exactly how). *Since* is the release that first shipped the entry. *Side* is BOTH, CLIENT or, for world-generation code that only a server runs (a dedicated server or the integrated server of a singleplayer world), SERVER.
 
 The rows are in one table, sorted by mod: Minecraft first, then Forge, then the other mods by name. The Target column names the mod and the version it was tested with; the number of controls and the tested build of each mod are on [[Compatibility and target versions]].
 
@@ -30,6 +30,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_background_saves`](Minecraft#vanilla_background_saves) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_beardifier_influence_bounds`](Minecraft#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
 | [`vanilla_biome_fiddle_mask`](Minecraft#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_biome_fill_columns`](Minecraft#vanilla_biome_fill_columns) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_block_drops_centred`](Minecraft#vanilla_block_drops_centred) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
 | [`vanilla_block_entity_tick_state`](Minecraft#vanilla_block_entity_tick_state) | Minecraft 1.20.1 / Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.25 | opt |
 | [`vanilla_block_entity_ticker_compaction`](Minecraft#vanilla_block_entity_ticker_compaction) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
@@ -40,6 +41,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_camera_fluid_memo`](Minecraft#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
 | [`vanilla_chunk_biome_codec_memo`](Minecraft#vanilla_chunk_biome_codec_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_climate_sampler_reuse`](Minecraft#vanilla_chunk_climate_sampler_reuse) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
+| [`vanilla_chunk_load_marks_once`](Minecraft#vanilla_chunk_load_marks_once) | Minecraft 1.20.1 | CLIENT | 1.1.3 | opt |
 | [`vanilla_chunk_palette_direct_nbt`](Minecraft#vanilla_chunk_palette_direct_nbt) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_chunk_status_name_memo`](Minecraft#vanilla_chunk_status_name_memo) | Minecraft 1.20.1 | BOTH | 1.0.26 | opt |
 | [`vanilla_climate_last_result_weak`](Minecraft#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
@@ -48,6 +50,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_climate_sample_xz_parts`](Minecraft#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
 | [`vanilla_climate_search_distance_reuse`](Minecraft#vanilla_climate_search_distance_reuse) | Minecraft 1.20.1 | BOTH | 1.0.46 | opt |
 | [`vanilla_climate_search_repeat`](Minecraft#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_search_trace`](Minecraft#vanilla_climate_search_trace) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_climate_tree_sort_keys`](Minecraft#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](Minecraft#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_clip_shape_box_memo`](Minecraft#vanilla_clip_shape_box_memo) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
@@ -63,6 +66,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_entity_section_x_overflow`](Minecraft#vanilla_entity_section_x_overflow) | Minecraft 1.20.1 | BOTH | 1.0.30 | fix |
 | [`vanilla_entity_unload_snapshot`](Minecraft#vanilla_entity_unload_snapshot) | Minecraft 1.20.1 | SERVER | 1.0.49 | fix |
 | [`vanilla_entity_walk_skip`](Minecraft#vanilla_entity_walk_skip) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
+| [`vanilla_execute_conditions_first`](Minecraft#vanilla_execute_conditions_first) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_fire_scan_idle_skip`](Minecraft#vanilla_fire_scan_idle_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`vanilla_fire_scan_loop`](Minecraft#vanilla_fire_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
 | [`vanilla_flat_cache_outside_columns`](Minecraft#vanilla_flat_cache_outside_columns) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
@@ -99,19 +103,25 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_outline_edge_memo`](Minecraft#vanilla_outline_edge_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_outline_style_memo`](Minecraft#vanilla_outline_style_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_owner_name_empty_skip`](Minecraft#vanilla_owner_name_empty_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
+| [`vanilla_parallel_mipmaps`](Minecraft#vanilla_parallel_mipmaps) | Minecraft 1.20.1 texture atlases (SpriteLoader.stitch) | CLIENT | 1.1.3 | opt |
 | [`vanilla_poi_chunk_sections`](Minecraft#vanilla_poi_chunk_sections) | Minecraft 1.20.1 | BOTH | 1.0.25 | opt |
 | [`vanilla_raycast_fluid_none`](Minecraft#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_repellent_search_sections`](Minecraft#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_resource_stack_miss_cache`](Minecraft#vanilla_resource_stack_miss_cache) | Minecraft 1.20.1 + Forge 47.4.28 | CLIENT | 1.0.49 | opt |
 | [`vanilla_rl_path_char_fast`](Minecraft#vanilla_rl_path_char_fast) | Minecraft 1.20.1 with Oculus 1.8.0 | CLIENT | 1.0.45 | opt |
 | [`vanilla_rl_string_memo`](Minecraft#vanilla_rl_string_memo) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
+| [`vanilla_selector_absent_tags`](Minecraft#vanilla_selector_absent_tags) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
+| [`vanilla_selector_empty_levels`](Minecraft#vanilla_selector_empty_levels) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_selector_find_loop`](Minecraft#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_score_gate`](Minecraft#vanilla_selector_score_gate) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.1.3 | opt |
 | [`vanilla_selector_single_type`](Minecraft#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_tag_index`](Minecraft#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](Minecraft#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.29 | opt |
 | [`vanilla_single_value_section_get`](Minecraft#vanilla_single_value_section_get) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
 | [`vanilla_sky_color_sample_memo`](Minecraft#vanilla_sky_color_sample_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | opt |
 | [`vanilla_sky_color_sample_tick_memo`](Minecraft#vanilla_sky_color_sample_tick_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | change |
+| [`vanilla_sound_engine_one_thread_at_a_time`](Minecraft#vanilla_sound_engine_one_thread_at_a_time) | Minecraft 1.20.1 | CLIENT | 1.1.4 | fix |
+| [`vanilla_sound_start_no_wait`](Minecraft#vanilla_sound_start_no_wait) | Minecraft 1.20.1 | CLIENT | 1.1.4 | opt |
 | [`vanilla_spawn_area_preload`](Minecraft#vanilla_spawn_area_preload) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.42 | opt |
 | [`vanilla_spawn_gate_visibility_memo`](Minecraft#vanilla_spawn_gate_visibility_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_state_codec_dispatch_memo`](Minecraft#vanilla_state_codec_dispatch_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
@@ -128,11 +138,15 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`vanilla_ticking_chunk_memo`](Minecraft#vanilla_ticking_chunk_memo) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with or without ModernFix) | BOTH | 1.0.29 | opt |
 | [`vanilla_ticking_tracker_prune`](Minecraft#vanilla_ticking_tracker_prune) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | fix |
 | [`vanilla_turtle_egg_search_sections`](Minecraft#vanilla_turtle_egg_search_sections) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_vertical_gradient_random`](Minecraft#vanilla_vertical_gradient_random) | Minecraft 1.20.1 (Forge 47.4.28) | BOTH | 1.1.3 | opt |
 | [`vanilla_zip_pack_listing_index`](Minecraft#vanilla_zip_pack_listing_index) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`worldgen_empty_beardifier_marker`](Minecraft#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.28 | opt |
 | [`forge_absent_effect_remove_skip`](Forge#forge_absent_effect_remove_skip) | Forge 47.4.28 | BOTH | 1.0.49 | change |
+| [`forge_armor_texture_path`](Forge#forge_armor_texture_path) | Forge 47.4.28 (47.4.16 too) | CLIENT | 1.1.3 | opt |
 | [`forge_capability_handle_layer`](Forge#forge_capability_handle_layer) | Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.46 | opt |
 | [`forge_custom_payload_heap_copy`](Forge#forge_custom_payload_heap_copy) | Forge 47.4.16 (Minecraft 1.20.1) | BOTH | 1.0.32 | fix |
+| [`forge_delegating_resource_index`](Forge#forge_delegating_resource_index) | Forge 47.4.28 mod resources (DelegatingPackResources.getResource) | CLIENT | 1.1.3 | opt |
+| [`forge_event_direct_calls`](Forge#forge_event_direct_calls) | Forge 47.4.28 (eventbus 6.2.33) | BOTH | 1.1.4 | opt |
 | [`forge_listener_prologue_guard`](Forge#forge_listener_prologue_guard) | Forge 47.4.28 (eventbus 6.2.33) | BOTH | 1.0.49 | opt |
 | [`forge_mod_resources_namespace_index`](Forge#forge_mod_resources_namespace_index) | Forge 47.4.28 (47.4.16 too) | CLIENT | 1.0.45 | opt |
 | [`forge_object_holder_pass_index`](Forge#forge_object_holder_pass_index) | Forge 47.4.16 | BOTH | 1.0.29 | opt |
@@ -140,6 +154,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`forge_registry_snapshot_reuse`](Forge#forge_registry_snapshot_reuse) | Forge 47.4.28 (47.4.16 has the same code) | BOTH | 1.0.36 | opt |
 | [`forge_registry_wrapper_growth`](Forge#forge_registry_wrapper_growth) | Forge 47.4.28 (47.4.16 has the same code) | BOTH | 1.0.46 | opt |
 | [`forge_render_layer_memo`](Forge#forge_render_layer_memo) | Forge 47.4.28 (47.4.16 too) with Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
+| [`forge_snapshot_same_state_ids`](Forge#forge_snapshot_same_state_ids) | Minecraft Forge 47.4.28 for 1.20.1 | BOTH | 1.1.3 | opt |
 | [`forge_status_ping_channel_groups`](Forge#forge_status_ping_channel_groups) | Forge 47.4.16 | BOTH | 1.0.23 | opt |
 | [`forge_status_ping_memo`](Forge#forge_status_ping_memo) | Forge 47.4.28 (47.4.16 too) | BOTH | 1.0.29 | opt |
 | [`adastra_gravity_primitive`](Ad-Astra#adastra_gravity_primitive) | Ad Astra 1.15.20 | BOTH | 1.0.4 | opt |
@@ -150,6 +165,11 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`bowenchants_draw_speed_bows_only`](Advanced-Bow-Enchantments#bowenchants_draw_speed_bows_only) | Advanced Bow Enchantments 1.2.0 | BOTH | 1.0.49 | change |
 | [`bowenchants_strict_enhanced_power`](Advanced-Bow-Enchantments#bowenchants_strict_enhanced_power) | Advanced Bow Enchantments 1.2.0 | SERVER | 1.0.49 | change |
 | [`awcapi_collision_direct`](Advanced-Wall-Climber-API#awcapi_collision_direct) | awcapi 1.0.3 (in Nyf's Spiders 3.0.2) | BOTH | 1.0.46 | opt |
+| [`alexscaves_cave_biome_writes_once`](Alexs-Caves#alexscaves_cave_biome_writes_once) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt |
+| [`alexscaves_cave_noise_memo`](Alexs-Caves#alexscaves_cave_noise_memo) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt |
+| [`alexscaves_cell_climate_memo`](Alexs-Caves#alexscaves_cell_climate_memo) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt |
+| [`alexscaves_chasm_map_first`](Alexs-Caves#alexscaves_chasm_map_first) | Alex's Caves 2.0.2 | BOTH | 1.1.4 | opt |
+| [`alexscaves_collide_on_demand`](Alexs-Caves#alexscaves_collide_on_demand) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt |
 | [`alexscaves_equipment_enumeration`](Alexs-Caves#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 | BOTH | 1.0.8 | opt |
 | [`alexscaves_item_renderer_reuse`](Alexs-Caves#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt |
 | [`alexscaves_magnet_query`](Alexs-Caves#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt |
@@ -251,6 +271,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`cognition_infecting_recipe_memo`](Cognition#cognition_infecting_recipe_memo) | Cognition 2.4.12 | BOTH | 1.0.49 | opt |
 | [`cognition_player_scan_lean`](Cognition#cognition_player_scan_lean) | Cognition 2.4.12 | BOTH | 1.0.49 | change |
 | [`cognition_tooltip_owner_first`](Cognition#cognition_tooltip_owner_first) | Cognition 2.4.12 | CLIENT | 1.0.49 | opt |
+| [`colorwheel_parallel_program_compile`](Colorwheel#colorwheel_parallel_program_compile) | Colorwheel 1.3.0 | CLIENT | 1.1.4 | opt |
 | [`colorwheel_phase_labels`](Colorwheel#colorwheel_phase_labels) | Colorwheel 1.3.0+mc1.20.1 | CLIENT | 1.0.23 | opt |
 | [`companions_owner_walk`](Companions#companions_owner_walk) | Companions 1.3.5 (1.3.6 identical) | BOTH | 1.0.49 | opt |
 | [`companions_tesla_lazy_distances`](Companions#companions_tesla_lazy_distances) | Companions 1.3.5 (1.3.6 identical) | SERVER | 1.0.49 | opt |
@@ -267,6 +288,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`cosmichorizons_sync_without_players_skip`](Cosmic-Horizons#cosmichorizons_sync_without_players_skip) | Cosmic Horizons 0.0.7.3 | BOTH | 1.0.50 | opt |
 | [`create_big_outline_probe_dedupe`](Create#create_big_outline_probe_dedupe) | Create 6.0.8 | CLIENT | 1.0.49 | opt |
 | [`create_collision_single_pass`](Create#create_collision_single_pass) | Create 6.0.8 | BOTH | 1.0.30 | opt |
+| [`create_cutting_recipe_names`](Create#create_cutting_recipe_names) | Create 6.0.8 | BOTH | 1.1.3 | opt |
 | [`create_idle_behaviour_tick_skip`](Create#create_idle_behaviour_tick_skip) | Create 6.0.8 | BOTH | 1.0.49 | opt |
 | [`create_item_helper_empty_slots`](Create#create_item_helper_empty_slots) | Create 6.0.8 | BOTH | 1.0.30 | opt |
 | [`create_mounted_slot_index`](Create#create_mounted_slot_index) | Create 6.0.8 | BOTH | 1.0.30 | opt |
@@ -320,19 +342,26 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`deeperdarker_sculk_jaw_single_bite`](Deeper-and-Darker#deeperdarker_sculk_jaw_single_bite) | Deeper and Darker 1.3.3 | BOTH | 1.0.49 | change |
 | [`distanthorizons_adjacent_face_skip`](Distant-Horizons#distanthorizons_adjacent_face_skip) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
 | [`distanthorizons_biome_blend_memo`](Distant-Horizons#distanthorizons_biome_blend_memo) | Distant Horizons 3.3.2 | CLIENT | 1.0.28 | opt |
+| [`distanthorizons_block_light_reach`](Distant-Horizons#distanthorizons_block_light_reach) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_c2me_direct_reads`](Distant-Horizons#distanthorizons_c2me_direct_reads) | Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.25 | opt |
+| [`distanthorizons_chunk_update_snapshot`](Distant-Horizons#distanthorizons_chunk_update_snapshot) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_cloud_pass_invariants`](Distant-Horizons#distanthorizons_cloud_pass_invariants) | Distant Horizons 3.3.2 | CLIENT | 1.0.23 | opt |
 | [`distanthorizons_cloud_scalars`](Distant-Horizons#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | CLIENT | 1.0.4 | opt |
+| [`distanthorizons_fog_color_once`](Distant-Horizons#distanthorizons_fog_color_once) | Distant Horizons 3.3.2 | CLIENT | 1.1.4 | opt |
+| [`distanthorizons_hidden_clouds`](Distant-Horizons#distanthorizons_hidden_clouds) | Distant Horizons 3.3.2 with Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
 | [`distanthorizons_ignored_dimension_match`](Distant-Horizons#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
 | [`distanthorizons_join_config_resend`](Distant-Horizons#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_keyed_level_pins`](Distant-Horizons#distanthorizons_keyed_level_pins) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_light_section_lock_skip`](Distant-Horizons#distanthorizons_light_section_lock_skip) | Distant Horizons 3.3.2 | BOTH | 1.1.0 | change |
+| [`distanthorizons_light_source_palette`](Distant-Horizons#distanthorizons_light_source_palette) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_lod_biome_memo`](Distant-Horizons#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](Distant-Horizons#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](Distant-Horizons#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
 | [`distanthorizons_render_param_inverse_reuse`](Distant-Horizons#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
 | [`distanthorizons_rough_surface_xz_cache`](Distant-Horizons#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_save_folder_weak_keys`](Distant-Horizons#distanthorizons_save_folder_weak_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
+| [`distanthorizons_saved_lod_direct_read`](Distant-Horizons#distanthorizons_saved_lod_direct_read) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
+| [`distanthorizons_section_update_changed_columns`](Distant-Horizons#distanthorizons_section_update_changed_columns) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_sql_script_lookup_index`](Distant-Horizons#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
 | [`distanthorizons_texture_registry_reads`](Distant-Horizons#distanthorizons_texture_registry_reads) | Distant Horizons 3.3.2 | CLIENT | 1.1.1 | opt |
 | [`distanthorizons_tint_neighbour_index`](Distant-Horizons#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
@@ -359,6 +388,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`eeeabsmobs_shake_scan_presence_gate`](EEEABs-Mobs#eeeabsmobs_shake_scan_presence_gate) | EEEAB's Mobs 0.98.1 | CLIENT | 1.0.49 | opt |
 | [`elysium_lean_replacer`](ElysiumAPI#elysium_lean_replacer) | ElysiumAPI 1.1.3 | BOTH | 1.0.36 | opt |
 | [`elysium_sound_transformer_memo`](ElysiumAPI#elysium_sound_transformer_memo) | ElysiumAPI 1.1.3 | BOTH | 1.0.49 | opt |
+| [`embeddium_air_section_fill`](Embeddium#embeddium_air_section_fill) | Embeddium 0.3.31 | CLIENT | 1.1.3 | opt |
 | [`embeddium_direct_upload_preparation`](Embeddium#embeddium_direct_upload_preparation) | Embeddium 0.3.31+mc1.20.1 | CLIENT | 1.0.14 | opt |
 | [`embeddium_draw_batch_cache`](Embeddium#embeddium_draw_batch_cache) | Embeddium 0.3.31 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
 | [`embeddium_entity_sort_radix`](Embeddium#embeddium_entity_sort_radix) | Embeddium 0.3.31 | CLIENT | 1.0.30 | opt |
@@ -387,13 +417,16 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`emf_anger_map_prune`](Entity-Model-Features#emf_anger_map_prune) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | fix |
 | [`emf_arm_walk_gate`](Entity-Model-Features#emf_arm_walk_gate) | Entity Model Features 3.2.4 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | opt |
 | [`emf_block_entity_type_string`](Entity-Model-Features#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
+| [`emf_cube_quad_direct`](Entity-Model-Features#emf_cube_quad_direct) | Entity Model Features 3.2.4 with Oculus 1.8.0 and Embeddium 0.3.31 | CLIENT | 1.1.3 | opt |
 | [`emf_cube_vertex_vector`](Entity-Model-Features#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](Entity-Model-Features#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 | [`emf_listed_resource_misses`](Entity-Model-Features#emf_listed_resource_misses) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
 | [`emf_nbt_tick_memo`](Entity-Model-Features#emf_nbt_tick_memo) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
+| [`emf_plain_char_reader`](Entity-Model-Features#emf_plain_char_reader) | Entity Model Features 3.2.4 | CLIENT | 1.1.3 | opt |
 | [`emf_token_number_precheck`](Entity-Model-Features#emf_token_number_precheck) | Entity Model Features 3.2.4 | CLIENT | 1.0.45 | opt |
 | [`emf_variable_default_unboxed`](Entity-Model-Features#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](Entity-Model-Features#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_variable_name_checks`](Entity-Model-Features#emf_variable_name_checks) | Entity Model Features 3.2.4 | CLIENT | 1.1.3 | opt |
 | [`etf_sprite_texture_id_memo`](Entity-Texture-Features#etf_sprite_texture_id_memo) | Entity Texture Features 7.1 | CLIENT | 1.0.21 | opt |
 | [`etf_stackless_property_exception`](Entity-Texture-Features#etf_stackless_property_exception) | Entity Texture Features 7.1 with Entity Model Features 3.2.4 | CLIENT | 1.0.45 | opt |
 | [`entityculling_dirty_cache_reset`](EntityCulling#entityculling_dirty_cache_reset) | EntityCulling 1.10.5 | CLIENT | 1.0.23 | opt |
@@ -424,6 +457,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`fluidium_departed_dimension_refresh`](Fluidium#fluidium_departed_dimension_refresh) | Fluidium 1.20.1-1.4.0 | BOTH | 1.0.49 | change |
 | [`flywheel_level_attached_weak_keys`](Flywheel#flywheel_level_attached_weak_keys) | Flywheel 1.0.5 (inside Create 6.0.8) | CLIENT | 1.0.46 | fix |
 | [`flywheel_worker_parking`](Flywheel#flywheel_worker_parking) | Flywheel 1.0.5 (in Create 6.0.8) | CLIENT | 1.0.49 | opt |
+| [`flywheel_worker_priority`](Flywheel#flywheel_worker_priority) | Create 6.0.8 (Flywheel 1.0.5) | CLIENT | 1.1.4 | opt |
 | [`forgeendertech_start_config_reads_once`](ForgeEndertech#forgeendertech_start_config_reads_once) | ForgeEndertech 11.1.6.0 | BOTH | 1.0.50 | opt |
 | [`formations_structure_biome_first`](Formations#formations_structure_biome_first) | Formations 1.0.4 | BOTH | 1.1.0 | change |
 | [`fowlplay_air_targets_loaded_only`](Fowl-Play#fowlplay_air_targets_loaded_only) | Fowl Play 1.1.2+1.20.1-forge | BOTH | 1.0.13 | change |
@@ -440,12 +474,14 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`fusion_connection_lookups`](Fusion#fusion_connection_lookups) | Fusion 1.3.14+a | CLIENT | 1.0.26 | opt |
 | [`fusion_hidden_block_models`](Fusion#fusion_hidden_block_models) | Fusion 1.3.14+a (with Embeddium 0.3.31) | CLIENT | 1.0.50 | opt |
 | [`geckolib_animation_hashes`](GeckoLib#geckolib_animation_hashes) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt |
+| [`geckolib_armor_texture_path`](GeckoLib#geckolib_armor_texture_path) | GeckoLib 4.8.4 | CLIENT | 1.1.3 | opt |
 | [`geckolib_bone_lookup_memo`](GeckoLib#geckolib_bone_lookup_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt |
 | [`geckolib_bone_queue_reuse`](GeckoLib#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | opt |
 | [`geckolib_constant_resource_reuse`](GeckoLib#geckolib_constant_resource_reuse) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt |
 | [`geckolib_distant_pose_hold`](GeckoLib#geckolib_distant_pose_hold) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | change |
 | [`geckolib_keyframe_locals`](GeckoLib#geckolib_keyframe_locals) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt |
 | [`geckolib_primitive_easing`](GeckoLib#geckolib_primitive_easing) | GeckoLib 4.8.4 | BOTH | 1.0.6 | opt |
+| [`geckolib_quad_direct`](GeckoLib#geckolib_quad_direct) | GeckoLib 4.8.4 with Oculus 1.8.0 and Embeddium 0.3.31 | CLIENT | 1.1.3 | opt |
 | [`geckolib_quad_vectors`](GeckoLib#geckolib_quad_vectors) | GeckoLib 4.8.4 | CLIENT | 1.0.28 | opt |
 | [`geckolib_texture_template_memo`](GeckoLib#geckolib_texture_template_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt |
 | [`molang_number_precheck`](GeckoLib#molang_number_precheck) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt |
@@ -590,6 +626,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`lionfishapi_model_bulk_vertices`](Lionfish-API#lionfishapi_model_bulk_vertices) | Lionfish API 2.8 (also checked on 3.0) with Embeddium 0.3.31 | CLIENT | 1.0.49 | change |
 | [`lionfishapi_model_vertices`](Lionfish-API#lionfishapi_model_vertices) | LionfishAPI 2.8 (L_Ender's Cataclysm) | CLIENT | 1.0.28 | opt |
 | [`lithostitched_block_swap_table`](Lithostitched#lithostitched_block_swap_table) | Lithostitched 1.4.11 | SERVER | 1.0.49 | opt |
+| [`lithostitched_jigsaw_biome_first`](Lithostitched#lithostitched_jigsaw_biome_first) | Lithostitched 1.4.11 | BOTH | 1.1.4 | opt |
 | [`lithostitched_template_shuffle_arrays`](Lithostitched#lithostitched_template_shuffle_arrays) | Lithostitched 1.4.11 | SERVER | 1.0.49 | opt |
 | [`lootr_ticker_blocker_memo`](Lootr#lootr_ticker_blocker_memo) | Lootr 0.7.35.94 | SERVER | 1.0.49 | opt |
 | [`macabre_animation_entity_guard`](Macabre-Call-of-False-Prophets#macabre_animation_entity_guard) | Macabre 1.0.0 (same handler in 0.9.2; 0.8.4 also accepted) | BOTH | 1.0.49 | opt |
@@ -629,6 +666,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`modularrouters_cached_handler_first`](Modular-Routers#modularrouters_cached_handler_first) | Modular Routers 12.1.1+mc1.20.1 | SERVER | 1.0.49 | opt |
 | [`modularrouters_extruder_side_fast_path`](Modular-Routers#modularrouters_extruder_side_fast_path) | Modular Routers 12.1.1+mc1.20.1 | SERVER | 1.0.49 | change |
 | [`modularrouters_vacuum_negative_split_fix`](Modular-Routers#modularrouters_vacuum_negative_split_fix) | Modular Routers 12.1.1+mc1.20.1 | SERVER | 1.0.49 | change |
+| [`monsterexpansion_path_chunk_copy`](Monster-Expansion#monsterexpansion_path_chunk_copy) | Monster Expansion 0.7.6 | BOTH | 1.1.4 | opt |
 | [`moonlight_empty_marker_refresh_skip`](Moonlight-Library#moonlight_empty_marker_refresh_skip) | Moonlight Lib 1.20-2.16.19 (2.16.37 identical) | BOTH | 1.0.49 | opt |
 | [`moreartifacts_equip_state_single_pass`](More-Artifacts#moreartifacts_equip_state_single_pass) | More Artifacts 1.5.5 (Curios 5.14.1) | BOTH | 1.0.49 | opt |
 | [`moreartifacts_equip_tick_end_only`](More-Artifacts#moreartifacts_equip_tick_end_only) | More Artifacts 1.5.5 | BOTH | 1.0.49 | change |
@@ -662,17 +700,23 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`netherdepths_reuse_enchantment_decode`](Nether-Depths-Upgrade#netherdepths_reuse_enchantment_decode) | Nether Depths Upgrade 3.1.5-1.20 | BOTH | 1.0.14 | opt |
 | [`occult_bed_scan_guard`](Occult#occult_bed_scan_guard) | Occult 1.0.0 (Alpha 5) | BOTH | 1.0.2 (1.0.10) | change |
 | [`oceanicrealms_master_key_once`](Oceanic-Realms#oceanicrealms_master_key_once) | Oceanic Realms 1.0.7 | BOTH | 1.1.0 | opt |
+| [`oculus_block_ids_kept`](Oculus#oculus_block_ids_kept) | Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
+| [`oculus_custom_textures_kept`](Oculus#oculus_custom_textures_kept) | Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
 | [`oculus_dh_instance_lookup`](Oculus#oculus_dh_instance_lookup) | Oculus 1.8.0 | CLIENT | 1.0.23 | opt |
 | [`oculus_empty_sampler_fast_return`](Oculus#oculus_empty_sampler_fast_return) | Oculus 1.8.0 | CLIENT | 1.0.8 | opt |
 | [`oculus_empty_transparency_graphs`](Oculus#oculus_empty_transparency_graphs) | Oculus 1.8.0 | CLIENT | 1.0.12 | opt |
+| [`oculus_entity_quad_direct`](Oculus#oculus_entity_quad_direct) | Oculus 1.8.0 with Embeddium 0.3.31 | CLIENT | 1.1.3 | opt |
 | [`oculus_entity_vertex_direct`](Oculus#oculus_entity_vertex_direct) | Oculus 1.8.0 + Embeddium 0.3.31 | CLIENT | 1.0.36 | opt |
 | [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse) | Oculus 1.8.0 | CLIENT | 1.0.4 | opt |
 | [`oculus_glyph_extended_vertex_fix`](Oculus#oculus_glyph_extended_vertex_fix) | Oculus 1.8.0 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | fix |
+| [`oculus_parallel_program_compile`](Oculus#oculus_parallel_program_compile) | Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
+| [`oculus_parser_memory_freed`](Oculus#oculus_parser_memory_freed) | Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
 | [`oculus_phase_labels`](Oculus#oculus_phase_labels) | Oculus 1.8.0 | CLIENT | 1.0.21 | opt |
 | [`oculus_primitive_buffer_affinities`](Oculus#oculus_primitive_buffer_affinities) | Oculus 1.8.0 | CLIENT | 1.0.14 | opt |
 | [`oculus_primitive_uniform_locations`](Oculus#oculus_primitive_uniform_locations) | Oculus 1.8.0 | CLIENT | 1.0.12 | opt |
 | [`oculus_program_traversal`](Oculus#oculus_program_traversal) | Oculus 1.8.0 | CLIENT | 1.0.4 | opt |
 | [`oculus_reuse_empty_graphs`](Oculus#oculus_reuse_empty_graphs) | Oculus 1.8.0 | CLIENT | 1.0.14 | opt |
+| [`oculus_shader_text_saved`](Oculus#oculus_shader_text_saved) | Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
 | [`oculus_shadow_edge_vectors`](Oculus#oculus_shadow_edge_vectors) | Oculus 1.8.0 | CLIENT | 1.0.6 | opt |
 | [`oculus_shadow_outline_discard`](Oculus#oculus_shadow_outline_discard) | Oculus 1.8.0 (with or without ImmediatelyFast 1.5.5) | CLIENT | 1.0.30 | fix |
 | [`oculus_shadow_search_replay`](Oculus#oculus_shadow_search_replay) | Oculus 1.8.0 (Minecraft 1.20.1) | CLIENT | 1.0.30 | opt |
@@ -716,6 +760,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`puffish_attributes_empty_modifier_fast_path`](Pufferfishs-Attributes#puffish_attributes_empty_modifier_fast_path) | Pufferfish's Attributes 0.8.2 | BOTH | 1.0.49 | change |
 | [`punchy_emf_trace_skip`](Punchy#punchy_emf_trace_skip) | Punchy 2.8g | CLIENT | 1.0.45 | opt |
 | [`punchy_lazy_resource_scans`](Punchy#punchy_lazy_resource_scans) | Punchy 2.8g | CLIENT | 1.0.45 | opt |
+| [`quark_item_attribute_map_lazy`](Quark#quark_item_attribute_map_lazy) | Quark 4.0-460 | BOTH | 1.1.3 | opt |
 | [`radium_c2me_chunk_access`](Radium-Re-Reforged#radium_c2me_chunk_access) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
 | [`radium_c2me_player_chunk_tick`](Radium-Re-Reforged#radium_c2me_player_chunk_tick) | Radium Re-Reforged 0.14.3 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.22 | opt |
 | [`radium_entity_touchable_memo`](Radium-Re-Reforged#radium_entity_touchable_memo) | Radium Re-Reforged 0.14.3 | BOTH | 1.0.29 | opt |
@@ -756,6 +801,7 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`sanguinenetworks_sync_dedup`](Sanguine-Neural-Networks#sanguinenetworks_sync_dedup) | Sanguine Neural Networks 2.0.1 | SERVER | 1.0.49 | change |
 | [`sanguinenetworks_sync_relevant_only`](Sanguine-Neural-Networks#sanguinenetworks_sync_relevant_only) | Sanguine Neural Networks 2.0.1 | SERVER | 1.0.49 | change |
 | [`sanguinenetworks_tick_stats_reuse`](Sanguine-Neural-Networks#sanguinenetworks_tick_stats_reuse) | Sanguine Neural Networks 2.0.1 | SERVER | 1.0.49 | opt |
+| [`sapience_lookup_cache_concurrent`](Sapience#sapience_lookup_cache_concurrent) | Sapience 1.0.0 | BOTH | 1.1.4 | fix |
 | [`scorched_sandcrab_burrow_gate`](Scorched#scorched_sandcrab_burrow_gate) | Scorched 1.1.3e | BOTH | 1.0.13 | change (function pack) |
 | [`scguns_adjudicator_dodge_no_sleep`](Scorched-Guns#scguns_adjudicator_dodge_no_sleep) | Scorched Guns 0.5.5 | BOTH | 1.1.2 | opt |
 | [`scuba_gear_generation_context`](Scuba-Gear#scuba_gear_generation_context) | Scuba Gear 1.0.6 | BOTH | 1.0.11 | fix |
@@ -915,5 +961,6 @@ The rows are in one table, sorted by mod: Minecraft first, then Forge, then the 
 | [`xaerolib_current_profile_memo`](XaeroLib#xaerolib_current_profile_memo) | XaeroLib 1.7.3 (in Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0) | CLIENT | 1.0.49 | opt |
 | [`xaerolib_enforcement_read_memo`](XaeroLib#xaerolib_enforcement_read_memo) | XaeroLib 1.7.3 (in Xaero's Minimap 26.6.0 and Xaero's World Map 1.47.0) | CLIENT | 1.0.49 | opt |
 | [`xercapaint_item_renderer_reuse`](XercaPaint#xercapaint_item_renderer_reuse) | XercaPaint 1.20.1-1.0.1 | CLIENT | 1.0.36 | opt |
+| [`yungscavebiomes_frosted_fluid_places`](YUNGs-Cave-Biomes#yungscavebiomes_frosted_fluid_places) | YUNG's Cave Biomes 2.0.5 | BOTH | 1.1.4 | opt |
 | [`zeta_cluster_bounds_first`](Zeta#zeta_cluster_bounds_first) | Zeta 1.0-24 with Quark 4.0-460 | BOTH | 1.0.46 | opt |
 | [`zeta_structure_function_array`](Zeta#zeta_structure_function_array) | Zeta 1.0-24 | SERVER | 1.0.49 | opt |

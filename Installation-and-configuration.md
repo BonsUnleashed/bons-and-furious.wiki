@@ -16,7 +16,7 @@
 
 1. Download `bons_and_furious-<version>.jar` (1.0.15 and earlier: `bons_pure_optimizations-<version>.jar`) from the [GitHub releases](https://github.com/BonsUnleashed/bons-and-furious/releases), the [CurseForge files tab](https://www.curseforge.com/minecraft/mc-mods/bons-and-furious/files) or [Modrinth](https://modrinth.com/mod/bons-and-furious). The published 1.0.21 JAR, `bons_and_furious-1.0.21.jar`, is 1,193,773 bytes with SHA-256 `335632b1ca59829d95cf3a0c436a955968f1b71df0d6c62e72307bdf9cec1531`; the 1.0.19 JAR, `bons_and_furious-1.0.19.jar`, is 665,686 bytes with SHA-256 `32b1e64538ffd0b29ce18e5f3cb07f9a538e3506e6319e36be4f65f75666c1f9`; the 1.0.15 JAR, `bons_pure_optimizations-1.0.15.jar`, is 598,458 bytes with SHA-256 `1e8046b57a304b58dab66a3b1e634f5b73e767078896ba7f38ee9ba1c0807b38`.
 2. Put it in `mods/` on the client and on the server.
-3. Start the game once. The mod writes `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) from its bundled defaults (every switch `true`) and logs how many controls are enabled.
+3. Start the game once. The mod writes `config/bons_and_furious.properties` (1.0.15 and earlier: `config/bons_pure_optimizations.properties`) from its bundled defaults (every switch on except the opt-in switches) and logs how many controls are enabled.
 4. Optionally edit that file (see below) and restart.
 
 ### Upgrading from earlier Bons mods
@@ -52,11 +52,20 @@ Rules the loader applies (implemented in [`PureConfig.java`](https://github.com/
 - **The file is read before any game class is transformed.** A Mixin config plugin loads it, which Forge initialises before the game's main class is loaded.
 - **Fail-open.** If the file cannot be read or written, every patch stays enabled and the reason is logged; the mod never refuses to load. A UTF-8 byte-order mark at the start of the file is tolerated.
 
-At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example (shortened here; since 1.0.49 the line names all 192 switches that are off):
+At startup the log reports the outcome (1.0.15 and earlier start the line with `Bons Pure Optimizations`), for example (shortened here; since 1.0.49 the line names every switch that is off):
 
 ```text
-Bons and Furious 1.1.2: 715 of 909 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
+Bons and Furious 1.1.4: 762 of 956 optimizations enabled from C:\...\config\bons_and_furious.properties; disabled: radium_experimental_tickets_spawning, vanilla_background_level_dat, jei_join_recipe_deferral, ...
 ```
+
+## The cache folder
+
+Since 1.1.4 a client with a shader pack keeps a folder `bons_and_furious_cache` in the game folder:
+
+- `shader_texts.bin`: the finished texts of Oculus' shader programs, at most 256 MB ([`oculus_shader_text_saved`](Oculus#oculus_shader_text_saved)).
+- `driver_programs.bin`: a list of the programs the graphics driver has had, for one graphics card and driver version ([`oculus_parallel_program_compile`](Oculus#oculus_parallel_program_compile) and [`colorwheel_parallel_program_compile`](Colorwheel#colorwheel_parallel_program_compile)).
+
+Both can be deleted at any time; they fill again as you enter dimensions. In the first session the folder is still empty, so entering a dimension for the first time takes about as long as without these controls. Leave the folder out of a modpack: its content depends on the player's graphics card, driver and shader pack.
 
 ## Opt-in switches
 
@@ -84,7 +93,7 @@ In 1.0.15 and earlier the first and third are spelled `-Dbons.pure.framePacing` 
 
 ## Which controls run where
 
-Client-only controls (their target classes exist only on the client): `ambientsounds_biome_match_cache`, `ambientsounds_terrain_scan_bound`, `frame_pacing`, `presencefootsteps_duplicate_tracking`, `ryoamiclights_chunk_iteration`, `ryoamiclights_block_entity_lock_skip`, `distanthorizons_render_param_inverse_reuse`, `vanilla_model_bone_lookup`, `etf_sprite_texture_id_memo`, `emf_block_entity_type_string`, every `oculus_*` control, every `embeddium_*` control, `immediatelyfast_offset_layer_prefixes` and `valkyrien_render_interpolation`. Everything else runs on both sides, and the generation-context fixes and data-pack function fixes matter on whichever side hosts the world (the dedicated server, or the client in single-player). The keys are present in both sides' config files; a client-only key on a server is simply never consulted.
+The *Side* column of [[All controls]] answers this for every control. `CLIENT` controls patch classes that exist only on the client: rendering, shaders, sounds, menus. `BOTH` controls patch classes that exist on both sides; those for the world (mobs, chunks, commands, saving) do their work on the side that hosts it: the dedicated server, or the client in single player. `SERVER` marks world-generation code that only that side runs. The generation-context fixes and the data-pack function fixes matter there too. The keys are present in both sides' config files; a client-only key on a server is simply never consulted.
 
 ## Entries that deliberately change behaviour
 
@@ -94,6 +103,7 @@ Most controls are pure equivalences: same answers, same random draws, same updat
 - `occult_bed_scan_guard` — draws the 1-in-1000 roll before reading blocks and never loads chunks for the scan. [[Occult]]
 - `fowlplay_air_targets_loaded_only` — birds only pick flight targets in chunks that are already loaded. [[Fowl Play]]
 - `scorched_sandcrab_burrow_gate` — buried sandcrabs are processed only within 192 blocks of a player. [[Scorched]]
+- `vanilla_sound_start_no_wait`: two rare cases end differently. A sound for which the sound driver fails to make a channel counts as a stopped sound for up to a second instead of not at all, and a song recording of Supplementaries can hold up to 32 sounds that started just before it instead of one. [[Minecraft]]
 - The six generation-context fixes keep generation-time work inside the generation region; two of them draw their random numbers from the region's random instead of the live world's. [[Generation context fixes]]
 - The four Valkyrien fixes (`valkyrien_terrain_snapshot_order`, `valkyrien_backoff_nan`, `valkyrien_weather_occlusion`, `valkyrien_sculk_vibrations`) correct defects, so by definition they change an outcome. [[Valkyrien Skies]]
 

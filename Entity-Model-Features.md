@@ -2,20 +2,23 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Ten controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. Since 1.0.45 animation tokens that cannot be numbers no longer throw an exception first. Since 1.0.49 two trade-offs ship switched off (both also for 3.3.10 and 3.3.12): `nbt()` conditions of custom models are evaluated once per game tick instead of every frame, so a model reacts to a change of the mob's data up to one tick later, and during a resource reload missing model files are answered from EMF's own file list instead of asking every pack, which leaves out Minecraft's log warning for such a file. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Thirteen controls for **Entity Model Features 3.2.4** (mod id `entity_model_features`, LGPL-3.0), all client-side: block-entity type strings built once, the animation compiler's variable lists indexed, model-part lookups remembered during each model setup, and cube vertices transformed in one reused vector. Since 1.0.36 the hand-attachment walk is skipped where no part below has an attachment, animation variables are read without a new `Float`, and a fix lets calm mobs leave the anger-time table. Since 1.0.45 animation tokens that cannot be numbers no longer throw an exception first. Since 1.0.49 two trade-offs ship switched off (both also for 3.3.10 and 3.3.12): `nbt()` conditions of custom models are evaluated once per game tick instead of every frame, so a model reacts to a change of the mob's data up to one tick later, and during a resource reload missing model files are answered from EMF's own file list instead of asking every pack, which leaves out Minecraft's log warning for such a file. Since 1.1.3 animation lines are read without character streams and regular expressions, so resource packs with many animated models load faster, and with a shader pack a whole model cube is written into the vertex buffer at once. The sections distinguish per-call benchmarks from complete frame measurements. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`emf_anger_map_prune`](#emf_anger_map_prune) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | fix |
 | [`emf_arm_walk_gate`](#emf_arm_walk_gate) | Entity Model Features 3.2.4 (+ Embeddium 0.3.31) | CLIENT | 1.0.36 | opt |
 | [`emf_block_entity_type_string`](#emf_block_entity_type_string) | Entity Model Features 3.2.4 | CLIENT | 1.0.21 | opt |
+| [`emf_cube_quad_direct`](#emf_cube_quad_direct) | Entity Model Features 3.2.4 with Oculus 1.8.0 and Embeddium 0.3.31 | CLIENT | 1.1.3 | opt |
 | [`emf_cube_vertex_vector`](#emf_cube_vertex_vector) | Entity Model Features 3.2.4 | CLIENT | 1.0.29 | opt |
 | [`emf_hierarchical_id_memo`](#emf_hierarchical_id_memo) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
 | [`emf_listed_resource_misses`](#emf_listed_resource_misses) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
 | [`emf_nbt_tick_memo`](#emf_nbt_tick_memo) | Entity Model Features 3.2.4 (also 3.3.10 and 3.3.12) | CLIENT | 1.0.49 | change |
+| [`emf_plain_char_reader`](#emf_plain_char_reader) | Entity Model Features 3.2.4 | CLIENT | 1.1.3 | opt |
 | [`emf_token_number_precheck`](#emf_token_number_precheck) | Entity Model Features 3.2.4 | CLIENT | 1.0.45 | opt |
 | [`emf_variable_default_unboxed`](#emf_variable_default_unboxed) | Entity Model Features 3.2.4 | CLIENT | 1.0.36 | opt |
 | [`emf_variable_index`](#emf_variable_index) | Entity Model Features 3.2.4 | CLIENT | 1.0.26 | opt |
+| [`emf_variable_name_checks`](#emf_variable_name_checks) | Entity Model Features 3.2.4 | CLIENT | 1.1.3 | opt |
 
 ---
 
@@ -171,3 +174,51 @@ With Collections Of Optimizations: COO's emf.indexedResourceExists makes the sam
 **Measured:** a reload with 3,450 EMF questions (3,259 misses) over 60 zip packs: 20.8 -> 3.3 ms and 81 -> 12 MB allocated (Core Ultra 9 285K, EMF 3.2.4 and 3.3.12); every answer identical except the folder case; with a folder pack in the stack nothing changes.
 
 **Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### emf_plain_char_reader
+
+**Since:** 1.1.3 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`PlainExpressionCharsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_expression_parser/PlainExpressionCharsMixin.java), [`PlainArgumentCharsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_expression_parser/PlainArgumentCharsMixin.java)
+
+**EMF animation expressions read without character streams.** EMF reads every animation expression, and again every bracket and every method argument inside it, through a Java stream of characters: several nested calls and buffers per character. With the switch it walks over the text itself and cuts the text of a bracket out in one piece. The parser sees the same characters in the same order, so the same animations come out.
+
+**Idea:** Collections Of Optimizations (emf.compiledPatterns), idea text only; the code is ours
+
+**Measured:** outside the game, all 14,894 animation lines of six resource packs read once on one thread, Core Ultra 9 285K: 236 -> 164 ms and 576 -> 524 MB of short-lived memory; with emf_variable_name_checks too 95 ms and 264 MB. The first pass after a start: 500 -> 436 ms, with both 358 ms. 52,980 real lines, 60,000 damaged ones and 400,000 random texts gave the same animations, the same log lines and the same errors.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `emf.compiledPatterns` is on, with one log line, because both change the same call and only one of them can. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### emf_variable_name_checks
+
+**Since:** 1.1.3 · **Target:** Entity Model Features 3.2.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`FactoryNameCheckMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_expression_parser/FactoryNameCheckMixin.java), [`TokenNameCheckMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/emf_expression_parser/TokenNameCheckMixin.java)
+
+**EMF variable names checked without regular expressions.** For every variable in an animation expression EMF asks up to five regular expressions ("is this a model part value, an entity variable, a render variable, a global variable, does it start with a digit") and compiles each of them anew at every question. With the switch plain character checks answer, which accept exactly the same names.
+
+**Idea:** Collections Of Optimizations (emf.compiledPatterns), idea text only; the code is ours
+
+**Measured:** outside the game, all 14,894 animation lines of six resource packs read once on one thread, Core Ultra 9 285K: 236 -> 165 ms and 576 -> 317 MB of short-lived memory; with emf_plain_char_reader too 95 ms and 264 MB. The first pass after a start: 500 -> 421 ms, with both 358 ms. 20 million random names, 1.9 million short ones and every name of the packs got the same answer as from the regular expressions.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `emf.compiledPatterns` is on, with one log line, because both change the same call and only one of them can. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### emf_cube_quad_direct
+
+**Since:** 1.1.3 · **Target:** Entity Model Features 3.2.4 with Oculus 1.8.0 and Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EmfCubeQuadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_entity_quad/EmfCubeQuadMixin.java)
+
+**Entity Model Features: a whole model cube written at once with shaders on.** Entity Model Features draws its custom mob models cube by cube, corner by corner. With a shader pack the switch hands a whole cube to the vertex buffer in one step: room is reserved once, the corners are written with the same arithmetic, and the counters move once. The bytes are the same as before. It needs oculus_entity_quad_direct and falls back to the normal way whenever that switch would.
+
+**Idea:** ours
+
+**Measured:** outside the game, with oculus_entity_quad_direct on both times: a quad 283 -> 176 ns (Ryzen 9 3900X), 128 -> 87 ns (Core Ultra 9 285K). 495,000 quads compared with the normal way, every byte the same. The gain in frames per second is not measured yet.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `emf.fastModelRender` is on, with one log line, because both make the same change. The rule comes from its patch list and option texts; the two mods were not run together.

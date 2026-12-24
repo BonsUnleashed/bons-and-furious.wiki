@@ -2,17 +2,19 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Ten controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Since 1.0.49, on the client, GeckoLib models made with MCreator keep the texture location built for each texture name instead of building it again every frame, and baked models find a bone by name from an index instead of searching the whole bone tree. A trade-off that ships switched off lets small distant mobs re-pose once per tick, so their animated parts move 20 times a second instead of every frame. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Twelve controls for **GeckoLib 4.8.4** (mod id `geckolib`): easing computed with primitive numbers, keyframe selection and animation hashes without temporary objects, animation queues reused per bone and, on the client, quads drawn without a new vector per vertex. Since 1.0.45, on the client, a model's constant model, texture and animation locations are built once, and Molang values that cannot be numbers no longer throw an exception first. GeckoLib is a shared library, so a saving per call is multiplied by every mod that uses it. Since 1.0.49, on the client, GeckoLib models made with MCreator keep the texture location built for each texture name instead of building it again every frame, and baked models find a bone by name from an index instead of searching the whole bone tree. Since 1.1.3, on the client, a model's quads are written whole while a shader pack is on, and the texture name of armour on GeckoLib mobs is kept instead of being built again every frame. A trade-off that ships switched off lets small distant mobs re-pose once per tick, so their animated parts move 20 times a second instead of every frame. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
 | [`geckolib_animation_hashes`](#geckolib_animation_hashes) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 80 → 0 B keyframe hash |
+| [`geckolib_armor_texture_path`](#geckolib_armor_texture_path) | GeckoLib 4.8.4 | CLIENT | 1.1.3 | opt | 378 → 51 ns per texture question |
 | [`geckolib_bone_lookup_memo`](#geckolib_bone_lookup_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt | 268 → 13 ns per bone lookup in a 30-bone model |
 | [`geckolib_bone_queue_reuse`](#geckolib_bone_queue_reuse) | GeckoLib 4.8.4 | BOTH | 1.0.28 | opt | 855 → 552 ns and 6,920 → 40 B per 20-bone controller per frame |
 | [`geckolib_constant_resource_reuse`](#geckolib_constant_resource_reuse) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 24-33 → 15-16 ns and 24 → 0 B per call |
 | [`geckolib_distant_pose_hold`](#geckolib_distant_pose_hold) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | change | 5,437 ns and 17,272 B → 106 ns and 0 B per held frame (30 bones) |
 | [`geckolib_keyframe_locals`](#geckolib_keyframe_locals) | GeckoLib 4.8.4 | BOTH | 1.0.8 | opt | 120 → 88 B per call |
 | [`geckolib_primitive_easing`](#geckolib_primitive_easing) | GeckoLib 4.8.4 | BOTH | 1.0.6 | opt | −49.6 % mixed easing |
+| [`geckolib_quad_direct`](#geckolib_quad_direct) | GeckoLib 4.8.4 with Oculus 1.8.0 and Embeddium 0.3.31 | CLIENT | 1.1.3 | opt | 110 → 70 ns per quad |
 | [`geckolib_quad_vectors`](#geckolib_quad_vectors) | GeckoLib 4.8.4 | CLIENT | 1.0.28 | opt | 128 → 0 B per quad |
 | [`geckolib_texture_template_memo`](#geckolib_texture_template_memo) | GeckoLib 4.8.4 | CLIENT | 1.0.49 | opt | 213.5 → 80.0 ns and 144 → 24 B per call on JDK 21 |
 | [`molang_number_precheck`](#molang_number_precheck) | GeckoLib 4.8.4 | CLIENT | 1.0.45 | opt | 9,901 → 7,665 ns per text keyframe value |
@@ -172,3 +174,33 @@ With Collections Of Optimizations: COO's geckolib.holdDistantPosePixels makes th
 **Measured:** posing 30 animated bones 5,437 ns and 17,272 B per frame, restoring a saved pose 106 ns and 0 B; twin runs (every frame vs the switch): 3,819 of 4,800 frames held, every frame that animated equal bit for bit, sound keyframe events equal (Ryzen 9 3900X)
 
 **Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### geckolib_armor_texture_path
+
+**Since:** 1.1.3 · **Target:** GeckoLib 4.8.4 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeoArmorLayerNameMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/forge_armor_texture_path/GeoArmorLayerNameMixin.java)
+
+**GeckoLib: armour on GeckoLib mobs no longer builds its texture name every frame.** The same as forge_armor_texture_path for armour that GeckoLib draws on its own mobs: the finished texture name is kept per material, layer and overlay, and the item is still asked for its own texture every time.
+
+**Idea:** Collections Of Optimizations (forge.armorTexturePathCache), idea text only; the code is ours
+
+**Measured:** outside the game, one question for a texture: 378 -> 51 ns and 782 -> 80 bytes (Ryzen 9 3900X), 193 -> 28 ns (Core Ultra 9 285K). No mod in our test pack draws armour through this GeckoLib layer, so it was not seen at work in the game.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `forge.armorTexturePathCache` is on, with one log line, because both make the same change. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### geckolib_quad_direct
+
+**Since:** 1.1.3 · **Target:** GeckoLib 4.8.4 with Oculus 1.8.0 and Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`GeoQuadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_entity_quad/GeoQuadMixin.java)
+
+**GeckoLib: a whole model quad written at once with shaders on.** GeckoLib draws the models of many modded mobs quad by quad, corner by corner. With a shader pack the switch hands a whole quad to the vertex buffer in one step, with the same arithmetic, and the bytes are the same as before. It needs oculus_entity_quad_direct and geckolib_quad_vectors and falls back to the normal way whenever the first of them would.
+
+**Idea:** ours
+
+**Measured:** outside the game, with oculus_entity_quad_direct on both times: a quad 110 -> 70 ns (Ryzen 9 3900X), 86 -> 52 ns (Core Ultra 9 285K). 176,000 quads compared with the normal way, every byte the same. The gain in frames per second is not measured yet.

@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Bons and Furious 1.1.2 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **254 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
+Bons and Furious 1.1.4 targets vanilla Minecraft 1.20.1, Forge 47.4.28 itself (and 47.4.16), and the **258 optional mods** below, at the exact builds they were developed and tested against. Nothing is mandatory: a missing target is simply never patched, and a target at a different build is left untouched with one `WARN` line per class (see [[How the patches are applied]]).
 
 This page lists the mods Bons and Furious patches. How it gets along with other mods is on [[Compatibility]], the mods it was tested with on [[Tested mod list]], and the known conflicts on [[Known conflicts and workarounds]].
 
@@ -10,10 +10,10 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 
 | Mod (mod id) | Tested build | Side | Controls | Upstream license (as recorded) |
 |---|---|---|---:|---|
-| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 122 | — |
-| [Forge](Forge) (`forge`) | 47.4.28 (47.4.16 too) | BOTH / CLIENT | 12 | LGPL-2.1 |
+| [Minecraft](Minecraft) (`minecraft`) | 1.20.1 | BOTH / CLIENT / SERVER | 133 | — |
+| [Forge](Forge) (`forge`) | 47.4.28 (47.4.16 too) | BOTH / CLIENT | 16 | LGPL-2.1 |
 | [Ad Astra](Ad-Astra) (`ad_astra`) | 1.15.20 | BOTH | 1 | Terrarium License |
-| [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / CLIENT / SERVER | 7 | LGPL |
+| [Alex's Caves](Alexs-Caves) (`alexscaves`) | 2.0.2 | BOTH / CLIENT / SERVER | 12 | LGPL |
 | [AmbientSounds](AmbientSounds) (`ambientsounds`) | 6.3.8 | CLIENT | 3 | LGPL-3.0-only |
 | [Architectury API](Architectury-API) (`architectury`) | 9.2.14 | BOTH | 2 | LGPL-3.0 |
 | [Ars Nouveau](Ars-Nouveau) (`ars_nouveau`) | 4.12.7 | BOTH / CLIENT | 4 | GPL |
@@ -21,16 +21,16 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Butterflies](Butterflies) (`butterflies`) | 7.10.9 | BOTH | 1 | All Rights Reserved |
 | C2ME (`c2me`), read only | 0.2.0+alpha.12 (`c2meF`) | BOTH | companion of the Radium and ModernFix restores; nothing of C2ME is patched | MIT |
 | [ChunkSending](ChunkSending) (`chunksending`) | 3.7 | BOTH / SERVER | 2 | All Rights Reserved |
-| [Colorwheel](Colorwheel) (`colorwheel`) | 1.3.0+mc1.20.1 | CLIENT | 1 | LGPL-3.0 |
+| [Colorwheel](Colorwheel) (`colorwheel`) | 1.3.0+mc1.20.1 | CLIENT | 2 | LGPL-3.0 |
 | [Cryptic Foes](Cryptic-Foes) (`crypticfoes`) | 1.0.4 | BOTH / CLIENT | 3 | All Rights Reserved |
 | [Curios API](Curios-API) (`curios`) | 5.14.1+1.20.1 | BOTH / CLIENT | 10 | LGPL-3.0-or-later |
-| [Distant Horizons](Distant-Horizons) (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 23 | LGPL |
-| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 16 | LGPL-3.0-only |
-| [Entity Model Features](Entity-Model-Features) (`entity_model_features`) | 3.2.4 | CLIENT | 10 | LGPL-3.0 |
+| [Distant Horizons](Distant-Horizons) (`distanthorizons`) | 3.3.2 | BOTH / CLIENT | 30 | LGPL |
+| [Embeddium](Embeddium) (`embeddium`) | 0.3.31+mc1.20.1 | CLIENT | 17 | LGPL-3.0-only |
+| [Entity Model Features](Entity-Model-Features) (`entity_model_features`) | 3.2.4 | CLIENT | 13 | LGPL-3.0 |
 | [Entity Texture Features](Entity-Texture-Features) (`entity_texture_features`) | 7.1 | CLIENT | 2 | LGPL-3.0 |
 | [EntityCulling](EntityCulling) (`entityculling`) | 1.10.5 | CLIENT | 1 | tr7zw Protective License; the patched classes are the bundled OcclusionCulling library (MIT) |
 | [Fowl Play](Fowl-Play) (`fowlplay`) | 1.1.2+1.20.1-forge | BOTH | 2 | MIT |
-| [GeckoLib](GeckoLib) (`geckolib`) | 4.8.4 | BOTH / CLIENT | 10 | MIT |
+| [GeckoLib](GeckoLib) (`geckolib`) | 4.8.4 | BOTH / CLIENT | 12 | MIT |
 | [Goblins Tyranny](Goblins-Tyranny) (`goblins_tyranny`) | 1.2.3-forge-1.20.1 | BOTH | 2 | All Rights Reserved |
 | [Hostile Villages](Hostile-Villages) (`hostilevillages`) | 1.20.1-5.7 | BOTH | 2 | All rights reserved |
 | [Ice and Fire](Ice-and-Fire) (`iceandfire`) | 2.1.13-1.20.1-beta-5 | BOTH / CLIENT / SERVER | 14 | LGPL |
@@ -38,7 +38,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [ModernFix](ModernFix) (`modernfix`) | 5.27.77 and 5.27.89 | BOTH / CLIENT | 6 | LGPL-3.0 |
 | [Nether Depths Upgrade](Nether-Depths-Upgrade) (`netherdepthsupgrade`) | 3.1.5-1.20 | BOTH | 1 | MIT |
 | [Occult](Occult) (`occult`) | 1.0.0 Alpha 5 | BOTH | 1 | MIT |
-| [Oculus](Oculus) (`oculus`) | 1.8.0 | CLIENT | 19 | LGPL-3.0-only |
+| [Oculus](Oculus) (`oculus`) | 1.8.0 | CLIENT | 25 | LGPL-3.0-only |
 | [Presence Footsteps](Presence-Footsteps) (`presencefootsteps`) | 1.20.1-1.9.1-beta.1 | CLIENT | 1 | MIT |
 | [Radium Re-Reforged](Radium-Re-Reforged) (`radium`) | 0.14.3 | BOTH | 8 | LGPL-3.0-only |
 | [Ryoamic Lights](Ryoamic-Lights) (`ryoamiclights`) | 0.2.3+mc1.20.1 | CLIENT | 2 | MIT |
@@ -65,7 +65,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Citadel](Citadel) (`citadel`) | 2.6.1 | CLIENT | 2 | LGPL |
 | [CoFH Core](CoFH-Core) (`cofh_core`) | 11.0.2 | CLIENT | 1 | CoFH "Don't Be A Jerk" license |
 | [Cooking for Blockheads](Cooking-for-Blockheads) (`cookingforblockheads`) | 16.0.15 (Minecraft 1.20.1) | BOTH | 4 | All Rights Reserved |
-| [Create](Create) (`create`) | 6.0.8 | BOTH / CLIENT | 6 | MIT |
+| [Create](Create) (`create`) | 6.0.8 | BOTH / CLIENT | 7 | MIT |
 | [Critters and Companions](Critters-and-Companions) (`crittersandcompanions`) | 2.3.5 (Minecraft 1.20.1) | BOTH / CLIENT / SERVER | 7 | MIT |
 | [Cucumber](Cucumber) (`cucumber`) | 7.0.16 | BOTH / CLIENT | 3 | MIT |
 | [Dungeons Delight](Dungeons-Delight) (`dungeonsdelight`) | 1.2.10 | BOTH / SERVER | 4 | AZURUNE License |
@@ -106,7 +106,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Cable Facades](Cable-Facades) (`cable_facades`) | 2.1.3 | BOTH | 1 | All Rights Reserved |
 | [Celestisynth](Celestisynth) (`celestisynth`) | 1.3.4 | BOTH / CLIENT | 2 | MIT |
 | [Clanging Howl](Clanging-Howl) (`clanginghowl`) | 1.0.4 | BOTH | 1 | All Rights Reserved |
-| [Flywheel](Flywheel) (`flywheel`) | 1.0.5 (inside Create 6.0.8) | CLIENT | 2 | MIT |
+| [Flywheel](Flywheel) (`flywheel`) | 1.0.5 (inside Create 6.0.8) | CLIENT | 3 | MIT |
 | [Immersive Aircraft](Immersive-Aircraft) (`immersive_aircraft`) | 1.1.8 | BOTH / CLIENT | 2 | GPL-3.0-only |
 | [Item Filters](Item-Filters) (`itemfilters`) | 2001.1.0-build.53 | BOTH | 1 | LGPL-3.0 |
 | [Knight Lib](Knight-Lib) (`knightlib`) | 2.0.3 | CLIENT | 1 | LGPL-3.0 |
@@ -201,7 +201,7 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [L2 Complements](L2-Complements) (`l2complements`) | 2.6.1 | BOTH / CLIENT | 4 | All Rights Reserved |
 | [Legendary Spellbooks](Legendary-Spellbooks) (`legendary_spellbooks`) | 0.4.1 | CLIENT / SERVER | 4 | LGPL-3.0 |
 | [Lethality](Lethality) (`lethality`) | 0.4.1 | BOTH / SERVER | 2 | MIT |
-| [Lithostitched](Lithostitched) (`lithostitched`) | 1.4.11 | SERVER | 2 | MIT |
+| [Lithostitched](Lithostitched) (`lithostitched`) | 1.4.11 | BOTH / SERVER | 3 | MIT |
 | [Lootr](Lootr) (`lootr`) | 0.7.35.94 | SERVER | 1 | see the project's LICENSE |
 | [Macabre: Call of False Prophets](Macabre-Call-of-False-Prophets) (`macabre`) | 1.0.0 | BOTH | 2 | AFL-3.0 |
 | [Mahou Tsukai](Mahou-Tsukai) (`mahoutsukai`) | 1.20.1-v1.34.81 | BOTH / CLIENT / SERVER | 6 | All Rights Reserved |
@@ -267,6 +267,10 @@ This page lists the mods Bons and Furious patches. How it gets along with other 
 | [Oceanic Realms](Oceanic-Realms) (`oceanicrealms`) | 1.0.7 | BOTH | 1 | All Rights Reserved |
 | [Dungeon Now Loading](Dungeon-Now-Loading) (`dungeonnowloading`) | 2.2 | BOTH | 1 | CC0-1.0 (LICENSE file; the mods.toml says C0-1.0) |
 | [Scorched Guns](Scorched-Guns) (`scguns`) | 0.5.5 | BOTH | 1 | GNU GPLv3 (as its mods.toml says) |
+| [Monster Expansion](Monster-Expansion) (`monsterexpansion`) | 0.7.6 | BOTH | 1 | All Rights Reserved |
+| [Quark](Quark) (`quark`) | 4.0-460 | BOTH | 1 | its own licence ([text](https://github.com/VazkiiMods/Quark/blob/master/LICENSE.md)) |
+| [Sapience](Sapience) (`sapience`) | 1.0.0 | BOTH | 1 | MIT License |
+| [YUNG's Cave Biomes](YUNGs-Cave-Biomes) (`yungscavebiomes`) | 2.0.5 | BOTH | 1 | All Rights Reserved |
 
 The exact JAR file names and SHA-256 digests of the tested builds are in [`upstream-credits.json`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/upstream-credits.json). The reference pack's Spawn 4.0.7 build carried a local, data-only change; the patched classes are the stock ones. Better Combat, added as a target in 1.0.19, is the one target without an entry in `mods.toml`: its mixin targets one of Better Combat's own Mixin classes and needs no load ordering, and the guard still skips it on any other build.
 
@@ -275,8 +279,8 @@ The exact JAR file names and SHA-256 digests of the tested builds are in [`upstr
 The guard compares **bytecode**, not version strings. In practice:
 
 - A newer build of a target whose patched methods are unchanged still receives the patch.
-- Since 1.0.46, a control whose change a newer build of its target now makes itself stands down on that build with one `INFO` line (`fixed upstream in <mod> <version>, stands down`) and keeps working on the older builds. Eight do this on Forge 47.4.24 to 47.4.27, JEI 15.62 and ModernFix 5.27.89, and one on TaCZ 1.1.8. Since 1.1.2 fifteen more do it on Fusion 1.3.17, JEI 15.74 and 15.75, Entity Model Features 3.3.13 and 3.3.16, Entity Texture Features 7.2.9, Artifacts 9.5.20, AzureLib 3.2.13, Goblins Tyranny 1.2.5b and Caster Curios Bonus 1.1.5. Two controls accept two builds of their target: `forge_status_ping_memo` (Forge 47.4.16 and 47.4.28) and `jei_join_recipe_deferral` (JEI 15.59 and 15.71). Since 1.1.2 fifteen more also accept the newest build of their target, or of a mod whose code they check, because what changed there does not touch what they change: Fusion 1.3.17, Distant Horizons 3.4.1, GeckoLib 4.8.6, Entity Texture Features 7.2.9, FancyMenu 3.11.2, Oh The Biomes We've Gone 1.8.3, Goety 2.5.61.1, Particular 1.6.2, ForgeEndertech 11.1.12.0, Fowl Play 1.2.4 and Subtle Effects 1.15.3.
-- A build whose patched methods differ is skipped, with `WARN … skipped for <class> because the installed class does not match the supported version`. The rest of that mod, and every other control, are unaffected. Distant Horizons 3.4.1 and Entity Model Features 3.3.16 rewrote much of the code their controls change: there eleven Distant Horizons controls and seven Entity Model Features controls are skipped until a later release supports those builds.
+- Since 1.0.46, a control whose change a newer build of its target now makes itself stands down on that build with one `INFO` line (`fixed upstream in <mod> <version>, stands down`) and keeps working on the older builds. Eight do this on Forge 47.4.24 to 47.4.27, JEI 15.62 and ModernFix 5.27.89, and one on TaCZ 1.1.8. Since 1.1.2 fifteen more do it on Fusion 1.3.17, JEI 15.74 and 15.75, Entity Model Features 3.3.13 and 3.3.16, Entity Texture Features 7.2.9, Artifacts 9.5.20, AzureLib 3.2.13, Goblins Tyranny 1.2.5b and Caster Curios Bonus 1.1.5. Since 1.1.3 `create_idle_behaviour_tick_skip` does it next to Stellar Create Optimization 1.0.3. Two controls accept two builds of their target: `forge_status_ping_memo` (Forge 47.4.16 and 47.4.28) and `jei_join_recipe_deferral` (JEI 15.59 and 15.71). Since 1.1.2 fifteen more also accept the newest build of their target, or of a mod whose code they check, because what changed there does not touch what they change: Fusion 1.3.17, Distant Horizons 3.4.1, GeckoLib 4.8.6, Entity Texture Features 7.2.9, FancyMenu 3.11.2, Oh The Biomes We've Gone 1.8.3, Goety 2.5.61.1, Particular 1.6.2, ForgeEndertech 11.1.12.0, Fowl Play 1.2.4 and Subtle Effects 1.15.3.
+- A build whose patched methods differ is skipped, with `WARN … skipped for <class> because the installed class does not match the supported version`. The rest of that mod, and every other control, are unaffected. Distant Horizons 3.4.1 and Entity Model Features 3.3.16 rewrote much of the code their controls change: there eleven Distant Horizons controls and seven Entity Model Features controls are skipped until a later release supports those builds. The controls added since 1.1.3 were written for and tested with Distant Horizons 3.3.2 and Entity Model Features 3.2.4.
 - For the two data-pack function fixes the comparison is a SHA-256 of the original function files; a changed Scorched or Sakes Structures keeps its own functions.
 - For the Trackwork repair the comparison is a SHA-256 of each model file; a changed model is served unmodified.
 
@@ -304,7 +308,7 @@ The reference pack that every measurement comes from runs Embeddium, Immediately
 - **ModernFix (C2ME)**: `mixin.perf.cache_strongholds` is given back with exactly C2ME 0.2.0+alpha.12; `release_protochunks`, `paper_chunk_patches` and `chunk_deadlock` stay off because C2ME modules that are on here really overlap them.
 - **C2ME**: not patched. The restores read C2ME's own module entry points to see whether a module is on; the pack's C2ME profile itself is unchanged.
 - **Better Combat, Vivecraft**: their equipment hooks are in the Hell Strider fixture; custom player subclasses keep the original double read.
-- **Collections Of Optimizations** (tested 4.4; 4.6 checked since 1.0.36; 4.7 to 5.1 since 1.0.45; 5.6 to 5.8 since 1.0.49): 547 controls make the same change as one of its options, and 7 more step aside where it rewrites the same code differently. 1.0.49 added 444 (440 of them new controls); the earlier ones: (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30; twenty-eight more since 1.0.36 for its version 4.6, fourteen of them new controls; fifty-one more since 1.0.45 for its versions 4.7 to 5.1, thirty-one of them new controls). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.34 on 6 October 2026: generated terrain was identical with and without Bons and Furious. The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied, and in 1.0.38 also in a running game with ElysiumAPI (on a client and a dedicated server; the server generated the same terrain as without Bons and Furious); with 1.0.35, fourteen older controls and COO 4.6 both ran their copy. With ElysiumAPI installed too, 1.0.36 stopped at start; 1.0.38 fixes it. Since 1.0.45 a control steps aside only when COO's own mixin plugin applies its copy: COO 4.7 and newer leave several of their copies out next to Bons and Furious, and with 1.0.42 four controls then ran in neither mod. The 1.0.45 rules were checked on the game's classes and run on a dedicated server with COO 5.1 and on a small client pack. The 1.0.49 rules were checked against every COO 5.8 patch, on the game's classes with both mods' changes applied.
+- **Collections Of Optimizations** (tested 4.4; 4.6 checked since 1.0.36; 4.7 to 5.1 since 1.0.45; 5.6 to 5.8 since 1.0.49; 6.0.19 compared for 1.1.4): 553 controls make the same change as one of its options, and 11 more step aside where both change the same code. 1.0.49 added 444 (440 of them new controls); the earlier ones: (four since 1.0.27: frame pacing, Architectury event dispatch, GeckoLib easing, the Alex's Caves magnet query; twenty more since 1.0.30; twenty-eight more since 1.0.36 for its version 4.6, fourteen of them new controls; fifty-one more since 1.0.45 for its versions 4.7 to 5.1, thirty-one of them new controls). Exactly one copy of each runs: while COO's option for it is on, the Bons control steps aside; while it is off, the Bons control applies and leaves COO's mixin out. One log line per control says which. With 1.0.26 and earlier, COO 4.4 plus Alex's Caves crashed on the first magnetism tick. Run together again with 1.0.34 on 6 October 2026: generated terrain was identical with and without Bons and Furious. The 1.0.36 rules for its version 4.6 were checked on the game's classes with its 4.6 changes applied, and in 1.0.38 also in a running game with ElysiumAPI (on a client and a dedicated server; the server generated the same terrain as without Bons and Furious); with 1.0.35, fourteen older controls and COO 4.6 both ran their copy. With ElysiumAPI installed too, 1.0.36 stopped at start; 1.0.38 fixes it. Since 1.0.45 a control steps aside only when COO's own mixin plugin applies its copy: COO 4.7 and newer leave several of their copies out next to Bons and Furious, and with 1.0.42 four controls then ran in neither mod. The 1.0.45 rules were checked on the game's classes and run on a dedicated server with COO 5.1 and on a small client pack. The 1.0.49 rules were checked against every COO 5.8 patch, on the game's classes with both mods' changes applied. The rules for 6.0.19 (ten of the controls added in 1.1.3) come from its patch list and option texts; the two mods were not run together.
 - **Accelerated Rendering** (tested 1.0.14 with Oculus 1.8.0): works together since 1.0.30; see [`oculus_entity_vertex_reuse`](Oculus#oculus_entity_vertex_reuse). With 1.0.27 the two crashed the game when entities were drawn with shaders on.
 - **TaCZ Tweaks**: works together since 1.0.30; `tacz_sync_scope` steps aside while it is installed (see [TaCZ](TaCZ#tacz_sync_scope)). With 1.0.27 the game stopped at start.
 - **FastChunkGen** (tested 0.3) and **LighterCitadel** (tested 1.0): run together with 1.0.34 on 6 October 2026 without errors; details on [[Redundant mods]].

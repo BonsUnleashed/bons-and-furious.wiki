@@ -2,10 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Seven controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. One, added in 1.0.45, answers the screen-shake search without walking the entity sections while no shaking mob exists. One, added in 1.1.0, ends its rare cave biome hook at once in dimensions that none of its biome conditions lists (by default every dimension but the overworld), such as the Nether and the planets of space mods. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Twelve controls for **Alex's Caves 2.0.2** (mod id `alexscaves`). Two are in its magnetism code: one point-of-interest query instead of two, and equipment checked without cloning arrays. One remembers the rare cave biome lookup per column during world generation. One is a fix: the Teletor's spawn setup stays inside the generation region, which stops a crash with C2ME. One, added in 1.0.36, reuses the client's item renderers for its 3D items. One, added in 1.0.45, answers the screen-shake search without walking the entity sections while no shaking mob exists. One, added in 1.1.0, ends its rare cave biome hook at once in dimensions that none of its biome conditions lists (by default every dimension but the overworld), such as the Nether and the planets of space mods. Four came in 1.1.3. Three of them are for world generation: noise answers, biome writes and the climate in the middle of a cave area are no longer worked out or written again and again while a cave is carved. The fourth lets an entity that stands on the ground look for other entities only when it has to. One, added in 1.1.4, asks the mod's own map of rare caves whether an Abyssal Chasm is near a shipwreck or an ocean monument before it looks up the biomes of 3,000 places. Background on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind | Result |
 |---|---|---|---|---|---|
+| [`alexscaves_cave_biome_writes_once`](#alexscaves_cave_biome_writes_once) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt | 0.9 → 0.1 % of generation time in the Abyssal Chasm |
+| [`alexscaves_cave_noise_memo`](#alexscaves_cave_noise_memo) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt | 20 → 9 to 17 % of generation time in the Abyssal Chasm |
+| [`alexscaves_cell_climate_memo`](#alexscaves_cell_climate_memo) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt | 5.2 → 0.7 ms per chunk |
+| [`alexscaves_chasm_map_first`](#alexscaves_chasm_map_first) | Alex's Caves 2.0.2 | BOTH | 1.1.4 | opt | 2.2 → 0.7 % of the server's CPU samples |
+| [`alexscaves_collide_on_demand`](#alexscaves_collide_on_demand) | Alex's Caves 2.0.2 | BOTH | 1.1.3 | opt | 747 → 415 ns per movement on the ground |
 | [`alexscaves_equipment_enumeration`](#alexscaves_equipment_enumeration) | Alex's Caves 2.0.2 | BOTH | 1.0.8 | opt | 64 → 0 B per call |
 | [`alexscaves_item_renderer_reuse`](#alexscaves_item_renderer_reuse) | Alex's Caves 2.0.2 | CLIENT | 1.0.36 | opt | 248 → 39 ns and 1,400 → 16 B per draw |
 | [`alexscaves_magnet_query`](#alexscaves_magnet_query) | Alex's Caves 2.0.2 | BOTH | 1.0.2 | opt | one POI query instead of two |
@@ -121,3 +126,75 @@ With Collections Of Optimizations (tested 5.1, client): its option alexscaves.ca
 **Idea:** ours
 
 **Measured:** pregenerating 576 chunks on the Moon and 256 on Mars (two planets of a space mod) in this pack (about 520 mods, Tectonic terrain, C2ME) on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB), recorded with JFR: Alex's Caves' hook took 23.9 % of the Moon's and 15.2 % of Mars' world-generation worker time without the switch, 5.0 % and 1.7 % with it. This pack's Nether is unchanged (4.5 %): its lookups go through a biome source Alex's Caves never gives a dimension (BCLib's Nether source), where Alex's Caves lets every dimension pass, so the original runs there. A run that let every hook run as shipped counted 4,681,915 lookups the switch skips and 0 in which Alex's Caves set a biome.
+
+---
+
+### alexscaves_cave_noise_memo
+
+**Since:** 1.1.3 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`ACMathNoiseMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_carving/ACMathNoiseMixin.java)
+
+**Alex's Caves: repeated noise samples while a cave is carved are remembered.** Alex's Caves carves its caves block by block and asks its noise functions for every block of a column, although most of the questions depend only on the column or on every tenth block of it. With the switch each thread remembers the last answers per column and noise. The answers are the same numbers bit for bit, so the caves have the same shape.
+
+**Idea:** Alex's Caves Optimization (its store page), idea text only; the code is ours
+
+**Measured:** test harness, time for one block test of a cave shape: 65 % less for the seamounts of the Abyssal Chasm, 48 % for its trench, 15 to 35 % for three other caves, 0 to 9 % more for the magnetic caves, where no question comes back. In the pack, six cave areas generated: 95 % of the 186 million flat and 84 % of the 374 million deep questions were answered from memory, every one computed again, none different. World generation, recorded twice with and twice without: in the Abyssal Chasm this noise took 20 % of the generation threads' time without the switch, 17 and 9 % with it. In the other five caves neither a gain nor a loss could be seen in the pack.
+
+**Since 1.1.4** a thread finds its own table of answers faster. Finding it took about 5 % of the processor time for new chunks in an Abyssal Chasm, so the figures above, measured with 1.1.3, are a little worse than what the control does now.
+
+---
+
+### alexscaves_cave_biome_writes_once
+
+**Since:** 1.1.3 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`CaveBiomeSectionsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_carving/CaveBiomeSectionsMixin.java), [`TrenchBiomesOnceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_carving/TrenchBiomesOnceMixin.java)
+
+**Alex's Caves: a cave writes its biome into a chunk once, not up to 32 times.** When a cave is carved, Alex's Caves writes the cave biome into every 16 block section twice, and the Abyssal Chasm does all of that again after every row of blocks, up to 16 times for one chunk. Writing it again changes nothing. With the switch each section is written once, at the moment of the first write.
+
+**Idea:** Alex's Caves Optimization (its store page), idea text only; the code is ours
+
+**Measured:** in the pack, six cave areas generated: 63,991 repeated writes compared, none would have changed anything. World generation, recorded twice with and twice without: 0.9 % of the generation threads' time in the Abyssal Chasm without the switch, 0.1 % or less with it. In the other caves they cost next to nothing.
+
+---
+
+### alexscaves_cell_climate_memo
+
+**Since:** 1.1.3 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`CellCentreSampleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_cell_climate/CellCentreSampleMixin.java), [`CheckedSamplerMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_cell_climate/CheckedSamplerMixin.java)
+
+**Alex's Caves: the climate at the centre of a cave biome cell is worked out once per height.** Wherever Alex's Caves could place one of its cave biomes, it looks at the climate in the middle of that area for every single biome lookup. The middle is the same for the whole area, so all 16 columns of a chunk ask for the same points. With the switch each thread remembers the answers for these points while it works on the chunk. The key is the full position, and only climate data made of known functions of the position is remembered, so every biome is the one Alex's Caves would place. It also leaves vanilla_climate_sample_repeat its own remembered sample, which the lookup right after can then use. A biome mod that adds its own climate functions keeps the original code.
+
+**Idea:** Alex's Caves Optimization (its store page), idea text only; the code is ours
+
+**Measured:** test harness, all these questions of one chunk inside such an area: 5.2 ms before, 0.7 ms with the switch. In the pack, six cave areas generated: 95 % of 15.1 million questions answered from memory, every one computed again, none different. World generation, recorded in six cave areas: this check took 0.4 to 1.6 % of the generation threads' time without the switch, 0.05 to 0.2 % with it.
+
+---
+
+### alexscaves_collide_on_demand
+
+**Since:** 1.1.3 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`EntityCollideOnDemandMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_collide/EntityCollideOnDemandMixin.java), [`MovingBlockSeenMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/alexscaves_collide/MovingBlockSeenMixin.java)
+
+**Alex's Caves: moving entities look for other entities only when they have to.** Alex's Caves replaces the step that works out where a moving entity ends up, so that its moving magnetic blocks can be stood on. Its version first collects every solid entity around the mover and then searches for moving blocks, for every mob, item and projectile in every tick. With Radium installed that list is only looked at when the blocks of the world leave some movement over, and for a mob or item that stands on the ground they do not: gravity is stopped by the floor. For an entity that rests on the ground the switch makes both searches only when the list is read, with the same arguments, so it skips them, as it does with Radium but without Alex's Caves. For entities that walk or fall they are made as before. The search for moving blocks is also left out for everyone as long as the game has not created one. Every movement ends exactly where it did. Without Radium only the search for moving blocks can be saved.
+
+**Idea:** Collections Of Optimizations (alexscaves.radiumEntityCollisions), idea text only; the code is ours
+
+**Measured:** 480,000 movements computed both ways, with boats, body parts and moving blocks around the movers: the same result bit for bit. Per movement with Radium (Core Ultra 9 285K), before and after: standing on the ground 747 and 415 ns, walking 1300 and 1229 ns, falling 404 and 367 ns. Once a moving block has existed: standing 706 and 424 ns, walking 1237 and 1263 ns, falling 403 and 417 ns, so walking and falling then cost 2 to 3 % more than without the switch. In recordings of our pack the two searches took about 1.1 % of the server thread's time, which is the most this can save.
+
+---
+
+### alexscaves_chasm_map_first
+
+**Since:** 1.1.4 · **Target:** Alex's Caves 2.0.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`MonumentChasmMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/MonumentChasmMixin.java), [`ShipwreckChasmMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/ShipwreckChasmMixin.java)
+
+**Alex's Caves: its own map says whether the Abyssal Chasm is near a shipwreck.** Alex's Caves keeps shipwrecks and ocean monuments away from its Abyssal Chasm. To know whether one is near it asks for the biome of more than 3,000 cells around every candidate, on land too. The chasm only comes from the mod's own map of rare caves, so with this switch that map is asked first, and the 3,000 look-ups are only made near one of the chasm's cells. Shipwrecks and monuments stand where they stood. Needs vanilla_climate_search_trace.
+
+**Idea:** ours
+
+**Measured:** recorded with JFR while a dedicated server pregenerated 2 x 1,024 new chunks in this pack (about 520 mods, Tectonic terrain, C2ME), two runs per setting on a Core Ultra 9 285K (24 cores, 64 GB) that had other work to do as well: the look-ups around shipwreck candidates fell from 2.2 % to 0.7 % of the server's CPU samples. Server runs that made all of them anyway compared 268 candidates, a test harness 93,000 more, and found 0 differences.

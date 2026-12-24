@@ -2,25 +2,32 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Twenty-three controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. A trade-off added in 1.1.0, which ships switched off, reads and writes LOD light values without the lock Distant Horizons takes for every single value to report its own threading bugs. Since 1.1.1 the LOD texture lookups of a client read a published copy of Distant Horizons' texture table instead of waiting for its lock. Distant Horizons 3.4.1 rewrote much of the code these controls change: there twelve keep working (`distanthorizons_c2me_direct_reads`, `distanthorizons_lod_biome_memo` and `distanthorizons_join_config_resend` accept it since 1.1.2), and eleven, `distanthorizons_texture_registry_reads` and `distanthorizons_update_queue_wait` among them, are skipped until a later release supports 3.4. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
+Thirty controls for **Distant Horizons 3.3.2** (mod id `distanthorizons`). They cover cloud culling and cloud groups, the rough-surface generator, LOD building and loading (biome memo, pooled names, lock-free reads, sorted faces, air flags), biome blending, the update queue, direct chunk reads next to C2ME, since 1.0.36 LOD saving without a lock per byte and tint blending without working out the same positions again, and two fixes: one empties its biome caches when a world is left, the other asks a server again for a reply that was lost while joining. Two more fixes, added in 1.0.46, free old worlds that its save folder map and keyed level cache kept after dimension changes. A trade-off added in 1.1.0, which ships switched off, reads and writes LOD light values without the lock Distant Horizons takes for every single value to report its own threading bugs. Since 1.1.1 the LOD texture lookups of a client read a published copy of Distant Horizons' texture table instead of waiting for its lock. Since 1.1.4 a changed chunk is read once instead of block by block several times, its light is spread only as far as it can reach, and only the columns that changed are looked through again: a chunk of land took 2.8 instead of 9.4 ms on a Ryzen 9 5900X. Saved sections are read straight from their bytes, and on a client the fog colour is worked out once per frame and clouds that a shader pack hides are not prepared. These seven were written for and tested with 3.3.2; where the code of another build differs they are skipped. Distant Horizons 3.4.1 rewrote much of the code the older controls change: there twelve keep working (`distanthorizons_c2me_direct_reads`, `distanthorizons_lod_biome_memo` and `distanthorizons_join_config_resend` accept it since 1.1.2), and eleven, `distanthorizons_texture_registry_reads` and `distanthorizons_update_queue_wait` among them, are skipped until a later release supports 3.4. The fixes that other mods need inside Distant Horizons' generation regions are explained on [[Generation context fixes]]. Every switch checks the code it would change against the tested build; another build is left untouched with one `WARN` line (see [[How the patches are applied]]).
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
 | [`distanthorizons_adjacent_face_skip`](#distanthorizons_adjacent_face_skip) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
 | [`distanthorizons_biome_blend_memo`](#distanthorizons_biome_blend_memo) | Distant Horizons 3.3.2 | CLIENT | 1.0.28 | opt |
+| [`distanthorizons_block_light_reach`](#distanthorizons_block_light_reach) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_c2me_direct_reads`](#distanthorizons_c2me_direct_reads) | Distant Horizons 3.3.2 with C2ME 0.2.0+alpha.12 | BOTH | 1.0.25 | opt |
+| [`distanthorizons_chunk_update_snapshot`](#distanthorizons_chunk_update_snapshot) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_cloud_pass_invariants`](#distanthorizons_cloud_pass_invariants) | Distant Horizons 3.3.2 | CLIENT | 1.0.23 | opt |
 | [`distanthorizons_cloud_scalars`](#distanthorizons_cloud_scalars) | Distant Horizons 3.3.2 | CLIENT | 1.0.4 | opt |
+| [`distanthorizons_fog_color_once`](#distanthorizons_fog_color_once) | Distant Horizons 3.3.2 | CLIENT | 1.1.4 | opt |
+| [`distanthorizons_hidden_clouds`](#distanthorizons_hidden_clouds) | Distant Horizons 3.3.2 with Oculus 1.8.0 | CLIENT | 1.1.4 | opt |
 | [`distanthorizons_ignored_dimension_match`](#distanthorizons_ignored_dimension_match) | Distant Horizons 3.3.2 | BOTH | 1.0.6 | opt |
 | [`distanthorizons_join_config_resend`](#distanthorizons_join_config_resend) | Distant Horizons 3.3.2 | CLIENT | 1.0.34 | fix |
 | [`distanthorizons_keyed_level_pins`](#distanthorizons_keyed_level_pins) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
 | [`distanthorizons_light_section_lock_skip`](#distanthorizons_light_section_lock_skip) | Distant Horizons 3.3.2 | BOTH | 1.1.0 | change |
+| [`distanthorizons_light_source_palette`](#distanthorizons_light_source_palette) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_lod_biome_memo`](#distanthorizons_lod_biome_memo) | Distant Horizons 3.3.2 | BOTH | 1.0.28 | opt |
 | [`distanthorizons_pooled_string_index`](#distanthorizons_pooled_string_index) | Distant Horizons 3.3.2 | BOTH | 1.0.29 | opt |
 | [`distanthorizons_quad_sort_keys`](#distanthorizons_quad_sort_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.29 | opt |
 | [`distanthorizons_render_param_inverse_reuse`](#distanthorizons_render_param_inverse_reuse) | Distant Horizons 3.3.2 | CLIENT | 1.0.21 | opt |
 | [`distanthorizons_rough_surface_xz_cache`](#distanthorizons_rough_surface_xz_cache) | Distant Horizons 3.3.2 | BOTH | 1.0.23 | opt |
 | [`distanthorizons_save_folder_weak_keys`](#distanthorizons_save_folder_weak_keys) | Distant Horizons 3.3.2 | CLIENT | 1.0.46 | fix |
+| [`distanthorizons_saved_lod_direct_read`](#distanthorizons_saved_lod_direct_read) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
+| [`distanthorizons_section_update_changed_columns`](#distanthorizons_section_update_changed_columns) | Distant Horizons 3.3.2 | BOTH | 1.1.4 | opt |
 | [`distanthorizons_sql_script_lookup_index`](#distanthorizons_sql_script_lookup_index) | Distant Horizons 3.3.2 | BOTH | 1.0.30 | opt |
 | [`distanthorizons_texture_registry_reads`](#distanthorizons_texture_registry_reads) | Distant Horizons 3.3.2 | CLIENT | 1.1.1 | opt |
 | [`distanthorizons_tint_neighbour_index`](#distanthorizons_tint_neighbour_index) | Distant Horizons 3.3.2 | CLIENT | 1.0.36 | opt |
@@ -346,3 +353,101 @@ Distant Horizons holds every chunk update back for 250 ms. Its update-queue thre
 **Measured:** a flight of 114 s over new terrain in a new world, client in this pack (about 520 mods, Tectonic terrain, C2ME) with shaders, on an otherwise idle Ryzen 9 3900X (12 cores, 32 GB) with an RTX 3080, one run per setting: without the switch the render thread waited 13 times for 10 ms or more for this lock (0.3 s) and the LOD loader threads 1.1 s; with it nothing waited for it, and all 22.6 million lookups were answered from the published copy. Two runs that asked both ways compared 19.0 and 26.5 million lookups and found 0 differences.
 
 **On Distant Horizons 3.4.1**, which replaced the texture table this switch reads, the switch is skipped until a later release supports 3.4. It works on Distant Horizons 3.3.2, the build it was written for.
+
+---
+
+### distanthorizons_light_source_palette
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`LightSourceScanMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/LightSourceScanMixin.java)
+
+**Distant Horizons: a chunk's light sources are found by kind of block.** For every changed chunk Distant Horizons asks for all light sources in it and in the eight chunks around it. The game answers by asking all 4,096 blocks of each section that could hold one, and with lava and glowing plants in the caves that is most sections. With the switch each kind of block is asked once; only blocks whose light depends on their place are asked one by one. The same places come out, in the same order.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X, real chunk classes, world height -64 to 832: with this switch and the next three a changed chunk took 2.8 instead of 9.4 ms on land, 2.5 instead of 8.2 ms in the ocean, 5.2 instead of 21.7 ms in high mountains and 3.6 instead of 14.5 ms in terrain like the Nether's. Recorded with JFR while a dedicated server pregenerated 2 x 1,024 new chunks in this pack (about 520 mods, Tectonic terrain, C2ME), two runs per setting on a Core Ultra 9 285K (24 cores, 64 GB) that had other work to do as well: with these four and the switch for saved sections Distant Horizons' threads fell from 9.4 % to 6.2 % of the server's CPU samples. Server runs that searched both ways compared 50,692 searches and found 0 differences.
+
+---
+
+### distanthorizons_block_light_reach
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`BlockLightReachMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/BlockLightReachMixin.java)
+
+**Distant Horizons: light that cannot reach a chunk is not worked out for it.** To light a changed chunk, Distant Horizons spreads the light of nine chunks and keeps the middle one. Light loses at least one step per block, so most of what comes from the other eight ends before it gets there. With the switch that part is left out, and the rest is spread in plain arrays. The chunk's light is the same, block by block.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X, real chunk classes, world height -64 to 832: with the switch before this one, a chunk's light took 1.6 instead of 6.2 ms on land, 1.5 instead of 5.1 ms in the ocean and 3.4 instead of 14.8 ms in high mountains. Server runs that worked it out both ways compared the light of 5,954 chunks and found 0 differences.
+
+---
+
+### distanthorizons_chunk_update_snapshot
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`ChunkCopyColumnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/ChunkCopyColumnsMixin.java), [`ChunkCopyQueueMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/ChunkCopyQueueMixin.java)
+
+**Distant Horizons: a changed chunk is read once instead of block by block, several times.** When a chunk changes, Distant Horizons finds its highest blocks, works out a number that tells whether anything changed, and turns it into columns for the distant view. Each step fetches every block one by one. With the switch the chunk is read once and all steps work from that copy. Heights, number and columns are the same.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X, real chunk classes, world height -64 to 832: the columns of a land chunk took 0.24 instead of 1.96 ms, its heights and its number 0.25 instead of 0.65 ms. Server runs that worked them out both ways compared 27,287 results and found 0 differences.
+
+---
+
+### distanthorizons_section_update_changed_columns
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`SectionUpdateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/SectionUpdateMixin.java), [`SkyLightResetMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/SkyLightResetMixin.java)
+
+**Distant Horizons: only the changed part of a distant section is looked through again.** Each changed chunk is merged into a section of 16 chunks, and then Distant Horizons looks through the whole section for blocks nobody can see and numbers its block types again, point by point. With the switch it only looks at columns that changed or have a changed neighbour, and looks each block type up once. The sections are the same.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X, real chunk classes, world height -64 to 832: this step took 0.47 instead of 0.89 ms per changed land chunk and 0.74 instead of 1.38 ms in high mountains. Server runs that looked at every column anyway compared 11.9 million of them and found 0 differences.
+
+---
+
+### distanthorizons_saved_lod_direct_read
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`KnownEntriesResetMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/KnownEntriesResetMixin.java), [`SavedSectionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_chunk_lod/SavedSectionMixin.java)
+
+**Distant Horizons: saved distant sections are read straight from their bytes.** Sections of the distant view that come from the disk were read byte by byte through a stream, and the text of each block type was taken apart and looked up again in every section. With the switch the bytes are read directly, and block types seen before are known by their bytes. The sections are the same.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X: 0.72 instead of 1.03 ms per saved section. Server runs that read both ways compared 8,400 sections and found 0 differences.
+
+---
+
+### distanthorizons_fog_color_once
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`FogColorCallMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_frame/FogColorCallMixin.java), [`FogColorWatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_frame/FogColorWatchMixin.java)
+
+**Distant Horizons: the fog colour is worked out once per frame instead of four times.** Every level-of-detail pass (solid and see-through, for the picture and for the shader pack's shadow map) has the game work out the fog colour again: biome colours around the camera, sky, weather and an event many mods listen to. Within one frame the answer is the same. With the switch the work is done once and its result stands until something else changes the fog colour. Under water, in a dimension whose fog changes from call to call (The Bumblezone), or with a mod installed whose part in the fog colour has not been checked, nothing is left out.
+
+**Idea:** ours
+
+**Measured:** recorded with JFR in this pack with a large shader pack (about 520 mods, 1920x1080, a Ryzen 9 3900X with an RTX 3080), standing at a base, beside a ship and in flight: the fog colour for Distant Horizons fell from 1.2 % to 0.5 % of the render thread's samples, in flight from 2.0 % to 0.8 %. A game run that worked it out every time anyway compared 100,000 calls and found 0 differences.
+
+---
+
+### distanthorizons_hidden_clouds
+
+**Since:** 1.1.4 · **Target:** Distant Horizons 3.3.2 with Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`HiddenCloudsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/distanthorizons_frame/HiddenCloudsMixin.java)
+
+**Distant Horizons: clouds a shader pack hides are no longer prepared.** Distant Horizons keeps its clouds as 363 boxes and works out place, colour and visibility of each one several times per frame. A shader pack with its own clouds switches them off, but only after that work. With the switch a hidden cloud is not prepared at all. As soon as the clouds are wanted again they are back. Beacon beams and other mods' boxes are untouched.
+
+**Idea:** ours
+
+**Measured:** recorded with JFR in this pack with a large shader pack (about 520 mods, 1920x1080, a Ryzen 9 3900X with an RTX 3080), standing at a base, beside a ship and in flight: getting the hidden clouds ready took 0.4 % of the render thread's samples, in flight 0.7 %; with the switch 0. A game run that asked for every hidden cloud group anyway checked 1 million of them and found none that would have been drawn.

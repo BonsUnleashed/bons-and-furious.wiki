@@ -2,15 +2,15 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-One hundred and twenty-two controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the 1.0.49, 1.0.50, 1.1.0, 1.1.1 and 1.1.2 controls on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.0.50 two more world-generation controls cut repeated work while a chunk is generated: flat caches remember the columns they computed outside their chunk, and a chunk hands back its climate sampler when it is asked for it a second time. Since 1.1.0 a density term that the noise router multiplies by zero, as Tectonic's switched-off lava tunnels are, is computed only at the points where it could change the sum. Since 1.1.1 additions in the terrain graph borrow their work array instead of allocating a new one, and two switches make the background writer's work cheaper for the server thread: a read or a direct write waits only for the queued saves of its own file, and saved data is recorded without a lock per value. Since 1.1.2 block models find the block states of each blockstate entry through an index while resources load.
+One hundred and thirty-three controls patch vanilla Minecraft 1.20.1 classes (tested on Forge 47.4.28 and 47.4.16, the controls added since 1.0.49 on 47.4.28). They are grouped below: world generation and biomes, the client, and the server with its entities. All but two of the controls before 1.0.49 give the same results as the original code with less repeated work or less memory held: `frame_pacing` deliberately changes when the client waits for its FPS limiter, and `vanilla_entity_section_x_overflow` fixes a crash far from the world origin. `vanilla_background_level_dat` ships switched off. Since 1.0.49 the shared parts of the terrain recipe are prepared once per chunk; attribute, recipe and font lookups, block-range walks and ray tests repeat less work; classes needed just after joining a world are loaded in the background beforehand; entity unloading no longer crashes when a mod changes chunks while it runs; and a fix lets go of closed worlds that four mods keep in memory. Fourteen of the 1.0.49 controls are trade-offs that ship switched off, and one is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.0.50 two more world-generation controls cut repeated work while a chunk is generated: flat caches remember the columns they computed outside their chunk, and a chunk hands back its climate sampler when it is asked for it a second time. Since 1.1.0 a density term that the noise router multiplies by zero, as Tectonic's switched-off lava tunnels are, is computed only at the points where it could change the sum. Since 1.1.1 additions in the terrain graph borrow their work array instead of allocating a new one, and two switches make the background writer's work cheaper for the server thread: a read or a direct write waits only for the queued saves of its own file, and saved data is recorded without a lock per value. Since 1.1.2 block models find the block states of each blockstate entry through an index while resources load. Since 1.1.3 the smaller copies of textures are made by several threads, an arriving chunk marks its sections for a rebuild once, the bedrock and deepslate bands draw their random number without an object per block, and data-pack selectors for a score that nobody has skip the walk over all entities. Since 1.1.4 a new chunk's biomes are looked up a few times per column, three more controls make data-pack selectors and `execute as` cheaper, sounds start without waiting for the sound thread, and a fix makes threads take turns in the sound engine.
 
-**Jump to:** [World generation and biomes](#world-generation-and-biomes) (32) · [Client](#client) (26) · [Server, entities and general](#server-entities-and-general) (64)
+**Jump to:** [World generation and biomes](#world-generation-and-biomes) (35) · [Client](#client) (30) · [Server, entities and general](#server-entities-and-general) (68)
 
 ---
 
 ## World generation and biomes
 
-The three older terrain controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on. Since 1.0.49 a fourth prepares the parts of the terrain recipe that several places use (the overworld's continents, erosion, depth and terrain shape) once per chunk and hands that result to the other places. Two more cut the memory that loaded structure pieces hold: one shares their block positions, and a trade-off that ships switched off drops the air above the highest block of pieces from mods and data packs, so in new chunks those pieces no longer carve the terrain above them. Since 1.0.50 each flat cache keeps the values it computed for columns outside its chunk, which the aquifer's surface scans, Alex's Caves and YUNG's Cave Biomes ask for again and again, and a chunk makes its climate sampler once although YUNG's Cave Biomes asks for it a second time.
+The three older terrain controls compose: the memo removes repeated transformation of shared nodes within one traversal, the pass-2 reuse removes the second traversal's rebuilding, and the surface-estimate table removes repeated ground-height scans between neighbouring work areas. Each was measured with the others on. Since 1.0.49 a fourth prepares the parts of the terrain recipe that several places use (the overworld's continents, erosion, depth and terrain shape) once per chunk and hands that result to the other places. Two more cut the memory that loaded structure pieces hold: one shares their block positions, and a trade-off that ships switched off drops the air above the highest block of pieces from mods and data packs, so in new chunks those pieces no longer carve the terrain above them. Since 1.0.50 each flat cache keeps the values it computed for columns outside its chunk, which the aquifer's surface scans, Alex's Caves and YUNG's Cave Biomes ask for again and again, and a chunk makes its climate sampler once although YUNG's Cave Biomes asks for it a second time. Since 1.1.3 the random number for bedrock, for the step from stone to deepslate and for similar bands is worked out directly instead of by a generator made for every block. Since 1.1.4 the biomes of a new chunk are looked up a few times per column, because only the depth below the ground changes with the height there. That control and one each for Lithostitched, Alex's Caves and YUNG's Cave Biomes build on [`vanilla_climate_search_trace`](#vanilla_climate_search_trace), which works out what a left-out look-up would have left behind. Next to an unknown mod that takes part in choosing biomes they switch themselves off.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_aquifer_high_air`](#vanilla_aquifer_high_air) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_beardifier_influence_bounds`](#vanilla_beardifier_influence_bounds) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too; with Integrated API, YUNG's API, Moog's Structure Lib, fdbosses, Lithostitched, Valhelsia) | BOTH | 1.0.30 | opt |
 | [`vanilla_biome_fiddle_mask`](#vanilla_biome_fiddle_mask) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
+| [`vanilla_biome_fill_columns`](#vanilla_biome_fill_columns) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_chunk_climate_sampler_reuse`](#vanilla_chunk_climate_sampler_reuse) | Minecraft 1.20.1 | BOTH | 1.0.50 | opt |
 | [`vanilla_climate_last_result_weak`](#vanilla_climate_last_result_weak) | Minecraft (biome lookups and world generation) 1.20.1 | BOTH | 1.0.36 | fix |
 | [`vanilla_climate_rtree_flat_bounds`](#vanilla_climate_rtree_flat_bounds) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
@@ -30,6 +31,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_climate_sample_xz_parts`](#vanilla_climate_sample_xz_parts) | Minecraft (world generation) 1.20.1 | BOTH | 1.0.32 | opt |
 | [`vanilla_climate_search_distance_reuse`](#vanilla_climate_search_distance_reuse) | Minecraft 1.20.1 | BOTH | 1.0.46 | opt |
 | [`vanilla_climate_search_repeat`](#vanilla_climate_search_repeat) | Minecraft 1.20.1 world generation | BOTH | 1.0.23 | opt |
+| [`vanilla_climate_search_trace`](#vanilla_climate_search_trace) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_climate_tree_sort_keys`](#vanilla_climate_tree_sort_keys) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_climate_tree_span_bounds`](#vanilla_climate_tree_span_bounds) | Minecraft 1.20.1 | BOTH | 1.0.29 | opt |
 | [`vanilla_density_add_scratch`](#vanilla_density_add_scratch) | Minecraft 1.20.1 | BOTH | 1.1.1 | opt |
@@ -45,6 +47,7 @@ The three older terrain controls compose: the memo removes repeated transformati
 | [`vanilla_structure_template_hits`](#vanilla_structure_template_hits) | Minecraft 1.20.1 (Forge 47.4.16), with or without ModernFix 5.27.77 | BOTH | 1.0.36 | opt |
 | [`vanilla_template_position_share`](#vanilla_template_position_share) | Minecraft 1.20.1 | SERVER | 1.0.49 | opt |
 | [`vanilla_template_top_air_trim`](#vanilla_template_top_air_trim) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
+| [`vanilla_vertical_gradient_random`](#vanilla_vertical_gradient_random) | Minecraft 1.20.1 (Forge 47.4.28) | BOTH | 1.1.3 | opt |
 | [`worldgen_empty_beardifier_marker`](#worldgen_empty_beardifier_marker) | Minecraft 1.20.1 world generation (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.28 | opt |
 
 ---
@@ -555,9 +558,51 @@ With Collections Of Optimizations: COO's vanilla.reuseNoiseChunkDensityGraph mak
 
 ---
 
+### vanilla_vertical_gradient_random
+
+**Since:** 1.1.3 · **Target:** Minecraft 1.20.1 (Forge 47.4.28) · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`LegacyFactorySeedAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_vertical_gradient/LegacyFactorySeedAccessor.java), [`VerticalGradientConditionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_vertical_gradient/VerticalGradientConditionMixin.java), [`XoroshiroFactorySeedAccessor`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_vertical_gradient/XoroshiroFactorySeedAccessor.java)
+
+**Minecraft: the bedrock and deepslate gradients draw their random number without making a random generator per block.** Bedrock, the step from stone to deepslate and any other band a world type or data pack describes with "vertical_gradient" are decided block by block: inside the band Minecraft creates a random number generator for the block's position, takes one number from it and throws it away. That is three or four short-lived objects for every block of the band. The number is a fixed formula of the world's seed and the position, so it is now computed directly and nothing is created. Every block of the world is the same. When the game starts using it, the formula is first compared with the game's own generator; if another mod changed that generator, or brings its own kind, the original way is kept.
+
+**Idea:** Collections Of Optimizations (vanilla.reuseGradientRandom), idea text only; the code is ours
+
+**Measured:** 800 million random numbers compared bit for bit over both of the game's generators and 100 million answers of the changed condition, no difference. Per block inside the band (Core Ultra 9 285K): 11.7 ns and 88 bytes before, 5.9 ns and 0 bytes after with the overworld's generator; 22.2 ns and 80 bytes before, 6.1 ns and 0 bytes after with the older one. In recordings of our pack this condition took up to 0.3 % of the world generation time and 0.5 to 1.3 % of its memory allocation in the overworld and the Nether.
+
+---
+
+### vanilla_climate_search_trace
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`BiomeSourceTraceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/BiomeSourceTraceMixin.java), [`ClimateSamplerTraceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/ClimateSamplerTraceMixin.java), [`ClimateTreeTraceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/ClimateTreeTraceMixin.java)
+
+**World generation: biome look-ups can be followed without being made (base of four switches).** On its own this switch changes nothing you can see or measure. When two biomes fit a place exactly equally well, Minecraft takes the one the same thread found last. A switch that leaves look-ups out must therefore know what each of them would have left behind. This one works that out, and it knows how Alex's Caves, TerraBlender, Blueprint, ElysiumAPI and Bons Ice Maze take part in a biome look-up. With another mod in that chain, or another version of one of these, the switches built on it step aside.
+
+**Idea:** ours
+
+**Measured:** no gain of its own. Test harness with this pack's biome list and with 7,500 small worlds built so that two biomes often fit equally well: 72 million answers and 23 million remembered places compared with Minecraft's own search, 0 differences.
+
+---
+
+### vanilla_biome_fill_columns
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`BiomeFillColumnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/climate_trace/BiomeFillColumnsMixin.java)
+
+**World generation: a new chunk's biomes are looked up a few times per column.** In a world 896 blocks high Minecraft asks for the biome 3,584 times per chunk, once per 4 blocks of height, and four fifths of those questions are about open sky. In one column only the depth below the ground changes with the height, so a few look-ups are enough to know the biome at every height. The biomes are the same, cell by cell, in a tie between two biomes too. Needs vanilla_climate_search_trace.
+
+**Idea:** ours
+
+**Measured:** recorded with JFR while a dedicated server pregenerated 2 x 1,024 new chunks in this pack (about 520 mods, Tectonic terrain, C2ME), two runs per setting on a Core Ultra 9 285K (24 cores, 64 GB) that had other work to do as well: this step fell from 5.5 % to 2.1 % of the server's CPU samples. Runs that also looked up every cell the way Minecraft does compared 17.9 million cells and found 0 differences.
+
+---
+
 ## Client
 
-These twenty-six only load on a client. The newest, added in 1.1.2, indexes the block states of a block with many states once while resources load, so that each entry of its blockstate file finds its states without testing every one of them. Up to 1.0.48.1 `frame_pacing` was the one deliberate change among the Minecraft controls; its section explains the tradeoff. The 1.0.49 controls that ship switched off are deliberate changes too. Of the thirteen added in 1.0.49, four ship switched on: the classes the game defines in its first three minutes in a world are noted and, on the next launch, loaded in the background from the title screen; resource lookups that found nothing in archive packs are remembered; text looks up each font once instead of once per character; and the sky colour's biome blend is computed once per frame. The other nine are trade-offs that ship switched off. Per-frame time budgets for queued packets and for the light of newly received chunks, and ambient particles moved to the next frame, can make chunks, entity updates and particles appear a little later; sky and fog biome blends once per client tick can let their biome tint lag up to one tick behind the camera at a biome border; for glow layers drawn without their sort, reused armour model bakes, remembered bone positions and fewer copies of dropped item stacks, each section says what can differ.
+These thirty only load on a client. Four are new. Since 1.1.3 the smaller copies of a texture atlas are made by several threads, and an arriving chunk marks each section for a rebuild once. Since 1.1.4 sounds start without waiting for the sound thread, and a fix makes threads take turns in the sound engine, which stops a crash in single player with Queen Bee. One, added in 1.1.2, indexes the block states of a block with many states once while resources load, so that each entry of its blockstate file finds its states without testing every one of them. Up to 1.0.48.1 `frame_pacing` was the one deliberate change among the Minecraft controls; its section explains the tradeoff. The 1.0.49 controls that ship switched off are deliberate changes too. Of the thirteen added in 1.0.49, four ship switched on: the classes the game defines in its first three minutes in a world are noted and, on the next launch, loaded in the background from the title screen; resource lookups that found nothing in archive packs are remembered; text looks up each font once instead of once per character; and the sky colour's biome blend is computed once per frame. The other nine are trade-offs that ship switched off. Per-frame time budgets for queued packets and for the light of newly received chunks, and ambient particles moved to the next frame, can make chunks, entity updates and particles appear a little later; sky and fog biome blends once per client tick can let their biome tint lag up to one tick behind the camera at a biome border; for glow layers drawn without their sort, reused armour model bakes, remembered bone positions and fewer copies of dropped item stacks, each section says what can differ.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -568,6 +613,7 @@ These twenty-six only load on a client. The newest, added in 1.1.2, indexes the 
 | [`vanilla_animate_tick_uniform_biome`](#vanilla_animate_tick_uniform_biome) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
 | [`vanilla_armor_layer_bake_reuse`](#vanilla_armor_layer_bake_reuse) | Minecraft 1.20.1 on Forge 47.4.28 | CLIENT | 1.0.49 | change |
 | [`vanilla_camera_fluid_memo`](#vanilla_camera_fluid_memo) | Minecraft 1.20.1 | CLIENT | 1.0.26 | opt |
+| [`vanilla_chunk_load_marks_once`](#vanilla_chunk_load_marks_once) | Minecraft 1.20.1 | CLIENT | 1.1.3 | opt |
 | [`vanilla_entity_outline_composite_skip`](#vanilla_entity_outline_composite_skip) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | CLIENT | 1.0.36 | opt |
 | [`vanilla_entity_walk_skip`](#vanilla_entity_walk_skip) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_fog_color_sample_memo`](#vanilla_fog_color_sample_memo) | Minecraft 1.20.1 client | CLIENT | 1.0.23 | opt |
@@ -583,10 +629,13 @@ These twenty-six only load on a client. The newest, added in 1.1.2, indexes the 
 | [`vanilla_order_independent_sort_skip`](#vanilla_order_independent_sort_skip) | Minecraft 1.20.1 (Forge 47.4.28); with Oculus 1.8.0 also its batched entity buffers | CLIENT | 1.0.49 | change |
 | [`vanilla_outline_edge_memo`](#vanilla_outline_edge_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
 | [`vanilla_outline_style_memo`](#vanilla_outline_style_memo) | Minecraft 1.20.1 | CLIENT | 1.0.45 | opt |
+| [`vanilla_parallel_mipmaps`](#vanilla_parallel_mipmaps) | Minecraft 1.20.1 texture atlases (SpriteLoader.stitch) | CLIENT | 1.1.3 | opt |
 | [`vanilla_resource_stack_miss_cache`](#vanilla_resource_stack_miss_cache) | Minecraft 1.20.1 + Forge 47.4.28 | CLIENT | 1.0.49 | opt |
 | [`vanilla_rl_path_char_fast`](#vanilla_rl_path_char_fast) | Minecraft 1.20.1 with Oculus 1.8.0 | CLIENT | 1.0.45 | opt |
 | [`vanilla_sky_color_sample_memo`](#vanilla_sky_color_sample_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | opt |
 | [`vanilla_sky_color_sample_tick_memo`](#vanilla_sky_color_sample_tick_memo) | Minecraft 1.20.1 | CLIENT | 1.0.49 | change |
+| [`vanilla_sound_engine_one_thread_at_a_time`](#vanilla_sound_engine_one_thread_at_a_time) | Minecraft 1.20.1 | CLIENT | 1.1.4 | fix |
+| [`vanilla_sound_start_no_wait`](#vanilla_sound_start_no_wait) | Minecraft 1.20.1 | CLIENT | 1.1.4 | opt |
 
 ---
 
@@ -672,6 +721,8 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 
 **Fixed in 1.0.46.** This control also checks other mods' hooks on the camera's fluid check (Vivecraft, Valkyrien Skies, Clockwork, Alex's Caves, Blast from the Past and Snow! Real Magic). Up to 1.0.42 it applied only when all of them were installed. Since 1.0.46 a checked mod that is not installed counts as checked; one that is installed must still be the tested build.
 
+**Fixed in 1.1.4.** Next to Monster Expansion this control had switched itself off, because that mod changes the camera while a player rides one of its creatures. The kept answer depends on the camera's position already, so the control works there again.
+
 ---
 
 ### vanilla_layer_bake_streamless
@@ -755,6 +806,8 @@ The fog type (water, lava, powder snow or none) comes from Camera.getFluidInCame
 With Collections Of Optimizations (tested 5.1, client): its option armor.cacheOutlineEdges changes the same call. While that option is on and COO's own mixin plugin applies its copy, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
 **Measured:** offline (Core Ultra 9 285K) 15,956 outline draws of 73 shapes (vanilla, Radium, face slices) with the memo off and on: the same 2,976,792 vertex calls. Per frame: full block 2,097 -> 127 ns, stairs 3,853 -> 193 ns, fence 90,122 -> 598 ns, a block of 20 boxes 297,842 -> 1,838 ns.
+
+**Fixed in 1.1.4.** This control had switched itself off, because it took `vanilla_clip_shape_box_memo`, another control of this mod, for a change by a foreign mod. It works again.
 
 ---
 
@@ -1032,9 +1085,69 @@ With Collections Of Optimizations: COO's vanilla.memoBiomeFogColour makes the sa
 
 ---
 
+### vanilla_chunk_load_marks_once
+
+**Since:** 1.1.3 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ClientPacketListenerMarksMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_chunk_marks/ClientPacketListenerMarksMixin.java)
+
+**Minecraft: an arriving chunk marks each section for a rebuild once.** When a chunk arrives from the server, the client marks its sections for a rebuild up to three times, for sky light, block light and section status, and every mark also covers the 26 sections around it. Most of these marks repeat one set a moment earlier. With the switch the client works out the area once and marks each section in it one time. The same sections are rebuilt, at the same time.
+
+**Idea:** Collections Of Optimizations (vanilla.markLoadedChunkOnce), idea text only; the code is ours
+
+**Measured:** 20,000 random chunks against the original class: 36.5 -> 7.6 million section marks, every section of the world marked the same.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `vanilla.markLoadedChunkOnce` is on, with one log line, because both make the same change. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### vanilla_parallel_mipmaps
+
+**Since:** 1.1.3 · **Target:** Minecraft 1.20.1 texture atlases (SpriteLoader.stitch) · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`SpriteLoaderMipmapsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_parallel_mipmaps/SpriteLoaderMipmapsMixin.java)
+
+**Atlas mip levels made by several threads.** While resources load, Minecraft makes the smaller copies (mip levels) of every sprite of an atlas in one task on one thread, and the loading screen waits for it. With the switch the free threads of the same pool help with the sprites of that atlas. Every sprite is still made by Minecraft's own code from its own picture, so the textures are the same.
+
+**Idea:** Collections Of Optimizations (vanilla.parallelMipmaps), idea text only; the code is ours
+
+**Measured:** outside the game, the mip levels of 53,674 block and item sprites (53.5 million pixels) of our test client as one atlas, Core Ultra 9 285K: 436 -> 43 ms with Embeddium and Oculus, 675 -> 45 ms without them, on the 23 threads the game uses there; 433 -> 226 ms on two threads; no change on one thread. Every pixel of every mip level was equal (277 million compared), and of several broken sprites the same one is reported.
+
+**With Collections Of Optimizations 6.0.19** this control steps aside while that mod's option `vanilla.parallelMipmaps` is on, with one log line, because both change the same call and only one of them can. The rule comes from its patch list and option texts; the two mods were not run together.
+
+---
+
+### vanilla_sound_start_no_wait
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`ChannelAccessMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/ChannelAccessMixin.java), [`ChannelHandleMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/ChannelHandleMixin.java), [`CountingPoolMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/CountingPoolMixin.java), [`LibraryPoolsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/LibraryPoolsMixin.java), [`SoundEngineStartMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/SoundEngineStartMixin.java), [`SoundPhysicsNamesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/SoundPhysicsNamesMixin.java)
+
+**Starting a sound no longer makes the game wait for the sound thread.** To start a sound the game asks the sound thread for a free channel and waits for the answer. That thread first finishes everything it was given before, with Sound Physics Remastered also the sound rays of every sound that started just before, so many sounds at once can hold up a frame. With the switch the game goes on at once when a channel is certain to be free and the sound thread fills it in when it gets there, before any other work for that sound. When it is not certain, the game waits as before. Every sound still starts in the same order with the same settings. Sound Physics Remastered 1.4.8, Ribbits and the song recorder of Supplementaries are taken care of. With another Sound Physics version, or with a mod that changes the sound classes and was not checked, the switch does nothing and says so in the log. Two things differ from Minecraft. When the sound driver fails to create a channel although there is room for one, the sound is known as a stopped sound for up to a second instead of not at all; neither is heard. When a Supplementaries song recording starts while sounds started a moment before are still waiting, up to 32 of them can be in the recording instead of one.
+
+**Idea:** Lomka (its changelog), idea text only; the code is ours
+
+**Measured:** our full pack, just under two minutes of scripted noise with 6,200 to 9,500 sounds in each run. Without the switch (four runs) the game thread waited 2.6 to 5.0 seconds in all, up to 133 ms at once. With it (ten runs) less than a hundredth of a second in all, at most 1 ms at once. Sound Physics Remastered found another sound's name for 1.1 to 2.5 % of the sounds without the switch and 1.2 to 1.9 % with it: sounds whose file is still being loaded when they start, as in Minecraft itself.
+
+---
+
+### vanilla_sound_engine_one_thread_at_a_time
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** CLIENT · **Kind:** fix
+
+**Mixins:** [`FdlibMusicTurnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/FdlibMusicTurnsMixin.java), [`SoundEngineTurnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/SoundEngineTurnsMixin.java), [`SoundManagerTurnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/SoundManagerTurnsMixin.java), [`SubtitleOverlayTurnsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/vanilla_sound_start/SubtitleOverlayTurnsMixin.java)
+
+**Threads take turns in the sound engine.** Minecraft's sound engine keeps the sounds it plays in lists that are made for one thread. When a mod starts a sound from another thread while the game walks through these lists, the game can crash with a ConcurrentModificationException in SoundEngine.tickNonPaused (m_120326_). Seen: Queen Bee 3.1.4 in single player. The bee starts its flight sound whenever the game asks for its ambient sound, and the thread of the built-in server asks, too. Fix: the threads take turns, first come, first served. A call waits until the one before it is done, and then runs on its own thread as in Minecraft. The game's own thread waits, too, when another thread is just starting a sound. The list of the subtitles belongs to this, and so does FDLib's music system, which walks through the lists itself. While only the game's own thread uses the sound engine, nothing waits. For one turn a thread waits about 0.2 seconds at most. Then it goes ahead as in Minecraft, so that two threads that need each other cannot stand still for good. Until that turn is over the crash is possible as before. Not covered: the radio of Ad Astra and the music of Ribbits walk through the lists themselves, too. Not part of it: Queen Bee starts another endless flight sound every few seconds and keeps the older ones. The log names up to ten sounds that were started from another thread, and the mod code that did it where that can be told.
+
+**Idea:** ours
+
+**Measured:** our full pack in single player, three minutes with 40 queen bees around the player, with test builds of this release. The server's thread started about 1,220 sounds per run. With the switch (three runs on two computers) there was no crash; 28 to 109 calls waited for their turn, 8 to 78 ms in all, 18 ms at most. Without it one of three runs crashed within seconds.
+
+---
+
 ## Server, entities and general
 
-Block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, commands, saving and packet sending. In singleplayer the same code runs on the integrated server. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms). Since 1.0.49 attribute and cooking recipe lookups, lookups in chunk sections that hold a single block or biome, effect refreshes at the same strength, block-range walks, multiface checks, ray tests, resource id text and crash reports repeat less work; removed block entities leave the ticker list in one pass; chunks with overdue block and fluid ticks that may not tick are asked again only when something changes, not every tick; and avoid and target goals that four mod switches mark skip their entity walk while the level holds none of their kind. Entity unloading no longer skips chunks or crashes when a mod changes chunks while it runs, and a fix lets go of the closed worlds that Citadel, Opposing Force, Xaero's config library and Simply Swords kept. Of the nineteen added in 1.0.49, four are trade-offs that ship switched off: no "Flying is not enabled" kick and looser movement checks (both also give cheating clients more room), block drops that hop straight up instead of scattering, and Born in Chaos and Critters n' Crawlers mobs that skip their unchanged size refresh (a mod that changes their size through Forge's size event then sees only refreshes that change it). One is a gameplay fix that ships switched off: boats survive a fall onto land.
+Block-entity and chunk ticking, mob goals and searches, entity lookups, item merging, commands, saving and packet sending. In singleplayer the same code runs on the integrated server. Several are marked "public value": the work they remove hardly showed up in the reference pack and matters in other packs (large item piles, many item frames with maps, long pipe or goat farms). Since 1.0.49 attribute and cooking recipe lookups, lookups in chunk sections that hold a single block or biome, effect refreshes at the same strength, block-range walks, multiface checks, ray tests, resource id text and crash reports repeat less work; removed block entities leave the ticker list in one pass; chunks with overdue block and fluid ticks that may not tick are asked again only when something changes, not every tick; and avoid and target goals that four mod switches mark skip their entity walk while the level holds none of their kind. Entity unloading no longer skips chunks or crashes when a mod changes chunks while it runs, and a fix lets go of the closed worlds that Citadel, Opposing Force, Xaero's config library and Simply Swords kept. Of the nineteen added in 1.0.49, four are trade-offs that ship switched off: no "Flying is not enabled" kick and looser movement checks (both also give cheating clients more room), block drops that hop straight up instead of scattering, and Born in Chaos and Critters n' Crawlers mobs that skip their unchanged size refresh (a mod that changes their size through Forge's size event then sees only refreshes that change it). One is a gameplay fix that ships switched off: boats survive a fall onto land. Since 1.1.3 a data-pack selector for a score that nobody has skips the walk over all entities. Since 1.1.4 selectors leave out dimensions in which nothing is loaded, `execute as` asks its conditions before it prepares each entity, and a selector with `tag=!x` goes straight to the entities without the tag.
 
 | Key | Target | Side | Since | Kind |
 |---|---|---|---|---|
@@ -1064,6 +1177,7 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_entity_class_count_layer`](#vanilla_entity_class_count_layer) | Minecraft 1.20.1 | BOTH | 1.0.30 | opt |
 | [`vanilla_entity_section_x_overflow`](#vanilla_entity_section_x_overflow) | Minecraft 1.20.1 | BOTH | 1.0.30 | fix |
 | [`vanilla_entity_unload_snapshot`](#vanilla_entity_unload_snapshot) | Minecraft 1.20.1 | SERVER | 1.0.49 | fix |
+| [`vanilla_execute_conditions_first`](#vanilla_execute_conditions_first) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_fire_scan_idle_skip`](#vanilla_fire_scan_idle_skip) | Minecraft 1.20.1 | BOTH | 1.0.45 | opt |
 | [`vanilla_fire_scan_loop`](#vanilla_fire_scan_loop) | Minecraft 1.20.1 | BOTH | 1.0.28 | opt |
 | [`vanilla_flying_kick_off`](#vanilla_flying_kick_off) | Minecraft 1.20.1 | SERVER | 1.0.49 | change |
@@ -1084,7 +1198,10 @@ Block-entity and chunk ticking, mob goals and searches, entity lookups, item mer
 | [`vanilla_raycast_fluid_none`](#vanilla_raycast_fluid_none) | Minecraft 1.20.1 (Forge 47.4.16) | BOTH | 1.0.30 | opt |
 | [`vanilla_repellent_search_sections`](#vanilla_repellent_search_sections) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.30 | opt |
 | [`vanilla_rl_string_memo`](#vanilla_rl_string_memo) | Minecraft 1.20.1 | BOTH | 1.0.49 | opt |
+| [`vanilla_selector_absent_tags`](#vanilla_selector_absent_tags) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
+| [`vanilla_selector_empty_levels`](#vanilla_selector_empty_levels) | Minecraft 1.20.1 | BOTH | 1.1.4 | opt |
 | [`vanilla_selector_find_loop`](#vanilla_selector_find_loop) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
+| [`vanilla_selector_score_gate`](#vanilla_selector_score_gate) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.1.3 | opt |
 | [`vanilla_selector_single_type`](#vanilla_selector_single_type) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_tag_index`](#vanilla_selector_tag_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.36 | opt |
 | [`vanilla_selector_type_index`](#vanilla_selector_type_index) | Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) | BOTH | 1.0.29 | opt |
@@ -1601,6 +1718,8 @@ Radium's mixin.ai.poi is forced off in this pack by Valkyrien Skies, so every se
 
 **Measured:** one inventory change with all 21,600 conditions 930 -> 135 us, with 2,300 (a player's typical count here) 49 -> 14 us; a 36-slot container opening 33.6 -> 5.0 ms and 1.7 -> 0.5 ms (Core Ultra 9 285K). 20,000 replayed inventory changes over the pack's own conditions gave the same 1.94 million grants in the same order.
 
+**Fixed in 1.1.4.** Next to BCLib 20 this control had switched itself off, because it did not know the way BCLib reads the items of an item condition. It works there again.
+
 ---
 
 ### vanilla_selector_single_type
@@ -2066,3 +2185,59 @@ With Collections Of Optimizations: COO's borninchaos.skipRedundantDimensionRefre
 **Idea:** ours
 
 **Measured:** a dedicated server on a copy of the reference world's settings and saved data (no terrain), whose Immersive Engineering save data lists 578,000 mineral veins (57 MB, written again at every save while new chunks add veins), on an otherwise idle Core Ultra 9 285K (24 cores, 64 GB): the saves that write the 57 MB file again held the server thread 0.69 to 0.81 s with the switch (ten saves in five runs) and 0.78 and 0.86 s without it (two saves in one run): a small gain, at the edge of the spread on this fast processor. A run that recorded every file both ways compared 959 recordings and found them identical.
+
+---
+
+### vanilla_selector_score_gate
+
+**Since:** 1.1.3 · **Target:** Minecraft 1.20.1 (Forge 47.4.28, 47.4.16 too) · **Side:** BOTH (server levels, incl. the integrated server) · **Kind:** opt
+
+**Mixins:** [`EntityLookupWatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntityLookupWatchMixin.java), [`EntitySelectorParserScoresMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorParserScoresMixin.java), [`EntitySelectorScoreGateMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorScoreGateMixin.java), [`EntitySelectorScoresOptionMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorScoresOptionMixin.java), [`ObjectiveScoresMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/ObjectiveScoresMixin.java), [`ScoreMadeMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/ScoreMadeMixin.java)
+
+**Vanilla: data pack selectors with a scores= that nobody has do not walk the entities.** Speed: a selector such as @e[scores={in.cd_shield=1..}] without a distance or box makes Minecraft look up the score of every loaded entity of every dimension. Data packs ask such questions in their clocks, and most of the time nobody has such a score. The switch first asks the scoreboard whether anyone at all has a score in the wanted range. If not, no entity can be selected and the walk is skipped (entities of classes that change how they are checked are still visited). The selected entities and their order are unchanged. It helps only while nobody has such a score: when someone has, or when more than 512 holders exist, the selector runs as before. Selectors with one entity type and packs with an entity that changes its tags or scoreboard name keep the original code.
+
+**Idea:** Equivium (its README), idea text only; the code is ours
+
+**Measured:** test harness, 4,800 entities loaded: 79 to 97 % less time per selector while nobody has a matching score; with a match our timings differed by up to 10 % in either direction, within the spread between runs. In our pack an idle server asked 4,600 such questions a minute, and nobody ever had the score.
+
+---
+
+### vanilla_selector_empty_levels
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`EntitySelectorEmptyLevelsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/EntitySelectorEmptyLevelsMixin.java), [`EntityLookupEmptyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/EntityLookupEmptyMixin.java), [`LevelEntityGetterEmptyMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/LevelEntityGetterEmptyMixin.java), [`ServerLevelLoadedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/ServerLevelLoadedMixin.java)
+
+**Data packs: selectors leave out dimensions in which nothing is loaded.** A selector such as @e[tag=x] asks every dimension of the server in turn. With many planets and other dimensions installed, nearly all of them hold no loaded entity at any moment, and data packs ask such questions many times a tick. With the switch those dimensions are left out. The same entities come out, in the same order.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X with the 57 kinds of command lines this pack's data packs run every tick (440 entities in 2 of 35 dimensions, one player): 270 instead of 317 microseconds per tick, 167 with all three command switches of 1.1.4. Server runs that asked the left-out dimensions anyway did so 19.5 million times and found no entity in any.
+
+---
+
+### vanilla_execute_conditions_first
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixins:** [`CommandEntryPreparedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/CommandEntryPreparedMixin.java), [`ExecuteAsConditionsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/ExecuteAsConditionsMixin.java), [`CommandSourceUnnamedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_commands/CommandSourceUnnamedMixin.java)
+
+**Data packs: "execute as" asks the conditions before it prepares each entity.** For "execute as @e[...] if score ..." the game first prepares a command source for every entity found, including its name in two forms, and only then asks the condition, which often turns nearly all of them away. With the switch the conditions right behind "as" are asked first, when they only read something. The same entities run the command, in the same order.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X with the 57 kinds of command lines this pack's data packs run every tick (440 entities in 2 of 35 dimensions, one player): 253 instead of 317 microseconds per tick, 167 with all three command switches of 1.1.4. Server runs that did it both ways compared 11,214 commands over 1.04 million entities and found 0 differences.
+
+---
+
+### vanilla_selector_absent_tags
+
+**Since:** 1.1.4 · **Target:** Minecraft 1.20.1 · **Side:** BOTH · **Kind:** opt
+
+**Mixin:** [`EntitySelectorAbsentTagsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/datapack_selectors/EntitySelectorAbsentTagsMixin.java)
+
+**Data packs: selectors with tag=!x go straight to the entities without the tag.** Data packs often mark each new creature once: "every zombie without my tag gets the tag". After the first tick all of them have it, but the selector still looks at each one, every tick. With the switch each kind of entity keeps a list of those without the tag, and the selector reads only that. The same entities come out, in the same order. Needs vanilla_selector_tag_index and vanilla_selector_type_index.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X with the 57 kinds of command lines this pack's data packs run every tick (440 entities in 2 of 35 dimensions, one player): 287 instead of 317 microseconds per tick, 167 with all three command switches of 1.1.4. Server runs that did it both ways compared 49,924 selections, a test harness 3.2 million more, and found 0 differences.

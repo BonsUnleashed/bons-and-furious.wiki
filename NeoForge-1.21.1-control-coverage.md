@@ -2,7 +2,7 @@
 
 Version `1.1.2+mc1.21.1`. The controls of 1.1.0+mc1.21.1, the six that Forge 1.1.1 added (Forge 1.1.2 carries them: three ported, two retired on 1.21.1, one without a 1.21.1 target) and the two that Forge 1.1.2 adds (not in this port).
 
-All 909 controls of Bons and Furious 1.1.2 are accounted for: 567 ported, 165 retired because the 1.21.1 target changed or already does the work, 175 whose target mod has no author-published Minecraft 1.21.1 NeoForge build, and 2 new in Forge 1.1.2 that are not in this port. This release keeps every control of the published 1.1.0 NeoForge port and adds 3.
+All 909 controls of Bons and Furious 1.1.2 are accounted for: 567 ported, 165 retired because the 1.21.1 target changed or already does the work, 175 whose target mod has no author-published Minecraft 1.21.1 NeoForge build, and 2 new in Forge 1.1.2 that are not in this port. The 47 controls that Bons and Furious 1.1.4 added for Forge 1.20.1 are not in this port either and are not listed here. This release keeps every control of the published 1.1.0 NeoForge port and adds 3.
 
 | Control | Added | Status | Explanation |
 | --- | --- | --- | --- |

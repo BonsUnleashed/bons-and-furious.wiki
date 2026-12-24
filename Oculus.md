@@ -2,7 +2,7 @@
 
 > **Minecraft 1.20.1 / Forge:** this page documents that build and its measurements. For the separate 567-control Minecraft 1.21.1 port, see [[Minecraft 1.21.1 NeoForge]].
 
-Nineteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of the controls before 1.0.49 changes what a shader receives or draws; every one of them was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices. Since 1.0.49 five trade-offs ship switched off: four save work in the shadow pass by leaving banner patterns, enchantment glint, name tags and sign text out of the shadow map (coloured shadows lose the pattern and glint tints, and text casts no letter-shaped shadows), and one keeps the game's own entity buffers on frames that use no shader pack (where see-through parts of different entities overlap, they can be drawn in another order).
+Twenty-five client-side controls for **Oculus 1.8.0** (the Forge port of Iris). They remove repeated work inside the shader pipeline: vertex conversion, uniform and sampler bookkeeping, shadow-frustum construction and the batched-entity-rendering order manager. Apart from one fix, none of the controls before 1.0.49 changes what a shader receives or draws; every one of them was verified against real GL state or bit-for-bit output comparisons. Since 1.0.36 entity vertices in Oculus's shader layout are written in one step, and the fix gives text drawn through Embeddium the normal, tangent and mid-texture data of its own vertices. Since 1.0.49 five trade-offs ship switched off: four save work in the shadow pass by leaving banner patterns, enchantment glint, name tags and sign text out of the shadow map (coloured shadows lose the pattern and glint tints, and text casts no letter-shaped shadows), and one keeps the game's own entity buffers on frames that use no shader pack (where see-through parts of different entities overlap, they can be drawn in another order). Since 1.1.3 the quads of a mob's model are written into the vertex buffer whole. Since 1.1.4 a change of dimension with a shader pack is much shorter: the finished shader texts are kept in a file, the pack's textures stay on the graphics card and its block numbers are kept. Programs the graphics driver has not had yet are compiled on several threads (Windows with an NVIDIA card), and the memory of the shader parser is given back.
 
 | Key | Patched | Since | Result |
 |---|---|---|---|
@@ -25,6 +25,12 @@ Nineteen client-side controls for **Oculus 1.8.0** (the Forge port of Iris). The
 | [`oculus_shadow_skip_sign_text`](#oculus_shadow_skip_sign_text) | `SignRenderer, IrisApi` | 1.0.49 | skips only while Oculus draws the shadow map (offline check); frame time saved depends on the shader pack |
 | [`oculus_shadow_skip_item_glint`](#oculus_shadow_skip_item_glint) | `ItemStack, RenderSystem` | 1.0.49 | skips only in the render thread's shadow pass (offline check); frame time saved depends on the shader pack |
 | [`oculus_vanilla_buffers_without_shaders`](#oculus_vanilla_buffers_without_shaders) | `MixinLevelRenderer, MixinRenderBuffers` | 1.0.49 | never chose the game's buffers for a frame that then used a shader pack (18,791 random frames, offline) |
+| [`oculus_entity_quad_direct`](#oculus_entity_quad_direct) | `BufferBuilder, VertexConsumer` | 1.1.3 | 464 → 283 ns per EMF quad, 322 → 110 ns per GeckoLib quad |
+| [`oculus_shader_text_saved`](#oculus_shader_text_saved) | `TransformPatcher, VanillaParameters` | 1.1.4 | 6.1 → 0.9 s per world with the next three controls |
+| [`oculus_parser_memory_freed`](#oculus_parser_memory_freed) | `PipelineManager, TransformPatcher` | 1.1.4 | 956 → 14 MB kept after three worlds |
+| [`oculus_custom_textures_kept`](#oculus_custom_textures_kept) | `CustomTextureManager, NativeImageBackedCustomTexture` | 1.1.4 | 0.95 s → at most 4 ms per later world |
+| [`oculus_block_ids_kept`](#oculus_block_ids_kept) | `BlockMaterialMapping, WorldRenderingSettings` | 1.1.4 | 0.2-0.45 s → 0 per change of world |
+| [`oculus_parallel_program_compile`](#oculus_parallel_program_compile) | `IrisRenderingPipeline, ShaderCreator` | 1.1.4 | 27.8 → 8.2 s for shaders the driver has not had |
 
 All are **CLIENT** only; a dedicated server never loads these classes. Every switch fingerprints the Oculus 1.8.0 methods it touches; another Oculus build is left untouched with one `WARN`.
 
@@ -340,3 +346,87 @@ With Collections Of Optimizations: COO's oculus.skipBatchingWithoutShaders makes
 **Measured:** offline on Oculus's own pipeline manager, the frame prediction never chose the game's buffers for a frame that then used a shader pack (18,791 random frames, Ryzen 9 3900X); the frame time it saves is measured in game.
 
 **Ships switched off.** Set the key to `true` to use it.
+
+---
+
+### oculus_entity_quad_direct
+
+**Since:** 1.1.3 · **Target:** Oculus 1.8.0 with Embeddium 0.3.31 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`EntityQuadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_entity_quad/EntityQuadMixin.java)
+
+**Oculus: mobs cost less with shaders on (whole quads written at once).** With a shader pack, a mob model that is drawn corner by corner puts every corner into the vertex buffer in nine small steps, and after each fourth corner Oculus reads the quad back to add its own data. The switch writes a whole corner at once and finishes the quad directly. The bytes in the buffer are the same as before, so the picture is the same. It serves every mod that draws this way (Entity Model Features, GeckoLib, Citadel, Lionfish API) and works on top of oculus_entity_vertex_direct. It steps aside for any other format, for a pending default colour and when it finds a hook of an unknown mod on one of the steps it replaces.
+
+**Idea:** ours
+
+**Measured:** outside the game, with model cubes from resource packs and oculus_entity_vertex_direct on both times: a quad of Entity Model Features 464 -> 283 ns and a quad of GeckoLib 322 -> 110 ns (Ryzen 9 3900X), 241 -> 128 ns and 206 -> 86 ns (Core Ultra 9 285K). 4.4 million vertices compared with the normal way, every byte the same. The gain in frames per second is not measured yet.
+
+---
+
+### oculus_shader_text_saved
+
+**Since:** 1.1.4 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`SavedPatchMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/SavedPatchMixin.java), [`SavedSourceMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/SavedSourceMixin.java)
+
+**Oculus: finished shader texts are kept in a file.** Entering a world makes Oculus prepare the shader pack's programs: every source goes through a preprocessor and a parser before the graphics driver gets it. With a large shader pack that takes seconds for each world, again after every start of the game. The result depends only on the sources and the settings, so it is kept in the game folder (bons_and_furious_cache/shader_texts.bin, at most 256 MB) and used the next time. A changed shader pack, option, driver or Oculus version is prepared anew. The file can be deleted at any time.
+
+**Idea:** ours
+
+**Measured:** this pack with a large shader pack (about 520 mods, 1920x1080) on a Ryzen 9 3900X with an RTX 3080, this switch and the next three together: the shaders of a world took 4.5 s while the file was still empty and 0.9 s after the next start of the game, instead of 6.1 s (average of eight worlds). The graphics driver knew all programs already; for those it does not know yet see oculus_parallel_program_compile. Ten changes of world: 1.5 instead of 3.8 s (median). Game runs that prepared every kept text again compared 6,076, a test harness 635,000 more, and found 0 differences.
+
+---
+
+### oculus_parser_memory_freed
+
+**Since:** 1.1.4 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`ParserForgetsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/ParserForgetsMixin.java), [`ParserLentMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/ParserLentMixin.java)
+
+**Oculus: the shader parser's memory is given back when a world's shaders are ready.** To rewrite a shader pack's programs, Oculus reads them into large syntax trees and keeps the last 400 until the game is closed. With a large pack that has programs of its own for each world this grows by up to half a gigabyte per world you enter, to about three gigabytes, and nothing asks for them again. With the switch the trees go as soon as a world's programs are ready. The finished programs stay (oculus_shader_text_saved); without that switch this one does nothing. Later starts of the game find the finished programs in the file and need no trees.
+
+**Idea:** ours
+
+**Measured:** test harness, the programs of three worlds: 14 instead of 956 MB stayed in memory. This pack, the shaders of eight worlds prepared in one session, all four switches together: 5.4 instead of 8.8 GB in use afterwards. It saves memory; more frames were not measured.
+
+---
+
+### oculus_custom_textures_kept
+
+**Since:** 1.1.4 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixins:** [`KeptTexturesMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/KeptTexturesMixin.java), [`UnpackedAheadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/UnpackedAheadMixin.java), [`PackLoadedMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/PackLoadedMixin.java), [`PipelineStandsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/PipelineStandsMixin.java)
+
+**Oculus: a shader pack's textures stay on the graphics card when you change worlds.** Oculus throws all of a shader pack's own textures away when you leave a world, then unpacks and uploads the same files again for the next one. With the switch they stay on the graphics card and the next world uses them. Textures nobody needs any more are released when another shader pack is loaded, or as soon as a world is drawn without them (shaders off); in the main menu they wait for the next world. The unpacked copy in memory is freed after the upload.
+
+**Idea:** ours
+
+**Measured:** test harness on a Ryzen 9 5900X with this pack's shader pack: 0.2 s for the first world and at most 4 ms for every later one, instead of 0.95 s for each world. Game runs that read the kept textures back from the graphics card compared 288 of them with their files and found 0 differences.
+
+---
+
+### oculus_block_ids_kept
+
+**Since:** 1.1.4 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`BlockIdsMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/BlockIdsMixin.java)
+
+**Oculus: the shader pack's block numbers are worked out once, not at every change of world.** A shader pack numbers blocks (block.properties). Oculus works the number of every block state out again for each world you enter and compares the result with the one it has. It cannot change while the shader pack stays loaded, so the switch keeps it.
+
+**Idea:** ours
+
+**Measured:** this pack on a Ryzen 9 3900X, ten changes of world: 0.2 to 0.45 s for each without the switch, nothing with it. Game runs that worked the numbers out again compared 22 sets of them (476,167 block states each) and found 0 differences.
+
+---
+
+### oculus_parallel_program_compile
+
+**Since:** 1.1.4 · **Target:** Oculus 1.8.0 · **Side:** CLIENT · **Kind:** opt
+
+**Mixin:** [`ProgramsAheadMixin`](https://github.com/BonsUnleashed/bons-and-furious/blob/main/src/bons/furious/mixin/oculus_world_change/ProgramsAheadMixin.java)
+
+**Oculus: shader programs the graphics driver has not had yet are compiled on several threads.** Every world has about ninety shader programs of its own, and the graphics driver turns them into code for the card one after the other. It keeps the results, so later starts are quick, but after a change of the shader pack, of one of its options, of Oculus or of the driver every world takes long once, and the game stands still. With the switch up to eight threads, each with a small hidden window, let the driver compile those programs side by side first; Oculus then makes its programs as always, and the driver has them ready. Which programs the driver has had is noted in bons_and_furious_cache/driver_programs.bin, which can be deleted at any time. Only on Windows with an NVIDIA card and at least six processor threads, and only together with oculus_shader_text_saved. When the driver does not give the game what the threads made (its shader cache may be off), the switch notices that and is not tried for a week.
+
+**Idea:** ours
+
+**Measured:** test program with the real driver on a Ryzen 9 5900X with an RTX 3080, the 68 different programs of one world: 4 to 6 s with eight threads instead of 20.5 s. This pack on a Ryzen 9 3900X with an RTX 3080, shaders the driver had never seen: 8.2 instead of 27.8 s for the shaders of the world you join, 9.5 instead of 26.3 s for the next world; 1 to 2 s after the next start of the game. While the list of known programs is still empty, a world whose programs the driver does know costs 0.9 s more, once.

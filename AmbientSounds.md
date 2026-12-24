@@ -30,6 +30,8 @@ Three controls for **AmbientSounds 6.3.8** (mod id `ambientsounds`), all client-
 
 **Since 1.0.36.** With Collections Of Optimizations 4.6 installed, its option `ambientsounds.memoBiomeMatch` remembers the same matches. While that option is on, this switch steps aside; otherwise this switch applies and leaves COO's copy out. One log line says which.
 
+**Since 1.1.3** the whole answer is kept per condition list and biome until that biome's tags are reloaded. The older store held at most 256 names per pattern and was full after one forest where a biome has 300 and more tags, so the expressions ran again. Outside the game, with the condition lists and biome tags of a large pack, one question took 24 ns instead of 29,656 ns; 142,992 answers were identical, tag reloads included.
+
 ---
 
 ### ambientsounds_terrain_scan_bound

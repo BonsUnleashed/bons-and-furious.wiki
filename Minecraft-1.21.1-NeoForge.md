@@ -111,7 +111,7 @@ Four Ben's Sharks controls reduce empty-queue work, unrelated tick listeners and
 
 ## Coverage and compatibility
 
-The port ships **567 controls**: 563 switches guarded by 4,497 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.1.2 has 909 controls in all; 165 are retired on this port because the target changed or already does the work, 175 depend on target mods without an author-published 1.21.1 NeoForge build, and 2 new in Forge 1.1.2 are not in this port. [[NeoForge 1.21.1 control coverage]] accounts for every control. All 564 controls from the previous NeoForge release are retained.
+The port ships **567 controls**: 563 switches guarded by 4,497 method or class-shape checks, three legacy mixin controls and the Scorched function fix. Bons and Furious 1.1.2 has 909 controls in all; 165 are retired on this port because the target changed or already does the work, 175 depend on target mods without an author-published 1.21.1 NeoForge build, and 2 new in Forge 1.1.2 are not in this port. [[NeoForge 1.21.1 control coverage]] accounts for each of the 909. The 47 controls that Bons and Furious 1.1.4 added for Forge 1.20.1 are not in this port either. All 564 controls from the previous NeoForge release are retained.
 
 The Oculus-prefixed switches target Iris. The tested Iris pairing is Iris 1.8.12 with Sodium 0.6.13; these switches leave other Iris builds alone. A client with Sodium 0.8.13 and no Iris also loaded a world and ran cleanly. Supplementaries 4.0.2 refuses Sodium below 0.8.12-beta.1, so it cannot be used with that Iris pairing; it was tested on Embeddium. Embeddium 1.0.15
 is tested separately; do not combine Embeddium with Sodium/Iris. Embeddium owns model bone lookup when installed.
